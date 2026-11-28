@@ -13,6 +13,10 @@ a sheet in a format he can't send, client data saved in the project (P110).
 - Ready to send as it stands: plain text he can paste into WhatsApp
   (short lines, *bold* with stars, no tables or Markdown headings), or a
   one-page PDF when it needs a table. Never a .md file. *(13 Nov, 26 Nov)*
+- Show each ready-to-send message in chat inside a plain ```text box,
+  exactly as it is to be pasted — never as a ">" quote or with Markdown,
+  which turns the stars into slanted text and can copy the ">" signs.
+  *(28 Nov, P115)*
 - Say who it is for at the top of the draft (not in the message), and
   keep one message per person or group.
 

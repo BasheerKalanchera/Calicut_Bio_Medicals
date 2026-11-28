@@ -1,6 +1,6 @@
 ---
 name: cabio-post-commit
-description: Cabio Sales OS after-push steps — the 2-hour transition checkpoint after any git push, the post-commit checklist after a finished feat:/fix: push (or when Basheer says "run the post-commit checklist"), and the scorecard rules. Load after any git push, and before any commit touching Traceability, the Phase 1 Scorecard or its HTML.
+description: "Cabio Sales OS after-push steps — the 2-hour transition checkpoint after any git push, the post-commit checklist after a finished feat:/fix: push (or when Basheer says 'run the post-commit checklist'), and the scorecard rules. Load after any git push, and before any commit touching Traceability, the Phase 1 Scorecard or its HTML."
 ---
 
 # Cabio — after a push: checkpoint, post-commit checklist, scorecard

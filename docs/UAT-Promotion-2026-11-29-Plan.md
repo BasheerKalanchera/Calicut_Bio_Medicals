@@ -23,8 +23,8 @@ handover note, "UAT move, Sunday 29 Nov" (27 Nov).
   before the Build work was joined in. Build & Test finishes every Margin
   fix before that join, on 27 Nov; no message to them needed — Basheer,
   2026-11-27
-- D3. **Price sheet:** Haroon's revised sheet if it arrives by end of day Sat
-  28 Nov (he is adding product variations Cabio usually sells, with prices
+- D3. **Price sheet:** Haroon's revised sheet if it has passed on Dev by
+  8 pm Sat 28 Nov (D4c) (he is adding product variations Cabio usually sells, with prices
   and cost); otherwise the current sheet — Basheer, 2026-11-27. Basheer asks
   Haroon for it by Saturday afternoon — Basheer, 2026-11-27
 - D3a. **Load order on the day:** database changes up to 0067, then the price
@@ -56,8 +56,11 @@ handover note, "UAT move, Sunday 29 Nov" (27 Nov).
 - D4b. **New variations add new models only:** a sheet row whose brand or
   category isn't in the app stops the load, and the preview names it; it is
   added on the screen first — Basheer, 2026-11-28
-- D4c. **Revised sheet still has a mistake at 10 pm Sat:** Sunday's load
-  uses the current sheet (the 23 Nov one, already passed on Dev); the
+- D4c. **Revised sheet not passed on Dev by 8 pm Sat** (late, or still has
+  a mistake): Sunday's load uses the current sheet (the 23 Nov one, already
+  passed on Dev). Haroon travels from 4 pm, so the sheet may come late; it
+  needs to arrive by about 7:15 pm for its Dev trial (Claude's estimate). The
+  8 pm replaces "10 pm" (Basheer wraps up by 8 pm — Basheer, 2026-11-28); the
   revised sheet is loaded later on its own day, Dev first, then UAT with
   Basheer's yes. New products in the revised sheet carry a "Product type"
   column (New / Refurbished / Accessory); a new row without one is saved as
@@ -75,14 +78,20 @@ handover note, "UAT move, Sunday 29 Nov" (27 Nov).
   a reminder on it no longer see its Manager Notes. No new passwords —
   Basheer, 2026-11-27. Plus, for Haroon only: past sales stay under "No cost
   entered" on the Margin Report until he types each product's cost (D3c) —
-  Basheer, 2026-11-27
+  Basheer, 2026-11-27. **Split into two (Basheer, 2026-11-28):** Saturday
+  night only the hour off; what's new, Manager Notes and Haroon's own note
+  go after the move, once the smoke test passes
 - D9. **After the move, Sunday, each with its own yes:** switch off the 13
   unsold products on the screen; Basheer times Weekly Follow-up in F12;
   client scorecard republished with the exact diff shown first — Basheer,
   2026-11-27
 - D10. **Sat 6 pm:** Claude reads Build & Test's recorded E2E results and
   git, says which outcome applies and the exact commit; Basheer confirms —
-  Basheer, 2026-11-27
+  Basheer, 2026-11-27. **Outcome (28 Nov, 18:50):** Sales Loss goes (D2);
+  E2E 38 of 38 (its E2E plan, 28 Nov); `b783977` and `09860bf` pushed
+  16:36, before the cut-off. UAT moves to **`0b36a75`** (Build & Test's
+  docs commit on top of `09860bf`; documents only, same app code);
+  database changes up to 0069 — Basheer, 2026-11-28
 
 ## Figures and sources
 
@@ -124,9 +133,9 @@ Dev since then moves across in one go (E2E on Dev):
   "First activity" save (11 of 11).
 - **Date boxes open in the centre** (13 of 13); **your name in the header**.
 - **Margin Report** (54 of 54) (D1).
-- **Sales Loss Report** — if its E2E is complete by Sat 6 pm (D2).
+- **Sales Loss Report** (38 of 38) (D2; goes, D10 outcome 28 Nov).
 
-On the morning: the database gets up to 4 changes; Haroon's prices (and any
+On the morning: the database gets 4 changes; Haroon's prices (and any
 new product variations) are loaded in the middle (D3a); the code is
 updated. No new passwords.
 
@@ -155,7 +164,7 @@ On the day (**B** = Basheer; **C** = Claude, after Basheer's go-ahead):
 | 3 | C | Backup, or the daily one (D7) | 2 min |
 | 4 | B | Database changes up to 0067 | 1 min |
 | 5 | C | Price load (and new variations): dry run, then apply (Basheer's yes) | 5 min |
-| 6 | B | Remaining database changes (0068, and 0069 if Sales Loss goes) | 1 min |
+| 6 | B | Remaining database changes (0068, then 0069) | 1 min |
 | 7 | C | After-checks: "ALL CHECKS PASSED" or stop | 2 min |
 | 8 | B | Push the code, switch both services on, confirm both Live on that commit | 5–10 min |
 | 9 | B | Smoke test, look only (section 3) | 15 min |
@@ -173,8 +182,8 @@ to re-check against UAT's User Directory on Saturday:
 - **A rep (Imaging):** screens say "Customer"; an Opportunity line shows
   the price line; Log Activity's date box opens in the centre; Cancel.
 - **Basheer K (Admin):** Product Catalog shows prices and cost, "Show
-  inactive"; Margin Report loads (if it went); Sales Loss Report loads (if
-  it went); name in the header.
+  inactive"; Margin Report loads; Sales Loss Report loads; name in
+  the header.
 - **Haroon Sidheeq (GM):** Product Catalog prices; a Manager Note he wrote
   still shows.
 
