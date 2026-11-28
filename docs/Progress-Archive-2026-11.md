@@ -2733,3 +2733,22 @@ P114 added: one read-only Dev look-up ran without being announced first (nothing
 - Traceability: both 1.4 rows → Done (Basheer, 28 Nov); scorecard regenerated, check OK: 42 Done, 6 Partial, 1 Not started. Claude first proposed "Partial" for the Competitive Loss Report, calling the PRD A.3.5 grouping by Product a signed requirement; Basheer asked what the need was. The signed list (v4 Grouped, Feature 1.4) has no such item. Product view put in the Backlog. Client pages: republish after Sunday's move (UAT plan D9), diff shown first.
 - Message to Plan & Chore sent 18:15: Sales Loss qualifies (pushed 16:36, before the 6 pm cut-off).
 
+## 28 Nov 2026 — Build & Test: retro addendum (end of day, about 18:55)
+
+**Corrections from Basheer since the 11:25 retro: 12** (counted from the messages of 11:37–18:47, both session files; 16 for the day)
+- On a phone the period showed both inside and outside the Period box.
+- Proposed a smaller report title to fit the phone's title line; not needed, there was room.
+- Step 27: "the list scrolls sideways … at 768, but not at 1280" was not clear.
+- No total of the lost value on the **Summary** tab (led to D28).
+- The iPhone Zone-box point had to be explained again.
+- On a phone, "Showing - " and the period looked the same.
+- Told him "Showing - " would be grey; it showed black, with little contrast.
+- Gave commands that were not for Git Bash.
+- The commands to remove a background session needed explaining.
+- The explanation of the blocked edit was not understood.
+- Step 32 was wrong: a Marketing User has no Reports menu (not checked in the code first).
+- Called a PRD appendix item (view by Product) a signed requirement and proposed "Partial", without opening the signed list; withdrawn after his question.
+
+Also, found by Claude: the pushed message of `09860bf` says "two developer notes brought up to date"; only one is in that commit (the screen's own note went into `b783977`). The code is right; the message is left as it is.
+
+No live data, UAT or work was touched or lost; no new tracker line.
