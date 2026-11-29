@@ -1,6 +1,6 @@
 """Handover note length guard (Write + Edit tools). P24, 2026-10-19.
 
-The 75-line limit on session handover notes (CLAUDE.md "Session handoff")
+The 75-line limit on session handover notes (session-start skills, "Starting a session and the handover note"; CLAUDE.md "Session handoff" until 2026-11-29)
 was only checked by the SessionStart hook, so an over-long note was noticed
 hours later, after a restart or a context summary (seen 6 times by
 2026-10-19). Basheer, Harness Engineering review 2026-10-19: warn at once
@@ -71,7 +71,7 @@ def main() -> None:
             "permissionDecision": "deny",
             "permissionDecisionReason": (
                 f"Not saved: {path.name} would be {n} lines; saves are refused above "
-                f"{REFUSE_ABOVE} (limit {WARN_ABOVE}, CLAUDE.md Session handoff). Trim "
+                f"{REFUSE_ABOVE} (limit {WARN_ABOVE}, see your session-start skill). Trim "
                 "first: move finished threads to Progress-Archive, waiting or unstarted "
                 "items to their homes, then save this change."
             ),

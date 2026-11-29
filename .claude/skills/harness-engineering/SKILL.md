@@ -12,6 +12,19 @@ Cut down 2026-10-21 (Basheer): counting judgement slips cost his time and
 did not bring them down; two trial guards for them failed their tests. The
 one measure now is how often Basheer had to correct Claude.
 
+## Moved from CLAUDE.md (2026-11-29)
+Word for word (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3 and M7):
+- **Daily retro and Harness Engineering review:** one short retro per day
+  per session type, written at wind-up in `docs/Session-Retro-<type>.md`
+  (the count of Basheer's corrections across that day's sessions of that
+  type); a day with no retro is written first by the next session of that
+  type. A slip that touched live data, UAT or lost work goes to the tracker
+  at once. The weekly Harness Engineering review when the hook says it's
+  due — load the `harness-engineering` skill for both. *(2026-10-06,
+  2026-10-08, 2026-10-21, 2026-11-29)*
+- **A requested retrospective** — show it in chat as its own turn before writing it
+  to Progress-Archive and committing. *(2026-09-18)*
+
 ## Daily retro (one per session type per day, short)
 Written once a day, when Basheer winds up for the day — not at each
 refresh — in that session type's file: `docs/Session-Retro-Plan-and-Chore.md`,

@@ -68,8 +68,8 @@ of the build**, after Build & Test's E2E is done and Basheer says go
   2026-10-20) runs here too; fix a refusal with
   `sh C:/Users/Basheer/GitHub/Calicut_Bio_Medicals/.githooks/check-api-types.sh --write`.
   At merge, rebuild `api.ts` rather than merging it.
-- Due today items: skip them, don't list them (as Build & Test; overrides
-  CLAUDE.md "Surfacing hook reminders" for this session only).
+- Due today items: skip them, don't list them (as Build & Test; the Due
+  today list is Plan & Chore's only).
 - Plan decisions: if building shows a plan's shape must change, stop and
   ask (CLAUDE.md).
 
@@ -99,6 +99,48 @@ of the build**, after Build & Test's E2E is done and Basheer says go
   `backend/tests/conftest.py`'s local-database defaults, never Dev.
 - Frontend: `npx tsc --noEmit` and `npm run lint` in the worktree's
   `sales-os-app/`.
+
+## Starting a session and the handover note
+Moved here word for word from CLAUDE.md "Session handoff" on 2026-11-29
+(`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M1 and M2); the same text
+is in all three session-start skills.
+- **Starting a session:** Basheer types `/plan-and-chore`, `/build-and-test`
+  or `/build` (add `restarted` after a crash or restart). Each skill
+  says what that session does and leaves to the others. `/build` builds a
+  plan in its own copy of the code (a git worktree) while Build & Test is
+  testing, and merges once at the end. Each session has its own
+  handover note — `.claude/session-handover-plan.md`,
+  `.claude/session-handover-build.md` or
+  `.claude/session-handover-build-parallel.md`; the hooks show it when the
+  command is typed and again after a context summary. `/test` retired
+  2026-11-27 (used once since 17 Oct). *(2026-10-16, 2026-10-17,
+  2026-11-27)*
+- Each handover note (split from `.claude/session-handover.md` 2026-10-16)
+  is a handover note, not a log: the task actively in progress and its
+  immediate next step, nothing else. Waiting-on-someone items go to
+  Progress-Archive; unstarted work to Backlog. Once a thread resolves, its
+  detail moves out. Update it as work advances, not only at session end —
+  Basheer restarts sessions every 3–4 hours, so keep it current at every pause, including each checkpoint within a build.
+  Before starting a step of an approved plan, read the plan, this note and the
+  archive first. Before writing or trusting any claim in the note — commit
+  status or otherwise — check it against git, the docs and the code; the note
+  is a pointer, not proof. *(2026-10-06, 2026-10-07)* Hard limit 75 lines per note — a save-time guard warns above 75 and
+  refuses a save above 100 unless it shortens the note; the SessionStart
+  hook warns too. Prune at the next pause (at session start, before any
+  other work). *(2026-09-24, 2026-10-19)*
+- Write handover notes **after the fact** with real values (commit hashes, test
+  counts) — never a placeholder to fill in later.
+
+## Checkpoint commits
+Moved here word for word from CLAUDE.md on 2026-11-29
+(`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M6).
+- On a long or largely unattended build (new domain, multi-file feature,
+  migration + code pair), *propose* a commit at each safe, test-passing milestone
+  (e.g. backend compiles and tests pass) — per "Commit approval", never run it
+  unasked. Don't wait for the whole feature. *(2026-09-16)*
+- A checkpoint commit needn't be feature-complete or trigger the Post-commit
+  checklist — say plainly it's partial (e.g. "Part 1, frontend pending") and
+  what stops working on Dev until the next step lands. *(2026-10-06)*
 
 ## Recovery
 Run `backend/.venv/Scripts/python.exe -I -X utf8 .claude/tools/last_session.py parallel <scratchpad>/last_session.txt`

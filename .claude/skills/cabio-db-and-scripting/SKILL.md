@@ -112,6 +112,15 @@ on Dev, before any other work:
 ## UAT data-quality check (every alternate day)
 Moved here word for word from CLAUDE.md on 2026-10-08. Still ask first, per
 the UAT rule in CLAUDE.md.
+- Moved word for word from CLAUDE.md on 2026-11-29
+  (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3):
+  **UAT data-quality check:** every alternate day, run by Claude under
+  Basheer's supervision (still ask first, per the UAT rule). The SessionStart
+  hook reminds when it's due. Steps in the `cabio-db-and-scripting` skill.
+  **Paused** until the customer-level bulk next actions feature is on UAT
+  and the reps have used it for about a week (Basheer, 2026-11-09; also
+  paused 15 Oct–3 Nov) — reason in `.claude/dq-check-paused`.
+  *(2026-09-24, 2026-10-15, 2026-11-09)*
 - Run `scripts/uat_closure_date_report.py` with it (Expected Closure Dates and
   Lead-stage chance). *(2026-10-01)* Raw output stays in the session
   scratchpad; draft PDFs go in `C:\Backups\CabioUAT\data_consistency_reports\drafts\`

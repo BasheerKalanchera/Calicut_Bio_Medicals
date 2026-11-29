@@ -53,29 +53,14 @@ code or changing structure. On any conflict, the document wins over this file.
 
 ## Session handoff
 - **Starting a session:** Basheer types `/plan-and-chore`, `/build-and-test`
-  or `/build` (add `restarted` after a crash or restart). Each skill
-  says what that session does and leaves to the others. `/build` builds a
-  plan in its own copy of the code (a git worktree) while Build & Test is
-  testing, and merges once at the end. Each session has its own
-  handover note — `.claude/session-handover-plan.md`,
-  `.claude/session-handover-build.md` or
-  `.claude/session-handover-build-parallel.md`; the hooks show it when the
-  command is typed and again after a context summary. `/test` retired
-  2026-11-27 (used once since 17 Oct). *(2026-10-16, 2026-10-17,
-  2026-11-27)*
-- Each handover note (split from `.claude/session-handover.md` 2026-10-16)
-  is a handover note, not a log: the task actively in progress and its
-  immediate next step, nothing else. Waiting-on-someone items go to
-  Progress-Archive; unstarted work to Backlog. Once a thread resolves, its
-  detail moves out. Update it as work advances, not only at session end —
-  Basheer restarts sessions every 3–4 hours, so keep it current at every pause, including each checkpoint within a build.
-  Before starting a step of an approved plan, read the plan, this note and the
-  archive first. Before writing or trusting any claim in the note — commit
-  status or otherwise — check it against git, the docs and the code; the note
-  is a pointer, not proof. *(2026-10-06, 2026-10-07)* Hard limit 75 lines per note — a save-time guard warns above 75 and
-  refuses a save above 100 unless it shortens the note; the SessionStart
-  hook warns too. Prune at the next pause (at session start, before any
-  other work). *(2026-09-24, 2026-10-19)*
+  or `/build`. That start skill holds the session's rules, including how
+  to keep its handover note — follow it all session. *(2026-11-29)*
+- **Jobs with a due date** — daily retro and weekly Harness Engineering
+  review (`harness-engineering`), documentation tidy-up
+  (`doc-integrity-sweep`), UAT data-quality check
+  (`cabio-db-and-scripting`): the SessionStart hook says when each is
+  due; load its skill. Basheer never sees hook output; how it's raised
+  with him is in the `plan-and-chore` skill. *(2026-11-29)*
 - **Documentation homes:** each kind of fact lives in one doc. Everywhere else
   links to it and never restates it. Feature status → Traceability; E2E
   result → that feature's test plan; environments/rollout/UAT→Prod gates →
@@ -90,30 +75,6 @@ code or changing structure. On any conflict, the document wins over this file.
 - **When a fact or decision changes:** in the same commit, search the docs for
   the old wording and for the open question's title, and update every
   living-doc hit — not just the doc you're working in. *(2026-09-26)*
-- **Daily retro and Harness Engineering review:** one short retro per day
-  per session type, written at wind-up in `docs/Session-Retro-<type>.md`
-  (the count of Basheer's corrections across that day's sessions of that
-  type); a day with no retro is written first by the next session of that
-  type. A slip that touched live data, UAT or lost work goes to the tracker
-  at once. The weekly Harness Engineering review when the hook says it's
-  due — load the `harness-engineering` skill for both. *(2026-10-06,
-  2026-10-08, 2026-10-21, 2026-11-29)*
-- **Documentation tidy-up, every alternate day:** counted from the last
-  tidy-up, not tied to any other task. When the SessionStart hook says
-  it's due, load the `doc-integrity-sweep` skill and offer to run it.
-  *(2026-09-24, 2026-10-07, 2026-10-15)*
-- **UAT data-quality check:** every alternate day, run by Claude under
-  Basheer's supervision (still ask first, per the UAT rule). The SessionStart
-  hook reminds when it's due. Steps in the `cabio-db-and-scripting` skill.
-  **Paused** until the customer-level bulk next actions feature is on UAT
-  and the reps have used it for about a week (Basheer, 2026-11-09; also
-  paused 15 Oct–3 Nov) — reason in `.claude/dq-check-paused`.
-  *(2026-09-24, 2026-10-15, 2026-11-09)*
-- **Surfacing hook reminders:** Basheer never sees SessionStart hook output —
-  only Claude does. Whenever it reports something due, the first reply of the
-  session opens with a short "Due today" list, asking whether to run each item,
-  before answering anything else — even if his first message is unrelated.
-  *(2026-09-25)*
 - **Running commentary** (root causes, design debates, verification results) goes
   directly to `docs/Progress-Archive-<year>-<month>.md` as the work happens. Roll
   to a new monthly file when the month changes.
@@ -127,8 +88,6 @@ code or changing structure. On any conflict, the document wins over this file.
   *(2026-10-05)* His answer is the approval: write it in without asking a
   second "yes" (he sees it in the docs batch). A conditional or partial
   answer is not a decision — bring it back to him. *(2026-10-17)*
-- Write handover notes **after the fact** with real values (commit hashes, test
-  counts) — never a placeholder to fill in later.
 - New generated/exported files go to the session scratchpad by explicit full path
   from the first write — never a bare relative filename.
 - A task that runs a script cleans up the Python cache it leaves behind;
@@ -136,28 +95,16 @@ code or changing structure. On any conflict, the document wins over this file.
   backend's cache stays (the running server uses it). *(2026-10-07)*
 
 ## Feature planning
-- The moment a task's scope becomes feature-sized, write
-  `docs/<Feature>-Implementation-Plan.md` and present its actual content as chat
-  text — not the CLI's plan-mode file/`ExitPlanMode`. *(2026-09-18)*
-- Start new plans from `docs/templates/Implementation-Plan-Template.md`; every
-  choice goes in its Decisions list as "proposed" until Basheer answers. A
-  save-time hook refuses Approved while any is proposed. *(2026-09-29)* The
-  template's opening comment holds the planning rules (environments, lighter
-  option, no symmetry cases, mirroring an existing feature). *(2026-10-08)*
+- Before writing or changing a plan, or asking Basheer to decide anything:
+  load the `cabio-planning` skill (plan file, template, how to ask for
+  decisions, scope checks). *(2026-11-29)*
 - When a conversation escalates from a quick question into a real
-  architecture/feature decision, say so explicitly in the moment.
-- When asking Basheer to decide several things, write each as its own question
-  with a real example from the app and a recommendation — never a list of short
-  labels. *(2026-09-30)*
-- Before building on an already-approved plan, check its structural scope is still
-  settled; surface interlocking structural questions (table shape, nesting,
-  cascading, scoping) together in one round. *(2026-09-20)*
+  architecture/feature decision, say so explicitly in the moment — and
+  load `cabio-planning`.
 - **Approved plans, step by step** — check in before starting each next step,
   even when the whole plan is approved, and say what that step stops working
   on Dev until the next one lands. If building shows the plan's shape must
   change, stop and ask before writing that code. *(2026-10-06, 2026-10-07)*
-- When an adjacent design gap surfaces mid-task, lead with a proposed
-  narrowly-scoped fix alongside the problem — don't just describe it. *(2026-09-22)*
 - When the same avoidable problem happens a second time, build the structural
   fix then — don't wait to be asked. *(2026-09-15)*
 
@@ -203,13 +150,8 @@ code or changing structure. On any conflict, the document wins over this file.
   open. *(2026-09-15, 2026-09-17)*
 
 ## Checkpoint commits
-- On a long or largely unattended build (new domain, multi-file feature,
-  migration + code pair), *propose* a commit at each safe, test-passing milestone
-  (e.g. backend compiles and tests pass) — per "Commit approval", never run it
-  unasked. Don't wait for the whole feature. *(2026-09-16)*
-- A checkpoint commit needn't be feature-complete or trigger the Post-commit
-  checklist — say plainly it's partial (e.g. "Part 1, frontend pending") and
-  what stops working on Dev until the next step lands. *(2026-10-06)*
+- On a long build, propose a commit at each safe, test-passing milestone;
+  details in the `build` and `build-and-test` skills. *(2026-11-29)*
 - If a routine command (test run, lint) takes far longer than normal, flag it —
   don't silently wait it out.
 
@@ -257,10 +199,8 @@ shown first. *(2026-10-08, 2026-10-17)*
 - **Expensive jobs** (full-repo review, broad audit) — show scope and expected
   cost/duration, then wait. A single feature's routine `/code-review` is exempt.
   *(2026-09-17)*
-- **Republishing anything client-visible** — show the exact diff, not a prose
-  summary, before publishing. *(2026-09-17)*
-- **A requested retrospective** — show it in chat as its own turn before writing it
-  to Progress-Archive and committing. *(2026-09-18)*
+- Republishing anything client-visible: rule in `cabio-post-commit`; a
+  requested retrospective: rule in `harness-engineering`. *(2026-11-29)*
 
 ## After a push
 - After any `git push`, and before any commit touching Traceability, the

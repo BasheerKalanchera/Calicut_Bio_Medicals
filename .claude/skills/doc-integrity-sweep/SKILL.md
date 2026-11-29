@@ -100,6 +100,13 @@ next sweep is due. A skipped log line means the reminder keeps firing.
 
 ## Frequency
 
+Moved here word for word from CLAUDE.md on 2026-11-29
+(`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3):
+- **Documentation tidy-up, every alternate day:** counted from the last
+  tidy-up, not tied to any other task. When the SessionStart hook says
+  it's due, load the `doc-integrity-sweep` skill and offer to run it.
+  *(2026-09-24, 2026-10-07, 2026-10-15)*
+
 Every alternate day (Basheer, 2026-10-07; was daily), counted from the
 last sweep on its own (Basheer, 2026-10-15; was tied to the UAT
 data-quality check, which is now paused). Set in

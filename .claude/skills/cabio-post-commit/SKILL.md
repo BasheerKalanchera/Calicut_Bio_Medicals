@@ -41,6 +41,12 @@ Right after the push, before other work:
 5. Run `python scripts/generate_scorecard.py --check`; republish the client
    Artifacts if client-visible.
 
+## Republishing
+Moved here word for word from CLAUDE.md "Show before you act" on
+2026-11-29 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M7):
+- **Republishing anything client-visible** — show the exact diff, not a prose
+  summary, before publishing. *(2026-09-17)*
+
 ## Scorecard integrity
 Full lifecycle: `docs/Scorecard-Maintenance-Process.md`. Hard rules:
 - Never hand-edit `docs/Phase1-Delivery-Scorecard.md`, the `.scratch/*.html`

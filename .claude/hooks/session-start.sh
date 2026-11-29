@@ -102,7 +102,7 @@ for f in "$HP" "$HB" "$HBP"; do
   [ -f "$f" ] || continue
   n=$(wc -l < "$f")
   if [ "$n" -gt 75 ]; then
-    echo "!!! WARNING: $f is $n lines (limit 75). Before any other work, move finished threads to docs/Progress-Archive-<year>-<month>.md per CLAUDE.md Session handoff, and tell Basheer. !!!"
+    echo "!!! WARNING: $f is $n lines (limit 75). Before any other work, move finished threads to docs/Progress-Archive-<year>-<month>.md per the session-start skill's handover-note rules, and tell Basheer. !!!"
     echo
   fi
 done

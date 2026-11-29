@@ -881,10 +881,6 @@ break on every schema change; consider replacing them with a check that
 every model maps and every relationship resolves, without a hard-coded
 total.
 
-### Trim CLAUDE.md by moving occasional rules into skills — next Harness Engineering review, or Monday (Basheer, 2026-11-28)
-
-CLAUDE.md is about 4,380 tokens (17,518 characters, counted 28 Nov). That's not big enough for a warning (40,000 characters), but about 60 always-read rules compete for attention. Move the occasional ones into skills so each loads in full when its job starts: Session handoff (1,391 est. tokens; schedules → their skills, handover-note rules → the three session-start skills), Feature planning (433 → a new planning skill), Checkpoint commits (162 → `build`, `build-and-test`), two Show-before-you-act items (~100 → `cabio-post-commit`, `harness-engineering`). Safety rules and pointers stay. Expected result about 2,300–2,600 tokens (estimate). First read the 6 hook scripts that mention CLAUDE.md. Do it as a short plan (template), one move per decision, each approved by Basheer, like the 8 Oct move (`docs/Harness-Engineering-Implementation-Plan.md`). Full analysis and section table: Progress-Archive 28 Nov "Claude Code setup check (`/doctor`); CLAUDE.md size analysis". Not tonight: UAT move Sun 29 Nov (Basheer).
-
 ### Basheer's own task: allow read-only commands without permission prompts (2026-09-24)
 
 Basheer plans to do this himself, so Claude shouldn't do it unasked; mention
