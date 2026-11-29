@@ -1,6 +1,6 @@
 # Trim CLAUDE.md — Implementation Plan
 
-**Status:** Approved 2026-11-29 (Basheer).
+**Status:** Done 2026-11-29 — `61894d3` (approved 2026-11-29, Basheer).
 **Traceability rows:** none (how Claude works, not an app feature).
 **Design / discussion:** Backlog "Trim CLAUDE.md by moving occasional rules into skills" (28 Nov); Progress-Archive 28 Nov "Claude Code setup check (`/doctor`); CLAUDE.md size analysis"; chat 2026-11-29.
 
