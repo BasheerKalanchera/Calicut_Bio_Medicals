@@ -37,7 +37,8 @@ fi
 # 2. UAT data-quality check due (every alternate day, run under Basheer's
 #    supervision; scripts/uat_data_quality_check.py appends to DQ_LOG).
 #    Paused while .claude/dq-check-paused exists (reason inside; Basheer,
-#    2026-10-15: until the next-action rules feature is built).
+#    2026-11-09: until customer-level bulk next actions reach UAT, plus about
+#    a week of reps using it).
 if [ -f .claude/dq-check-paused ] || skipped dq-check; then
   :
 elif [ -f "$DQ_LOG" ] && last=$(tail -n 1 "$DQ_LOG" | cut -c1-10) && [ -n "$last" ]; then
@@ -109,9 +110,18 @@ done
 case "$INPUT" in *'"source":"compact"'*|*'"source": "compact"'*) ;; *) exit 0 ;; esac
 tp=$(printf '%s' "$INPUT" | sed -n 's/.*"transcript_path": *"\([^"]*\)".*/\1/p' | sed 's#\\\\#/#g')
 kind=$(grep -o -m1 -E 'command-name>/(plan-and-chore|build-and-test|build)<' "$tp" 2>/dev/null | head -n 1)
+# Hook output above about 10,000 characters reaches Claude only as a preview
+# (/doctor, 29 Nov 2026), so a big note gets a read-it-yourself line first.
+# Bytes, not characters: a little early with symbols like "→", never late.
+show_note() {
+  [ -f "$1" ] || return 0
+  c=$(wc -c < "$1")
+  [ "$c" -gt 9000 ] && echo "NOTE TOO BIG FOR HOOK OUTPUT: $1 is $c characters — read it in full now with the Read tool." && echo
+  cat "$1"
+}
 case "$kind" in
-  *plan-and-chore\<) cat "$HP" ;;
-  *build-and-test\<) cat "$HB" ;;
-  */build\<) cat "$HBP" ;;
-  *) echo "Session type unknown (no /plan-and-chore, /build-and-test or /build found); all three notes follow."; echo; cat "$HP"; echo; cat "$HB"; echo; cat "$HBP" ;;
+  *plan-and-chore\<) show_note "$HP" ;;
+  *build-and-test\<) show_note "$HB" ;;
+  */build\<) show_note "$HBP" ;;
+  *) echo "Session type unknown (no /plan-and-chore, /build-and-test or /build found); all three notes follow."; echo; show_note "$HP"; echo; show_note "$HB"; echo; show_note "$HBP" ;;
 esac

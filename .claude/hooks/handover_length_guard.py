@@ -11,6 +11,12 @@ stop the note being updated before a restart, which costs more (P16).
   unless it makes the note shorter (trimming must always be possible).
 - PostToolUse: above 75 lines, tells Claude to trim at the next pause.
 
+Characters too (/doctor, 29 Nov 2026; Basheer yes): hook output above about
+10,000 characters reaches Claude only as a preview, so a note short in lines
+can still be cut off. Warn above 9,000 characters, refuse a save that grows
+the note above 12,000. session-start.sh and reply-checklist.sh print a
+"read it in full" line above 9,000.
+
 Lines are counted like `wc -l` in session-start.sh (newline characters).
 Covers .claude/session-handover-*.md, worktree copies included. Fails open
 like the other guards: if this script errors, the save goes through.
@@ -24,6 +30,8 @@ from pathlib import Path
 NOTE_RE = re.compile(r"(?:^|/)\.claude/session-handover-[\w-]+\.md$", re.I)
 WARN_ABOVE = 75
 REFUSE_ABOVE = 100
+WARN_CHARS = 9000
+REFUSE_CHARS = 12000
 
 
 def text_after(tool: str, tool_input: dict, path: Path) -> str | None:
@@ -48,13 +56,18 @@ def main() -> None:
     if data.get("hook_event_name") == "PostToolUse":
         if not path.is_file():
             return
-        n = path.read_text(encoding="utf-8").count("\n")
+        text = path.read_text(encoding="utf-8")
+        n, c = text.count("\n"), len(text)
+        over = []
         if n > WARN_ABOVE:
+            over.append(f"{n} lines (limit {WARN_ABOVE}; saves are refused above {REFUSE_ABOVE})")
+        if c > WARN_CHARS:
+            over.append(f"{c} characters (limit {WARN_CHARS}; growth refused above {REFUSE_CHARS})")
+        if over:
             print(json.dumps({"hookSpecificOutput": {
                 "hookEventName": "PostToolUse",
                 "additionalContext": (
-                    f"P24: {path.name} is now {n} lines (limit {WARN_ABOVE}; saves are "
-                    f"refused above {REFUSE_ABOVE}). At the next pause, move finished "
+                    f"P24: {path.name} is now {' and '.join(over)}. At the next pause, move finished "
                     "threads to docs/Progress-Archive-<year>-<month>.md and waiting or "
                     "unstarted items to their homes, then tell Basheer."
                 ),
@@ -63,15 +76,25 @@ def main() -> None:
     after = text_after(data.get("tool_name") or "", tool_input, path)
     if after is None:
         return
-    n = after.count("\n")
-    before = path.read_text(encoding="utf-8").count("\n") if path.is_file() else 0
-    if n > REFUSE_ABOVE and n > before:  # a save that shortens the note is always allowed
+    old = path.read_text(encoding="utf-8") if path.is_file() else ""
+    n, before = after.count("\n"), old.count("\n")
+    c, before_c = len(after), len(old)
+    # a save that shortens the note is always allowed
+    if n > REFUSE_ABOVE and n > before:
+        why = (f"{n} lines; saves are refused above {REFUSE_ABOVE} "
+               f"(limit {WARN_ABOVE}, see your session-start skill)")
+    elif c > REFUSE_CHARS and c > before_c:
+        why = (f"{c} characters; saves that grow a note are refused above "
+               f"{REFUSE_CHARS} (warning above {WARN_CHARS}: hook output over "
+               "about 10,000 characters reaches Claude only as a preview)")
+    else:
+        why = ""
+    if why:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": (
-                f"Not saved: {path.name} would be {n} lines; saves are refused above "
-                f"{REFUSE_ABOVE} (limit {WARN_ABOVE}, see your session-start skill). Trim "
+                f"Not saved: {path.name} would be {why}. Trim "
                 "first: move finished threads to Progress-Archive, waiting or unstarted "
                 "items to their homes, then save this change."
             ),

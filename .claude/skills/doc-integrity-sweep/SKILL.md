@@ -41,12 +41,11 @@ and log it as partial.
 3. **Backlog items still marked open whose work has shipped:** search the
    Backlog for the feature names in check 2's commits.
 4. **Handover notes against git:** every commit hash or "uncommitted" claim
-   in `.claude/session-handover-plan.md` and `-build.md` is true right now.
-5. **Rotating slice:** 1–2 project-type memory notes (oldest `modified`
-   first) plus 3 living docs, not reviewed recently (use the log to see
-   which were covered). For each statement of current status, check it
-   against its home doc. Memory notes holding project status: propose
-   deleting them or cutting them to a pointer.
+   in `.claude/session-handover-plan.md`, `-build.md` and
+   `-build-parallel.md` is true right now.
+5. **Rotating slice:** 3 living docs not reviewed recently (use the log to
+   see which were covered). For each statement of current status, check it
+   against its home doc.
 6. **Plans approved with undecided choices:** run
    `python .claude/hooks/plan_decisions_guard.py --scan`. Any plan it lists
    says Approved while a Decisions line is still "proposed" — a needs-Basheer

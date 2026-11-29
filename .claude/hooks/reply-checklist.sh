@@ -19,9 +19,18 @@ N=$M/worktrees/build/.claude/session-handover-build-parallel.md
 # (every PC/BT/B start until 27 Nov 2026), so the note never showed: strip that
 # prefix and the space after "prompt": before matching.
 IN=$(cat | sed -e 's|"prompt": *"[A-Za-z]:/Program Files/Git/|"prompt":"/|' -e 's|"prompt": *"|"prompt":"|')
+# Hook output above about 10,000 characters reaches Claude only as a preview
+# (/doctor, 29 Nov 2026), so a big note gets a read-it-yourself line first.
+# Bytes, not characters: a little early with symbols like "→", never late.
+show_note() {
+  [ -f "$1" ] || return 0
+  c=$(wc -c < "$1")
+  [ "$c" -gt 9000 ] && echo "NOTE TOO BIG FOR HOOK OUTPUT: $1 is $c characters — read it in full now with the Read tool." && echo
+  cat "$1"
+}
 case "$IN" in
-  *'"prompt":"/plan-and-chore'*) echo; cat "$D/session-handover-plan.md" ;;
-  *'"prompt":"/build-and-test'*) echo; cat "$D/session-handover-build.md" ;;
-  *'"prompt":"/build"'*|*'"prompt":"/build '*) echo; cat "$N" ;;
+  *'"prompt":"/plan-and-chore'*) echo; show_note "$D/session-handover-plan.md" ;;
+  *'"prompt":"/build-and-test'*) echo; show_note "$D/session-handover-build.md" ;;
+  *'"prompt":"/build"'*|*'"prompt":"/build '*) echo; show_note "$N" ;;
 esac
 exit 0
