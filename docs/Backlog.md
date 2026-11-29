@@ -881,6 +881,44 @@ break on every schema change; consider replacing them with a check that
 every model maps and every relationship resolves, without a hard-coded
 total.
 
+### A software development crew of agents — not started, three questions open (Basheer, 2026-11-29)
+
+Basheer's words: "My quest is to build a software development crew of agents."
+**Proposal (Claude's, not decided):** grow it one specialist at a time, with
+Basheer as approver: (1) read-only helpers that check and report; (2) helpers
+that write, each in its own copy of the code; (3) direct hand-overs between
+sessions (`docs/Session-Handoff-Implementation-Plan.md`, a Draft on 29 Nov);
+(4) a lead agent that runs a feature from approved plan to ready for his test,
+last of all.
+
+| Role | Done today by | Possible next step |
+|---|---|---|
+| Planner and records | Plan & Chore session | A helper for the paperwork after each push |
+| Builder | Build session, or Build & Test | Separate screen and server builders, later |
+| Reviewer | `/code-review` | A read-only specialist for access rules and database changes |
+| Tester | Build & Test; Basheer runs most steps | An automated tester, once a throwaway database exists (RLS tests entry above) |
+| Release | Basheer and Claude, from a move plan | Stays with Basheer |
+| Coordinator | Basheer | A lead agent, last |
+
+**Risks:** more agents means more reports and questions for Basheer (121
+corrections in 40 sessions, 18–26 Nov, about half hand-sorted as unclear first
+explanations, estimate; Progress-Archive 27 Nov); one agent saying "Basheer
+approved" is not his approval; unsupervised testing must not touch the shared
+Dev database or UAT; each helper adds to usage.
+
+**Open questions for Basheer** (recommendation in brackets):
+1. What should the crew save first: his waiting time, his testing time, or
+   faults reaching his testing, such as the three screen faults of 28 Nov?
+   (Faults reaching him.)
+2. What may happen without his yes, e.g. a helper reviewing and reporting by
+   itself but not saving code? (Commits, database changes and anything on UAT
+   stay with him.)
+3. Which helper first: the access-rules reviewer or the paperwork helper? (The
+   reviewer: it changes nothing and covers where a miss costs most.)
+
+**Next:** once answered, Plan & Chore writes the plan, after reading the current
+Claude Code documentation on helper agents and agent teams.
+
 ### Basheer's own task: allow read-only commands without permission prompts (2026-09-24)
 
 Basheer plans to do this himself, so Claude shouldn't do it unasked; mention

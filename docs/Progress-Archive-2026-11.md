@@ -2795,6 +2795,14 @@ No live data, UAT or work was touched or lost; no new tracker line.
 - **Team-messages skill (Basheer yes):** ready-to-send messages shown in a plain text box, never as ">" quotes (P115, done). Retro reminder fault → Backlog "Retro reminder fires by mistake" (P117). Build & Test's mailbox message (19:05, retro writing: one retro per day per session type, retro files per session, a tool that stages only this session's sections) seen only at 20:45, when Basheer asked (P116); his answer on when to take it up not yet given — left in the mailbox.
 - **Retro addendum, Plan & Chore 28 Nov (evening, after the refresh, 18:41–20:50). Corrections from Basheer: 5.** (1) the retro reminder fired twice by mistake — "This is second time today you have had this experience" (P117); (2) "What is the retro reminder question?" — my question wasn't clear; (3) the team message listed the new features before the move — "We don't need to list the features in this msg"; (4) messages shown as ">" quotes, not paste-ready — "Give me the msg in WhatsApp friendly format" (P115, rule added); (5) Build & Test's mailbox message missed — "Did you get it?" (P116). No live data changed; UAT not touched; only local files read (the two price sheets).
 
+## 28 Nov 2026 — Build & Test: retro addendum 2 (about 20:35)
+
+**Corrections from Basheer since the 18:55 addendum: 0** (counted from the messages: four, being three suggestions on retros and archives and one approval). Pushed `21139e8`. Message to Plan & Chore: daily retros, a retro file per session type, a saved tool to stage only one session's lines.
+
+## 28 Nov 2026 — Build & Test: retro addendum 3
+
+**Corrections from Basheer since addendum 2: 0** — no further corrections.
+
 ## 29 Nov 2026 — Plan & Chore: UAT backup; UAT move to `0b36a75` (move day)
 
 - UAT backup (due today, Basheer yes): `cabio_uat_2026-11-29_0634.dump`, 1,059,853 bytes, 537 table-of-contents entries; pruned `cabio_uat_2026-11-14_0702.dump` (14 kept). Drive copy: Basheer, by hand. Doc tidy-up skipped (Basheer). Build & Test's mailbox message (28 Nov 19:05, retro writing): Basheer — after the move.
@@ -2831,3 +2839,14 @@ No live data, UAT or work was touched or lost; no new tracker line.
 - **Trim plan step 1 built** (uncommitted): CLAUDE.md 269 → 209 lines, 2,696 → 2,050 words, 17,926 → 13,663 characters (about 4,480 → 3,420 est. tokens). Check script: 77 lines left CLAUDE.md, 75 found word for word in a skill; the other 2 are on purpose (the data-quality line sits inside a bullet in `cabio-db-and-scripting`; "say so explicitly in the moment" stays in CLAUDE.md with "— and load `cabio-planning`" added). Three rules kept in CLAUDE.md instead of moved, because builds use them too: "Approved plans, step by step", "a second time, build the structural fix", "a routine command takes far longer"; "an adjacent design gap" did move (to `cabio-planning`). Tests: inbox 10, clock 23, day messages 4, stage docs 10 — all OK. Committed and pushed `61894d3`; plan Status Done.
 - Mailbox: Build & Test's message (29 Nov 18:55) — four `/doctor` findings: handover note too big for after-summary hook output (preview only above about 10,000 characters); stale Tailwind-migration line in CLAUDE.md; doc tidy-up check 5 reviews empty memory, check 4 misses the parallel Build note; old data-quality pause reason in a `session-start.sh` comment. Basheer: take them up now (29 Nov). All four checked against the files and true.
 
+## 29 Nov 2026 — Build & Test: standby for the UAT move; automation suggestions; Claude Code setup check
+
+- Mailbox: Plan & Chore's message (29 Nov 16:59) — Basheer's answers to the 16:34 and 16:38 suggestions: screen-width check a one-time trial on the next screen build; forced prompts, tests on GitHub and the guided UAT move script dropped. Basheer ("Go ahead", 29 Nov): record now; the trial is in the Build & Test handover note.
+- Mailbox: Plan & Chore's message (29 Nov 18:45) — Plan & Chore has taken over the Trim CLAUDE.md plan; Build & Test not to edit it. Basheer ("Go ahead", 29 Nov): record now.
+- Claude Code setup check (`/doctor`, prompt audit), 29 Nov: one install, settings parse, version 2.1.332 is the latest, auto mode already the default, no unused skills or add-ons, no read-only permission rules to add, helper agents already on Sonnet/Haiku. Found: after a summary, start-up output over 10,000 characters reached Claude only as a preview (70 of 86 successful runs, 50 sessions 21–29 Nov); CLAUDE.md's "mid-migration" Tailwind wording is stale; two stale doc-tidy-up steps and one stale hook comment. Sent to Plan & Chore 18:55 (Basheer yes); nothing changed.
+- Asked whether an agent could attend a Google Meet for Basheer: possible (join,
+  speech-to-text, Claude, text-to-speech); Google's release notes (read 29 Nov)
+  say the Meet Media API is turned off on 15 Jan 2027. Stages suggested; what it
+  should do there is unanswered; not put in the Backlog.
+- `.gitignore` line `.coverage.*` found without its `*` (saved 19:12, not by this
+  session's commands); Basheer undid it; checked, matches the last commit.

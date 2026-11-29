@@ -8,43 +8,35 @@ session edits this note._
 ## Reminders
 - api.ts guard is on (`5ca17aa`): a backend fix commit must carry the
   matching api.ts (`sh .githooks/check-api-types.sh --write` stages it).
-- UAT runs `0756234`, database at 0065 (moved 10 Nov, `c1d3c90`). UAT fixes
+- UAT code is at `0b36a75` since the 29 Nov move (`origin/uat`, checked 16:13;
+  Basheer: move happened; database version not checked by this session). UAT fixes
   ahead of a full promotion go by the hotfix-branch route
   (`docs/Deployment-Topology.md` "Fix to UAT ahead of a full promotion").
 
-## UAT move, Sunday 29 Nov early morning (Basheer, 27 Nov)
-- Full move, replacing the date picker hotfix (its uncommitted plan was deleted,
-  Basheer yes, 27 Nov). Includes the date fix `ba67000` (E2E 13 of 13).
-- He wants Margin Report and Sales Loss Report E2E finished by Saturday 28 Nov.
-  **Decided (Basheer, 27 Nov):** cut-off Saturday 6 pm, a report goes only if all
-  its steps pass (Sales Loss only if Margin goes: `0069` follows `0068`); Plan &
-  Chore writes the move plan (Basheer pastes the request there).
-  Header name `2ac7f25` is kept and goes to UAT (Basheer, 27 Nov).
-- Move plan must cover: price sheet load before `0068` (Margin D12); load script
-  was only in an old scratchpad (`dev_price_load.py`); sheet has Cost blank.
-
-## NEXT — nothing left to build today
-Margin (56 of 56) and Sales Loss (38 of 38) both qualify for Sunday's move.
-Code pushed (`09860bf`), docs batch pushed (`0b36a75`, 28 Nov 18:42); message
-to Plan & Chore sent 18:15.
-- Day closed 28 Nov, retro addendum written about 18:55 (12 corrections; 16
-  for the day). Message to Plan & Chore 19:05 (his yes): daily retros, a retro
-  file per session type, a saved shared-document staging tool.
-- After Sunday's move: republish the client scorecard pages (UAT plan D9), diff
-  shown first; check which session does it.
-- Plan & Chore's move plan: `docs/UAT-Promotion-2026-11-29-Plan.md` (read it,
-  don't edit).
+## NEXT — nothing to build (29 Nov, session shut down for the day)
+- UAT move done 29 Nov; this session was on standby, no help asked for. The
+  after-move items are Plan & Chore's.
+- **One-time trial on the next screen build** (Basheer, 29 Nov): after the
+  pre-E2E review and before his E2E, tell him first, then one measurement per
+  width (390, 768, 1280 px) of whether anything runs past the screen edge. No
+  screenshots, no clicking around, nothing saved. Report findings, rough time
+  and browser steps so he can decide on a rule. Don't edit
+  `cabio-e2e-testing` until he does.
+- 29 Nov retro written (1 correction, P118).
+- This session's docs (Backlog "A software development crew of agents", three
+  questions open; archive lines; retro; P118; this note) committed here at
+  Basheer's request, 29 Nov evening; check `git log`.
+- Message to Plan & Chore 18:55 (his yes): four `/doctor` findings; taken up
+  (`8dbafc4`).
+- Google Meet agent question: feasibility answered; what he wants it to do in
+  a meeting is unanswered; offered a Backlog entry.
+- Don't edit `docs/Trim-CLAUDE-md-Implementation-Plan.md` (Plan & Chore's).
 - `b`/`bt`/`pc` no longer set `MSYS_NO_PATHCONV` (seen in the files, 27 Nov); a
   session started before that still needs `env -u MSYS_NO_PATHCONV git commit`.
 - Leave `scripts/uat_case_study_scan.py` and the Plan & Chore note alone.
 
 **Other open:** (a) plan D11 wording (Plan & Chore's batch; the rolled-back test was
-his 21 Nov choice); (b) fix E2E plan wording at 9b and step 21; (c) UAT with the
-next full move (D9): needs his yes for the UAT people check, Haroon to be told
-about D5, and the 13 products switched off from the screen once it is on UAT;
-(d) after the pricing deploy to UAT, Basheer times `weekly-followup` in F12
-Network. Backlog has "Show who a Manager Note is for", and the Dev test product
-"EDAN iM91 Test ECG Machine" to deactivate when convenient (now possible).
+his 21 Nov choice); (b) fix E2E plan wording at 9b and step 21.
 
 ## Parked
 - Annual Target E2E section L (11 steps, three widths): re-read against the
