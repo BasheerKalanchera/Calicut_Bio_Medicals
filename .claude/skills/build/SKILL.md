@@ -47,7 +47,8 @@ of the build**, after Build & Test's E2E is done and Basheer says go
   the branch. Then step out to the main folder (`ExitWorktree` with
   `action: "keep"` — never "remove"), merge into `main` and push, apply
   any migration (CLAUDE.md "Migrations"), then `cabio-post-commit`.
-- Its own end-of-session retro (`harness-engineering`), on the branch.
+- Its own daily retro at wind-up (`harness-engineering`), in the worktree's
+  `docs/Session-Retro-Build.md`, on the branch.
 - Keeps its own handover note, `.claude/session-handover-build-parallel.md`
   in the worktree, current; the hooks show it from there. Never edits the
   other two notes; anything for those sessions goes as a message
@@ -86,7 +87,10 @@ of the build**, after Build & Test's E2E is done and Basheer says go
    copy once it exists); check its claims
    against git (branch and `main`), and say in one or two lines what's
    next to build, which plan and step.
-5. Check in before starting it.
+5. Run `<main folder>/backend/.venv/Scripts/python.exe -I -X utf8 .claude/tools/day_messages.py parallel --missing`
+   from the worktree; if it lists a day, write that day's retro first
+   (`harness-engineering`). It is not a Due today item.
+6. Check in before starting it.
 
 ## Running tests in the worktree
 - Backend: the main folder's interpreter,

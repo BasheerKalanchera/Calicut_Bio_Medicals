@@ -17,7 +17,7 @@ The session clock (`.claude/hooks/session_clock.py`) decides when this is due an
 
 When the clock says it's due:
 1. Claude finishes the current step and does NOT start the next task, unless Basheer says to carry on.
-2. Write this session's end-of-session retro (`harness-engineering`; an addendum if one is already written), and make sure this session's handover note has the exact next step recorded. *(2026-11-27)*
+2. No retro here: it is written once a day, at wind-up (`harness-engineering`, 2026-11-29). Make sure this session's handover note has the exact next step recorded. *(2026-11-27)*
 3. Prompt Basheer:
    > "🔄 **Clean Transition Point Reached:** The handover note is saved. To reset context to a clean slate, please type `/exit` now."  *(2026-10-03)*
 
@@ -30,8 +30,8 @@ commit; the checklist is a separate, later commit. *(2026-09-18)*
 Right after the push, before other work:
 1. Update this session's handover note: remove the finished thread (its detail goes
    to Progress-Archive) — don't add a "DONE" summary. *(2026-09-24)*
-2. Add a Progress-Archive entry for what shipped; its lessons go in the
-   session's end-of-session retro. *(2026-10-06)*
+2. Add a Progress-Archive entry for what shipped; its lessons go in
+   that day's retro. *(2026-10-06, 2026-11-29)*
 3. Close the feature's paperwork: its plan's Status line and its test plan's
    "Built" commits show the shipped hashes, and its own Backlog entry is
    removed. Then check `docs/Backlog.md` for newly-surfaced deferred ideas.

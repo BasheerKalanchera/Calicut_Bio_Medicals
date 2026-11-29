@@ -81,7 +81,8 @@ code or changing structure. On any conflict, the document wins over this file.
   result → that feature's test plan; environments/rollout/UAT→Prod gates →
   `docs/Deployment-Topology.md`; open or deferred work → Backlog; rules and
   decisions → Business-Rules / ADR; history → Progress-Archive; current task
-  → that session's handover note; process suggestions → `docs/Process-Improvements.md`. Rules for how Claude works go in CLAUDE.md, not
+  → that session's handover note; process suggestions → `docs/Process-Improvements.md`;
+  retros → that session type's `docs/Session-Retro-<type>.md`. Rules for how Claude works go in CLAUDE.md, not
   Claude memory; memory holds only short-lived context, never project status
   or standing rules. A `TODO`/`FIXME` note in code is only a short pointer to an open
   Backlog entry (e.g. `see docs/Backlog.md "<entry title>"`); the details
@@ -89,10 +90,14 @@ code or changing structure. On any conflict, the document wins over this file.
 - **When a fact or decision changes:** in the same commit, search the docs for
   the old wording and for the open question's title, and update every
   living-doc hit — not just the doc you're working in. *(2026-09-26)*
-- **Retros and Harness Engineering review:** one short retro at the end of
-  every session (the count of Basheer's corrections), and the weekly
-  Harness Engineering review when the hook says it's due — load the
-  `harness-engineering` skill for both. *(2026-10-06, 2026-10-08, 2026-10-21)*
+- **Daily retro and Harness Engineering review:** one short retro per day
+  per session type, written at wind-up in `docs/Session-Retro-<type>.md`
+  (the count of Basheer's corrections across that day's sessions of that
+  type); a day with no retro is written first by the next session of that
+  type. A slip that touched live data, UAT or lost work goes to the tracker
+  at once. The weekly Harness Engineering review when the hook says it's
+  due — load the `harness-engineering` skill for both. *(2026-10-06,
+  2026-10-08, 2026-10-21, 2026-11-29)*
 - **Documentation tidy-up, every alternate day:** counted from the last
   tidy-up, not tied to any other task. When the SessionStart hook says
   it's due, load the `doc-integrity-sweep` skill and offer to run it.
@@ -161,7 +166,8 @@ code or changing structure. On any conflict, the document wins over this file.
   may be mid-edit, whatever a plan's file list says. *(2026-08-18)*
 - Before committing a shared file (e.g. Progress-Archive), check the staged
   *content* (`git diff --cached`), not just file names, and leave out anything
-  another session wrote. *(2026-09-10)* Also check the file's last 3 commits
+  another session wrote; stage Progress-Archive and Backlog with
+  `.claude/tools/stage_docs.py`. *(2026-09-10, 2026-11-29)* Also check the file's last 3 commits
   for an entry of mine that another session already committed, so it isn't
   filed twice. *(2026-10-05)*
 - When an agreement between sessions changes (e.g. commit order), write it the
