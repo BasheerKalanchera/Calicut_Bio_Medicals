@@ -25,12 +25,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from session_clock import NOT_TYPED, typed_text  # noqa: E402
 
 START_RE = re.compile(r"^\s*(?:[A-Za-z]:/Program Files/Git)?/(plan-and-chore|build-and-test|build)(?:\s|$)")
+# The transcript stores a typed command as "<command-message>…<command-name>/plan-and-chore
+# </command-name>…", so from the second message on START_RE never matched and the mailbox
+# stayed silent (P116, found 29 Nov 2026).
+STORED_RE = re.compile(r"^\s*<command-message>[^<]*</command-message>\s*"
+                       r"<command-name>/(plan-and-chore|build-and-test|build)</command-name>")
 NAMES = {"plan-and-chore": "Plan & Chore", "build-and-test": "Build & Test", "build": "Build"}
 LIMIT = 6000
 
 
 def session_of(text: str):
-    m = START_RE.match(text or "")
+    m = START_RE.match(text or "") or STORED_RE.match(text or "")
     return m.group(1) if m else None
 
 

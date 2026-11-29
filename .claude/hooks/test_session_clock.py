@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from session_clock import due_on_message, session_facts  # noqa: E402
+from session_clock import due_on_message, session_facts, today_heading  # noqa: E402
 
 SCRIPT = os.path.join(HERE, "session_clock.py")
 START = datetime(2026, 1, 5, 9, 0, tzinfo=timezone.utc)
@@ -44,6 +44,7 @@ class Base(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         self.path = os.path.join(self.dir.name, "t.jsonl")
+        os.mkdir(os.path.join(self.dir.name, ".git"))  # the made-up project folder
 
     def write(self, entries):
         with open(self.path, "w", encoding="utf-8") as fh:
@@ -51,8 +52,11 @@ class Base(unittest.TestCase):
 
     def run_hook(self, **payload):
         payload.setdefault("transcript_path", self.path)
+        payload.setdefault("cwd", self.dir.name)
+        # Never the real project: its retro files would change the answers.
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
         out = subprocess.run(
-            [sys.executable, "-I", "-X", "utf8", SCRIPT],
+            [sys.executable, "-I", "-X", "utf8", SCRIPT], env=env,
             input=json.dumps(payload), capture_output=True, text=True, encoding="utf-8", check=True,
         ).stdout.strip()
         return json.loads(out)["hookSpecificOutput"]["additionalContext"] if out else ""
@@ -133,27 +137,64 @@ class Hook(Base):
         self.assertEqual(self.push(response="error: failed to push some refs"), "")
         self.assertEqual(self.push(command="git status"), "")
 
-    def test_refresh_message_includes_retro_step(self):
+    STORED = "<command-message>{0}</command-message>\n<command-name>/{0}</command-name>"
+
+    def started_as(self, command):
+        self.write([typed(0, self.STORED.format(command))] + session(4, 30))
+
+    def retro_file(self, name, heading, where="docs"):
+        folder = os.path.join(self.dir.name, *where.split("/"))
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, name), "w", encoding="utf-8") as fh:
+            fh.write(f"# Retros\n\n{heading}\n\n**Corrections from Basheer: 2**\n")
+
+    def test_refresh_message_has_no_retro_step(self):
         self.write(session(25, 130))
-        self.assertIn("end-of-session retro", self.message("message 25"))
+        shown = self.message("message 25")
+        self.assertIn("handover note", shown)
+        self.assertIn("No retro at a refresh", shown)
+        self.assertNotIn("write today's retro", shown)
 
-    def test_end_wording_without_retro_asks_for_retro(self):
-        self.write(session(4, 30))
-        self.assertIn("write this session's end-of-session retro", self.message("Ok, let's wind up"))
-        self.assertIn("write this session's end-of-session retro", self.message("Is it time for docs batch commit?"))
+    def test_wind_up_asks_for_todays_retro_in_own_file(self):
+        self.started_as("plan-and-chore")
+        shown = self.message("Ok, let's wind up")
+        self.assertIn("write today's retro", shown)
+        self.assertIn("docs/Session-Retro-Plan-and-Chore.md", shown)
+        self.assertIn(today_heading(), shown)
+        self.assertIn("write today's retro", self.message("Let's call it a day"))
 
-    def test_end_wording_after_retro_asks_for_addendum(self):
-        archive = "docs/Progress-Archive-2026-01.md"
-        edit = {"type": "tool_use", "name": "Edit", "input": {
-            "file_path": archive, "old_string": "x", "new_string": "- **Retro. Corrections from Basheer: 2**"}}
-        self.write(session(4, 30) + [{"type": "assistant", "timestamp": at(31), "message": {"content": [edit]}}])
-        self.assertIn("add a short addendum", self.message("time for a session refresh?"))
+    def test_todays_heading_asks_for_addendum(self):
+        self.started_as("build-and-test")
+        self.retro_file("Session-Retro-Build-and-Test.md", today_heading())
+        self.assertIn("add a short addendum", self.message("winding up now"))
 
-    def test_search_for_retro_lines_is_not_a_retro(self):
-        grep = {"type": "tool_use", "name": "Bash", "input": {
-            "command": "grep -n 'Corrections from Basheer' docs/Progress-Archive-2026-01.md"}}
-        self.write(session(4, 30) + [{"type": "assistant", "timestamp": at(31), "message": {"content": [grep]}}])
-        self.assertIn("write this session's end-of-session retro", self.message("let's wrap up"))
+    def test_older_heading_or_other_session_file_asks_for_full_retro(self):
+        self.started_as("build-and-test")
+        self.retro_file("Session-Retro-Build-and-Test.md", today_heading(datetime(2026, 1, 4)))
+        self.retro_file("Session-Retro-Plan-and-Chore.md", today_heading())
+        self.assertIn("write today's retro", self.message("let's wind up"))
+
+    def test_build_retro_found_in_worktree(self):
+        self.started_as("build")
+        self.retro_file("Session-Retro-Build.md", today_heading(), where=".claude/worktrees/build/docs")
+        self.assertIn("add a short addendum", self.message("let's wind up"))
+
+    def test_no_reminder_on_docs_batch_refresh_paste_or_retro_question(self):
+        self.started_as("plan-and-chore")
+        for prompt in (
+            "Is it time for docs batch commit?",
+            "time for a session refresh?",
+            "let's wrap up this step",
+            "What is the retro reminder question? We can wind up after.",
+            '<pasted_content id="ab12">Ok, let\'s wind up</pasted_content id="ab12">\nWhat does this mean?',
+        ):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(self.message(prompt), "")
+
+    def test_own_words_after_a_paste_still_count(self):
+        self.started_as("plan-and-chore")
+        prompt = '<pasted_content id="ab12">notes</pasted_content id="ab12">\nThanks, let\'s wind up'
+        self.assertIn("write today's retro", self.message(prompt))
 
     def test_other_refresh_wording_is_silent(self):
         self.write(session(4, 30))

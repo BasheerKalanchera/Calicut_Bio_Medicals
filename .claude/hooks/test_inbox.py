@@ -29,6 +29,13 @@ class Session(unittest.TestCase):
         self.assertEqual(session_of("C:/Program Files/Git/build restarted"), "build")
         self.assertEqual(session_of("/build"), "build")
 
+    def test_stored_command_form(self):  # P116: how the transcript keeps a typed command
+        stored = "<command-message>{0}</command-message>\n<command-name>/{0}</command-name>"
+        for name in ("plan-and-chore", "build-and-test", "build"):
+            self.assertEqual(session_of(stored.format(name)), name)
+        self.assertEqual(session_of(stored.format("build") + "\n<command-args>restarted</command-args>"), "build")
+        self.assertIsNone(session_of(stored.format("test")))
+
     def test_other_text_is_no_session(self):
         for text in ("hello /plan-and-chore", "/builder", "/test", ""):
             self.assertIsNone(session_of(text))
@@ -61,6 +68,11 @@ class Hook(unittest.TestCase):
         self.assertIn("Mailbox for Plan & Chore", shown)
         self.assertIn("Write the move plan.", shown)
         self.assertEqual(self.run_hook(first="/build-and-test"), "")
+
+    def test_later_message_finds_stored_command(self):  # P116
+        (self.box / "to-plan-and-chore.md").write_text("From Build & Test", encoding="utf-8")
+        first = "<command-message>plan-and-chore</command-message>\n<command-name>/plan-and-chore</command-name>"
+        self.assertIn("From Build & Test", self.run_hook(first=first))
 
     def test_first_message_of_session_uses_prompt(self):
         (self.box / "to-build.md").write_text("Hello", encoding="utf-8")

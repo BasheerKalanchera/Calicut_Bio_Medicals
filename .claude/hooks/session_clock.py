@@ -18,14 +18,22 @@ entries, so a window left open and idle doesn't count. A restarted session has
 a new transcript, so the clock starts again there. Counts as Basheer's
 messages: user entries that are typed text -- not tool results, skill text
 (isMeta), interruptions, background-task notices or the context-summary note.
+Retro reminder (Basheer, 2026-11-29): on a wind-up message, ask for today's
+retro in this session type's retro file, or an addendum if today's heading is
+already there.
+
 Reads the hook JSON on stdin; prints the facts as additional context, or
 nothing. Never blocks; fails silent.
 """
 
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.dont_write_bytecode = True
 
 PUSH_RE = re.compile(r"\bgit\b(?:\s+-C\s+\S+)?\s+push\b")
 FAILED_RE = re.compile(r"\b(?:rejected|fatal:|error: failed to push)", re.I)
@@ -34,27 +42,31 @@ HOURS, FIRST_CHECK, EVERY = 2, 25, 5  # Basheer, 2026-11-04
 IDLE = timedelta(minutes=10)  # Basheer, 2026-11-27 (was 30: time in a parallel session counted here)
 WHAT_TO_DO = (
     "Open this reply by recommending a refresh, with these figures: finish the current step, "
-    "write this session's end-of-session retro to Progress-Archive (an addendum if one is already "
-    "written this session), save this session's handover note, start nothing new, and ask Basheer "
-    "to type /exit. If he says to carry on, carry on."
+    "save this session's handover note, start nothing new, and ask Basheer to type /exit. "
+    "No retro at a refresh: it is written once a day, at wind-up. If he says to carry on, carry on."
 )
-# Retro before the docs batch or refresh (Harness review, Basheer 2026-11-27): the retro
-# came after the docs batch or the refresh on 20, 23 and 26 Nov. These phrases mean the
-# session is ending; a bare "refresh" doesn't count ("refresh the E2E plan").
-END_RE = re.compile(
-    r"wind(?:ing)? up|wrap(?:ping)? up|call it a day|end (?:the|this) session|docs? batch"
-    r"|session refresh|refresh (?:the |this )?session|time for (?:a )?(?:session )?refresh",
-    re.I,
-)
-RETRO_MARK = "corrections from basheer"
+# One retro per day per session type, at wind-up (docs/Daily-Retro-Implementation-Plan.md,
+# Basheer 2026-11-29). Only his own typed words count: pasted blocks are cut out first, and a
+# message that mentions the retro is about the retro, not a wind-up (P117: on 28 Nov "docs
+# batch" in a paste and "session refresh" in a question both fired it).
+END_RE = re.compile(r"\bwind(?:ing)? up\b|\bcall it a day\b|\bend (?:the|this) session\b", re.I)
+PASTE_RE = re.compile(r"<pasted_content\b[^>]*>.*?</pasted_content\b[^>]*>", re.I | re.S)
+ABOUT_RETRO = re.compile(r"\bretro", re.I)
+RETRO_FILES = {
+    "plan-and-chore": "Session-Retro-Plan-and-Chore.md",
+    "build-and-test": "Session-Retro-Build-and-Test.md",
+    "build": "Session-Retro-Build.md",
+}
 RETRO_FIRST = (
-    "Session retro: Basheer's message points to the end of the session. Before anything else "
-    "in this reply, write this session's end-of-session retro to Progress-Archive "
-    "(harness-engineering skill), so it goes into the docs batch."
+    "Session retro: Basheer is winding up for the day. Before anything else in this reply, write "
+    "today's retro for this session type under the heading \"{heading}\" in docs/{name}, counting "
+    "the corrections across all of today's sessions of this type (harness-engineering skill), so "
+    "it goes into the docs batch."
 )
 RETRO_ADDENDUM = (
-    "Session retro: a retro is already written this session. Before anything else in this "
-    "reply, add a short addendum with the corrections since it (or \"no further corrections\")."
+    "Session retro: today's retro for this session type is already in docs/{name}. Before anything "
+    "else in this reply, add a short addendum under \"{heading}\" with the corrections since it "
+    "(or \"no further corrections\")."
 )
 
 
@@ -98,32 +110,44 @@ def session_facts(path: str):
     return int(worked.total_seconds() // 60), count, last
 
 
-def retro_written(path: str) -> bool:
-    """True when this session has already written a retro line to Progress-Archive
-    (an Edit/Write to it, or a shell append to it, carrying "Corrections from Basheer")."""
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            if RETRO_MARK not in line.lower():
-                continue  # cheap skip for most lines
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                continue
-            if entry.get("type") != "assistant":
-                continue
-            for block in (entry.get("message") or {}).get("content") or []:
-                if not isinstance(block, dict) or block.get("type") != "tool_use":
-                    continue
-                inp = block.get("input") or {}
-                if block.get("name") in ("Edit", "Write"):
-                    text = str(inp.get("new_string") or inp.get("content") or "")
-                    if "Progress-Archive" in str(inp.get("file_path", "")) and RETRO_MARK in text.lower():
-                        return True
-                elif block.get("name") in ("Bash", "PowerShell"):
-                    cmd = str(inp.get("command", ""))
-                    if "Progress-Archive" in cmd and ">>" in cmd and RETRO_MARK in cmd.lower():
-                        return True
+def today_heading(now=None) -> str:
+    d = now or datetime.now()
+    return f"## {d.day} {d:%b} {d.year}"
+
+
+def retro_files(data: dict):
+    """(file name, places to look) for this session type's retro file, or (None, [])."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from inbox import find_session, main_folder  # inbox imports this module, so import here
+
+    session = find_session(data.get("transcript_path") or "", str(data.get("prompt") or ""))
+    root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or "."))
+    if session not in RETRO_FILES or root is None:
+        return None, []
+    name = RETRO_FILES[session]
+    # /build writes its retro on its branch, in the worktree's copy of docs/.
+    return name, [root / "docs" / name, root / ".claude" / "worktrees" / "build" / "docs" / name]
+
+
+def retro_written_today(paths) -> bool:
+    heading = today_heading()
+    for path in paths:
+        try:
+            lines = Path(path).read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        if any(line.rstrip() == heading or line.startswith(heading + " ") for line in lines):
+            return True
     return False
+
+
+def retro_reminder(data: dict, prompt: str):
+    words = PASTE_RE.sub(" ", prompt)
+    if not END_RE.search(words) or ABOUT_RETRO.search(words):
+        return None
+    name, paths = retro_files(data)
+    filled = {"heading": today_heading(), "name": name or "Session-Retro-<this session type>.md"}
+    return (RETRO_ADDENDUM if retro_written_today(paths) else RETRO_FIRST).format(**filled)
 
 
 def over_limit(minutes: int) -> bool:
@@ -148,9 +172,7 @@ def on_message(data: dict, facts: tuple):
     if due_on_message(minutes, count):
         return (f"{figures(minutes, count)} -- over the {HOURS}-hour limit. {WHAT_TO_DO} "
                 f"Next check in {EVERY} messages. Never guess these figures.")
-    if END_RE.search(prompt):
-        return RETRO_ADDENDUM if retro_written(data.get("transcript_path") or "") else RETRO_FIRST
-    return None
+    return retro_reminder(data, prompt)
 
 
 def on_push(data: dict, facts: tuple):
