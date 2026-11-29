@@ -1,6 +1,15 @@
 # UAT Promotion — 29 November 2026 — Plan
 
-**Status:** Approved 2026-11-27 (Basheer). Move on Sun 29 Nov, 07:00 IST.
+**Status:** Approved 2026-11-27 (Basheer). **Done Sun 29 Nov 2026:** UAT
+on `0b36a75` (both Render services; the back end deployed by hand), database
+at 0069, 23 Nov price sheet loaded (58 priced, 13 blank); after-check all
+passed; Basheer's look-only check 9 of 9 Pass; team and Haroon messages sent.
+Backup `cabio_uat_2026-11-29_0634.dump` (the rollback point; nothing saved
+on UAT after it before the move). D9: 13 unsold products — switch-off asked
+of Haroon (11 now, 2 held); Weekly Follow-up (My Work) checked by eye on a
+phone (Basheer: slow for his and Haroon's logins, fast for Fahad's), timed
+check parked to 30 Nov; scorecard republish below. Detail: Progress-Archive
+29 Nov.
 **Traceability rows:** none change status by the move itself; each
 feature's own row already records it.
 **Design / discussion:** model `docs/UAT-Promotion-2026-11-Plan.md` (10 Nov

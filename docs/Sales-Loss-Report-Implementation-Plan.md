@@ -7,6 +7,8 @@ whichever has room (Basheer, 2026-11-25).
 27 Nov, `c4de312`; migration 0069 applied to Dev 27 Nov. Changes agreed during
 the manual E2E: `bcdc054` (D22, D23), `fc47b6d` (D24–D27), `b783977` (D28) and
 small fixes `09860bf`, 28 Nov; manual E2E 38 of 38 Pass, 28 Nov.
+**On UAT 2026-11-29** (`0b36a75`, `docs/UAT-Promotion-2026-11-29-Plan.md`;
+migration 0069 applied there).
 **Traceability rows:** 1.4 Competitive Loss Report (Done); 1.4 Lost deal
 intelligence — the competing-product field (Done), both 28 Nov.
 **Design / discussion:** Backlog "Sales Loss Report — why Cabio loses

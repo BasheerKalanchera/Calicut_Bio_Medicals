@@ -9,8 +9,9 @@ fixes in; merged to `main` (`ebd3bdd`, 19 Nov); migration 0066 applied to Dev
 on Dev, 0 Fail** (44 on 19 Nov, `417c38e`; the last 7 on 23 Nov):
 `docs/Product-Pricing-And-Cost-Manual-E2E-Test-Plan.md`. Step 4: Dev catalog
 brought in line with UAT and the corrected price sheet loaded on Dev, 23 Nov
-(58 products priced, 13 left blank; Cost blank). Loading it on UAT waits for
-the UAT move, with its own yes from Basheer (D7).
+(58 products priced, 13 left blank; Cost blank). **On UAT 2026-11-29**
+(`0b36a75`, `docs/UAT-Promotion-2026-11-29-Plan.md`): the same sheet loaded
+on UAT with Basheer's yes (D7): 58 priced, 13 blank, Cost blank.
 **Traceability rows:** 4.3 Revenue per product/brand analytics (Margin
 part), 11.1 Core reports (Margin Report); beyond-contract row 1 (pricing
 ladder, parked for Phase 2 on 16 Oct — this plan takes only a first slice

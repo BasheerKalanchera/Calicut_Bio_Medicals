@@ -1,7 +1,8 @@
 # Margin Report — Implementation Plan
 
 **Status:** Approved, 2026-11-24 (Basheer). Built and E2E done on Dev,
-2026-11-27 (56 of 56 steps Pass); not yet on UAT:
+2026-11-27 (56 of 56 steps Pass); **on UAT 2026-11-29** (`0b36a75`,
+`docs/UAT-Promotion-2026-11-29-Plan.md`; migration 0068 applied there):
 `18ae6c3`, `0084a92`, `595241e`, `36a931a`, `d3baaa6`, `2cb5a0b`, review
 fixes `fb31c08`, E2E changes (D19–D21) `1852540`, (D22–D25) `7469ece`, (D27)
 `dc9c5d8`.

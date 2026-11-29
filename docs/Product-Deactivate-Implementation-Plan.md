@@ -1,6 +1,6 @@
 # Product Deactivate / Reactivate — Implementation Plan
 
-**Status:** Approved, 2026-11-23 (Basheer). Built; merged to `main` (`7f93875`, 23 Nov). Manual E2E done on Dev 24 Nov: 4 pre-flight + 27 steps, all Pass; two small screen fixes from it in `289b56f`. Not yet on UAT (goes with the next full move).
+**Status:** Approved, 2026-11-23 (Basheer). Built; merged to `main` (`7f93875`, 23 Nov). Manual E2E done on Dev 24 Nov: 4 pre-flight + 27 steps, all Pass; two small screen fixes from it in `289b56f`. **On UAT 2026-11-29** (`0b36a75`, `docs/UAT-Promotion-2026-11-29-Plan.md`). Switching off the 13 unsold products asked of Haroon 29 Nov: 11 now, elite V6 and SE-1202E held for his answers (Progress-Archive 29 Nov).
 **Traceability rows:** none — catalog upkeep, not a signed-requirement row (D8).
 **Design / discussion:** Plan & Chore, 23 Nov 2026 (Progress-Archive 23 Nov). Modelled on
 the User Directory's Deactivate (`backend/app/domains/organization/service.py:167–190`)

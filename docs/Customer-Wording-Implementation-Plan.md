@@ -3,7 +3,8 @@
 **Status:** Approved 2026-11-16 (Basheer). Built 16–18 Nov 2026 by Build &
 Test: MUI restyle `2d2939d`, wording `46c4214`, code names `176ec74` (all
 pushed). E2E 38 of 38 Pass on Dev, 18 Nov:
-`docs/Customer-Wording-Manual-E2E-Test-Plan.md`.
+`docs/Customer-Wording-Manual-E2E-Test-Plan.md`. **On UAT 2026-11-29**
+(`0b36a75`, `docs/UAT-Promotion-2026-11-29-Plan.md`).
 **Traceability rows:** none (wording and code names only; no signed
 feature changes).
 **Design / discussion:** replaces the Backlog entries "Wording: "Hospital"
