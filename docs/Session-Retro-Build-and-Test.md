@@ -11,3 +11,19 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
 - "You replied to PC session's message without me clicking right?" — I sent a
   reply to Plan & Chore's test message without showing it first
   (`session-messages` "Sending"). A tool check can stop it: **P118** (new).
+
+## 30 Nov 2026 — 9 corrections
+- Sessions: 1 (06:13 to shutdown), 21 typed messages (`day_messages.py build`)
+  and one typed while a reply was running, which that tool does not list.
+- Did not follow my wording and had to ask again (7): "13 rows correct, anon
+  and authenticated have no rights"; the Audit Log point; the Customer with No
+  Activity wording point; the four points I asked to add to the Reference Data
+  screen plan; "note the figures in test steps S1–S5"; "What is S3 testing?";
+  "Honestly I didn't understand the two points you are asking me to approve."
+- My way of working was harder than it needed to be (2): relied on pasted
+  screenshots, which can't be pasted into this terminal (Basheer asked
+  Claude to read the screens in Chrome instead); S3 could use a login that
+  already had an approved plan, not a new plan.
+- What worked: name the screen, "today" against "after", the exact sentences
+  in a small table, one recommendation.
+- No guard can catch these (P3, accepted); no tracker change.

@@ -1,10 +1,11 @@
 # Activity Type Table — Implementation Plan
 
-**Status:** Approved, 2026-10-31 (Basheer; D1–D12 answered). Not built —
-queued for `/build` after the Target vs Actuals simpler table and the
-Target & Coverage Planning tabs. Line references in section 6 were read
-2026-10-28; re-check them at build (the hospital next-action rule and
-`843c552` changed some of these files since). E2E test plan written
+**Status:** Approved, 2026-10-31 (Basheer; D1–D12 answered; D13 and D14
+added 2026-11-30). Being built
+from 2026-11-30 by the Build & Test session on `main`, not `/build`
+(Basheer). Step 1 (the table) is on Dev; steps 2–4 not built. Line
+references in section 6 were read 2026-10-28 and re-checked 2026-11-30:
+the design holds, some lines have moved. E2E test plan written
 2026-10-31, ahead of the build: `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`.
 **Traceability rows:** none — an internal clean-up, not a signed requirement.
 **Design / discussion:** Plan & Chore session, 2026-10-28 (Basheer).
@@ -56,6 +57,20 @@ Target & Coverage Planning tabs. Line references in section 6 were read
   stages on the same screen — Basheer, 2026-10-31.
 - D11. Built and tested on Dev; reaches UAT with the next normal move from
   Dev to UAT — Basheer, 2026-10-31.
+- D13. On Customer with No Activity, the two sentences that name the
+  contact types take the names from the table, so the words follow the
+  count when the list changes: the "Never contacted" box reads "No Visit,
+  Call, Email or Meeting yet", and the line above the numbers reads "only
+  Imaging Visit, Call, Email and Meeting activities count" (or Critical
+  Care). Every type that counts as a visit is named, in dropdown order,
+  including one later switched off whose past activities still count —
+  Basheer, 2026-11-30.
+- D14. A refusal from one of the checks moved to the server's table-reading
+  part shows the sentence alone (before, the app showed a block of computer
+  text with the sentence inside); the sentences stay word for word, except
+  that a type is named as before. Two sentences are new: "This activity
+  type does not exist." (a type not in the table) and "This activity type
+  cannot be the first activity of a new lead." — Basheer, 2026-11-30.
 
 ## Figures and sources
 
@@ -77,8 +92,12 @@ Target & Coverage Planning tabs. Line references in section 6 were read
 - Newest migration on main: `0064_brand_quarter_set_by_hand.py` —
   `backend/alembic/versions`, listed 2026-10-28; the number is re-checked
   at build (a parallel session may have taken the next one).
-- Number of activities on Dev and UAT: not counted (a read-only Dev count,
-  shown first, at build step 1).
+- Activities on Dev: 163, of 11 types, every one among the 13; none without
+  a hospital where its type needs one — read-only Dev query as General
+  Manager, 2026-11-30 10:48 IST. UAT: not counted.
+- The Customer with No Activity report (built after this plan was written)
+  also uses the "counts as a visit" list — `reporting/repository.py:1010`,
+  read 2026-11-30; added to this plan the same day (Basheer).
 
 ## 1. In plain terms
 
@@ -119,8 +138,9 @@ Changing how a type behaves then means changing one line in the table.
 
 What each answer controls today:
 - **Counts as a visit** — resets an Opportunity's "Not visited" days on My
-  Work and the Stagnant Opportunities report, and sets a hospital's "last
-  visit" on My Work's hospital list. Only an activity linked to the
+  Work and the Stagnant Opportunities report, sets a hospital's "last
+  visit" on My Work's hospital list, and decides which hospitals the
+  Customer with No Activity report lists. Only an activity linked to the
   Opportunity resets that Opportunity's days.
 - **Needs a next action** — the Log Activity form asks for a next action;
   only these types can be picked when closing a next action, or as the
@@ -140,20 +160,28 @@ yes/no column would add nothing (section 6):
   person it is for;
 - a Manager Note can be logged only by Admin, General Manager, SBU
   Manager and Area Manager (BR-ACT-02, `843c552`, 2026-10-31);
+- a Manager Note is seen only by the person it is about, its writer and
+  that person's managers, within the limits in
+  `docs/Manager-Note-Privacy-Implementation-Plan.md`;
+- Manager Notes are not counted in the Activity Levels report;
 - Relationship Support needs a description and picks from a different
   Opportunity list;
 - Other Development needs a description;
 - a note written with a stage or status change is always a Note.
 
-**What users see.** Nothing different: the same types, names, order,
-icons and rules as today. Once the Reference Data screen is built, an
-Admin or GM can add a new type there and set its answers (D5).
+**What users see.** The same types, names, order, icons and rules as
+today. One difference: the two sentences on Customer with No Activity are
+worded from the table's names (D13). Once the Reference Data screen is
+built, an Admin or GM can add a new type there and set its answers (D5).
 
 **Where it lands.** Dev first; UAT with the next normal move (D11).
 
 ### On a phone
 
-No screen changes.
+Customer with No Activity only (D13): the "Never contacted" box and the
+line above the numbers wrap within their space; checked at 390, 768 and
+1280 px. A long list of types would make the box taller. No other screen
+changes.
 
 ## 2. Build order
 
@@ -166,14 +194,17 @@ No screen changes.
    full backend tests; checkpoint commit. *Stops working on Dev:* nothing
    — the code still uses its own lists until step 2.
 2. **Server.** The server reads the table for every check and report in
-   section 6; error messages stay word for word. The table is sent to the
-   app with the other fixed lists. Full backend tests; checkpoint commit.
-   *Stops working:* nothing.
+   section 6; error messages stay word for word (display and two new
+   sentences: D14). The table is sent to the
+   app with the other fixed lists. The Customer with No Activity report
+   also sends the names of the types it counts (D13). Full backend tests;
+   checkpoint commit. *Stops working:* nothing.
 3. **Screens and script.** The Log Activity form, the close-next-action
    form and the new-lead form read the table; every screen takes icons
-   and colours from the one shared function (D9); the UAT data-quality
-   script reads the table too. Type check, lint, checkpoint commit.
-   *Stops working:* nothing.
+   and colours from the one shared function (D9); Customer with No
+   Activity builds its two sentences from the names sent (D13); the UAT
+   data-quality script reads the table too. Type check, lint, checkpoint
+   commit. *Stops working:* nothing.
 4. **Docs and test.** Business rules, the rule matrix, the data model
    docs; pre-E2E review; manual E2E on Dev.
 
@@ -186,8 +217,10 @@ Found by a code search on 2026-10-28:
   written with a stage or status change. Each must offer the same types
   and refuse the same entries as today.
 - (b) **Reports that use the type:** My Work ("Not visited for", My
-  hospitals' last visit) and the Stagnant Opportunities report — the same
-  Opportunities and days as before. The activity count at
+  hospitals' last visit), the Stagnant Opportunities report and the
+  Customer with No Activity report — the same Opportunities, hospitals and
+  days as before (Customer with No Activity's two sentences are reworded,
+  D13). The activity count at
   `reporting/repository.py:334` counts every type on purpose — no change.
 - (c) **Screens that show a type:** the activity timeline, next-action
   rows, the Daily Activity Report and the Log Activity dropdown show its
@@ -212,12 +245,14 @@ Each gets a check before and after, in the E2E test plan.
 ## 5. Business rules and records to update
 
 - Business-Rules: BR-ACT-01, BR-ACT-02, BR-ACT-04, BR-ACT-05, BR-ACT-09,
-  BR-ACT-10, BR-ACT-11 and BR-OP-20 point to the activity type table for
-  their lists of types instead of naming them. Matrix rows in the same
-  commit.
+  BR-ACT-10, BR-ACT-11, BR-OP-20 and BR-ACC-06 point to the activity type
+  table for their lists of types instead of naming them. Matrix rows in the
+  same commit.
 - `docs/Physical-Schema.sql` (regenerated), `docs/Enterprise-Data-Model.md`,
   `docs/physical-data-model.md`, `docs/API-Catalog.md` (the new list).
 - The UAT data-quality script's own notes.
+- `docs/Exception-Report-Implementation-Plan.md` D16: its quoted wording
+  gets a pointer to D13.
 - `docs/Reference-Data-Management-Screen-Implementation-Plan.md`: activity
   types join its lists (D5, D12) — written 2026-10-28.
 
@@ -231,7 +266,7 @@ Each gets a check before and after, in the E2E test plan.
 | 2 | `schemas.py:20` `SALES_DEVELOPMENT_ACTIVITY_TYPES` | the six: hospital optional (`:137`), Outcome required (`:145`) |
 | 3 | `schemas.py:35` `NOT_CUSTOMER_FACING_TYPES` | eight: no next action (`:107`), can't close a reminder (`:288`); also `activity/service.py:170` (BR-ACT-11) and `opportunity/schemas.py:316` |
 | 4 | `opportunity/schemas.py:226` `FirstActivityType` | five: first activity on a new lead |
-| 5 | `reporting/repository.py:77` `_CONTACT_ACTIVITY_TYPES` | four: "Not visited" (`:93`) and hospital last visit (`:464`) |
+| 5 | `reporting/repository.py:77` `_CONTACT_ACTIVITY_TYPES` | four: "Not visited" (`:93`), hospital last visit (`:464`) and Customer with No Activity (`:1010` on 2026-11-30, passed to the database function `cabio_app_account_last_contact`, migration 0065) |
 | 6 | `docs/Physical-Schema.sql:412` `chk_activity_account_required` | the six (migration 0028) |
 | 7 | `sales-os-app/src/components/LogActivityModal.tsx:26` | all 13, names and order for the dropdown |
 | 8 | `LogActivityModal.tsx:46` | the six (`:101`, `:106`, `:146`, `:205`, `:212`, `:351`, `:361`) |
@@ -252,7 +287,10 @@ to it.
 Manager Note), `:119`/`:128` (Relationship Support), `:154` (Other
 Development), `activity/router.py:153`, `activity/service.py:204`, `:237`,
 `opportunity/schemas.py:314`, `LogActivityModal.tsx:100-102`, `:217`,
-`:495`. The table's code column is the stable key these refer to.
+`:495`. Added 2026-11-30: the Manager Note privacy policy
+`activity_select` (migration 0067) and `reporting/repository.py:488`
+(left out of Activity Levels). The table's code column is the stable key
+these refer to.
 
 **Migration (next free number at build):**
 - `activity_type_ref` (`code` varchar(50) PK, `label` varchar(100) NOT
@@ -274,17 +312,27 @@ Development), `activity/router.py:153`, `activity/service.py:204`, `:237`,
   that test type groups (`schemas.py:107`, `:137`, `:145`, `:288`;
   `opportunity/schemas.py:226`, `:316`) move to the services, which read
   the table through a small repository (one query per request; the table
-  has 13 rows). Error messages unchanged. Single-type validators stay in
-  the schemas.
+  has 13 rows). Error messages unchanged apart from D14 (raised as
+  `BusinessRuleViolation`; two new sentences). Single-type validators stay
+  in the schemas.
 - `reporting/repository.py`: `_CONTACT_ACTIVITY_TYPES` becomes a subquery
-  on `counts_as_contact`.
+  on `counts_as_contact`; Customer with No Activity reads the same codes
+  and passes them to `cabio_app_account_last_contact`, which already takes
+  the list (no change to the function).
+  `tests/domains/reporting/test_no_activity_customers.py:145` checks the
+  same four codes against the table instead of the constant.
 - `master_data.py`: new `ACTIVITY_TYPES = "activity-types"` entity, active
   rows by `sort_order`.
+- D13: `NoActivityCustomersResponse` gains the labels of the types with
+  `counts_as_contact`, ordered by `sort_order`, not filtered on
+  `is_active` — the same rows the count reads.
 
 **Frontend:** `services` call for `/master-data/activity-types` (cached);
 `LogActivityModal.tsx`, `CloseReminderModal.tsx` and `QuickLeadModal.tsx`
 build their lists and show/hide fields from it; `activityTypes.ts` keeps
-icons and colours. `api.ts` regenerated.
+icons and colours. `NoActivityCustomersReportScreen.tsx` (`:47`, `:205`
+on 2026-11-30) joins the labels sent: "A, B, C or D" in the box, "A, B, C
+and D" in the line (D13). `api.ts` regenerated.
 
 **Scripts:** `uat_data_quality_check.py` joins `activity_type_ref`
 instead of naming types. `vendor_pipeline_report.py` unchanged (D10).
@@ -296,5 +344,8 @@ instead of naming types. `vendor_pipeline_report.py` unchanged (D10).
   need one and allows it for the six (D8);
 - a type added to the table with its answers is offered and checked
   without a code change (D5);
+- the No Activity report's names follow `counts_as_contact`: a counting
+  type added to the table is named, and a switched-off counting type stays
+  named (D13);
 - existing activity, reminder, opportunity and reporting tests pass
   unchanged in what they assert; frontend type check and lint.
