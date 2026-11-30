@@ -1343,6 +1343,9 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   `docs/Signed-Requirements-to-PRD-Traceability.md`). Not blocked on a
   decision — a demo happened if `demo_start_date` is set, and win/loss is
   already tracked via `opportunity_status` — but not scoped or built yet.
+  Its own plan, after Demo Qualification; it shows qualified and
+  not-qualified demos side by side (Basheer, 2026-11-30;
+  `docs/Demo-Qualification-Implementation-Plan.md` N8).
 
 - **"Stuck in stage" (BR-OP-06 as reworded) — later, once reps log
   regularly (Basheer, 2026-10-11).** An Opportunity sitting in one stage

@@ -2871,3 +2871,30 @@ No live data, UAT or work was touched or lost; no new tracker line.
 - Builds: Basheer chose Build & Test for both, one after the other —
   Activity Type table first, then Marketing User Access — because both
   change the same three pop-ups. Message sent to Build & Test 08:14.
+
+## 30 Nov 2026 — Plan & Chore: Demo Qualification plan Approved; ADR-038
+
+- `docs/Demo-Qualification-Implementation-Plan.md` written and Approved
+  (Basheer; N1–N12, with the paper's D1–D16). The checklist questions can
+  be edited on a screen (N1). Approver: the owner's manager or any GM (N2).
+  A "Demos to approve" list goes on My Work (N3). The GM's urgent
+  override approves at once, still needs the checklist, needs a reason
+  and is not Fast-Track (N4). A Product Catalog tick box, "Needs customer
+  qualification before a demo", picks the machines (N5, Basheer's idea;
+  answers Q-L1). The demo outcome and end date are required past Demo
+  (N6). Switch-on day rules (N7). The demo-to-sale report gets its own
+  plan; Backlog entry updated (N8). Rollout switched off (N10). Each
+  feature on the screen says whether it applies company-wide or by
+  business unit (N11), and can have a turn-on date (N12). Built by Build
+  (`/build`), not Build & Test (Basheer). E2E plan not written yet.
+- Configuration screen as the place where anything in the app is made
+  configurable; features are built switched off and turned on when the
+  team is ready; the path to a general sales product for medical device
+  companies (Basheer) → ADR-038.
+- Haroon asked (by phone, through Basheer) how to name variations on the
+  price sheet. Answer, from `scripts/uat_price_load.py` and the
+  product-name rule: one row per variation; the variation goes in the
+  Model column (e.g. UAT's "CX12 with IBP" under EDAN, Patient Monitor);
+  Product name = Brand + Model + Category, or blank on new rows; SBU,
+  brand and category must already exist, spelt exactly. Basheer passed
+  it on to Latheef and Haroon.

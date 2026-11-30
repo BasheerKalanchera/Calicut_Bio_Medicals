@@ -358,6 +358,16 @@ This document serves as the formal Architecture Decision Register for the Cabio 
 * **Amendment (2026-10-03, BR-OP-17):** Won remains a status, not a stage, but is now reachable only from the last stage, Payment Pending, with full payment confirmed. Lost and On Hold stay reachable from any stage, so loss-point analysis is unaffected; the stage at Won is now always Payment Pending.
 * **Affected Modules:** Opportunity Pipeline, Forecasting, Reporting, Business Rules Engine.
 
+### ADR-038: Feature Switches — the Configuration Screen
+* **Decision:** One Configuration screen (Administration menu, Admin and General Manager) is where anything in Cabio Sales OS that a company may want on or off, or set differently, is configured. A feature is built and shipped switched off, and Admin or GM turns it on when the sales team is ready. The screen also sets how a feature is turned on (for example, for the whole company or for chosen business units). New rules and features that change what reps are asked to do or warned about are built behind a switch on this screen, not hard-wired. A switch changes only what reps are asked or warned about; recording in the background always runs.
+* **Status:** Accepted (Basheer, 2026-11-30). First uses: Demo Qualification (`docs/Demo-Qualification-Implementation-Plan.md`) and Stage-Limit Alerts (BR-OP-06, plan to be written). The exact options per feature are each plan's decision.
+* **Rationale:** Cabio's team takes up new working habits at its own pace, so a built feature should not wait for a release to go live, nor be forced on before the team is ready. Configuration over hard-wiring is also the path to making Cabio Sales OS a general sales product for medical device companies (Basheer, 2026-11-30).
+* **Impact:**
+  * A switch table with each feature's code, its on/off state and its scope; every change written to the Audit Log.
+  * Each feature's checks read its switch in the service layer and pass it to the validators, which stay free of database access.
+  * Existing hard-wired settings move onto the screen only through their own plan.
+* **Affected Modules:** Administration, Business Rules Engine, Opportunity Pipeline, Audit Log.
+
 ---
 
 ## 7. Deployment Architecture

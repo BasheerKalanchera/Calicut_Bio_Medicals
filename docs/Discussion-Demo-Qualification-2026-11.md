@@ -3,8 +3,10 @@
 **Status:** Discussion. Basheer's decisions recorded (section 3). Waiting
 on Haroon (checklist items, Q-H1, which Basheer now works out with Haroon
 and Pranav, D12; two repeat-order questions, Q-H3 and
-Q-H4; Q-H2 dropped, see D11) and the Cabio
-leadership team (which machines need manager approval, Q-L1). Nothing built.
+Q-H4; Q-H2 dropped, see D11). Q-L1 and D13 decided 30 Nov in
+`docs/Demo-Qualification-Implementation-Plan.md` (Approved 30 Nov: a
+product tick box picks the machines, N5; GM urgent override, N4). The
+demo-to-sale report is its own plan (N8). Nothing built.
 **Participants:** Basheer (decisions), Haroon / Cabio leadership (business
 sign-off), Claude (options and analysis).
 **Origin:** Haroon's answer to question 11 (7 Nov): the Performance tab

@@ -5,7 +5,7 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **30 Nov, in progress (uncommitted docs):** UAT backup `cabio_uat_2026-11-30_0639.dump` (on Google Drive); doc tidy-up skipped. Marketing User Access plan `docs/Marketing-User-Access-Implementation-Plan.md` Approved (D1–D8); E2E plan `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md` written (25 steps + 3 pre-flight; Dev checked 30 Nov: 2 Marketing Users, no records naming them) — **next:** docs commit, then message Build & Test that both files are in `main`. Message sent to Build & Test 30 Nov 08:14 (Basheer yes): build Activity Type table now, then Marketing User Access, in `main`, each its own commit. Demo paper D12–D16 (checklist with Haroon and Pranav; GM override, details open; per-SBU rule switches, planned with the demo checklist and stage-limit alerts). Forecast plan: machine counts beyond contract. Open: does D12–D16 lift the 4 Nov demo pause?
+- **30 Nov:** Marketing User Access plan + E2E plan, demo paper D12–D16, Forecast machine counts — committed and pushed `2d25b8b` (archive 30 Nov). Build & Test builds Activity Type table, then Marketing User Access (message 08:14). Message "both Marketing User files in `main`" sent to Build & Test 10:50 (Basheer yes). Demo planning (Basheer lifted the 4 Nov pause): `docs/Demo-Qualification-Implementation-Plan.md` Approved 30 Nov (N1–N12; N8: report its own plan); Configuration screen direction → ADR-038. **Next:** its E2E plan (read-only Dev check first, announced); then the Stage moves + stage-limit alerts plan (same switch screen).
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
 - **Parked to 30 Nov (Basheer):** My Work timing — F12 on laptop + read-only UAT timing for Basheer, Haroon, Fahad (his yes); slow for Admin/GM, fast for Fahad (archive 29 Nov).
@@ -15,7 +15,6 @@ session edits this note._
 - **17–18 Nov** (archive), open with Basheer: Traceability row 3 "hospital account" → customer wording?; the two wrong UAT product descriptions (OxyMag, Servo i) to the Backlog? Still untracked: Forecast plan; `Operational-and-Financial-Levers.md`; `target-vs-actuals-mockup.html`.
 - **Training sessions for Haroon's team** (plan `docs/Target-Plan-Training-Implementation-Plan.md`, Draft; archive 5–10 Nov). Open: Naeem and Gopika pv not on Dev; Irfan leaving? (Basheer asking Haroon); Session 3 question; instalments; 9 tidy-up fixes (archive 6 Nov); Haroon's questions 12, 13, 15, 17–21 and screen suggestions, then the four fixes' own plan.
 - **Waiting on Basheer:** price fields on products (5 questions); NPS hide/delete and Neutral/Passive; Traceability beyond-contract row 3 wording; demo qualification paper to send, P1 filter yes/no, Requested-list client diff; Backlog B5's three answers, then B6, B7 and the three yes/no plans (archive 13 Nov); Marketing User sweep plan and season-percentages carry-over (yes/no each); Chrome tab refresh to confirm SQL "Untitled query" is gone.
-- Demo-to-sale plan: paused — don't start until Basheer says so (4 Nov). (Competitive Loss = Sales Loss Report, Approved 25 Nov.)
 - **Also urgent:** doc set for running 2–3 sessions in parallel, including the archive split (three decisions open).
 - **Payment terms plan APPROVED 12 Nov;** build waits for Basheer's review with the Cabio leadership team; E2E plan after that. UAT fill-in list (7 Opportunities) with Haroon; Ambalpadi waits on Fahad (EMIs to Cabio or a lender?); 5 bank-loan customers not yet checked. Open on UAT: IQRAA value/lender, Gulf 5L line, SABA S50 Elite (archive 12–13 Nov).
 - Forecast plan (written by Antigravity; committed `8490bc9`): who reviews and finishes it? Open. At review, line 110 → BR-FIN-09. Parked to 5 Nov (Basheer): `docs/Marketing-Lead-To-Project-Implementation-Plan.md`, Draft; **next:** discuss D1–D9.
@@ -33,7 +32,9 @@ session edits this note._
 
 - Next: Activity Type table (Approved 31 Oct, D1–D12; E2E plan
   `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`, 35 steps, Dev data
-  checked 31 Oct 15:20 IST; `8c7a445`). Simpler table and Planning tabs
+  checked 31 Oct 15:20 IST; `8c7a445`). Demo Qualification (Approved
+  30 Nov): built by Build, not Build & Test (Basheer, 30 Nov); E2E plan
+  not yet written; no message sent yet. Simpler table and Planning tabs
   are built and in `main`. Plan & Chore confirms plan and step before
   each `/build` starts.
 
@@ -44,9 +45,7 @@ session edits this note._
   Still to add Q2 to Simpler Table plan Decisions, its E2E plan,
   Business-Rules. **Next:** Q4 (exit criteria); then ADR.
 
-## After the UAT move (25 Oct, details in the archive)
-
-- Duplicate hospitals step 19 on UAT; Audit Trail plan step 5 cautions.
+- After the 25 Oct UAT move (archive): Duplicate hospitals step 19 on UAT; Audit Trail plan step 5 cautions.
 
 ## User Manual and help catch-up
 
