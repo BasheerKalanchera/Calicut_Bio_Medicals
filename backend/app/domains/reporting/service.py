@@ -628,5 +628,6 @@ class ReportingService:
             customers_in_view=len(hospitals),
             zone_scope=self._no_activity_zone_scope(current_user),
             **self.repository.no_activity_caption(current_user, user_id),
+            contact_type_labels=self.repository.contact_type_labels(),
             rows=gone_quiet + never_contacted,
         )

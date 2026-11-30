@@ -57,6 +57,11 @@ def _run(method_name: str, current_user: MagicMock, *args, **kwargs) -> str:
     return _compiled(stmt)
 
 
+def _assert_contact_types_come_from_the_table(sql: str) -> None:
+    assert "activity.activity_type IN (SELECT activity_type_ref.code" in sql
+    assert "WHERE activity_type_ref.counts_as_contact" in sql
+
+
 class TestPipelineSummary:
     def test_admin_is_unrestricted(self):
         sql = _run("pipeline_summary", _make_current_user("Admin"), "stage")
@@ -189,7 +194,7 @@ class TestStagnantDeals:
     def test_only_visits_calls_meetings_emails_count(self):
         # D6d: a Note (e.g. for a stage change) must not reset the clock.
         sql = _run("stagnant_opportunities", _make_current_user("Admin"))
-        assert "activity.activity_type IN ('VISIT', 'CALL', 'MEETING', 'EMAIL')" in sql
+        _assert_contact_types_come_from_the_table(sql)
 
     def test_falls_back_to_created_at_when_no_activity(self):
         sql = _run("stagnant_opportunities", _make_current_user("Admin"))
@@ -302,7 +307,7 @@ class TestWeeklyFollowupOpportunities:
 
     def test_last_contact_uses_contact_types_with_created_at_fallback(self):
         sql = _run("weekly_followup_opportunities", _make_current_user("Admin"), uuid.uuid4())
-        assert "activity.activity_type IN ('VISIT', 'CALL', 'MEETING', 'EMAIL')" in sql
+        _assert_contact_types_come_from_the_table(sql)
         assert "opportunity.created_at" in sql
 
     def test_value_nets_buybacks_and_keeps_no_item_opportunities(self):
@@ -398,7 +403,7 @@ class TestWeeklyFollowupPlannedHospitals:
         # Opportunities (both carry the hospital's account_id).
         target = uuid.uuid4()
         sql = _run("weekly_followup_planned_customers", _make_current_user("Admin"), target, "2026-Q3")
-        assert "activity.activity_type IN ('VISIT', 'CALL', 'MEETING', 'EMAIL')" in sql
+        _assert_contact_types_come_from_the_table(sql)
         assert f"activity.user_id = '{_uuid_literal(target)}'" in sql
         assert "max(activity.activity_date)" in sql
 

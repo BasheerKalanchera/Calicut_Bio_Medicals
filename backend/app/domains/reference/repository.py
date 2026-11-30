@@ -7,7 +7,16 @@ from sqlalchemy.orm import Session
 from app.db.base import BaseRepository, ReferenceRepository
 from app.domains.account.models import Account
 from app.domains.organization.models import UserZone
-from app.domains.reference.models import SBU, Brand, Category, Model, OpportunityStage, Zone, ZoneClosure
+from app.domains.reference.models import (
+    SBU,
+    ActivityTypeRef,
+    Brand,
+    Category,
+    Model,
+    OpportunityStage,
+    Zone,
+    ZoneClosure,
+)
 
 
 def _exists_by_name_in_scope(db: Session, name_column, name: str, *, scope_column, scope_value: uuid.UUID) -> bool:
@@ -34,6 +43,19 @@ class OpportunityStageRepository(ReferenceRepository[OpportunityStage]):
             select(OpportunityStage)
             .where(OpportunityStage.is_active == True)  # noqa: E712
             .order_by(OpportunityStage.display_order)
+        )
+        return list(self.db.scalars(stmt).all())
+
+
+class ActivityTypeRepository(ReferenceRepository[ActivityTypeRef]):
+    def __init__(self, db: Session):
+        super().__init__(ActivityTypeRef, db)
+
+    def list_active_ordered(self) -> list[ActivityTypeRef]:
+        stmt = (
+            select(ActivityTypeRef)
+            .where(ActivityTypeRef.is_active == True)  # noqa: E712
+            .order_by(ActivityTypeRef.sort_order)
         )
         return list(self.db.scalars(stmt).all())
 

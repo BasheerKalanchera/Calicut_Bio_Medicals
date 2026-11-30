@@ -279,6 +279,9 @@ class OpportunityService:
         sbu_id: uuid.UUID,
         role_name: str | None = None,
     ) -> Opportunity:
+        if self.activity_service is None:
+            raise RuntimeError("OpportunityService needs the activity service to record a first activity.")
+        self.activity_service.check_first_activity_type(data.first_activity.activity_type)
         self._require_account(account_id)
 
         # BR-OP-12: caller's own SBU by default. Admin/General Manager have no
@@ -405,8 +408,6 @@ class OpportunityService:
         # BR-OP-21: the first activity and its next action, in the same
         # transaction -- refused together or saved together. The next action
         # goes to the Opportunity's owner unless the form said otherwise (D16).
-        if self.activity_service is None:
-            raise RuntimeError("OpportunityService needs the activity service to record a first activity.")
         first = data.first_activity
         self.activity_service.log_first_activity(
             opportunity_id=opp.id,
@@ -448,6 +449,12 @@ class OpportunityService:
         *,
         updated_by: uuid.UUID,
     ) -> Opportunity:
+        # BR-OP-22: only a note that closes a next action chooses its type (the
+        # schema fixes the other at Note).
+        note = data.change_note
+        if note is not None and note.close_reminder_id is not None and self.activity_service is not None:
+            self.activity_service.check_change_note_type(note.activity_type)
+
         opportunity = self.repository.get_for_update(opportunity_id)
         if not opportunity:
             raise NotFoundError(f"Opportunity {opportunity_id} not found")

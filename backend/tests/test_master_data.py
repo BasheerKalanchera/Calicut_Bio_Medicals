@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.domains.organization.models import UserProfile
+from app.domains.reference.models import ActivityTypeRef
 from app.main import app
+from tests.activity_types import activity_types
 
 TEST_USER_ID = uuid.UUID("11111111-1111-1111-1111-111111111111")
 
@@ -70,6 +72,35 @@ class TestMasterDataEndpoint:
         assert isinstance(body["data"], list)
         assert len(body["data"]) == 1
         assert body["data"][0]["stage_code"] == "LEAD"
+
+    def test_activity_types_returns_the_tables_rows_in_dropdown_order(self, client: TestClient) -> None:
+        types = activity_types()
+        types["SITE_SURVEY"] = ActivityTypeRef(
+            code="SITE_SURVEY", label="Site Survey", sort_order=14, counts_as_contact=True,
+            needs_next_action=True, needs_account=True, opportunity_rule="OPTIONAL",
+            needs_outcome_notes=False,
+        )
+        mock_db = MagicMock()
+        mock_db.scalars.return_value.all.return_value = list(types.values())
+
+        _setup_overrides(mock_db)
+        try:
+            response = client.get("/api/v1/master-data/activity-types")
+        finally:
+            _teardown_overrides()
+
+        assert response.status_code == 200
+        data = response.json()["data"]
+        # a type added to the table is offered with no code change
+        assert data[-1]["code"] == "SITE_SURVEY"
+        assert data[0] == {
+            "code": "VISIT", "label": "Visit", "sort_order": 1, "counts_as_contact": True,
+            "needs_next_action": True, "needs_account": True, "opportunity_rule": "OPTIONAL",
+            "needs_outcome_notes": False,
+        }
+        sql = str(mock_db.scalars.call_args.args[0])
+        assert "ORDER BY activity_type_ref.sort_order" in sql
+        assert "activity_type_ref.is_active" in sql
 
     def test_gate_override_reasons_returns_active_rows(self, client: TestClient) -> None:
         reason = MagicMock()

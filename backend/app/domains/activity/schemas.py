@@ -1,40 +1,12 @@
 import uuid
 from datetime import datetime
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-# Approved activity types (BR-ACT-02 adds MANAGER_NOTE; BR-ACT-09 adds the six
-# Sales Development Activity types; BR-ACT-10 adds RELATIONSHIP_SUPPORT)
-ActivityType = Literal[
-    "VISIT", "CALL", "EMAIL", "MEETING", "NOTE", "MANAGER_NOTE",
-    "CONFERENCE_EXPO", "OEM_PRODUCT_TRAINING", "CERTIFICATION",
-    "SALES_TRAINING", "SEMINAR_TRADE_SHOW", "OTHER_DEVELOPMENT",
-    "RELATIONSHIP_SUPPORT",
-]
-
-# BR-ACT-09: no Account required, no mandatory next action (BR-ACT-04), not a
-# valid Reminder-closing activity type (BR-ACT-05). Shared here so the three
-# call sites (this file, service.py, LogActivityModal.tsx) can't drift apart
-# the way MANAGER_NOTE's single-site exemption previously invited.
-SALES_DEVELOPMENT_ACTIVITY_TYPES: frozenset[str] = frozenset({
-    "CONFERENCE_EXPO", "OEM_PRODUCT_TRAINING", "CERTIFICATION",
-    "SALES_TRAINING", "SEMINAR_TRADE_SHOW", "OTHER_DEVELOPMENT",
-})
-
-# BR-ACT-04/BR-ACT-05: every type here is exempt from the mandatory Next
-# Action AND invalid as a Reminder-closing activity type, for the same
-# underlying reason each time -- none of them represent a customer-facing
-# action/commitment. MANAGER_NOTE isn't customer-facing at all; the six
-# Sales Development types (BR-ACT-09) aren't a customer interaction;
-# RELATIONSHIP_SUPPORT (BR-ACT-10) is logged by someone with no standing
-# access to the deal, so neither promising nor completing a follow-up on it
-# makes sense for them. Deliberately does NOT include the account-required
-# exemption (SALES_DEVELOPMENT_ACTIVITY_TYPES alone governs that) --
-# RELATIONSHIP_SUPPORT still requires an Account, unlike the six above.
-NOT_CUSTOMER_FACING_TYPES: frozenset[str] = SALES_DEVELOPMENT_ACTIVITY_TYPES | {
-    "MANAGER_NOTE", "RELATIONSHIP_SUPPORT",
-}
+# Activity types and what each one needs (next action, hospital, outcome
+# notes) are rows in activity_type_ref, so those checks are in service.py
+# (docs/Activity-Type-Table-Implementation-Plan.md). Only rules belonging to
+# one type alone are validated here, by its code.
 
 
 # ------------------------------------------------------------------
@@ -78,14 +50,12 @@ class ActivityCreate(BaseModel):
     opportunity_id: uuid.UUID | None = None
     project_id: uuid.UUID | None = None
     user_id: uuid.UUID | None = None  # defaults to the authenticated user if omitted
-    activity_type: ActivityType
+    activity_type: str
     activity_date: datetime
     notes: str | None = None
-    # BR-ACT-09: required only for the six Sales Development Activity types.
+    # BR-ACT-09: required for the types whose needs_outcome_notes is set.
     outcome_notes: str | None = None
-    # BR-ACT-04: mandatory for every activity_type except MANAGER_NOTE and the
-    # Sales Development Activity types (neither is a customer interaction, so
-    # neither carries a follow-up commitment).
+    # BR-ACT-04: mandatory for the types whose needs_next_action is set.
     next_action_text: str | None = Field(default=None, min_length=1)
     next_action_due_date: datetime | None = None
     next_action_owner_id: uuid.UUID | None = None  # defaults to Activity.user_id
@@ -100,15 +70,6 @@ class ActivityCreate(BaseModel):
     def _restrict_urgent_to_manager_note(self) -> "ActivityCreate":
         if self.is_urgent and self.activity_type != "MANAGER_NOTE":
             raise ValueError("is_urgent is only valid for MANAGER_NOTE.")
-        return self
-
-    @model_validator(mode="after")
-    def _require_next_action_unless_exempt(self) -> "ActivityCreate":
-        if self.activity_type not in NOT_CUSTOMER_FACING_TYPES:
-            if not self.next_action_text:
-                raise ValueError("Next Action is required to log this activity.")
-            if not self.next_action_due_date:
-                raise ValueError("Next Action Due Date is required to log this activity.")
         return self
 
     @model_validator(mode="after")
@@ -130,23 +91,6 @@ class ActivityCreate(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def _require_account_unless_sales_development(self) -> "ActivityCreate":
-        # BR-ACT-01/BR-ACT-09: every activity_type requires an Account except
-        # the six Sales Development Activity types, which are deliberately
-        # unattached.
-        if self.activity_type not in SALES_DEVELOPMENT_ACTIVITY_TYPES and not self.account_id:
-            raise ValueError("Account is required to log this activity.")
-        return self
-
-    @model_validator(mode="after")
-    def _require_outcome_notes_for_sales_development(self) -> "ActivityCreate":
-        # BR-ACT-09: the "what did you get out of it" field is the one thing
-        # required of these otherwise-lightweight entries.
-        if self.activity_type in SALES_DEVELOPMENT_ACTIVITY_TYPES and not self.outcome_notes:
-            raise ValueError("Outcome/Learning is required to log this activity.")
-        return self
-
-    @model_validator(mode="after")
     def _require_notes_for_other_development(self) -> "ActivityCreate":
         # BR-ACT-09, decision #4a: OTHER_DEVELOPMENT is the only Sales
         # Development type whose label carries no information about what
@@ -164,7 +108,7 @@ class ActivityResponse(BaseModel):
     opportunity_id: uuid.UUID | None
     project_id: uuid.UUID | None
     user_id: uuid.UUID
-    activity_type: ActivityType
+    activity_type: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None
@@ -199,7 +143,7 @@ class ActivityReportRow(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
-    activity_type: ActivityType
+    activity_type: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None
@@ -252,7 +196,7 @@ class ReminderUpdate(BaseModel):
     # mirrors BR-ACT-04's own strictness in the opposite direction (Activity
     # -> mandatory Next Action, atomic). Not required when reopening
     # (is_completed=False).
-    activity_type: ActivityType | None = None
+    activity_type: str | None = None
     activity_date: datetime | None = None
     notes: str | None = Field(default=None, min_length=1)
     # Next-action rules plan D2: who the closing Activity is logged for --
@@ -285,8 +229,6 @@ class ReminderUpdate(BaseModel):
         if self.is_completed:
             if not self.activity_type:
                 raise ValueError("Activity type is required to close a Next Action.")
-            if self.activity_type in NOT_CUSTOMER_FACING_TYPES:
-                raise ValueError(f"{self.activity_type} is not a valid closing activity type.")
             if not self.activity_date:
                 raise ValueError("Activity date is required to close a Next Action.")
             if not self.notes:
@@ -300,7 +242,7 @@ class ActivityContextNested(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
-    activity_type: ActivityType
+    activity_type: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None

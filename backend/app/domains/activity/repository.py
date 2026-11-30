@@ -12,12 +12,17 @@ from app.domains.opportunity.models import Opportunity
 from app.domains.organization.models import UserProfile
 from app.domains.organization.repository import TEAM_SCOPE_BUILDERS, UNRESTRICTED_ROLES
 from app.domains.project.models import Project
-from app.domains.reference.models import OpportunityStatus
+from app.domains.reference.models import ActivityTypeRef, OpportunityStatus
 
 
 class ActivityRepository(BaseRepository[Activity]):
     def __init__(self, db: Session):
         super().__init__(Activity, db)
+
+    def get_activity_type(self, code: str) -> ActivityTypeRef | None:
+        # By primary key, so a second check in the same request reuses the
+        # session's copy.
+        return self.db.get(ActivityTypeRef, code)
 
     def account_exists(self, account_id: uuid.UUID) -> bool:
         return (self.db.scalar(select(1).where(Account.id == account_id)) or 0) > 0

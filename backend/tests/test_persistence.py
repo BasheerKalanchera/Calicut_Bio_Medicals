@@ -77,8 +77,10 @@ def test_all_28_tables_registered():
     # 40, not 38: Annual Target Planning added brand_annual_target,
     # sbu_seasonal_pattern, person_quarter_target and dropped sbu_target
     # (0062_annual_target_planning.py).
+    # 41, not 40: Activity Type table added activity_type_ref
+    # (0070_activity_type_ref.py). No relationship().
     table_count = len(Base.metadata.tables)
-    assert table_count == 40, f"Expected 40 tables, found {table_count}"
+    assert table_count == 41, f"Expected 41 tables, found {table_count}"
 
 
 def test_mapper_configuration_succeeds():

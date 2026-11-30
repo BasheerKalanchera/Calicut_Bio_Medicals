@@ -1,5 +1,6 @@
 import uuid
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -149,6 +150,19 @@ class LeadSourceResponse(BaseModel):
     name: str
     description: str | None
     is_marketing_source: bool
+
+
+class ActivityTypeResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    label: str
+    sort_order: int
+    counts_as_contact: bool
+    needs_next_action: bool
+    needs_account: bool
+    opportunity_rule: Literal["REQUIRED", "OPTIONAL", "NOT_OFFERED"]
+    needs_outcome_notes: bool
 
 
 class OpportunityStageResponse(BaseModel):

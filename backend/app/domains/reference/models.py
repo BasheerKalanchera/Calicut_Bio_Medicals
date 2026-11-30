@@ -186,6 +186,32 @@ class LeadSource(Base):
     opportunities: Mapped[list["Opportunity"]] = relationship(back_populates="lead_source", lazy="select")
 
 
+class ActivityTypeRef(Base):
+    """What each activity type needs (docs/Activity-Type-Table-Implementation-Plan.md).
+
+    Seeded by migration 0070. `code` is the fixed key the single-type rules in
+    the code refer to; `label` is the name shown, which may be renamed.
+    """
+
+    __tablename__ = "activity_type_ref"
+    __table_args__ = (
+        CheckConstraint(
+            "opportunity_rule IN ('REQUIRED', 'OPTIONAL', 'NOT_OFFERED')",
+            name="chk_activity_type_ref_opportunity_rule",
+        ),
+    )
+
+    code: Mapped[str] = mapped_column(String(50), primary_key=True)
+    label: Mapped[str] = mapped_column(String(100), nullable=False)
+    sort_order: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    counts_as_contact: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    needs_next_action: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    needs_account: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    opportunity_rule: Mapped[str] = mapped_column(String(20), nullable=False)
+    needs_outcome_notes: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    is_active: Mapped[bool | None] = mapped_column(Boolean, server_default="true")
+
+
 class OpportunityStage(Base):
     __tablename__ = "opportunity_stage"
     __table_args__ = (

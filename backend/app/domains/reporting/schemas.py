@@ -376,4 +376,6 @@ class NoActivityCustomersResponse(BaseModel):
     counts_all_sbus: bool
     # Which zones the viewer's own list covers (before any Rep or Zone pick).
     zone_scope: Literal["all", "own_and_team", "own"]
+    # Activity Type Table D13: the names of the types that count as contact.
+    contact_type_labels: list[str]
     rows: list[NoActivityCustomerRow]

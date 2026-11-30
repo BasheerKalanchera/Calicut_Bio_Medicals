@@ -3506,11 +3506,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            /**
-             * Activity Type
-             * @enum {string}
-             */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT";
+            /** Activity Type */
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time
@@ -3536,11 +3533,8 @@ export interface components {
             project_id?: string | null;
             /** User Id */
             user_id?: string | null;
-            /**
-             * Activity Type
-             * @enum {string}
-             */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT";
+            /** Activity Type */
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time
@@ -3569,11 +3563,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            /**
-             * Activity Type
-             * @enum {string}
-             */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT";
+            /** Activity Type */
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time
@@ -3607,11 +3598,8 @@ export interface components {
              * Format: uuid
              */
             user_id: string;
-            /**
-             * Activity Type
-             * @enum {string}
-             */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT";
+            /** Activity Type */
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time
@@ -4028,16 +4016,14 @@ export interface components {
          * FirstActivity
          * @description BR-OP-21: the conversation that made it an Opportunity, saved with it.
          *
-         *     Plan D5: one of five types, "what happened" required; a next action
-         *     always, as BR-ACT-04 requires for all five. Recorded under the creator;
-         *     the next action's owner defaults to the Opportunity's owner (D16).
+         *     Plan D5: a type that needs a next action (checked in the service against
+         *     activity_type_ref), "what happened" required; a next action always
+         *     (BR-ACT-04). Recorded under the creator; the next action's owner defaults
+         *     to the Opportunity's owner (D16).
          */
         FirstActivity: {
-            /**
-             * Activity Type
-             * @enum {string}
-             */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE";
+            /** Activity Type */
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time
@@ -4398,7 +4384,7 @@ export interface components {
          * MasterDataEntity
          * @enum {string}
          */
-        MasterDataEntity: "stages" | "statuses" | "project-statuses" | "lead-sources" | "loss-reasons" | "hold-reasons" | "gate-override-reasons" | "sbus" | "zones" | "roles";
+        MasterDataEntity: "stages" | "statuses" | "project-statuses" | "lead-sources" | "loss-reasons" | "hold-reasons" | "gate-override-reasons" | "sbus" | "zones" | "roles" | "activity-types";
         /** ModelCreate */
         ModelCreate: {
             /**
@@ -4496,6 +4482,8 @@ export interface components {
              * @enum {string}
              */
             zone_scope: "all" | "own_and_team" | "own";
+            /** Contact Type Labels */
+            contact_type_labels: string[];
             /** Rows */
             rows: components["schemas"]["NoActivityCustomerRow"][];
         };
@@ -5606,7 +5594,7 @@ export interface components {
             /** Is Completed */
             is_completed: boolean;
             /** Activity Type */
-            activity_type?: ("VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT") | null;
+            activity_type?: string | null;
             /** Activity Date */
             activity_date?: string | null;
             /** Notes */
@@ -5906,9 +5894,8 @@ export interface components {
             /**
              * Activity Type
              * @default NOTE
-             * @enum {string}
              */
-            activity_type: "VISIT" | "CALL" | "EMAIL" | "MEETING" | "NOTE" | "MANAGER_NOTE" | "CONFERENCE_EXPO" | "OEM_PRODUCT_TRAINING" | "CERTIFICATION" | "SALES_TRAINING" | "SEMINAR_TRADE_SHOW" | "OTHER_DEVELOPMENT" | "RELATIONSHIP_SUPPORT";
+            activity_type: string;
             /**
              * Activity Date
              * Format: date-time

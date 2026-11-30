@@ -16,6 +16,7 @@ from app.domains.organization.schemas import UserBlastRadius, UserCreate, UserLi
 from app.domains.organization.service import UserService
 from app.domains.reference.models import (
     SBU,
+    ActivityTypeRef,
     GateOverrideReason,
     HoldReason,
     LeadSource,
@@ -26,8 +27,9 @@ from app.domains.reference.models import (
     Role,
     Zone,
 )
-from app.domains.reference.repository import OpportunityStageRepository, ZoneRepository
+from app.domains.reference.repository import ActivityTypeRepository, OpportunityStageRepository, ZoneRepository
 from app.domains.reference.schemas import (
+    ActivityTypeResponse,
     GateOverrideReasonResponse,
     HoldReasonResponse,
     LeadSourceResponse,
@@ -55,6 +57,7 @@ class MasterDataEntity(enum.StrEnum):
     SBUS = "sbus"
     ZONES = "zones"
     ROLES = "roles"
+    ACTIVITY_TYPES = "activity-types"
 
 
 ENTITY_REGISTRY: dict[MasterDataEntity, tuple[type, type]] = {
@@ -68,12 +71,15 @@ ENTITY_REGISTRY: dict[MasterDataEntity, tuple[type, type]] = {
     MasterDataEntity.SBUS: (SBU, SBUResponse),
     MasterDataEntity.ZONES: (Zone, ZoneResponse),
     MasterDataEntity.ROLES: (Role, RoleResponse),
+    MasterDataEntity.ACTIVITY_TYPES: (ActivityTypeRef, ActivityTypeResponse),
 }
 
 
 def _fetch_entities(entity_name: MasterDataEntity, db: Session) -> list[Any]:
     if entity_name == MasterDataEntity.STAGES:
         return OpportunityStageRepository(db).list_active_ordered()
+    if entity_name == MasterDataEntity.ACTIVITY_TYPES:
+        return ActivityTypeRepository(db).list_active_ordered()
     if entity_name == MasterDataEntity.ROLES:
         # Role has no is_active column (unlike SBU/Zone/etc.) -- every role tier
         # is always selectable, so this can't reuse ReferenceRepository.list_active().

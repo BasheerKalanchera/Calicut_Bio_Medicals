@@ -30,6 +30,7 @@ from app.domains.activity.schemas import ActivityCommentCreate, ActivityCreate, 
 from app.domains.activity.service import ActivityCommentService, ActivityService, ReminderService
 from app.domains.notification.service import NotificationService
 from app.domains.organization.models import UserProfile
+from tests.activity_types import activity_types
 
 # ---------------------------------------------------------------------------
 # Shared test data
@@ -63,6 +64,7 @@ def _make_activity_repo() -> MagicMock:
     repo.count_by_project.return_value = 0
     repo.list_by_date.return_value = []
     repo.count_by_date.return_value = 0
+    repo.get_activity_type.side_effect = activity_types().get
     return repo
 
 
@@ -1053,14 +1055,6 @@ class TestActivityCreateValidation:
         defaults.update(overrides)
         return defaults
 
-    def test_non_manager_note_without_next_action_text_raises(self):
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(**self._data(activity_type="VISIT", next_action_text=None))
-
-    def test_non_manager_note_without_next_action_due_date_raises(self):
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(**self._data(activity_type="CALL", next_action_due_date=None))
-
     def test_is_urgent_on_non_manager_note_raises(self):
         with pytest.raises(pydantic.ValidationError):
             ActivityCreate(**self._data(activity_type="VISIT", is_urgent=True))
@@ -1132,25 +1126,6 @@ class TestSalesDevelopmentActivityValidation:
         data = ActivityCreate(**self._data(account_id=ACCOUNT_ID))
         assert data.account_id == ACCOUNT_ID
 
-    def test_non_sales_development_type_without_account_raises(self):
-        # Regression: BR-ACT-01's requirement must still hold for every
-        # other activity_type, not just be silently dropped by the schema
-        # widening account_id to optional.
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(
-                **self._data(
-                    account_id=None,
-                    activity_type="VISIT",
-                    outcome_notes=None,
-                    next_action_text="Follow up",
-                    next_action_due_date=NOW,
-                )
-            )
-
-    def test_without_outcome_notes_raises(self):
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(**self._data(outcome_notes=None))
-
     def test_without_next_action_succeeds(self):
         data = ActivityCreate(**self._data())
         assert data.next_action_text is None
@@ -1207,12 +1182,6 @@ class TestRelationshipSupportValidation:
         # BR-ACT-10: the whole point is tying support to a specific deal.
         with pytest.raises(pydantic.ValidationError):
             ActivityCreate(**self._data(opportunity_id=None))
-
-    def test_without_account_raises(self):
-        # Regression: unlike the six Sales Development types, Relationship
-        # Support is NOT exempt from BR-ACT-01's account requirement.
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(**self._data(account_id=None))
 
     def test_without_next_action_succeeds(self):
         data = ActivityCreate(**self._data())
@@ -2187,29 +2156,6 @@ class TestReminderUpdateValidation:
     def test_completing_without_notes_raises(self):
         with pytest.raises(pydantic.ValidationError):
             ReminderUpdate(**{**_closing_data(), "notes": None})
-
-    def test_completing_with_manager_note_type_raises(self):
-        with pytest.raises(pydantic.ValidationError):
-            ReminderUpdate(**{**_closing_data(), "activity_type": "MANAGER_NOTE"})
-
-    @pytest.mark.parametrize(
-        "activity_type",
-        [
-            "CONFERENCE_EXPO", "OEM_PRODUCT_TRAINING", "CERTIFICATION",
-            "SALES_TRAINING", "SEMINAR_TRADE_SHOW", "OTHER_DEVELOPMENT",
-        ],
-    )
-    def test_completing_with_sales_development_type_raises(self, activity_type):
-        # BR-ACT-05 extension (BR-ACT-09): none of the six types represent a
-        # customer-facing action, so none can close a Reminder.
-        with pytest.raises(pydantic.ValidationError):
-            ReminderUpdate(**{**_closing_data(), "activity_type": activity_type})
-
-    def test_completing_with_relationship_support_type_raises(self):
-        # BR-ACT-05 extension (BR-ACT-10): the logger has no standing access
-        # to the deal, so they can't be the one completing its follow-up.
-        with pytest.raises(pydantic.ValidationError):
-            ReminderUpdate(**{**_closing_data(), "activity_type": "RELATIONSHIP_SUPPORT"})
 
     def test_completing_with_all_fields_succeeds(self):
         data = ReminderUpdate(**_closing_data())

@@ -28,7 +28,7 @@ class Activity(CreatedAtMixin, Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False, index=True
     )
-    activity_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    activity_type: Mapped[str] = mapped_column(String(50), ForeignKey("activity_type_ref.code"), nullable=False)
     activity_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     # BR-ACT-09: required (at the app layer) for the six Sales Development

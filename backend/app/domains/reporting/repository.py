@@ -18,6 +18,7 @@ from app.domains.planning.models import TargetPlan, TargetPlanAccount
 from app.domains.product.models import Product
 from app.domains.reference.models import (
     SBU,
+    ActivityTypeRef,
     Brand,
     HoldReason,
     LossReason,
@@ -84,10 +85,12 @@ _LINE_GROUP_COLUMNS = {
 }
 
 
-# BR-OP-20: only these count as someone having visited -- a Note written for
-# a stage change (BR-OP-22) or a Sales Development activity must not reset
-# the "Not visited" clock (Basheer, 2026-10-12).
-_CONTACT_ACTIVITY_TYPES = ("VISIT", "CALL", "MEETING", "EMAIL")
+# BR-OP-20: only the types with counts_as_contact count as someone having
+# visited -- a Note written for a stage change (BR-OP-22) or a Sales
+# Development activity must not reset the "Not visited" clock (Basheer,
+# 2026-10-12). Not filtered on is_active: a switched-off type's past
+# activities still count.
+_CONTACT_TYPE_CODES = select(ActivityTypeRef.code).where(ActivityTypeRef.counts_as_contact)
 
 # BR-OP-15: mirrors opportunity/schemas.py's _HIGH_PRIORITY_STAGE_THRESHOLD --
 # a separate local constant per that module's own convention.
@@ -103,7 +106,7 @@ def _days_since_last_contact(owner_id: uuid.UUID | None = None):
     last_contact_subq = (
         select(Activity.opportunity_id, func.max(Activity.activity_date).label("last_activity_date"))
         .where(Activity.opportunity_id.is_not(None))
-        .where(Activity.activity_type.in_(_CONTACT_ACTIVITY_TYPES))
+        .where(Activity.activity_type.in_(_CONTACT_TYPE_CODES))
         .group_by(Activity.opportunity_id)
     )
     if owner_id is not None:
@@ -646,7 +649,7 @@ class ReportingRepository:
             select(Activity.account_id, func.max(Activity.activity_date).label("last_visit_date"))
             .where(Activity.user_id == user_id)
             .where(Activity.account_id.is_not(None))
-            .where(Activity.activity_type.in_(_CONTACT_ACTIVITY_TYPES))
+            .where(Activity.activity_type.in_(_CONTACT_TYPE_CODES))
             .group_by(Activity.account_id)
             .subquery()
         )
@@ -926,6 +929,16 @@ class ReportingRepository:
             zones = zone_repo.search_by_name(q, within_zone_ids=zone_ids) if zone_ids else []
         return [{"id": z.id, "name": z.name, "path": zone_repo.build_breadcrumb(z)} for z in zones]
 
+    def contact_type_labels(self) -> list[str]:
+        """D13 of the Activity Type Table plan: the names of the types the
+        count above reads, in dropdown order."""
+        stmt = (
+            select(ActivityTypeRef.label)
+            .where(ActivityTypeRef.counts_as_contact)
+            .order_by(ActivityTypeRef.sort_order)
+        )
+        return list(self.db.scalars(stmt).all())
+
     def no_activity_caption(self, current_user: UserProfile, user_id: uuid.UUID | None) -> dict:
         """D16: whose contacts count, for the caption line. Mirrors the SBU
         choice in no_activity_customers below: the picked person's (else the
@@ -1007,7 +1020,7 @@ class ReportingRepository:
                 {
                     "ids": [str(a.account_id) for a in accounts],
                     "sbu_id": str(sbu_id) if sbu_id is not None else None,
-                    "types": list(_CONTACT_ACTIVITY_TYPES),
+                    "types": list(self.db.scalars(_CONTACT_TYPE_CODES).all()),
                 },
             ).all()
         }

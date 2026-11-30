@@ -18,7 +18,7 @@ from unittest.mock import MagicMock, patch
 
 from app.api.dependencies import get_current_user
 from app.domains.organization.models import UserProfile
-from app.domains.reporting.repository import _CONTACT_ACTIVITY_TYPES, ReportingRepository
+from app.domains.reporting.repository import ReportingRepository
 from app.domains.reporting.router import _get_service
 from app.domains.reporting.schemas import NoActivityCustomersResponse
 from app.domains.reporting.service import ReportingService
@@ -60,6 +60,8 @@ def _lookup_row(account: SimpleNamespace, last_at=None, by=None, active=0) -> Si
 def _run(current_user, accounts, lookup, **kwargs):
     """Returns (result rows, db mock). First execute = account list, second = the SQL function."""
     mock_db = MagicMock()
+    # what activity_type_ref answers for "which types count as contact"
+    mock_db.scalars.return_value.all.return_value = ["VISIT", "CALL", "EMAIL", "MEETING"]
     mock_db.execute.side_effect = [
         MagicMock(all=MagicMock(return_value=accounts)),
         MagicMock(all=MagicMock(return_value=lookup)),
@@ -142,8 +144,20 @@ class TestRepositoryFunctionCall:
         _, db = _run(_make_user("Admin"), [acc], [_lookup_row(acc)])
         sql, params = db.execute.call_args_list[1].args
         assert "cabio_app_account_last_contact" in str(sql)
-        assert params["types"] == list(_CONTACT_ACTIVITY_TYPES) == ["VISIT", "CALL", "MEETING", "EMAIL"]
+        assert params["types"] == ["VISIT", "CALL", "EMAIL", "MEETING"]
+        assert "WHERE activity_type_ref.counts_as_contact" in _compiled(db.scalars.call_args.args[0])
         assert params["ids"] == [str(acc.account_id)]
+
+    def test_contact_type_names_in_dropdown_order_including_switched_off_types(self):
+        mock_db = MagicMock()
+        mock_db.scalars.return_value.all.return_value = ["Visit", "Call"]
+
+        assert ReportingRepository(mock_db).contact_type_labels() == ["Visit", "Call"]
+
+        sql = _compiled(mock_db.scalars.call_args.args[0])
+        assert "WHERE activity_type_ref.counts_as_contact" in sql
+        assert "ORDER BY activity_type_ref.sort_order" in sql
+        assert "is_active" not in sql
 
     def test_merges_function_result_into_each_row(self):
         acc = _account("Hospital A", assets=3)
@@ -209,7 +223,9 @@ class TestRepositoryViewAs:
         viewer = _make_user("Sales Staff")
         acc = _account("Hospital A")
         _, db = _run(viewer, [acc], [_lookup_row(acc)], user_id=viewer.id)
-        db.scalars.assert_not_called()
+        # the only scalars read is the contact type list: no user lookup
+        assert db.scalars.call_count == 1
+        assert "user_profile" not in _compiled(db.scalars.call_args.args[0])
 
 
 class TestServiceRules:
@@ -220,6 +236,7 @@ class TestServiceRules:
         repo.no_activity_customers.return_value = rows
         repo.show_no_activity_zone_picker.return_value = show_zone_picker
         repo.no_activity_caption.return_value = {"sbu_name": "Imaging", "counts_all_sbus": False}
+        repo.contact_type_labels.return_value = ["Visit", "Call"]
         return ReportingService(repository=repo)
 
     @staticmethod
@@ -490,6 +507,7 @@ class TestEndpoint:
             sbu_name="Imaging",
             counts_all_sbus=False,
             zone_scope="all",
+            contact_type_labels=["Visit", "Call"],
             rows=[],
         )
         viewer = _make_user("Admin", is_active=True)
@@ -508,7 +526,8 @@ class TestEndpoint:
         assert response.json()["data"] == {
             "threshold_days": 90, "gone_quiet_count": 0, "never_contacted_count": 0,
             "show_zone_picker": True, "customers_in_view": 0, "sbu_name": "Imaging",
-            "counts_all_sbus": False, "zone_scope": "all", "rows": [],
+            "counts_all_sbus": False, "zone_scope": "all",
+            "contact_type_labels": ["Visit", "Call"], "rows": [],
         }
         assert mock_service.no_activity_customers.call_args.kwargs == {"zone_id": zone_id, "user_id": user_id}
 

@@ -490,11 +490,23 @@ class TestCreateOpportunity:
         with pytest.raises(ValidationError):
             OpportunityCreate(**data)
 
-    @pytest.mark.parametrize("activity_type", ["MANAGER_NOTE", "RELATIONSHIP_SUPPORT", "CONFERENCE_EXPO"])
-    def test_first_activity_limited_to_five_types(self, activity_type):
-        # Plan D5: Visit, Call, Email, Meeting or Note only.
-        with pytest.raises(ValidationError):
-            _first_activity(activity_type=activity_type)
+    def test_refused_first_activity_type_creates_nothing(self):
+        # Plan D5: which types are allowed is ActivityService's check, tested
+        # with the activity type rules.
+        repo = _make_repo()
+        service = _make_service(repo)
+        service.activity_service.check_first_activity_type.side_effect = BusinessRuleViolation("refused")
+
+        with pytest.raises(BusinessRuleViolation):
+            service.create_opportunity(
+                ACCOUNT_ID,
+                _make_create_data(first_activity=_first_activity(activity_type="MANAGER_NOTE")),
+                created_by=USER_ID,
+                sbu_id=SBU_ID,
+            )
+
+        service.activity_service.check_first_activity_type.assert_called_once_with("MANAGER_NOTE")
+        repo.create.assert_not_called()
 
     @pytest.mark.parametrize("field", ["notes", "next_action_text", "next_action_due_date"])
     def test_first_activity_needs_what_happened_and_next_action(self, field):
@@ -1812,6 +1824,18 @@ class TestStageChangeNote:
         service.update_opportunity(OPP_ID, self._to_lost(_note()), updated_by=USER_ID)
         assert order == ["flush", "note"]
 
+    def test_closing_note_type_refused_before_anything_changes(self):
+        repo = _make_repo()
+        service = _make_service(repo)
+        service.activity_service.check_change_note_type.side_effect = BusinessRuleViolation("refused")
+        note = _note(close_reminder_id=uuid.uuid4(), activity_type="MANAGER_NOTE")
+
+        with pytest.raises(BusinessRuleViolation):
+            service.update_opportunity(OPP_ID, self._to_lost(note), updated_by=USER_ID)
+
+        service.activity_service.check_change_note_type.assert_called_once_with("MANAGER_NOTE")
+        repo.update.assert_not_called()
+
     def test_change_refused_without_the_activity_services(self):
         opp = _make_opportunity()
         repo = _make_repo()
@@ -1826,10 +1850,6 @@ class TestStageChangeNoteSchema:
     def test_note_without_a_next_action_to_close_must_be_a_note(self):
         with pytest.raises(ValidationError, match="is a Note"):
             _note(activity_type="CALL")
-
-    def test_manager_note_type_refused(self):
-        with pytest.raises(ValidationError, match="not a valid type"):
-            _note(close_reminder_id=uuid.uuid4(), activity_type="MANAGER_NOTE")
 
     def test_next_action_text_and_date_together(self):
         with pytest.raises(ValidationError, match="together"):

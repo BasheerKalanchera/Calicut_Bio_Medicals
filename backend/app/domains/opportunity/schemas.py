@@ -2,11 +2,8 @@ import uuid
 from datetime import date, datetime
 from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
-
-from app.domains.activity.schemas import NOT_CUSTOMER_FACING_TYPES, ActivityType
 
 
 class OpportunityItemLineType(StrEnum):
@@ -240,18 +237,16 @@ class StakeholderOpportunityCountsEntry(BaseModel):
 # Create / Update
 # ------------------------------------------------------------------
 
-FirstActivityType = Literal["VISIT", "CALL", "EMAIL", "MEETING", "NOTE"]
-
-
 class FirstActivity(BaseModel):
     """BR-OP-21: the conversation that made it an Opportunity, saved with it.
 
-    Plan D5: one of five types, "what happened" required; a next action
-    always, as BR-ACT-04 requires for all five. Recorded under the creator;
-    the next action's owner defaults to the Opportunity's owner (D16).
+    Plan D5: a type that needs a next action (checked in the service against
+    activity_type_ref), "what happened" required; a next action always
+    (BR-ACT-04). Recorded under the creator; the next action's owner defaults
+    to the Opportunity's owner (D16).
     """
 
-    activity_type: FirstActivityType
+    activity_type: str
     activity_date: datetime
     notes: str = Field(..., min_length=1)
     next_action_text: str = Field(..., min_length=1)
@@ -319,7 +314,7 @@ class StageChangeNote(BaseModel):
     """
 
     close_reminder_id: uuid.UUID | None = None
-    activity_type: ActivityType = "NOTE"
+    activity_type: str = "NOTE"
     activity_date: datetime
     notes: str = Field(..., min_length=1)
     next_action_text: str | None = Field(default=None, min_length=1)
@@ -330,8 +325,6 @@ class StageChangeNote(BaseModel):
     def _check_shape(self) -> "StageChangeNote":
         if self.close_reminder_id is None and self.activity_type != "NOTE":
             raise ValueError("Without a next action to close, the note for a stage or status change is a Note.")
-        if self.activity_type in NOT_CUSTOMER_FACING_TYPES:
-            raise ValueError(f"{self.activity_type} is not a valid type for a stage or status change note.")
         if bool(self.next_action_text) != bool(self.next_action_due_date):
             raise ValueError("Next action text and due date must be given together.")
         return self

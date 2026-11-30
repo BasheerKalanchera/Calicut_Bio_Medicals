@@ -6,7 +6,6 @@ from app.core.exceptions import AuthorizationError, BusinessRuleViolation, NotFo
 from app.domains.activity.models import Activity, ActivityComment, Reminder
 from app.domains.activity.repository import ActivityCommentRepository, ActivityRepository, ReminderRepository
 from app.domains.activity.schemas import (
-    NOT_CUSTOMER_FACING_TYPES,
     ActivityCommentCreate,
     ActivityCreate,
     ReminderCreate,
@@ -14,6 +13,7 @@ from app.domains.activity.schemas import (
 )
 from app.domains.notification.service import NotificationService
 from app.domains.organization.models import UserProfile
+from app.domains.reference.models import ActivityTypeRef
 
 # Cabio operates in India; a "day" for the Daily Activity Report means the IST
 # calendar day, regardless of the DB session's own timezone (unconfigured --
@@ -25,6 +25,26 @@ _IST = ZoneInfo("Asia/Kolkata")
 _MANAGER_NOTE_ROLES = {"Admin", "General Manager", "SBU Manager", "Area Manager"}
 
 
+def _require_activity_type(repository: ActivityRepository, code: str) -> ActivityTypeRef:
+    activity_type = repository.get_activity_type(code)
+    if activity_type is None:
+        raise BusinessRuleViolation("This activity type does not exist.")
+    return activity_type
+
+
+def _require_fields_for_type(activity_type: ActivityTypeRef, data: ActivityCreate) -> None:
+    # What the chosen type's row in activity_type_ref asks for.
+    if activity_type.needs_next_action:  # BR-ACT-04
+        if not data.next_action_text:
+            raise BusinessRuleViolation("Next Action is required to log this activity.")
+        if not data.next_action_due_date:
+            raise BusinessRuleViolation("Next Action Due Date is required to log this activity.")
+    if activity_type.needs_account and not data.account_id:  # BR-ACT-01/BR-ACT-09
+        raise BusinessRuleViolation("Account is required to log this activity.")
+    if activity_type.needs_outcome_notes and not data.outcome_notes:  # BR-ACT-09
+        raise BusinessRuleViolation("Outcome/Learning is required to log this activity.")
+
+
 def _maybe_create_next_action_reminder(
     reminder_repository: ReminderRepository,
     *,
@@ -34,8 +54,8 @@ def _maybe_create_next_action_reminder(
     next_action_owner_id: uuid.UUID | None,
     created_by: uuid.UUID,
 ) -> Reminder | None:
-    # BR-ACT-04: shared by ActivityService.log_activity (mandatory unless
-    # MANAGER_NOTE) and ReminderService.patch_reminder (the follow-up when
+    # BR-ACT-04: shared by ActivityService.log_activity (mandatory for types
+    # that need one) and ReminderService.patch_reminder (the follow-up when
     # closing a reminder, BR-ACT-05) -- same "given an Activity, maybe
     # attach a Reminder" logic either way.
     if not (next_action_text and next_action_due_date):
@@ -145,17 +165,17 @@ class ActivityService:
         created_by: uuid.UUID,
         role_name: str,
     ) -> tuple[Activity, Reminder | None]:
-        # BR-ACT-02: checked first -- who is logging, before anything about
-        # what they submitted.
+        activity_type = _require_activity_type(self.repository, data.activity_type)
+        _require_fields_for_type(activity_type, data)
+
+        # BR-ACT-02: who is logging, before any look-up of what they submitted.
         if data.activity_type == "MANAGER_NOTE" and role_name not in _MANAGER_NOTE_ROLES:
             raise AuthorizationError(
                 "Only Admin, General Manager, SBU Manager or Area Manager can log a Manager Note."
             )
 
-        # BR-ACT-01/BR-ACT-09: account must exist when provided -- required
-        # for every type except the six Sales Development Activity types
-        # (schema validator already enforces the account_id is present at all
-        # for those; here we just don't gate on it being None).
+        # BR-ACT-01/BR-ACT-09: account must exist when provided (whether one
+        # is required at all was checked above).
         if data.account_id and not self.repository.account_exists(data.account_id):
             raise NotFoundError(f"Account {data.account_id} not found")
 
@@ -181,9 +201,7 @@ class ActivityService:
         # activity on a Project without an Opportunity) and hospital level
         # (neither); each level blocks only itself.
         blocked_on = (
-            None
-            if data.activity_type in NOT_CUSTOMER_FACING_TYPES
-            else self._open_next_action_level(data, activity_user_id)
+            self._open_next_action_level(data, activity_user_id) if activity_type.needs_next_action else None
         )
         if blocked_on:
             raise BusinessRuleViolation(
@@ -204,8 +222,8 @@ class ActivityService:
         )
         activity = self.repository.create(activity)
 
-        # BR-ACT-04: next-action fields are absent only for MANAGER_NOTE
-        # (schema validator enforces this) - no Reminder for those.
+        # BR-ACT-04: no Reminder when no next action was given (only possible
+        # for types that don't need one).
         reminder = _maybe_create_next_action_reminder(
             self.reminder_repository,
             activity=activity,
@@ -240,6 +258,16 @@ class ActivityService:
             has_open = self.reminder_repository.has_open_for_user_on_account_level(data.account_id, user_id)
             return "customer" if has_open else None
         return None
+
+    def check_first_activity_type(self, code: str) -> None:
+        # BR-OP-21: a new Opportunity's first activity carries a next action.
+        if not _require_activity_type(self.repository, code).needs_next_action:
+            raise BusinessRuleViolation("This activity type cannot be the first activity of a new lead.")
+
+    def check_change_note_type(self, code: str) -> None:
+        # BR-OP-22: the note that closes a next action on a stage or status change.
+        if not _require_activity_type(self.repository, code).needs_next_action:
+            raise BusinessRuleViolation(f"{code} is not a valid type for a stage or status change note.")
 
     def log_stage_change_note(
         self,
@@ -295,7 +323,8 @@ class ActivityService:
     ) -> Activity:
         # BR-OP-21: a new Opportunity's first activity, saved with it. Not
         # log_activity: the BR-ACT-11 check can't apply to an Opportunity
-        # created a moment ago, and the schema already fixed type and fields.
+        # created a moment ago, the schema already fixed the fields, and
+        # check_first_activity_type has passed the type.
         activity = self.repository.create(Activity(
             account_id=account_id,
             opportunity_id=opportunity_id,
@@ -498,6 +527,11 @@ class ReminderService:
         *,
         updated_by: uuid.UUID,
     ) -> Reminder:
+        # BR-ACT-05: only a type that needs a next action can close one.
+        if data.is_completed and not _require_activity_type(
+            self.activity_repository, data.activity_type
+        ).needs_next_action:
+            raise BusinessRuleViolation(f"{data.activity_type} is not a valid closing activity type.")
         reminder = self.repository.get_by_id(reminder_id)
         if not reminder:
             raise NotFoundError(f"Reminder {reminder_id} not found")
