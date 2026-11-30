@@ -47,6 +47,8 @@ about any line older than 14 days (Basheer, 2026-10-16).
   `docs/Product-Pricing-And-Cost-Implementation-Plan.md` D7, D12.
 - **Cabio leadership team** (raised 2026-11-13) — review of
   `docs/Payment-Terms-Implementation-Plan.md` before it is built (Basheer).
+  Then Build & Test builds it, after the Activity Type table and Marketing
+  User Access (Basheer, 2026-11-30).
 - *Not yet sent* — Basheer to send the two demo qualification lines above
   (Haroon Q-H1, Q-H3, Q-H4; leadership Q-L1).
 

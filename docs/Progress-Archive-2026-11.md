@@ -2922,3 +2922,20 @@ No live data, UAT or work was touched or lost; no new tracker line.
   until approved; "create at Qualified first" not chosen). Basheer asked
   whether GM override could cover Q4; answered: the urgent override works
   on an existing Opportunity's checklist, and Fast-Track skips the demo.
+
+## 30 Nov 2026 — Build: Payment Terms parked for Build & Test; Demo Qualification next
+
+- Basheer (30 Nov): they take the Payment Terms plan through with the
+  Cabio leadership team; Build & Test builds it after the Activity Type
+  table and Marketing User Access. Build takes up Demo Qualification on
+  1 Dec. Nothing built today.
+- Clash check (read of the plans and of Build & Test's committed files; no
+  trial merge): no business-rule clash. Payment Terms shares the New
+  Opportunity pop-up, the Opportunity screen and the Opportunity server
+  files with Marketing User Access, and server files with the Activity
+  Type table; it also shares screens and stage checks with Demo
+  Qualification.
+- The reason for the 13 Nov wish to take Payment Terms to the leadership
+  team first is not recorded (searched: this log 12–13 Nov, commit
+  messages, retros, Backlog, discussion paper). The saved chats could not
+  be read from this session.

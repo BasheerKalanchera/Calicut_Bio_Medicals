@@ -1,7 +1,9 @@
 # Payment Terms on the Opportunity — Implementation Plan
 
 **Status:** Approved, 2026-11-12 (Basheer; all decisions answered the same
-day). Not yet built.
+day). Not yet built. To be built by the Build & Test session after the
+Activity Type table and Marketing User Access; Basheer reviews the plan
+with the Cabio leadership team first (Basheer, 2026-11-30).
 **Traceability rows:** Commitment beyond contract, "Requested by Cabio
 leadership — to be built" row 3 (payment collection control); this plan
 is its first part.
