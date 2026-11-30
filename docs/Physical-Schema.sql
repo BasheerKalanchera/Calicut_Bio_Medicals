@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-11-27 from the Dev database, catching up migration
--- 0069: opportunity: the competitor's product on a lost Opportunity
+-- Regenerated 2026-11-30 from the Dev database, catching up migration
+-- 0070: activity_type_ref: one table for what each activity type needs
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict gupE8HDXnAExNcMQ6GEn2Bak6O18F4yzOdX7qbNLW6fxWOtVIaSiqa0ErhLAm1G
+\restrict RLyaUMyLFpYAqfod2hb3B25snOeG4xeIhA72wjjSvCbhe0kjUWPNyieEX8n92mz
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -363,6 +363,27 @@ CREATE FUNCTION public.cabio_app_user_role_name(p_user_id uuid) RETURNS text
 
 
 --
+-- Name: trg_activity_account_required_fn(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.trg_activity_account_required_fn() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'public'
+    AS $$
+        BEGIN
+            IF NEW.account_id IS NULL AND EXISTS (
+                SELECT 1 FROM activity_type_ref t
+                WHERE t.code = NEW.activity_type AND t.needs_account
+            ) THEN
+                RAISE EXCEPTION 'activity type % needs a hospital (account_id)', NEW.activity_type
+                    USING ERRCODE = 'check_violation', CONSTRAINT = 'chk_activity_account_required';
+            END IF;
+            RETURN NEW;
+        END;
+        $$;
+
+
+--
 -- Name: trg_model_sync_sbu_fn(); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -460,8 +481,7 @@ CREATE TABLE public.activity (
     notes text,
     created_at timestamp with time zone DEFAULT now(),
     created_by uuid,
-    outcome_notes text,
-    CONSTRAINT chk_activity_account_required CHECK (((account_id IS NOT NULL) OR ((activity_type)::text = ANY ((ARRAY['CONFERENCE_EXPO'::character varying, 'OEM_PRODUCT_TRAINING'::character varying, 'CERTIFICATION'::character varying, 'SALES_TRAINING'::character varying, 'SEMINAR_TRADE_SHOW'::character varying, 'OTHER_DEVELOPMENT'::character varying])::text[]))))
+    outcome_notes text
 );
 
 
@@ -475,6 +495,24 @@ CREATE TABLE public.activity_comment (
     body text NOT NULL,
     created_at timestamp with time zone DEFAULT now(),
     created_by uuid NOT NULL
+);
+
+
+--
+-- Name: activity_type_ref; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.activity_type_ref (
+    code character varying(50) NOT NULL,
+    label character varying(100) NOT NULL,
+    sort_order smallint NOT NULL,
+    counts_as_contact boolean NOT NULL,
+    needs_next_action boolean NOT NULL,
+    needs_account boolean NOT NULL,
+    opportunity_rule character varying(20) NOT NULL,
+    needs_outcome_notes boolean NOT NULL,
+    is_active boolean DEFAULT true NOT NULL,
+    CONSTRAINT chk_activity_type_ref_opportunity_rule CHECK (((opportunity_rule)::text = ANY ((ARRAY['REQUIRED'::character varying, 'OPTIONAL'::character varying, 'NOT_OFFERED'::character varying])::text[])))
 );
 
 
@@ -1210,6 +1248,14 @@ ALTER TABLE ONLY public.activity_comment
 
 ALTER TABLE ONLY public.activity
     ADD CONSTRAINT activity_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: activity_type_ref activity_type_ref_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.activity_type_ref
+    ADD CONSTRAINT activity_type_ref_pkey PRIMARY KEY (code);
 
 
 --
@@ -2044,6 +2090,13 @@ CREATE UNIQUE INDEX uq_zone_root_name ON public.zone USING btree (name) WHERE (p
 
 
 --
+-- Name: activity trg_activity_account_required; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_activity_account_required BEFORE INSERT OR UPDATE ON public.activity FOR EACH ROW EXECUTE FUNCTION public.trg_activity_account_required_fn();
+
+
+--
 -- Name: account trg_audit_account; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -2557,6 +2610,14 @@ ALTER TABLE ONLY public.document
 
 ALTER TABLE ONLY public.document
     ADD CONSTRAINT document_uploaded_by_user_id_fkey FOREIGN KEY (uploaded_by_user_id) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: activity fk_activity_activity_type; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.activity
+    ADD CONSTRAINT fk_activity_activity_type FOREIGN KEY (activity_type) REFERENCES public.activity_type_ref(code);
 
 
 --
@@ -4034,5 +4095,5 @@ CREATE POLICY target_plan_write ON public.target_plan FOR INSERT WITH CHECK ((us
 -- PostgreSQL database dump complete
 --
 
-\unrestrict gupE8HDXnAExNcMQ6GEn2Bak6O18F4yzOdX7qbNLW6fxWOtVIaSiqa0ErhLAm1G
+\unrestrict RLyaUMyLFpYAqfod2hb3B25snOeG4xeIhA72wjjSvCbhe0kjUWPNyieEX8n92mz
 

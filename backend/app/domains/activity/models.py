@@ -11,10 +11,11 @@ class Activity(CreatedAtMixin, Base):
     __tablename__ = "activity"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    # BR-ACT-01/BR-ACT-03: NOT NULL for every activity_type except the six
-    # Sales Development Activity types (BR-ACT-09) -- enforced at the
-    # database level via chk_activity_account_required, not by this column's
-    # own nullability alone.
+    # BR-ACT-01/BR-ACT-03: NOT NULL for every activity_type that
+    # activity_type_ref.needs_account marks -- all but the six Sales
+    # Development Activity types (BR-ACT-09) -- enforced at the database
+    # level by trg_activity_account_required (migration 0070), not by this
+    # column's own nullability alone.
     account_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("account.id"), nullable=True, index=True
     )

@@ -639,7 +639,7 @@ class ReportingRepository:
         latest visit/call/meeting/email there (D27, D28) and the earliest open
         next action assigned to them there (D29). Activities logged on one of
         the hospital's Opportunities count too: every such activity carries
-        the hospital's account_id (chk_activity_account_required). A person on
+        the hospital's account_id (trg_activity_account_required). A person on
         two plans in one quarter (one per SBU) can list a hospital twice; the
         service folds those. Empty when `user_id` is outside the viewer's team."""
         last_visit_subq = (
