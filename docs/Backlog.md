@@ -723,6 +723,10 @@ to clear. Remove a screen from here when it is committed clean.
 
 ### Marketing User sees only the Marketing module — code fix sweep, needs planning (6 Nov 2026)
 
+**Plan:** `docs/Marketing-User-Access-Implementation-Plan.md` (Approved
+30 Nov, D1–D8); E2E plan `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`.
+Built by Build & Test after the Activity Type table (Basheer, 30 Nov).
+
 Basheer (6 Nov): a Marketing User is an anomaly. They should see only the
 Marketing module (today just the Marketing Leads entry screen, more to come)
 and be blocked from every user list in the app. Needs a proper plan before

@@ -2852,3 +2852,22 @@ No live data, UAT or work was touched or lost; no new tracker line.
   should do there is unanswered; not put in the Backlog.
 - `.gitignore` line `.coverage.*` found without its `*` (saved 19:12, not by this
   session's commands); Basheer undid it; checked, matches the last commit.
+## 30 Nov 2026 — Plan & Chore: Marketing User Access planned; demo decisions
+
+- UAT backup `cabio_uat_2026-11-30_0639.dump`, copied to Google Drive by
+  Basheer. Documentation tidy-up skipped for today (Basheer).
+- Forecast by Closing Period: machine counts are beyond the signed scope
+  (row 2.5 is forecast value only); listed under "Commitment beyond
+  contract" when built (Basheer). Plan still Draft.
+- Demo qualification paper: D12–D16 added (Basheer works out the
+  checklist with Haroon and Pranav; GM override for urgent demos, details
+  open; one settings screen, per SBU, where Admin and GM switch rules on
+  or off while recording always runs; planned with the stage-limit
+  alerts). Basheer lifted the 4 Nov pause: demo planning can start.
+- Marketing User Access plan written and Approved (D1–D8, Basheer). E2E
+  plan written: 25 steps plus 3 pre-flight checks. Read-only Dev check
+  (30 Nov): 2 Marketing Users, no Opportunity, split, next action,
+  referral or Fast-Track approval names either (D7, Dev half).
+- Builds: Basheer chose Build & Test for both, one after the other —
+  Activity Type table first, then Marketing User Access — because both
+  change the same three pop-ups. Message sent to Build & Test 08:14.

@@ -1,7 +1,8 @@
 # Discussion: Demo qualification checklist — 2026-11-10
 
 **Status:** Discussion. Basheer's decisions recorded (section 3). Waiting
-on Haroon (checklist items, Q-H1; two repeat-order questions, Q-H3 and
+on Haroon (checklist items, Q-H1, which Basheer now works out with Haroon
+and Pranav, D12; two repeat-order questions, Q-H3 and
 Q-H4; Q-H2 dropped, see D11) and the Cabio
 leadership team (which machines need manager approval, Q-L1). Nothing built.
 **Participants:** Basheer (decisions), Haroon / Cabio leadership (business
@@ -67,6 +68,26 @@ Actuals. After the demo, the rep must record how it went.
 - D11. The Performance tab shows both Won (paid) and PO received, as
   Target vs Actuals already does, so there is nothing to ask Haroon about
   what counts as a Win. Q-H2 dropped (Basheer, 14 Nov).
+
+30 Nov:
+- D12. Basheer works out the checklist questions with Haroon and Pranav
+  (SonoScape's rep), starting from the draft in section 5. This replaces
+  D9's "send the draft to Haroon to confirm".
+- D13. The GM can override for urgent demos. Still open: what the
+  override skips (the checklist, the manager's approval, or both),
+  whether a reason must be written, and whether it reuses the existing
+  gate override (named approver, recorded, approver notified).
+- D14. Rule switches: one settings screen where Admin and GM turn each
+  rule on or off, per SBU. A switch controls only what reps are asked to
+  do or warned about; the app keeps recording in the background (for
+  example, every stage move is recorded from the start, even while the
+  stage-limit alerts are off).
+- D15. Per SBU because demo qualification matters only for Imaging's
+  expensive, heavy machines: hard to transport, PNDT approval needed, and
+  the vendor's application engineer may have to come for the demo.
+  Critical Care's small machines don't have that problem.
+- D16. The switches are planned together with their first two uses: the
+  demo checklist and the stage-limit alerts (BR-OP-06).
 
 Proposed, not decided:
 - P1. No "Repeat orders" filter on the Opportunities list for now; a
