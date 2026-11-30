@@ -33,6 +33,10 @@ New for this plan:
 - N10. Built and tested on Dev with the feature off; reaches UAT with the next normal move, still off; Admin or GM turns it on when Haroon's team is ready — Basheer, 2026-11-30
 - N11. How a feature is turned on (N9's "how"): each feature on the screen says whether it applies to the whole company or to chosen business units, and the screen offers only that. Demo qualification: the whole company, because N5's tick box already picks the machines. Stage-limit alerts: chosen business units (D15) — Basheer, 2026-11-30
 - N12. When a feature is turned on (N9's "when"): besides on and off, Admin or GM can set a date it turns on by itself, for example from 1 January, shown on the screen as "Turns on 1 Jan". Lighter alternative, not chosen: on and off only, switched by hand on the day — Basheer, 2026-11-30
+- N13. Switch-on day, an Opportunity at Demo with no demo end date counts as "not ended" (N7): checklist and approval before it moves past Demo. Found writing the E2E plan (Q1): 6 of 8 open at Demo on Dev have no end date — Basheer, 2026-11-30
+- N14. A demo that ended before switch-on is left as it is (N7): no checklist, and no demo outcome needed to move past Demo (E2E plan Q2) — Basheer, 2026-11-30
+- N15. The demo outcome (N6) is needed only when the Opportunity has a ticked product. A customer who hasn't chosen a machine still has one listed (a product is required to reach Qualified today), so the rep lists the machines to be shown. A ticked product added to an Opportunity already at Demo blocks it from moving past Demo until its checklist is approved, as on switch-on day, so swapping products can't skip the check (E2E plan Q3) — Basheer, 2026-11-30
+- N16. An Opportunity created straight at Demo for a ticked product (New Opportunity pop-up, or converting a marketing lead) saves: the checklist is filled in the pop-up and sent for approval on save; it can't move past Demo until the manager approves or the GM uses the urgent override (N4), and it doesn't count as a qualified demo until then. Not chosen: refusing it with "create it at Qualified first" (more steps for the same result) (E2E plan Q4) — Basheer, 2026-11-30
 
 ## Figures and sources
 
@@ -164,6 +168,9 @@ still off, until Admin or GM turns it on.
   ticked, both passed in by `service.py`; waived for
   `REPEAT_ORDER` and gate override as today. D7: refuse switching to
   Repeat Order while a demo date is set without an approved checklist.
+  One rule covers N7, N13, N15 and N16: Demo → Clinical Evaluation is
+  refused while the switch is on, a product is ticked and the checklist
+  is not approved, unless the demo ended before switch-on (N14).
 - Approver check reuses BR-OP-14's manager lookup (`user_profile.manager_id`,
   General Manager path).
 - Notifications: new types on the existing bell; mirror the target plan

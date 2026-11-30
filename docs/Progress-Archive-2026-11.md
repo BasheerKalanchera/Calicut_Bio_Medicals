@@ -2898,3 +2898,27 @@ No live data, UAT or work was touched or lost; no new tracker line.
   Product name = Brand + Model + Category, or blank on new rows; SBU,
   brand and category must already exist, spelt exactly. Basheer passed
   it on to Latheef and Haroon.
+
+## 30 Nov 2026 — Plan & Chore: Pranav meeting questions; Demo Qualification E2E plan
+
+- Pranav (SonoScape's contact for Cabio) visiting Kozhikode; Basheer to
+  meet him. Question doc made for him to type answers on phone or laptop
+  (22 questions: vendor report format, demo checklist, more):
+  https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP. Waiting on: his
+  answers, then Claude files each into its doc (checklist questions → the
+  Demo Qualification plan and E2E plan; vendor report → Backlog "Vendor
+  pipeline report").
+- Read-only Dev check (admin connection, rolled back): Fahad has no open
+  Opportunity at Lead or Qualified; no Demo-stage Opportunity carries
+  SonoScape S80; 6 of 8 open at Demo have no demo end date.
+- `docs/Demo-Qualification-Manual-E2E-Test-Plan.md` written: 56 steps + 3
+  pre-flight, nine "zz DQ" test Opportunities at Aster MIMS Calicut owned
+  by Fahad; checklist questions are placeholders until the final list.
+- Four gaps found writing it, put to Basheer and decided: N13 (no demo end
+  date on switch-on day = not ended), N14 (demo ended before switch-on: no
+  outcome needed), N15 (outcome only with a ticked product; a ticked
+  product added at Demo blocks moving on until approved), N16 (created
+  straight at Demo: allowed, checklist sent on save, blocked past Demo
+  until approved; "create at Qualified first" not chosen). Basheer asked
+  whether GM override could cover Q4; answered: the urgent override works
+  on an existing Opportunity's checklist, and Fast-Track skips the demo.

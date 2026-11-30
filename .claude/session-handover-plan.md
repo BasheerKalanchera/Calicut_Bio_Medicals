@@ -5,7 +5,7 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **30 Nov:** Marketing User Access plan + E2E plan, demo paper D12–D16, Forecast machine counts — committed and pushed `2d25b8b` (archive 30 Nov). Build & Test builds Activity Type table, then Marketing User Access (message 08:14). Message "both Marketing User files in `main`" sent to Build & Test 10:50 (Basheer yes). Demo planning (Basheer lifted the 4 Nov pause): `docs/Demo-Qualification-Implementation-Plan.md` Approved 30 Nov (N1–N12; N8: report its own plan); Configuration screen direction → ADR-038. **Next:** its E2E plan (read-only Dev check first, announced); then the Stage moves + stage-limit alerts plan (same switch screen).
+- **30 Nov:** Marketing User Access plan + E2E plan, demo paper D12–D16, Forecast machine counts — committed and pushed `2d25b8b` (archive 30 Nov). Build & Test builds Activity Type table, then Marketing User Access (message 08:14). Message "both Marketing User files in `main`" sent to Build & Test 10:50 (Basheer yes). Demo planning (Basheer lifted the 4 Nov pause): `docs/Demo-Qualification-Implementation-Plan.md` Approved 30 Nov (N1–N12; N8: report its own plan); Configuration screen direction → ADR-038; committed and pushed `506d2c9`. E2E plan `docs/Demo-Qualification-Manual-E2E-Test-Plan.md` written (56 steps + 3 pre-flight, 9 "zz DQ" test Opportunities; Dev checked 30 Nov; not committed); Q1–Q4 decided → plan N13–N16 (not committed); checklist questions are placeholders until Pranav meeting (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them). Day wound up 30 Nov 20:17; retro written. **Next:** docs batch commit (if not done at wind-up); message to Build; then Stage moves + stage-limit alerts plan.
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
 - **Parked to 30 Nov (Basheer):** My Work timing — F12 on laptop + read-only UAT timing for Basheer, Haroon, Fahad (his yes); slow for Admin/GM, fast for Fahad (archive 29 Nov).
@@ -34,7 +34,7 @@ session edits this note._
   `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`, 35 steps, Dev data
   checked 31 Oct 15:20 IST; `8c7a445`). Demo Qualification (Approved
   30 Nov): built by Build, not Build & Test (Basheer, 30 Nov); E2E plan
-  not yet written; no message sent yet. Simpler table and Planning tabs
+  written 30 Nov (Q1–Q4 decided, N13–N16); no message sent yet. Simpler table and Planning tabs
   are built and in `main`. Plan & Chore confirms plan and step before
   each `/build` starts.
 
