@@ -2,11 +2,13 @@
 # Activity Type Table — Manual E2E Test Plan
 
 **Covers:** `docs/Activity-Type-Table-Implementation-Plan.md`, steps 1–3
-(D1–D12), one run after the build. Written 2026-10-31, ahead of the build.
+(D1–D14), one run after the build. Written 2026-10-31, ahead of the build;
+D13 steps added 2026-11-30.
 **Built:** not yet built.
 **Where:** Dev.
 
-**What this run proves.** Users should see no difference (plan D2), so
+**What this run proves.** Users should see no difference (plan D2) except
+two reworded sentences on Customer with No Activity (D13), so
 almost every step is "same as before": the same 13 types, the same fields
 for each type, the same refusals, the same report numbers. Section S takes
 the "before" numbers on the old code; section E compares after the build.
@@ -17,8 +19,9 @@ form refuses before anything is saved. Only C1 and C2 save.
 
 Checked read-only on Dev, 2026-10-31 15:20 IST, app connection as Haroon
 Sidheeq (General Manager), all three RLS settings set and verified,
-rolled back. Re-run at P4 just before the run: the hospital next-action
-rule's E2E, also at Aster MIMS Calicut, may change these records.
+rolled back. Re-checked the same way 2026-11-30 10:48 IST for the counts,
+"Mims calicut" (Aster MIMS Calicut) and the Customer with No Activity
+report. Re-run at P4 just before the run.
 
 - **Who sees:** testers Basheer K (SBU Manager, Imaging), Haroon Sidheeq
   (General Manager), Arun Adarsh (Area Manager, Critical Care), all
@@ -30,11 +33,16 @@ rule's E2E, also at Aster MIMS Calicut, may change these records.
   Demo, Active, no open next action of anyone's. B4's "Related
   Opportunity *" list: Aster MIMS Calicut has 20 Opportunities of both
   SBUs (e.g. "critical care icu", Nishad K V, Critical Care).
-- **Existing values:** 139 activities on Dev, of 11 types — every one
-  among the 13 (OEM/Product Training and Seminar/Trade Show have none);
-  the most are Call 79, Manager Note 23, Relationship Support 10. "Mims
-  calicut" (Aster MIMS Calicut): last Visit/Call/Meeting/Email 21 Jul
-  2026, so it is on both 30-day "Not visited" lists in S1 and S2.
+- **Existing values:** (30 Nov) 163 activities on Dev, of 11 types — every
+  one among the 13 (OEM/Product Training and Seminar/Trade Show have
+  none); the most are Call 92, Manager Note 25, Note 12. "Mims calicut"
+  (Aster MIMS Calicut): last Visit/Call/Meeting/Email linked to it 21 Jul
+  2026, so it is on both 30-day "Not visited" lists in S1 and S2. The
+  hospital itself was last contacted 18 Nov 2026 (Basheer K).
+- **Customer with No Activity:** (30 Nov, Imaging contacts, all hospitals —
+  Basheer K's view) 39 hospitals; 26 never contacted, 3 gone quiet, 10
+  contacted within 90 days. Aster MIMS Calicut is not listed, so C2 doesn't
+  change this report.
 
 Button labels, messages and the order of checks are taken from the code
 (`LogActivityModal.tsx`, `CloseReminderModal.tsx`, `MyWorkScreen.tsx`,
@@ -62,9 +70,12 @@ word (plan step 2); re-read them from the built code before the run.
   2026-10-31
 - "Type *", "What was done? *", "What happened? *", "Next action to close
   *" — `CloseReminderModal.tsx`, 2026-10-31
-- My Work tabs "Summary", "My hospitals", "Opportunities", "Next
+- My Work tabs "Summary", "My customers", "Opportunities", "Next
   actions"; "Not visited for (days)", "Last visit" — `MyWorkScreen.tsx`,
-  2026-10-31
+  2026-10-31; the "My customers" label read on the screen 2026-11-30
+- Vivek's approved plan for Oct–Dec 2026: Test hospital 2 (Vivek's last
+  visit/call/meeting/email there 29 Oct 2026), KIMS Hospital Trivandrum
+  and Test hospital 3 (none) — Dev, read-only, as Haroon, 2026-11-30
 - Menu names "Stagnant Opportunities", "Daily Activity Report", "Next
   Actions", "My Work" — `DemoApp.tsx`, 2026-10-31
 - Only Visit, Call, Meeting, Email reset "Not visited" — 
@@ -76,6 +87,16 @@ word (plan step 2); re-read them from the built code before the run.
   Calicut)'s owner, stage, open next actions (none) and last contact (21
   Jul 2026) — read-only Dev query, 2026-10-31 15:20 IST (scratchpad
   `dev_activity_type_check_2026-10-31.txt`)
+- "Customer with No Activity", its tiles "Gone quiet" and "Never
+  contacted", and the columns "Customer", "Last activity", "Days silent" —
+  `NoActivityCustomersReportScreen.tsx`, `DemoApp.tsx`, 2026-11-30
+- The new wording of that report's "Never contacted" box and top line —
+  plan D13, 2026-11-30; not built yet, re-read from the built code before
+  the run
+- Counts of activities and of hospitals on that report, and the hospital's
+  last contact, 18 Nov — read-only Dev query, 2026-11-30 10:48 IST
+  (scratchpad `dev_activity_type_count_2026-11-30.txt`,
+  `dev_activity_type_check2_2026-11-30.txt`)
 - 30 days for the report threshold; texts "zz ATT E2E C1 outcome", "zz
   ATT E2E C2 follow-up" — made up for this run
 
@@ -85,8 +106,9 @@ from exact instructions; a step Claude runs says so — `[Complex: Claude —
 <reason>]` (Basheer, 2026-10-29). Saves to Dev are "Basheer clicks, Claude
 watches"; Claude reads the record back in the app.
 
-**Phone:** no screen changes (plan "On a phone"); H1 checks the Log
-Activity form, the one form whose fields now come from the table.
+**Phone:** H1 checks the Log Activity form, the one form whose fields now
+come from the table; H2 checks Customer with No Activity, the one screen
+whose words change (D13).
 
 **Opportunities:** every Opportunity is named with its hospital in
 brackets.
@@ -121,20 +143,43 @@ next action "zz ATT E2E C2 follow-up". Activities can't be deleted.
   Opportunity at Aster MIMS Calicut (B4). Records as described, or this
   plan updated first. —
 
-## S — Before snapshot (old code, Basheer K)
+## S — Before snapshot (old code, Basheer K; step 3 as Vivek)
 
 1. [Simple] Reports → Stagnant Opportunities, "Not visited for (days)"
    30. **Write down:** the number of rows, and for the first five the
    Opportunity, hospital and days; whether "Mims calicut" (Aster MIMS
-   Calicut) is listed, and its days. —
+   Calicut) is listed, and its days. — Pass, 30 Nov (Claude read the
+   screen, Basheer K signed in): 42 rows. First five: MRI Deal (Government
+   Medical College Kozhikode) 157; New Cath Lab Equipment (Aster MIMS
+   Calicut) 157; Ultrasound m/c (KIMS Hospital Trivandrum) 154; New lead
+   (Government Medical College Kozhikode) 154; USG m/c (another hospital)
+   154. "Mims calicut" listed, 131 days. All rows: Progress-Archive 30 Nov.
 2. [Simple] My Work → Opportunities tab, "Not visited for (days)" 30.
    **Write down:** the number of rows and the first five (Opportunity,
-   hospital, days). —
-3. [Simple] My Work → My hospitals tab. **Write down:** "Last visit" for
-   the first five hospitals, and for Aster MIMS Calicut. —
+   hospital, days). — Pass, 30 Nov (same way): 20 rows, ₹226.0L. First
+   five: New Cath Lab Equipment (Aster MIMS Calicut) 157; MRI Deal
+   (Government Medical College Kozhikode) 157; New lead (Government Medical
+   College Kozhikode) 154; USG m/c (another hospital) 154; Ultrasound m/c
+   (KIMS Hospital Trivandrum) 154. "Mims calicut" listed, 131 days. All
+   rows: Progress-Archive 30 Nov.
+3. [Simple] As Vivek (Sales Staff, Critical Care), My Work → My customers
+   tab. **Write down:** "Last visit" for each hospital listed. (Changed
+   30 Nov, Basheer: Basheer K has no approved plan for this quarter, so
+   the tab shows no rows.) — Pass, 30 Nov (Claude read the screen, Vivek
+   signed in): 3 rows. KIMS Hospital Trivandrum, Never; Test hospital 3,
+   Never; Test hospital 2, 29 Oct (32 days ago).
 4. [Complex: Claude — script output] Claude runs the data-quality script
    on Dev, read-only (`--env dev --no-log`), and keeps section 7a's
-   output. —
+   output. — Pass, 30 Nov: 7a "Missing next action (fresh activities)",
+   1 found: Meeting, another hospital, Basheer K, logged 30 Jun 2026.
+5. [Simple] Reports → Customer with No Activity, no Rep or Zone picked.
+   **Write down:** the "Gone quiet" and "Never contacted" numbers, and for
+   the first five rows the Customer, "Last activity" and "Days silent". —
+   Pass, 30 Nov (Claude read the screen): Gone quiet 3, Never contacted 26,
+   "29 of 39 customers". First five: Elite Diagnostics, 3 Jul 2026, 150
+   days; Test Bangalore Customer, 16 Aug 2026, 106 days; Maulana, 18 Aug
+   2026, 104 days; Aster MIMS Mother Hospital Areekode, Never contacted, —;
+   EMS cooperative hospital Cherpulassery, Never contacted, —.
 
 ## A — Log Activity form, type by type (D2, D3, D4)
 
@@ -231,12 +276,18 @@ with the exact message and not save.
    0. —
 2. [Complex: compare with S2] My Work → Opportunities, 30 days.
    **Expected:** the same as S2, with the same one exception. —
-3. [Complex: compare with S3] My Work → My hospitals. **Expected:** the
-   same "Last visit" as S3, except Aster MIMS Calicut, now today (C2's
-   Call). C1's Conference/Expo changes nothing (it isn't a visit). —
+3. [Complex: compare with S3] As Vivek, My Work → My customers.
+   **Expected:** the same hospitals and "Last visit" as S3 (C1 and C2 are
+   Basheer K's, so neither changes Vivek's list). —
 4. [Complex: Claude — script output] Claude re-runs the data-quality
    script on Dev, read-only. **Expected:** section 7a gives the same
    answer as S4. —
+5. [Complex: compare with S5] Reports → Customer with No Activity.
+   **Expected:** the same two numbers and the same five rows as S5 (C1 has
+   no hospital, and C2's hospital isn't on this list). The "Never
+   contacted" box now reads "No Visit, Call, Email or Meeting yet", and the
+   line above the numbers "only Imaging Visit, Call, Email and Meeting
+   activities count" (D13). —
 
 ## F — Roles and SBUs (D7; Manager Note rule stays in code)
 
@@ -266,3 +317,8 @@ with the exact message and not save.
    Expo, then 🤲 Relationship Support picked; open "Type *" and every
    tab. **Expected:** the type list reads in full, fields and tabs fit
    the form, nothing runs past its edge — as before the build. —
+2. [Complex: phone layout] Phone, tablet and laptop widths (390, 768,
+   1280 px), Reports → Customer with No Activity, as Basheer K.
+   **Expected:** the line above the numbers and the "Never contacted" box
+   read in full, wrapping inside their space; nothing runs past the screen
+   edge. —

@@ -20,8 +20,10 @@ so a renamed or added option keeps working.
 as a visit, needs a next action, hospital must be chosen, Opportunity
 must be chosen / optional / not offered, Outcome/Learning must be filled
 in), and rename a type. Changing an existing type's answers stays off the
-screen (that plan's D12, proposed), for the same reason as Opportunity
-stages below. Icons and colours stay in the app.
+screen (that plan's D12, decided 2026-10-31, Basheer), for the same
+reason as Opportunity stages below. Icons and colours stay in the app.
+The Backend and Frontend sections below apply to it with that difference
+(see "Activity types" under each).
 
 ## Context
 
@@ -136,6 +138,15 @@ trigger function** (already proven, already generic — no new mechanism, just s
    this screen may rename. The Scope table's Lead Sources row and the
    registry then follow the code/label shape of the other lists.
 
+6. **Activity types get an internal ID — DECIDED (Basheer, 2026-11-30).**
+   `audit_log_row_change()` identifies the changed row by a uuid `id`
+   (`audit_log.record_id` is NOT NULL). `activity_type_ref` (migration 0070)
+   is keyed by `code` and has no `id`, so an audit trigger on it as it
+   stands would make a rename fail (from reading the function, not tested).
+   This screen's migration adds the `id` before the trigger; `code` stays the
+   key that activities and the app's rules use. The shared logging is not
+   changed.
+
 ## Backend
 
 ### Migration, `backend/alembic/versions/00XX_reference_data_screen.py`
@@ -198,6 +209,11 @@ Territory Map already uses for `zone` rather than RLS INSERT/UPDATE policies.
 - Tests: registry-driven parametrized tests (one test body, run against all six
   `list_key`s) for create/update and the duplicate-code rejection, plus the
   role-boundary negative case (non-Admin/GM attempts a write).
+- **Activity types** are more than a code and a label: adding one also
+  takes the five answers (counts as a visit, needs a next action, hospital
+  must be chosen, Opportunity must be chosen / optional / not offered,
+  Outcome/Learning must be filled in). Create requires all five; update
+  accepts the name only (Activity Type Table D5, D12).
 
 ## Frontend
 
@@ -206,6 +222,9 @@ Territory Map already uses for `zone` rather than RLS INSERT/UPDATE policies.
   whichever list is selected: code, label, an "Add" row, inline edit via the existing
   `FormModal` pattern. **No active/inactive toggle in this screen** (decision #2) —
   just code and label. One screen, not six.
+- **Activity types:** the Add form also asks the five answers listed under
+  Backend, none left unset; on an existing type they are shown but cannot
+  be changed, and only the name can (Activity Type Table D5, D12).
 - `DemoApp.tsx` nav: add under **ADMINISTRATION** (Admin/GM-gated per decision #1,
   same `ADMIN_ROLES` check already used for User Directory/Territory Map/Audit Log) —
   `{ id: "referenceData", label: "Reference Data", icon: "🗂️", adminOnly: true }`.

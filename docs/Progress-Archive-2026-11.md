@@ -2852,6 +2852,106 @@ No live data, UAT or work was touched or lost; no new tracker line.
   should do there is unanswered; not put in the Backlog.
 - `.gitignore` line `.coverage.*` found without its `*` (saved 19:12, not by this
   session's commands); Basheer undid it; checked, matches the last commit.
+
+## 30 Nov 2026 — Build & Test: Activity Type table taken up
+
+- Mailbox: Plan & Chore's message (30 Nov 08:14) — Build & Test builds the
+  Activity Type table now, then Marketing User Access once its plan and test
+  plan are on `main` (a further message will say so); the Build session does
+  neither; each its own commit; no UAT connection without Basheer's yes.
+  Basheer ("yes", 30 Nov): take it up now.
+- Re-check of the plan's code references: shape holds, lines moved. One
+  reader added since the plan: Customer with No Activity
+  (`reporting/repository.py:1010`). Basheer ("Go ahead"): add it to the plan
+  and E2E plan (now 37 steps), start step 1.
+- Read-only Dev checks, 10:48 on (General Manager, rolled back): 163
+  activities, 11 types, all among the 13, none lacking a hospital it needs;
+  `activity_type_ref` not there; head 0069. The report for Imaging: 39
+  hospitals, 26 never contacted, 3 gone quiet. Aster MIMS Calicut is no
+  longer on it (contact 18 Nov), so E2E checks "same before and after".
+  `anon` and `authenticated` can't read or write `activity` or `lead_source`.
+- Migration `0070_activity_type_ref` written; lint passes; upgrade and
+  downgrade SQL print correctly offline.
+- Basheer ran the upgrade: applied to Dev, `alembic current` = `0070 (head)`.
+  Read back: 13 types match the plan; no row-level security; `anon` and
+  `authenticated` have no rights, `cabio_app` has. Schema regenerated (diff:
+  the new objects, the removed CHECK, date header). Backend pytest 1818
+  passed, 10 skipped.
+- Mailbox: Plan & Chore's message (30 Nov 10:50) — Marketing User Access plan
+  and E2E plan are on `main` (`2d25b8b`); Activity Type table first; UAT half
+  of its step 0 needs Basheer's yes; fill the "not allowed" wording at the
+  pre-E2E review (P3). Basheer: after the current work.
+- Three trial saves on Dev (Basheer yes; each undone, whole transaction
+  rolled back): Visit with no hospital refused
+  (`chk_activity_account_required`); Certification with no hospital
+  accepted; made-up type refused (`fk_activity_activity_type`). Activities
+  163 before and after.
+- Basheer approved: plan header and the stay-in-code rules corrected (two
+  Manager Note rules added).
+- Noticed for the Reference Data screen, not yet written into its plan
+  (waiting on Basheer): `audit_log_row_change()` needs a uuid `id`, which
+  `activity_type_ref` lacks, so the planned audit trigger would make a rename
+  fail (from reading the function, not tested); its Add form needs the five
+  answers; the No Activity report's two sentences naming the four contact
+  types are fixed text; line 23 still calls D12 proposed.
+- Step 1 committed and pushed with Basheer's yes: `b40f01a`.
+- Basheer: activity types get an internal ID when the Reference Data screen
+  is built (written in as its Decision 6). Asked whether the report's two
+  sentences can be built from the type list; answer and yes/no pending.
+- Basheer yes to both: Activity Type plan D13 (the two sentences built from
+  the table) with E2E E5 reworded and H2 added; Reference Data plan given
+  the activity types' five Add answers and D12 shown as decided.
+- Section S taken on the old code (Basheer logged in as Basheer K; Claude
+  read the screens in Chrome at his request, and ran S4). S3 not done: no
+  approved Oct–Dec 2026 customer plan for Basheer K; a read-only Dev check
+  (as Basheer K, rolled back) found 3 visible approved plans (Fahad, Haroon,
+  Rudrappa), none with a visited hospital or Aster MIMS Calicut.
+- S1 all rows, name (days): MRI Deal 157, New Cath Lab Equipment 157,
+  Ultrasound m/c 154, New lead 154, USG m/c 154, New USG m/c (KIMS) 149,
+  USG 149, Mims calicut 131, New opportunity 125, New USG msg 122, New USG
+  opportunity 121, Test buyback opportunity 111, Test lead 110, Usg upgrade
+  104, Test Regression Lead 104, Usg upgrade 104, Test opportunity 104, New
+  USG Machine - referral test 103, Test Indiamart opportunity assignment
+  notification 97, Test Opportunity owner assignment notification feature
+  97, 2nd test IndiaMart Opportunity to see the multi row screen 97, Test
+  Gate override oppotunity (renamed for TC-19/22) 95, New Fastrack deal
+  direct to Order 94, Test fast track deal from customer 360 94, Good
+  Marketing lead 88, Test Aug 18 opportunity 85, New USG m/c (aster
+  medicity) 85, New opportunity for hospital pick 81, New oppotunity fast
+  track 80, E2E Audit test 1 57, zz Chance E2E – Customer 360 46, – top bar
+  on project page 45, – top bar 45, – Project Directory 45, – Marketing
+  convert 45, usg m/c (aster medicity) 43, zz NA E2E – converted lead 42,
+  Sonoscape S80 interest 42, zz NA E2E – Customer 360 40, Test one more
+  direct Opportunity 32, USG M/c - Test Aug 18 32, Now fastack lead 32.
+- S2 all rows: New Cath Lab Equipment 157, MRI Deal 157, New lead 154, USG
+  m/c 154, Ultrasound m/c 154, New USG m/c (KIMS) 149, USG 149, Mims calicut
+  131, New USG opportunity 121, Test buyback opportunity 111, New USG
+  Machine - referral test 103, zz Chance E2E – Customer 360 46, – top bar on
+  project page 45, – Project Directory 45, – Marketing convert 45, – top bar
+  45, usg m/c (aster medicity) 43, zz NA E2E – converted lead 42, Sonoscape
+  S80 interest 42, zz NA E2E – Customer 360 40.
+- S5 all 29 rows: the 3 gone quiet are Elite Diagnostics, Test Bangalore
+  Customer, Maulana; the other 26 are "Never contacted".
+- Basheer yes: S3/E3 to run as Vivek (approved plan, Test hospital 2 visited
+  29 Oct 2026; Dev read-only check as Haroon, 30 Nov). E2E plan updated,
+  including "My hospitals" → "My customers".
+- S3 Pass (as Vivek, read in Chrome, nothing saved): KIMS Hospital
+  Trivandrum Never, Test hospital 3 Never, Test hospital 2 29 Oct. Section S
+  complete.
+- Noticed: BR-ACC-06 is still headed "not built" though the report exists;
+  fix in step 4 with the other business rules.
+- Step 2 check-in: moving the type checks changes how their refusals show
+  (sentence alone, not a stringified error list) and needs two new
+  sentences. Basheer didn't follow the first wording; after a table of
+  "today / after" and the exact sentences he said go ahead → D14.
+- Step 2 committed and pushed `caa5f7e` (22 files): the server reads the
+  type rules from `activity_type_ref`; new `master-data/activity-types`
+  list; Customer with No Activity returns `contact_type_labels`; `api.ts`
+  regenerated. pytest 1850 passed, 10 skipped; ruff, `tsc`, lint 0 errors.
+  Tests read the 13 rows from migration 0070 itself
+  (`backend/tests/activity_types.py`), so "old lists = table answers" is
+  tested. Not yet run against the Dev database.
+
 ## 30 Nov 2026 — Plan & Chore: Marketing User Access planned; demo decisions
 
 - UAT backup `cabio_uat_2026-11-30_0639.dump`, copied to Google Drive by
