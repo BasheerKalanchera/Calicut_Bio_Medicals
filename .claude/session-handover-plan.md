@@ -5,7 +5,8 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **1 Dec:** UAT backup done; message to Build (build Demo Qualification) sent 06:26; `/progress-update` skill written and reshaped (by session, "App work", ~20 lines, key decisions; run for 27–30 Nov; archive 1 Dec); "What is pending" skill → Backlog. Doc tidy-up skipped today. Not committed: skill, Backlog entry, December archive, this note — docs batch at session end (Basheer). **Next:** Stage moves + stage-limit alerts plan.
+- **Adoption first (Basheer, 1 Dec):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next:** Basheer's yes to a UAT query naming who viewed others' My Work (7 visits); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **Rudrappa → Abijith P (1 Dec, archive):** list of his 153 open next actions sent by Basheer to Shruthi and Haroon (PDF on Desktop\Cabio). **Waiting:** their choice (all / Opportunity / + overdue / row numbers) → move script (Dev trial, `scripts/`, shown first, UAT on its own yes). Row-number map `Rudrappa-open-next-actions-2026-12-01-ids.json` is in the 1 Dec scratchpad — may be lost; re-run `uat_rudrappa_list.py` logic if so. Open: in-app "Hand over to…" to Backlog? (asked, not answered).
 - **Pranav meeting:** checklist questions are placeholders until he answers (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them into the Demo Qualification plan and E2E plan). 30 Nov work all pushed (`f90f86a`, archive 30 Nov).
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
@@ -31,8 +32,7 @@ session edits this note._
 
 ## Builds
 
-- Build & Test: Activity Type table (steps 1–2 of 4 pushed), then
-  Marketing User Access. Build: Demo Qualification (message 1 Dec 06:26).
+- Build & Test: Activity Type table (steps 1–2 of 4 pushed), then Marketing User Access. Build: shut down 1 Dec.
 
 ## Rollout: when planning counts — to plan (Basheer, 30 Oct)
 

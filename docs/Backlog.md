@@ -7,6 +7,23 @@ actively being worked on right now. Items here move out once picked up
 authoritative doc — ADR, Business-Rules, a standards doc — per CLAUDE.md's
 Session Handoff rule).
 
+## Adoption first — training from 11 Dec, new features to UAT only after usage rises (Basheer, 2026-12-01)
+
+The Cabio leadership team felt the sales team was not using the features
+already on UAT. The usage check of 1 Dec (UAT database count since 25 Oct
+plus the 24 Nov–1 Dec server log; archive 2026-12-01) confirmed it: the
+app is used daily as a visit diary; planning, manager reviews and the
+reports are used by Haroon or nobody. Decided (Basheer, 2026-12-01):
+building continues until 10 Dec; training runs from 11 Dec (the team is
+busy until 10 Dec, Haroon); the UAT-move gate is in
+`docs/Deployment-Topology.md` "UAT moves wait for adoption". Weekly from
+now on (Basheer, 2026-12-01): the same usage check (7-day server log,
+database count, open next-action piles per person), compared in the
+Progress-Archive with the 1 Dec baseline; next run about 8 Dec (needs a
+new temporary Render key). Still open: training mode (Haroon suggests in
+person, during his area visits) and content per role; how much usage
+counts as "gone up".
+
 ## Waiting on people
 
 One line per question someone outside the team must answer: who, when

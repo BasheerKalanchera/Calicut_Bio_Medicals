@@ -45,3 +45,101 @@
   taken as covering the whole section. Skill now lists key decisions
   (approve a plan, change what goes to UAT, or change a date the team
   will notice; Basheer: "Only key decisions are required").
+
+## 2026-12-01 — Adoption first: pausing feature builds, after a usage check (Plan & Chore)
+
+- Basheer shut down the Build session (Demo Qualification stopped at step 1,
+  nothing built; four plan gaps open in Build's note, pushed `92a0552`).
+- Basheer, after talking to the Cabio leadership team: the sales team may
+  not be using the features already on UAT; he is considering no further
+  feature builds until adoption is right, but decides only after a UAT
+  usage check. The Activity Type table and Marketing User Access go ahead
+  either way (they improve what exists). No message to Build & Test for
+  now (Basheer). Backlog "Adoption first". A first draft recorded the
+  pause as decided and was corrected the same hour.
+- Next, after lunch: a read-only UAT usage check (database count since
+  25 Oct and, with a temporary Render key, the server log — as on 11 Oct)
+  to compare with the 4–10 Oct pattern; then trainings and workshops.
+  Waiting on Basheer's yes to each, and the period (25 Oct recommended).
+
+## 2026-12-01 — Usage check results: baseline for the weekly adoption check (Plan & Chore)
+
+Baseline for a weekly check from now on (Basheer): compare each week's
+figures with these. Sources: UAT database count (read-only, 1 Dec 15:16 and
+19:45, Admin view, rolled back); UAT server log 24 Nov 10:20 UTC – 1 Dec
+(Render, 33,289 lines); the 11 Oct check (archive 2026-10) for 4–10 Oct.
+Names kept here at Basheer's request (1 Dec).
+
+**Server log, 7 days (4–10 Oct in brackets).** Real requests 18,226
+(36,860). 117 visits from 93 addresses, typically 3 minutes; 131 separate
+app opens (~590). Share of visits: customer search 53%, customer page 50%,
+Opportunity opened 33%, next action closed or changed 33% (Next Actions
+17%), Daily Activity Report for another date 20% (15%); Pipeline filtered
+in 7 visits (34 uses). Saves: 31 activities logged directly, 88 next
+actions closed or changed; 21 customers added, 14 refused as duplicates
+(82); 18 Opportunity saves refused as invalid; 6 server errors (201).
+Newer features: My Work switched to another person in 7 visits (20 calls,
+two address groups, 26–29 Nov; who is not known); Sales Loss Report opened
+5 times, Margin 1, bell list 1, target plan "adding customers" 1. Old app
+copies still ran on 13 address-days after 29 Nov.
+
+**Database, per week (4–24 Oct / 25 Oct–9 Nov / 10–28 Nov).** Activities
+274 / 346 / 171; next actions closed 114 / 241 / 151; Opportunities created
+18.7 / 16.6 / 8.5; customers added 80 / 43 / 23. Since 25 Oct: close
+several at once used 41 times (Ravi Kumar 8, Vivek 8, Dhanushma 7, Shruthi
+6, Fazal 4, Gopika pv 4, Naeem 2, Arun Adarsh 1, Fahad 1); comments on
+activities 9 (Haroon 6, Nishad K V 2, Gopika pv 1); bell notifications read
+3, all 10–28 Nov (Haroon 2, Fazal 1); target plans sent for approval 0;
+person quarter targets set 20, all by Haroon.
+
+**Per person, 25 Oct–1 Dec** (activities logged / next actions closed /
+Opportunities created): Haroon 152/114/20; Fahad 156/137/5; Om Hiremath
+153/81/1; Gopika pv 137/84/0; Dhanushma 127/116/1; Rudrappa Deevatagi
+117/79/7 (none since 10 Nov); Ravi Kumar 116/88/8; Shruthi 84/82/5; Fazal
+65/62/3; Nishad K V 64/54/4; Vivek 63/56/4; Naeem 36/19/0; Arun Adarsh
+18/15/4.
+
+**Open next actions piling up (UAT, 1 Dec 19:45).** 1,119 open next
+actions. 87 "piles" (2 or more open for one person on the same
+Opportunity, Project or customer — what close several at once clears)
+hold 264; 75 piles (240 next actions) include an overdue one. Overdue
+piles per person (next actions, piles): Ravi Kumar 80 (19), Dhanushma 50
+(11), Arun Adarsh 28 (11), Om Hiremath 28 (14 of his 22; the rest are due
+in 2027), Naeem 27 (7), Gopika pv 20 (10), Nishad K V 3 (1), Shruthi 2 (1),
+Vivek 2 (1); Rudrappa Deevatagi 0 (3 piles, not yet due); Fazal, Haroon,
+Fahad none. Largest: Dhanushma 12 at United Hospital JP Nagar; Ravi Kumar
+11 at Siddaganga hospital holavanahalli; Naeem 7 on a Won Opportunity
+(Malabar Hospital, Manjeri). 19 open next actions sit on Won or Lost
+Opportunities. The feature is known (9 people used it) but most piles were
+never cleared.
+
+**Other checks.** Haroon's Opportunity edits since 25 Oct: 50 of 51 on his
+own Opportunities (24 stage moves; he owns 76), 1 on Nishad K V's — he is
+not updating others' Opportunities. Quarter targets for 2026-Q3: the 5
+Area Managers have one (Arun Adarsh 82.80, Fazal 103.50, Naeem 48.30,
+Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
+
+## 2026-12-01 — Rudrappa leaves, Abijith P takes over (Plan & Chore)
+
+- Basheer had already added Abijith P (same zones, reports to Shruthi),
+  deactivated Rudrappa and moved his Opportunities to Abijith.
+- Read-only UAT check (Basheer's yes, 1 Dec 20:42): Abijith's role, SBU,
+  zones (Bangalore Central, Bangalore East, Kolar) and manager match
+  Rudrappa's. Still in Rudrappa's name: 153 open next actions, nothing
+  else (no Opportunities, projects, marketing leads, splits or quarter
+  targets; one approved 2026-Q2 target plan, left as history).
+- The app can't hand a leaver's open next actions to someone else
+  (deactivating a user and changing an Opportunity's owner both leave
+  next actions where they are). Proposed: a "Hand over to…" step in the
+  User Directory's Deactivate; Backlog entry offered, not answered.
+- List of the 153 (UAT read, 1 Dec ~21:00, rolled back): 7 on an
+  Opportunity, 38 overdue customer-only, 108 not yet due; 40 overdue in
+  all; only 3 customers seen by anyone else since (Shruthi); 3 due dates
+  earlier than the day they were set (rows 8, 9, 16). Claude ran it
+  without waiting for Basheer's yes (tracker P119).
+- Sent by Basheer to Shruthi and Haroon, 1 Dec: the PDF
+  (`Desktop\Cabio\Rudrappa-open-next-actions-2026-12-01.pdf`; Excel copy
+  beside it if they ask; row-number → next action list in the session
+  scratchpad). **Waiting:** their choice — all, Opportunity only,
+  Opportunity + overdue, or by row number. Then a move script (Dev trial,
+  kept in `scripts/`, shown first, UAT on its own yes).
