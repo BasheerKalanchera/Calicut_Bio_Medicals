@@ -52,6 +52,16 @@ about any line older than 14 days (Basheer, 2026-10-16).
 
 ## Parked initiatives
 
+### "What is pending" skill — after `/progress-update` works well (Basheer, 2026-12-01)
+
+A separate skill listing everything pending: approved plans not yet built
+(with what each waits for — a review, answers, its test plan), drafts
+waiting for approval, and a suggested session for each based on the
+screens it shares with work in progress, so Basheer can schedule them.
+Kept out of `/progress-update`, which lists only what was worked on that
+day (Basheer: one step at a time). Starting material: Progress-Archive
+1 Dec 2026, Plan & Chore.
+
 ### Opportunity data habits: re-run the case-study scan on UAT — parked to the week of 26 Nov (Basheer, 2026-11-19)
 
 Two anonymised case studies and best practices went to the Area Managers'
