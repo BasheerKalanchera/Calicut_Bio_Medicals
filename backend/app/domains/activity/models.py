@@ -1,10 +1,11 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import UUID, Boolean, DateTime, ForeignKey, String, Text, func
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import UUID, Boolean, DateTime, ForeignKey, String, Text, func, select
+from sqlalchemy.orm import Mapped, column_property, mapped_column, relationship
 
 from app.db.base import AuditMixin, Base, CreatedAtMixin
+from app.domains.reference.models import ActivityTypeRef
 
 
 class Activity(CreatedAtMixin, Base):
@@ -29,6 +30,16 @@ class Activity(CreatedAtMixin, Base):
         UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False, index=True
     )
     activity_type: Mapped[str] = mapped_column(String(50), ForeignKey("activity_type_ref.code"), nullable=False)
+    # The type's name, sent with every activity so screens need no list to
+    # show it (docs/Activity-Type-Table-Implementation-Plan.md D16). A column
+    # of the activity's own query, not a join; a switched-off type keeps its
+    # name.
+    activity_type_label: Mapped[str] = column_property(
+        select(ActivityTypeRef.label)
+        .where(ActivityTypeRef.code == activity_type)
+        .correlate_except(ActivityTypeRef)
+        .scalar_subquery()
+    )
     activity_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     # BR-ACT-09: required (at the app layer) for the six Sales Development

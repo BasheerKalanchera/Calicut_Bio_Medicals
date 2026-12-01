@@ -222,6 +222,41 @@ class TestListByAccountCommentCount:
         assert activity.comment_count == 3
 
 
+class TestActivityTypeLabel:
+    """Activity Type Table D16: each activity is sent with its type's name,
+    read from the table whether or not the type is switched on."""
+
+    def _compiled(self, repo_class, call) -> str:
+        mock_db = MagicMock()
+        call(repo_class(mock_db))
+        reads = mock_db.scalars.call_args or mock_db.execute.call_args
+        return " ".join(str(reads.args[0].compile(dialect=postgresql.dialect())).lower().split())
+
+    def _assert_reads_the_name(self, sql: str, activity_table: str) -> None:
+        assert (
+            "(select activity_type_ref.label from activity_type_ref "
+            f"where activity_type_ref.code = {activity_table}.activity_type)"
+        ) in sql
+        assert "activity_type_ref.is_active" not in sql
+
+    def test_timeline_reads_the_name(self):
+        sql = self._compiled(ActivityRepository, lambda repo: repo.list_by_opportunity(uuid.uuid4()))
+        self._assert_reads_the_name(sql, "activity")
+
+    def test_daily_report_reads_the_name(self):
+        sql = self._compiled(
+            ActivityRepository, lambda repo: repo.list_by_date(_make_current_user("Admin"), START, END)
+        )
+        self._assert_reads_the_name(sql, "activity")
+
+    def test_next_actions_read_the_name_of_both_activities(self):
+        sql = self._compiled(
+            ReminderRepository, lambda repo: repo.list_for_user(uuid.uuid4(), include_completed=True)
+        )
+        self._assert_reads_the_name(sql, "activity_1")
+        self._assert_reads_the_name(sql, "activity_2")
+
+
 class TestReminderListQuerySize:
     """UAT outage 2026-10-05: the Next Actions list joined ~118 tables because
     every nested relationship loaded eagerly. Both reminder list queries must

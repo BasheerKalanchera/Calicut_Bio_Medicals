@@ -51,6 +51,24 @@ export async function listLeadSources(): Promise<unknown> {
   return response.data.data;
 }
 
+// A row of activity_type_ref: a type's name and what logging it asks for.
+export interface ActivityTypeOption {
+  code: string;
+  label: string;
+  sort_order: number;
+  counts_as_contact: boolean;
+  needs_next_action: boolean;
+  needs_account: boolean;
+  opportunity_rule: "REQUIRED" | "OPTIONAL" | "NOT_OFFERED";
+  needs_outcome_notes: boolean;
+}
+
+// Switched-on types only, in dropdown order. Use through useActivityTypes.
+export async function listActivityTypes(): Promise<ActivityTypeOption[]> {
+  const response = await api.get("/master-data/activity-types");
+  return response.data.data;
+}
+
 export async function listUsers(
   scope: "scoped" | "sbu" | "all" = "scoped",
   includeInactive = false

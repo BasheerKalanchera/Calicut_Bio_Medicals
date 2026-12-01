@@ -11,6 +11,8 @@ import { getOpportunity } from "../services/opportunities";
 import { useAuth } from "../contexts/AuthContext";
 import { SilentModalError } from "../lib/formErrors";
 import { DATE_TIME_TOOLBAR } from "../utils/datePicker";
+import { getActivityTypeStyle } from "../utils/activityTypes";
+import useActivityTypes, { ACTIVITY_TYPES_LOAD_ERROR } from "../hooks/useActivityTypes";
 import type { ActivityType, ReminderResponse } from "../types/api-aliases";
 
 interface Props {
@@ -117,17 +119,6 @@ export interface StageChangeNote {
   next_action_owner_id?: string;
 }
 
-// BR-ACT-05: what was done to close this Next Action. MANAGER_NOTE
-// deliberately excluded — internal manager-to-rep guidance, not a customer
-// interaction, doesn't describe what closed a customer follow-up.
-const CLOSING_ACTIVITY_TYPES: { value: ActivityType; label: string }[] = [
-  { value: "VISIT",   label: "🏥 Visit" },
-  { value: "CALL",    label: "📞 Call" },
-  { value: "EMAIL",   label: "✉️ Email" },
-  { value: "MEETING", label: "🤝 Meeting" },
-  { value: "NOTE",    label: "📝 Note" },
-];
-
 // BR-ACT-05 change: the two Opportunity statuses whose next action may
 // close with no follow-up. Matched by code, same as the server.
 const FOLLOW_UP_EXEMPT_STATUS_CODES = new Set(["WON", "LOST"]);
@@ -156,7 +147,13 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
   const { userProfile } = useAuth();
   const currentUserId = (userProfile as any)?.id;
   const [activeTab, setActiveTab] = useState<Tab>("details");
-  const [activityType, setActivityType] = useState<ActivityType>("CALL");
+  const [typeInState, setActivityType] = useState<ActivityType>("CALL");
+  // BR-ACT-05: what was done to close a Next Action -- only the types that
+  // themselves need a next action (activity_type_ref), so not a Manager Note.
+  const { types, loaded: typesLoaded, failed: typesFailed } = useActivityTypes(isOpen && !productChange);
+  const closingTypes = types.filter((t) => t.needs_next_action);
+  // A type carried in from Log Activity that this form doesn't offer shows as Call.
+  const activityType = closingTypes.some((t) => t.code === typeInState) ? typeInState : "CALL";
   const [activityDate, setActivityDate] = useState(nowLocal());
   const [notes, setNotes] = useState("");
   // Follow-up is required (BR-ACT-05 change), so these start filled in:
@@ -269,11 +266,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
     setActiveTab("details");
     setPickedReminderId(onlyOwn?.id ?? "");
     const initial = firstActivity?.initial ?? initialProp;
-    // Only a type this form offers; Log Activity has more.
-    const initialType = CLOSING_ACTIVITY_TYPES.some((t) => t.value === initial?.activity_type)
-      ? initial?.activity_type
-      : undefined;
-    setActivityType(noteOnly ? "NOTE" : initialType ?? "CALL");
+    setActivityType(noteOnly ? "NOTE" : initial?.activity_type ?? "CALL");
     setActivityDate(initial?.activity_date || nowLocal());
     setNotes(initial?.notes ?? "");
     setNextActionText(followUpExempt ? "" : (stageChange ? onlyOwn : reminderProp)?.reminder_text ?? "");
@@ -571,8 +564,10 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
         title={firstActivity ? "First activity" : stageChange ? "Why this change?" : "Close Next Action"}
         onSubmit={handleSubmit}
         submitLabel={firstActivity ? "Create" : stageChange ? "Save" : "Complete"}
+        submitDisabled={!typesLoaded}
         disableEnforceFocus={showNewOpportunity}
       >
+        {typesFailed && <Alert severity="error">{ACTIVITY_TYPES_LOAD_ERROR}</Alert>}
         {firstActivity && (
           <Typography sx={{ typography: "caption", color: "gray.600" }}>
             Every new Opportunity starts with the conversation that led to it, and a next action. Create saves all three together.
@@ -687,14 +682,16 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
               <TextField
                 select
                 label="Type *"
-                value={activityType}
+                value={typesLoaded ? activityType : ""}
                 onChange={(e) => setActivityType(e.target.value as ActivityType)}
                 disabled={noteOnly}
                 fullWidth
                 size="small"
               >
-                {CLOSING_ACTIVITY_TYPES.map((t) => (
-                  <MenuItem key={t.value} value={t.value}>{t.label}</MenuItem>
+                {closingTypes.map((t) => (
+                  <MenuItem key={t.code} value={t.code}>
+                    {getActivityTypeStyle(t.code).icon} {t.label}
+                  </MenuItem>
                 ))}
               </TextField>
               <MobileDateTimePicker

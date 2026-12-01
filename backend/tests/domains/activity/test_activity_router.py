@@ -46,6 +46,7 @@ def _mock_activity(**overrides) -> MagicMock:
     defaults = {
         "id": uuid.uuid4(),
         "activity_type": "VISIT",
+        "activity_type_label": "Visit",
         "activity_date": datetime(2026, 8, 6, 10, 0, 0, tzinfo=UTC),
         "notes": "Discussed pricing",
         "outcome_notes": None,

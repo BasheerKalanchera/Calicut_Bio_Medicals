@@ -352,7 +352,8 @@ def _action(due: datetime, **overrides):
     # A Reminder as the Next Actions screen loads it (D26: same shape).
     rep = SimpleNamespace(id=uuid.uuid4(), display_name="Rep One")
     activity = SimpleNamespace(
-        id=uuid.uuid4(), activity_type="CALL", activity_date=due, notes=None, outcome_notes=None,
+        id=uuid.uuid4(), activity_type="CALL", activity_type_label="Call", activity_date=due, notes=None,
+        outcome_notes=None,
         account=None, opportunity=None, user=rep, created_by_user=None,
     )
     row = dict(

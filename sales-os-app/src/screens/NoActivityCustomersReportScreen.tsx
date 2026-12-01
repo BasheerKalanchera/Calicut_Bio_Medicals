@@ -23,6 +23,12 @@ function formatDay(iso: string): string {
   return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
+// ["Visit", "Call", "Email"], "or" -> "Visit, Call or Email".
+function joinNames(names: string[], lastWord: "and" | "or"): string {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} ${lastWord} ${names[names.length - 1]}`;
+}
+
 // D16: the line above the tiles -- whose list this is, which contacts count,
 // and how many of the hospitals in view are listed. The server sends the facts;
 // the Rep and Zone picks are the screen's own, so the wording is put together
@@ -44,7 +50,7 @@ function captionLine(
   else if (zoneName) zonePart = `${zoneName} and the zones below it`;
   const contactsPart = data.counts_all_sbus
     ? "anyone's contact counts"
-    : `only ${data.sbu_name} visits, calls, meetings and emails count`;
+    : `only ${data.sbu_name} ${joinNames(data.contact_type_labels, "and")} activities count`;
   const listed = data.gone_quiet_count + data.never_contacted_count;
   const total = data.customers_in_view;
   return `${sbuPart} · ${zonePart} · ${contactsPart} · ${listed} of ${total} ${total === 1 ? "customer" : "customers"}`;
@@ -202,7 +208,7 @@ export default function NoActivityCustomersReportScreen({
         {query.data && (
           <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: "1fr 1fr", opacity: dimmed ? 0.5 : 1, transition: "opacity 0.2s" }}>
             <StatTile inGrid compact label="Gone quiet" value={String(query.data.gone_quiet_count)} sublabel={`No activity for ${query.data.threshold_days}+ days`} />
-            <StatTile inGrid compact label="Never contacted" value={String(query.data.never_contacted_count)} sublabel="No visit, call, meeting or email yet" />
+            <StatTile inGrid compact label="Never contacted" value={String(query.data.never_contacted_count)} sublabel={`No ${joinNames(query.data.contact_type_labels, "or")} yet`} />
           </Box>
         )}
       </Box>

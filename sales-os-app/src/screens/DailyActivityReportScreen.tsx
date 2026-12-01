@@ -5,7 +5,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 import { listActivityReport } from "../services/activities";
 import { listRepUsers } from "../services/masterData";
-import { ACTIVITY_TYPE_CONFIG } from "../utils/activityTypes";
+import { getActivityTypeStyle } from "../utils/activityTypes";
 import { shadows } from "../theme/shadows";
 import type { ActivityReportRow } from "../types/api-aliases";
 
@@ -24,7 +24,7 @@ function ReportRow({
   onSelectAccount?: (account: { id: string; name: string }) => void;
   onSelectOpportunity?: (opportunity: { id: string; name: string }) => void;
 }) {
-  const cfg = ACTIVITY_TYPE_CONFIG[row.activity_type] ?? ACTIVITY_TYPE_CONFIG.NOTE;
+  const cfg = getActivityTypeStyle(row.activity_type);
 
   return (
     <Box sx={{ bgcolor: "common.white", borderRadius: "1rem", boxShadow: shadows.sm, border: "1px solid", borderColor: "gray.100", p: 2, display: "flex", gap: "0.75rem" }}>
@@ -46,7 +46,7 @@ function ReportRow({
               px: 1, py: 0.25, borderRadius: "0.375rem", bgcolor: cfg.bg, color: cfg.color,
             }}
           >
-            {cfg.label}
+            {row.activity_type_label}
           </Box>
           <Box component="span" sx={{ typography: "tiny", color: "gray.400" }}>{formatTime(row.activity_date)}</Box>
         </Box>

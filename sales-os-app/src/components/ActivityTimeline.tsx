@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Button } from "@mui/material";
 import { listActivitiesByAccount, listActivitiesByOpportunity, listActivitiesByProject } from "../services/activities";
-import { ACTIVITY_TYPE_CONFIG } from "../utils/activityTypes";
+import { getActivityTypeStyle } from "../utils/activityTypes";
+import { shadows } from "../theme/shadows";
 import ActivityCommentThread from "./ActivityCommentThread";
 import type { ActivityResponse } from "../types/api-aliases";
 
@@ -54,15 +55,16 @@ function ActivityItem({
   highlighted?: boolean;
   onHighlightedCommentsSettled?: () => void;
 }) {
-  const cfg = ACTIVITY_TYPE_CONFIG[activity.activity_type] ?? ACTIVITY_TYPE_CONFIG.NOTE;
+  const cfg = getActivityTypeStyle(activity.activity_type);
   return (
     <Box
       data-activity-id={activity.id}
       sx={{
-        bgcolor: highlighted ? "#eff6ff" : "#fff",
+        bgcolor: highlighted ? "blue.50" : "common.white",
         borderRadius: "1rem",
-        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-        border: highlighted ? "2px solid #2563eb" : "1px solid #f3f4f6",
+        boxShadow: shadows.sm,
+        border: highlighted ? "2px solid" : "1px solid",
+        borderColor: highlighted ? "blue.600" : "gray.100",
         p: 2,
         display: "flex",
         gap: "0.75rem",
@@ -76,7 +78,7 @@ function ActivityItem({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: "0.875rem",
+          typography: "body2",
           bgcolor: cfg.bg,
           color: cfg.color,
           flexShrink: 0,
@@ -90,7 +92,7 @@ function ActivityItem({
           <Box
             component="span"
             sx={{
-              fontSize: "10px",
+              typography: "tiny",
               fontWeight: 900,
               textTransform: "uppercase",
               letterSpacing: "0.05em",
@@ -101,13 +103,13 @@ function ActivityItem({
               color: cfg.color,
             }}
           >
-            {cfg.label}
+            {activity.activity_type_label}
           </Box>
-          <Box component="span" sx={{ fontSize: "10px", color: "#9ca3af" }}>
+          <Box component="span" sx={{ typography: "tiny", color: "gray.400" }}>
             {formatDate(activity.activity_date)}
           </Box>
         </Box>
-        <Box sx={{ fontSize: "10px", fontWeight: 700, color: "#6b7280", mb: 0.5 }}>
+        <Box sx={{ typography: "tiny", fontWeight: 700, color: "gray.500", mb: 0.5 }}>
           {/* activity.user is who this is logged AGAINST (BR-ACT-04), not who
               wrote it -- same person for every type except MANAGER_NOTE, where
               they genuinely differ. created_by_user is the true author;
@@ -117,8 +119,9 @@ function ActivityItem({
         {activity.notes && (
           <Box
             sx={{
-              fontSize: "0.75rem",
-              color: "#374151",
+              typography: "caption",
+              letterSpacing: "normal",
+              color: "gray.700",
               bgcolor: "background.default",
               borderRadius: "0.75rem",
               px: 1.5,
@@ -221,7 +224,7 @@ export default function ActivityTimeline({
   return (
     <Box>
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1.5 }}>
-        <Box sx={{ fontSize: "10px", fontWeight: 900, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.2em" }}>
+        <Box sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.2em" }}>
           Activity ({total ?? "…"})
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -229,13 +232,13 @@ export default function ActivityTimeline({
             onClick={() => { queryClient.invalidateQueries({ queryKey }); refetch(); }}
             disableRipple
             sx={{
-              fontSize: "10px",
+              typography: "tiny",
               fontWeight: 900,
-              color: "#9ca3af",
+              color: "gray.400",
               letterSpacing: "0.05em",
               minWidth: 0,
               p: 0,
-              "&:hover": { color: "#4b5563", bgcolor: "transparent" },
+              "&:hover": { color: "gray.600", bgcolor: "transparent" },
             }}
           >
             ↻ Refresh
@@ -247,12 +250,13 @@ export default function ActivityTimeline({
               px: 1.5,
               py: 0.75,
               borderRadius: "0.75rem",
-              fontSize: "0.75rem",
+              typography: "caption",
+              lineHeight: 1.75,
               fontWeight: 900,
               color: "primary.main",
-              bgcolor: "#eff6ff",
+              bgcolor: "blue.50",
               letterSpacing: "0.05em",
-              "&:hover": { bgcolor: "#dbeafe" },
+              "&:hover": { bgcolor: "blue.100" },
             }}
           >
             + Log
@@ -261,11 +265,11 @@ export default function ActivityTimeline({
       </Box>
 
       {isLoading ? (
-        <Box sx={{ py: 6, textAlign: "center", fontSize: "0.75rem", color: "#9ca3af", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em" }}>
+        <Box sx={{ py: 6, textAlign: "center", typography: "caption", lineHeight: "inherit", color: "gray.400", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em" }}>
           Loading…
         </Box>
       ) : activities.length === 0 ? (
-        <Box sx={{ textAlign: "center", py: 6, bgcolor: "#fff", borderRadius: "1.5rem", border: "2px dashed #f3f4f6", color: "#9ca3af", fontStyle: "italic", fontSize: "0.875rem" }}>
+        <Box sx={{ textAlign: "center", py: 6, bgcolor: "common.white", borderRadius: "1.5rem", border: "2px dashed", borderColor: "gray.100", typography: "body2", lineHeight: "inherit", letterSpacing: "normal", color: "gray.400", fontStyle: "italic" }}>
           No activities logged yet.
         </Box>
       ) : (
@@ -279,7 +283,7 @@ export default function ActivityTimeline({
             />
           ))}
           {(total ?? 0) > activities.length && (
-            <Box sx={{ textAlign: "center", fontSize: "10px", color: "#9ca3af", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.05em", pt: 1 }}>
+            <Box sx={{ textAlign: "center", typography: "tiny", color: "gray.400", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.05em", pt: 1 }}>
               Showing {activities.length} of {total}
             </Box>
           )}
