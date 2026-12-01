@@ -838,6 +838,12 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   types, where it's optional) — same reasoning as `OTHER_DEVELOPMENT`'s
   requirement (BR-ACT-09): without a description, the entry is a name
   attached to someone else's deal with no record of what was actually done.
+* **Opportunity check from the activity type table (agreed 2026-12-01; built,
+  `4f8d17e`; not yet tested on Dev):** the server refuses any activity type whose
+  table answer is "Opportunity must be chosen" when no Opportunity is given,
+  on logging an activity and on closing a next action that has none.
+  Relationship Support is the only such type today
+  (`docs/Activity-Type-Table-Implementation-Plan.md` D18).
 * **Exempt from BR-ACT-04/BR-ACT-05** (`NOT_CUSTOMER_FACING_TYPES`, same
   mechanism as `MANAGER_NOTE`/BR-ACT-09): no mandatory Next Action, not a
   valid Reminder-closing activity type — the logger has no standing access

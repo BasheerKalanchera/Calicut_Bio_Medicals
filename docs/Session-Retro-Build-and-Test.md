@@ -27,3 +27,27 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
 - What worked: name the screen, "today" against "after", the exact sentences
   in a small table, one recommendation.
 - No guard can catch these (P3, accepted); no tracker change.
+
+## 1 Dec 2026 — 17 corrections
+- Sessions: 2 (05:53, restarted 08:13, to 20:55), 36 typed messages
+  (`day_messages.py build`).
+- Did not understand me and had to ask again (10): the heading
+  "Preparation and questions answered" and how it differed from "Plans and
+  decisions" (06:17–06:19, counted once); the data-quality script question;
+  the switched-off activity type (07:28, and again 10:59); why the screen
+  would show "Note"; "two tags"; "What is D15?"; "internal code", then
+  "Still not clear"; "Opportunity must be chosen" (16:25).
+- My answer was wrong or missed the obvious (4): argued that step 3 should
+  not make the script read the table (07:51, 07:58), then "You are
+  halicinating. I want to restart this session" (08:01); did not first
+  offer sending the name from the table even for a switched-off type
+  (11:05).
+- Left out or overdid (3): the day's summary missed Plan & Chore's chores;
+  proposed checking his journal entries; one decision written in about six
+  places.
+- What worked: the full question asked again, tied to what the screen
+  shows, with one recommendation (answered "A").
+- No guard can catch these (P3, accepted); no tracker change.
+- Addendum, after wind-up (3 more): "What is this supporting App code?"; my
+  "one commit" read as one commit for the whole build; my file list read as
+  23 files of screen changes only.

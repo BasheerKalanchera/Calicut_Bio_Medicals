@@ -2,9 +2,10 @@
 # Activity Type Table — Manual E2E Test Plan
 
 **Covers:** `docs/Activity-Type-Table-Implementation-Plan.md`, steps 1–3
-(D1–D14), one run after the build. Written 2026-10-31, ahead of the build;
+(D1–D18; the D17 step is added once built), one run after the build. Written 2026-10-31, ahead of the build;
 D13 steps added 2026-11-30.
-**Built:** not yet built.
+**Built:** steps 1–3 (`b40f01a`, `caa5f7e`, `4f8d17e`); step 3 not yet
+reviewed.
 **Where:** Dev.
 
 **What this run proves.** Users should see no difference (plan D2) except
@@ -122,6 +123,13 @@ brackets.
 - The server's own refusals behind the form (each message in section B
   also comes back from the server) — the form refuses first.
 - The vendor pipeline report script — not changed (D10).
+- The data-quality script on a database without the table (D15) — Dev has
+  it; the next UAT run is the first to take that path.
+- The name of a switched-off type (D16) — the app can't switch a type off;
+  covered by an automated test.
+- The refusal for a new "Opportunity must be chosen" type, on logging and on
+  closing a next action (D18) — no such type can be added from the app;
+  covered by automated tests.
 
 **Left on Dev permanently:** C1's Conference/Expo and C2's Call with its
 next action "zz ATT E2E C2 follow-up". Activities can't be deleted.

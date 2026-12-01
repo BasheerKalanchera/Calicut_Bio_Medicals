@@ -62,6 +62,28 @@
   to compare with the 4–10 Oct pattern; then trainings and workshops.
   Waiting on Basheer's yes to each, and the period (25 Oct recommended).
 
+## 2026-12-01 — Activity Type table step 3 (screens) built, not committed (Build & Test)
+
+- Basheer decided D15–D17 (in the plan) and approved step 3.
+- Built: the server sends each activity's type name (pytest 1853 passed,
+  10 skipped; ruff passed); screens read types from the table; Customer with
+  No Activity sentences use its names; data-quality script reads the table
+  where the database has it (not run). Type check passes.
+- Lint stops on typed colours and text sizes already in three touched files
+  (activity timeline, next-action card, type colour list); Basheer asked
+  before converting them.
+- Found, not fixed: the server doesn't refuse a missing Opportunity for a
+  type newly marked "Opportunity required" (only Relationship Support is
+  checked); the form does.
+- Later the same day: Basheer approved moving the three files to theme
+  styling (done; type check and lint pass; not checked on screen) and
+  chose the server refusal for that gap (plan D18; built, pytest 1857
+  passed, 10 skipped; ruff passed).
+- Found, not fixed, not decided: a new type with both "Needs a next action"
+  and "Outcome/Learning must be filled in" could be saved without
+  Outcome/Learning when closing a next action or as a new lead's first
+  activity (neither saves that field). No current type has both.
+
 ## 2026-12-01 — Usage check results: baseline for the weekly adoption check (Plan & Chore)
 
 Baseline for a weekly check from now on (Basheer): compare each week's
@@ -143,3 +165,11 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   scratchpad). **Waiting:** their choice — all, Opportunity only,
   Opportunity + overdue, or by row number. Then a move script (Dev trial,
   kept in `scripts/`, shown first, UAT on its own yes).
+## 2026-12-01 — Activity Type table step 3 committed before its review (Build & Test)
+
+- `4f8d17e`, 23 files: pytest 1857 passed, 10 skipped; ruff and
+  type check pass; lint 0 errors. Not reviewed, not tried on Dev; data-quality
+  script not run.
+- Basheer doubts it is done right (23 changed files against the 5–6 screens
+  Basheer expected) and had it committed for now: thorough review and a
+  file-by-file explanation on 2 Dec; fixes, or a revert, as new commits.

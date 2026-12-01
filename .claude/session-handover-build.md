@@ -17,29 +17,34 @@ session edits this note._
 - Plan `docs/Activity-Type-Table-Implementation-Plan.md` (Approved 31 Oct,
   D1–D14); E2E plan `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md` (38
   steps). Built here on `main`, not by `/build`.
-- 30 Nov: plan and E2E plan now include Customer with No Activity. Step 1: `0070_activity_type_ref.py` applied to Dev 30 Nov
-  (Basheer ran it), `alembic current` = `0070 (head)`; schema regenerated;
-  pytest 1818 passed, 10 skipped; table access checked; three rolled-back
-  trial saves behaved as expected. Committed and pushed `b40f01a` (step 1
-  of 4). Next: step 2, after S1–S5 and his yes. Docs wait for the docs
-  batch.
-- D13 (his yes, 30 Nov): No Activity report's two sentences take the type
-  names from the table — plan steps 2–3, E2E E5 and H2 updated.
+- Step 1 `b40f01a` (0070 applied to Dev, `alembic current` = `0070 (head)`);
+  step 2 `caa5f7e` (pytest 1850 passed, 10 skipped; not yet tried against
+  the Dev database). Detail: Progress-Archive 30 Nov.
 - Marketing User Access: plans on `main` (`2d25b8b`; message 30 Nov 10:50);
   Basheer: after this work. UAT half of its step 0 needs his yes; fill the
   E2E "not allowed" wording at P3.
-- Section S done on old code, 30 Nov: S1–S5 Pass (5 of 38; S3 as Vivek;
-  recorded in the plan; full lists in Progress-Archive; S4 output also in
-  scratchpad `s4_dev_dq_before.txt`). If E runs later, days differ by the
-  gap.
-- Step 2 (server, with D14) committed and pushed `caa5f7e`, 30 Nov: pytest
-  1850 passed, 10 skipped; ruff, `tsc`, lint 0 errors. Nothing expected to
-  stop working on Dev; not yet tried against the Dev database.
-- **Next: step 3 (screens) — check in with Basheer first.** Per the plan,
-  with D13's screen sentences and `scripts/uat_data_quality_check.py`; also
-  change "deal" in a comment in `activityTypes.ts`.
-- Reference Data screen plan updated 30 Nov (his yes): Decision 6 (ID), Add
-  form's five answers, D12 line.
+- E2E S1–S5 Pass on old code, 30 Nov (5 of 38; lists in Progress-Archive).
+  If E runs later, days differ by the gap.
+- **Step 3 (screens): D15–D18** decided (in plan). Server sends
+  `activity_type_label`; D18 server refuses a missing Opportunity; screens and
+  data-quality script (not run) done; three files moved to theme styling
+  (Basheer yes, 1 Dec).
+- **Open, asked 1 Dec:** Reference Data Add form to refuse "Needs a next
+  action" together with "Outcome/Learning must be filled in" (the close form
+  and a new lead's first activity save no Outcome/Learning)? Changes that
+  screen's plan, not this one.
+- **Step 3 committed `4f8d17e` (1 Dec 21:50, Basheer yes)**
+  (23 files; pytest 1857 passed, 10 skipped; ruff, tsc pass; lint 0 errors).
+  Not reviewed, not tried on Dev.
+- First next step, tomorrow: code review of `4f8d17e` (he wants it thorough,
+  "not sure this is done right"), then for each of the 23 files, plain words:
+  what changed, whether needed, plan or styling clean-up. He decides what
+  stays; fixes or a revert are a new commit.
+- Then: restart Dev backend, add the D17 E2E step, E2E. Review changes to
+  docs go in a second docs batch.
+- Pre-E2E review item: a real save on Dev returns the type name.
+- Docs in this tree include another session's Backlog entry ("People
+  changes SOP") — leave it; stage with `.claude/tools/stage_docs.py`.
 - Step 4: BR-ACC-06 heading still says "not built".
   Check in before each build step; stop and ask if the plan's shape changes.
 - **One-time trial on the next screen build** (Basheer, 29 Nov): after the
@@ -48,19 +53,13 @@ session edits this note._
   screenshots, no clicking around, nothing saved. Report findings, rough time
   and browser steps so he can decide on a rule. Don't edit
   `cabio-e2e-testing` until he does.
-- Retros written: 29 Nov (1 correction, P118); 30 Nov (9 corrections, at
-  shutdown).
-- This session's docs (Backlog "A software development crew of agents", three
-  questions open; archive lines; retro; P118; this note) committed here at
-  Basheer's request and pushed: `5316cf5`, 29 Nov evening.
-- Message to Plan & Chore 18:55 (his yes): four `/doctor` findings; taken up
-  (`8dbafc4`).
+- 30 Nov docs batch pushed `fc1e7f2`; retro for 30 Nov written.
 - Google Meet agent question: feasibility answered; what he wants it to do in
   a meeting is unanswered; offered a Backlog entry.
-- Don't edit `docs/Trim-CLAUDE-md-Implementation-Plan.md` (Plan & Chore's).
 - `b`/`bt`/`pc` no longer set `MSYS_NO_PATHCONV` (seen in the files, 27 Nov); a
   session started before that still needs `env -u MSYS_NO_PATHCONV git commit`.
-- Leave `scripts/uat_case_study_scan.py` and the Plan & Chore note alone.
+- Leave `scripts/uat_case_study_scan.py`, the Trim-CLAUDE-md plan (Plan &
+  Chore's) and the Plan & Chore note alone.
 
 **Other open:** (a) plan D11 wording (Plan & Chore's batch; the rolled-back test was
 his 21 Nov choice); (b) fix E2E plan wording at 9b and step 21.

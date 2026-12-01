@@ -102,6 +102,12 @@ against them. Findings from the 19 Nov scan are parked (detail: archive
 - The manager weekly-check message (drafted 19 Nov) was not sent; offer
   it again with the re-run results.
 
+### UAT data-quality check: remove the old activity type list — after the next UAT move (Basheer, 2026-12-01)
+
+Once UAT has the table `activity_type_ref`, remove the named list that
+`scripts/uat_data_quality_check.py` section 7a keeps for a database without
+it (`docs/Activity-Type-Table-Implementation-Plan.md` D15).
+
 ### Query load fixes — fixes 1–3 on UAT; fix 4 low priority, no date (2026-10-06)
 
 Eight screens fetch far more than they show (the cause of the Next Actions
