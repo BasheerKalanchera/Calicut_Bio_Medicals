@@ -12,7 +12,7 @@ from app.domains.opportunity.models import Opportunity
 from app.domains.organization.models import UserProfile
 from app.domains.organization.repository import TEAM_SCOPE_BUILDERS, UNRESTRICTED_ROLES
 from app.domains.project.models import Project
-from app.domains.reference.models import ActivityTypeRef, OpportunityStatus
+from app.domains.reference.models import ActivityTypeRef, OpportunityStatus, Role
 
 
 class ActivityRepository(BaseRepository[Activity]):
@@ -315,6 +315,12 @@ def _reminder_display_options(include_completed: bool):
 class ReminderRepository(BaseRepository[Reminder]):
     def __init__(self, db: Session):
         super().__init__(Reminder, db)
+
+    def get_user_role_name(self, user_id: uuid.UUID) -> str | None:
+        # For the Marketing User check on who a next action is for.
+        return self.db.scalar(
+            select(Role.role_name).join(UserProfile, UserProfile.role_id == Role.id).where(UserProfile.id == user_id)
+        )
 
     def activity_exists(self, activity_id: uuid.UUID) -> bool:
         return (self.db.scalar(select(1).where(Activity.id == activity_id)) or 0) > 0

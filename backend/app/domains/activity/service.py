@@ -3,6 +3,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from app.core.exceptions import AuthorizationError, BusinessRuleViolation, NotFoundError
+from app.core.user_rules import refuse_marketing_user
 from app.domains.activity.models import Activity, ActivityComment, Reminder
 from app.domains.activity.repository import ActivityCommentRepository, ActivityRepository, ReminderRepository
 from app.domains.activity.schemas import (
@@ -73,6 +74,10 @@ def _maybe_create_next_action_reminder(
     if not (next_action_text and next_action_due_date):
         return None
     resolved_owner = next_action_owner_id or activity.user_id
+    # Marketing User access plan D2: a next action is never for a Marketing User.
+    refuse_marketing_user(
+        reminder_repository.get_user_role_name(resolved_owner), "the person a next action is for"
+    )
     reminder = Reminder(
         activity_id=activity.id,
         assigned_to_user_id=resolved_owner,
@@ -521,6 +526,9 @@ class ReminderService:
     ) -> Reminder:
         if not self.repository.activity_exists(data.activity_id):
             raise NotFoundError(f"Activity {data.activity_id} not found")
+        refuse_marketing_user(
+            self.repository.get_user_role_name(data.assigned_to_user_id), "the person a next action is for"
+        )
 
         reminder = Reminder(
             activity_id=data.activity_id,

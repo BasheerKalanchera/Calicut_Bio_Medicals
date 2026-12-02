@@ -5,7 +5,9 @@ from sqlalchemy.orm import Session, noload
 
 from app.db.base import BaseRepository
 from app.domains.account.models import Account
+from app.domains.organization.models import UserProfile
 from app.domains.project.models import Project
+from app.domains.reference.models import Role
 
 
 class ProjectRepository(BaseRepository[Project]):
@@ -69,3 +71,9 @@ class ProjectRepository(BaseRepository[Project]):
 
     def account_exists(self, account_id: uuid.UUID) -> bool:
         return (self.db.scalar(select(1).where(Account.id == account_id)) or 0) > 0
+
+    def get_user_role_name(self, user_id: uuid.UUID) -> str | None:
+        # For the Marketing User check on the project owner.
+        return self.db.scalar(
+            select(Role.role_name).join(UserProfile, UserProfile.role_id == Role.id).where(UserProfile.id == user_id)
+        )

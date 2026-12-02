@@ -1,6 +1,7 @@
 import uuid
 
 from app.core.exceptions import NotFoundError
+from app.core.user_rules import refuse_marketing_user
 from app.domains.project.models import Project
 from app.domains.project.repository import ProjectRepository
 from app.domains.project.schemas import ProjectCreate, ProjectUpdate
@@ -33,6 +34,8 @@ class ProjectService:
         *,
         created_by: uuid.UUID,
     ) -> Project:
+        # Marketing User access plan D2: not a project owner.
+        refuse_marketing_user(self.repository.get_user_role_name(data.owner_id), "the owner of a project")
         project = Project(
             account_id=account_id,
             name=data.name,
@@ -56,6 +59,10 @@ class ProjectService:
             raise NotFoundError(f"Project {project_id} not found")
 
         updates = data.model_dump(exclude_unset=True)
+        # Only a change of owner is refused (a stored owner is resent on save).
+        new_owner = updates.get("owner_id")
+        if new_owner is not None and new_owner != project.owner_id:
+            refuse_marketing_user(self.repository.get_user_role_name(new_owner), "the owner of a project")
         for field, value in updates.items():
             setattr(project, field, value)
 

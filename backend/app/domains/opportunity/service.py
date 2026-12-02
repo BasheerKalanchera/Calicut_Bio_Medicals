@@ -12,6 +12,7 @@ from app.core.exceptions import (
     ConflictError,
     NotFoundError,
 )
+from app.core.user_rules import refuse_marketing_user
 from app.domains.activity.schemas import ReminderUpdate
 from app.domains.activity.service import ActivityService, ReminderService
 from app.domains.notification.service import NotificationService
@@ -319,6 +320,13 @@ class OpportunityService:
             if lead_source:
                 lead_source_name = lead_source.name
 
+        # Marketing User access plan D2/D3: marketing staff are not part of the
+        # sales team -- not an owner, not the referring colleague (a marketing
+        # referral is written as the outside-recommendation note instead).
+        self._refuse_marketing_user(data.owner_id, "the owner of an Opportunity")
+        if data.referred_by_user_id is not None:
+            self._refuse_marketing_user(data.referred_by_user_id, "the colleague who referred an Opportunity")
+
         if data.gate_override_approver_id is not None:
             self._validate_gate_override(data.owner_id, data.gate_override_approver_id)
 
@@ -481,6 +489,17 @@ class OpportunityService:
             raise BusinessRuleViolation("A change note is only taken with a stage or status change.")
         if not updates:
             return opportunity
+
+        # Marketing User access plan D2/D3: only a *change* is refused -- the
+        # Opportunity Edit pop-up resends the stored owner and referring
+        # colleague on every save, and a record that already names one (found
+        # on UAT, 2 Dec) must stay editable.
+        new_owner = updates.get("owner_id")
+        if new_owner is not None and new_owner != opportunity.owner_id:
+            self._refuse_marketing_user(new_owner, "the owner of an Opportunity")
+        new_referrer = updates.get("referred_by_user_id")
+        if new_referrer is not None and new_referrer != opportunity.referred_by_user_id:
+            self._refuse_marketing_user(new_referrer, "the colleague who referred an Opportunity")
 
         if "po_date" in updates:
             validate_po_date(updates["po_date"])
@@ -1039,6 +1058,10 @@ class OpportunityService:
         # future edits to that opportunity's splits, not just new additions.
         existing_user_ids = {s.user_id for s in self.repository.list_splits(opportunity_id)}
         new_user_ids = {s.user_id for s in data.splits} - existing_user_ids
+        # Marketing User access plan D2: same grandfathering as above -- only a
+        # newly added partner is refused.
+        for user_id in new_user_ids:
+            self._refuse_marketing_user(user_id, "a revenue split partner")
         if new_user_ids:
             sbu_by_user = self.repository.get_user_sbu_ids(new_user_ids)
             for user_id in new_user_ids:
@@ -1181,6 +1204,9 @@ class OpportunityService:
                     f"Product {product_id} is not in this Opportunity's SBU; "
                     "products must belong to the same SBU as the Opportunity."
                 )
+
+    def _refuse_marketing_user(self, user_id: uuid.UUID, as_what: str) -> None:
+        refuse_marketing_user(self.repository.get_user_role_name(user_id), as_what)
 
     def _validate_gate_override(self, owner_id: uuid.UUID, approver_id: uuid.UUID) -> None:
         # BR-OP-14: approver must satisfy one of two paths -- the owner's own
