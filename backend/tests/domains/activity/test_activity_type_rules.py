@@ -18,8 +18,10 @@ from tests.domains.activity.test_activity_service import (
     OPP_ID,
     REMINDER_ID,
     _closing_data,
+    _make_activity,
     _make_activity_repo,
     _make_notification_service,
+    _make_reminder,
     _make_reminder_repo,
 )
 
@@ -85,6 +87,11 @@ class TestLogActivity:
                 "Outcome/Learning is required to log this activity.",
             ),
             ({"activity_type": "SITE_SURVEY"}, "This activity type does not exist."),
+            (
+                # BR-ACT-10
+                {"activity_type": "RELATIONSHIP_SUPPORT"},
+                "Related Opportunity is required for Relationship Support.",
+            ),
         ],
     )
     def test_refused_and_nothing_saved(self, overrides, message):
@@ -101,7 +108,7 @@ class TestLogActivity:
         types["SITE_SURVEY"] = ActivityTypeRef(
             code="SITE_SURVEY", label="Site Survey", sort_order=14, counts_as_contact=True,
             needs_next_action=True, needs_account=True, opportunity_rule="OPTIONAL",
-            needs_outcome_notes=False,
+            needs_outcome_notes=False, is_active=True,
         )
         svc, repo = _service(types)
 
@@ -114,6 +121,57 @@ class TestLogActivity:
         svc.log_activity(_data(activity_type="SITE_SURVEY"), created_by=ACTOR_ID, role_name="Admin")
 
         assert repo.create.call_args.args[0].activity_type == "SITE_SURVEY"
+
+
+class TestSwitchedOffType:
+    """D19: a type switched off in the table takes no new activity."""
+
+    _MESSAGE = "This activity type is no longer available."
+
+    def _types(self) -> dict:
+        types = activity_types()
+        types["VISIT"].is_active = False
+        return types
+
+    def test_log_activity_refused_and_nothing_saved(self):
+        svc, repo = _service(self._types())
+
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.log_activity(_data(activity_type="VISIT"), created_by=ACTOR_ID, role_name="Admin")
+
+        assert str(exc.value) == self._MESSAGE
+        repo.create.assert_not_called()
+
+    def test_first_activity_refused(self):
+        svc, _ = _service(self._types())
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.check_first_activity_type("VISIT")
+        assert str(exc.value) == self._MESSAGE
+
+    def test_change_note_refused(self):
+        svc, _ = _service(self._types())
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.check_change_note_type("VISIT")
+        assert str(exc.value) == self._MESSAGE
+
+    def test_closing_a_next_action_refused(self):
+        repo = _make_reminder_repo()
+        activity_repo = _make_activity_repo()
+        activity_repo.get_activity_type.side_effect = self._types().get
+        svc = ReminderService(repository=repo, activity_repository=activity_repo)
+        data = ReminderUpdate(**_closing_data(activity_type="VISIT"))
+
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.patch_reminder(REMINDER_ID, data, updated_by=ACTOR_ID)
+
+        assert str(exc.value) == self._MESSAGE
+        repo.update.assert_not_called()
+        activity_repo.create.assert_not_called()
+
+    def test_other_types_still_accepted(self):
+        svc, repo = _service(self._types())
+        svc.log_activity(_data(activity_type="CALL"), created_by=ACTOR_ID, role_name="Admin")
+        assert repo.create.call_args.args[0].activity_type == "CALL"
 
 
 class TestClosingType:
@@ -135,6 +193,69 @@ class TestClosingType:
 
     def test_unknown_type_refused(self):
         assert self._close("SITE_SURVEY") == "This activity type does not exist."
+
+
+class TestOpportunityRequiredType:
+    """D18: a type added to the table with the Opportunity answer "REQUIRED"."""
+
+    def _types(self) -> dict:
+        types = activity_types()
+        types["DEMO_FOLLOW_UP"] = ActivityTypeRef(
+            code="DEMO_FOLLOW_UP", label="Demo Follow-up", sort_order=14, counts_as_contact=True,
+            needs_next_action=True, needs_account=True, opportunity_rule="REQUIRED",
+            needs_outcome_notes=False, is_active=True,
+        )
+        return types
+
+    def _closing(self, opportunity_id):
+        repo = _make_reminder_repo()
+        repo.get_by_id.return_value = _make_reminder(
+            activity=_make_activity(opportunity_id=opportunity_id)
+        )
+        activity_repo = _make_activity_repo()
+        activity_repo.get_activity_type.side_effect = self._types().get
+        svc = ReminderService(repository=repo, activity_repository=activity_repo)
+        data = ReminderUpdate(**_closing_data(activity_type="DEMO_FOLLOW_UP"))
+        return svc, data, repo, activity_repo
+
+    def test_logging_without_an_opportunity_refused(self):
+        svc, repo = _service(self._types())
+
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.log_activity(
+                _data(activity_type="DEMO_FOLLOW_UP"), created_by=ACTOR_ID, role_name="Admin"
+            )
+
+        assert str(exc.value) == "Related Opportunity is required for Demo Follow-up."
+        repo.create.assert_not_called()
+
+    def test_logging_with_an_opportunity_saved(self):
+        svc, repo = _service(self._types())
+
+        svc.log_activity(
+            _data(activity_type="DEMO_FOLLOW_UP", opportunity_id=OPP_ID),
+            created_by=ACTOR_ID,
+            role_name="Admin",
+        )
+
+        repo.create.assert_called_once()
+
+    def test_cannot_close_a_next_action_that_has_no_opportunity(self):
+        svc, data, repo, activity_repo = self._closing(None)
+
+        with pytest.raises(BusinessRuleViolation) as exc:
+            svc.patch_reminder(REMINDER_ID, data, updated_by=ACTOR_ID)
+
+        assert str(exc.value) == "Related Opportunity is required for Demo Follow-up."
+        repo.update.assert_not_called()
+        activity_repo.create.assert_not_called()
+
+    def test_closes_a_next_action_on_an_opportunity(self):
+        svc, data, _, activity_repo = self._closing(OPP_ID)
+
+        svc.patch_reminder(REMINDER_ID, data, updated_by=ACTOR_ID)
+
+        assert activity_repo.create.call_args.args[0].opportunity_id == OPP_ID
 
 
 class TestFirstActivityType:

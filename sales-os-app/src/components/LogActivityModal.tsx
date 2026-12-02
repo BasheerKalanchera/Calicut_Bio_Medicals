@@ -9,6 +9,8 @@ import { logActivity, listAccountOpportunitiesLookup, listAccountReminders, list
 import { listAccounts, listOpportunities } from "../services/accounts";
 import { SilentModalError } from "../lib/formErrors";
 import { DATE_TIME_TOOLBAR } from "../utils/datePicker";
+import { getActivityTypeStyle } from "../utils/activityTypes";
+import useActivityTypes, { ACTIVITY_TYPES_LOAD_ERROR } from "../hooks/useActivityTypes";
 import { listUsers } from "../services/masterData";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import { useAuth } from "../contexts/AuthContext";
@@ -25,34 +27,9 @@ interface Props {
   onCreated?: () => void;
 }
 
-const ACTIVITY_TYPES: { value: ActivityType; label: string }[] = [
-  { value: "VISIT",        label: "🏥 Visit" },
-  { value: "CALL",         label: "📞 Call" },
-  { value: "EMAIL",        label: "✉️ Email" },
-  { value: "MEETING",      label: "🤝 Meeting" },
-  { value: "NOTE",         label: "📝 Note" },
-  { value: "MANAGER_NOTE", label: "📋 Manager Note" },
-  { value: "CONFERENCE_EXPO",       label: "🎪 Conference/Expo" },
-  { value: "OEM_PRODUCT_TRAINING",  label: "🎓 OEM/Product Training" },
-  { value: "CERTIFICATION",         label: "📜 Certification" },
-  { value: "SALES_TRAINING",        label: "📚 Sales Training" },
-  { value: "SEMINAR_TRADE_SHOW",    label: "🗣️ Seminar/Trade Show" },
-  { value: "OTHER_DEVELOPMENT",     label: "🌱 Other Development" },
-  { value: "RELATIONSHIP_SUPPORT",  label: "🤲 Relationship Support" },
-];
-
 // BR-ACT-02 (Basheer, 2026-10-25): only these roles can pick Manager Note;
 // the server refuses it from anyone else too (activity/service.py).
 const MANAGER_NOTE_ROLES = new Set(["Admin", "General Manager", "SBU Manager", "Area Manager"]);
-
-// BR-ACT-09: no Account required, no mandatory next action, not a valid
-// Reminder-closing activity type. Kept in sync by hand with the backend's
-// own SALES_DEVELOPMENT_ACTIVITY_TYPES (activity/schemas.py) — no shared
-// package between frontend/backend to import this from.
-const SALES_DEVELOPMENT_ACTIVITY_TYPES = new Set<ActivityType>([
-  "CONFERENCE_EXPO", "OEM_PRODUCT_TRAINING", "CERTIFICATION",
-  "SALES_TRAINING", "SEMINAR_TRADE_SHOW", "OTHER_DEVELOPMENT",
-]);
 
 // Local stopgap type — listUsers returns Promise<unknown> today.
 // TODO(fix-at-service-layer): give this function a real return type; see
@@ -87,7 +64,10 @@ export default function LogActivityModal({
   const queryClient = useQueryClient();
   const { userProfile } = useAuth();
   const canLogManagerNote = MANAGER_NOTE_ROLES.has((userProfile as { role_name?: string } | null)?.role_name ?? "");
-  const activityTypes = ACTIVITY_TYPES.filter((t) => t.value !== "MANAGER_NOTE" || canLogManagerNote);
+  // The types and what each asks for come from activity_type_ref; only the
+  // rules belonging to one type alone go by its code here.
+  const { types, loaded: typesLoaded, failed: typesFailed } = useActivityTypes(isOpen);
+  const activityTypes = types.filter((t) => t.code !== "MANAGER_NOTE" || canLogManagerNote);
   const [selectedAccount, setSelectedAccount] = useState<AccountOption | null>(null);
   const [accountSearchInput, setAccountSearchInput] = useState("");
   const debouncedAccountSearch = useDebouncedValue(accountSearchInput);
@@ -106,13 +86,14 @@ export default function LogActivityModal({
   // (plan D22: with several, the close form asks which).
   const [closingReminders, setClosingReminders] = useState<ReminderResponse[] | null>(null);
 
+  const selectedType = activityTypes.find((t) => t.code === activityType);
+  const needsAccount = selectedType?.needs_account ?? true;
+  const needsOutcome = selectedType?.needs_outcome_notes ?? false;
+  const opportunityRule = selectedType?.opportunity_rule ?? "OPTIONAL";
+  // BR-ACT-04: a type that needs no next action has no Next Action tab.
+  const hidesNextAction = !(selectedType?.needs_next_action ?? true);
   const isManagerNote = activityType === "MANAGER_NOTE";
-  const isSalesDevelopment = SALES_DEVELOPMENT_ACTIVITY_TYPES.has(activityType);
   const isRelationshipSupport = activityType === "RELATIONSHIP_SUPPORT";
-  // BR-ACT-04: none of these carry a follow-up commitment -- Manager Note
-  // isn't customer-facing, Sales Development isn't a customer interaction,
-  // Relationship Support's logger has no standing access to the deal.
-  const hidesNextAction = isManagerNote || isSalesDevelopment || isRelationshipSupport;
 
   const { data: users = [] } = useQuery({
     queryKey: ["users", "assignable"],
@@ -152,7 +133,8 @@ export default function LogActivityModal({
   // Plan D11: Customer 360 and the top bar can tie the activity to one of
   // the hospital's Opportunities -- only those the person can see
   // (RLS-scoped), unlike the BR-ACT-10 lookup above.
-  const showsOpportunityPicker = !opportunityId && !!resolvedAccountId && !isRelationshipSupport && !isSalesDevelopment;
+  const showsOpportunityPicker =
+    !opportunityId && !!resolvedAccountId && !isRelationshipSupport && opportunityRule !== "NOT_OFFERED";
   const { data: ownOpportunityOptions = [] } = useQuery({
     queryKey: ["opportunities", "byAccount", resolvedAccountId],
     enabled: isOpen && showsOpportunityPicker,
@@ -230,37 +212,32 @@ export default function LogActivityModal({
       setClosingReminders(blockingReminders);
       throw new SilentModalError();
     }
-    // BR-ACT-01/BR-ACT-09: Account is required for every activity_type
-    // except the six Sales Development types, which are deliberately
-    // unattached.
-    if (!isSalesDevelopment && !resolvedAccountId) {
+    // BR-ACT-01/BR-ACT-09: only some types can be logged without an Account.
+    if (needsAccount && !resolvedAccountId) {
       setActiveTab("details"); throw new Error("Account is required");
     }
-    if (!activityType) { setActiveTab("details"); throw new Error("Activity type is required"); }
+    if (!selectedType) { setActiveTab("details"); throw new Error("Activity type is required"); }
     if (!activityDate) { setActiveTab("details"); throw new Error("Date is required"); }
     // BR-ACT-09: Outcome/Learning is the one required field for these
     // otherwise-lightweight entries.
-    if (isSalesDevelopment && !outcomeNotes.trim()) {
+    if (needsOutcome && !outcomeNotes.trim()) {
       setActiveTab("details"); throw new Error("Outcome/Learning is required");
     }
     // BR-ACT-09, decision #4a: OTHER_DEVELOPMENT's label carries no
     // information on its own, unlike the other five Sales Development types.
     if (activityType === "OTHER_DEVELOPMENT" && !notes.trim()) {
-      setActiveTab("details"); throw new Error("Description is required for Other Development");
+      setActiveTab("details"); throw new Error(`Description is required for ${selectedType.label}`);
     }
-    // BR-ACT-10: the whole point is tying support to a specific deal, and
-    // without notes the entry says nothing about what was actually done.
-    if (isRelationshipSupport) {
-      if (!opportunityId && !selectedOpportunityId) {
-        setActiveTab("details"); throw new Error("Related Opportunity is required for Relationship Support");
-      }
-      if (!notes.trim()) {
-        setActiveTab("details"); throw new Error("Notes describing what was done are required for Relationship Support");
-      }
+    // BR-ACT-10: the whole point of Relationship Support is tying help to a
+    // specific Opportunity, and without notes the entry says nothing about
+    // what was actually done.
+    if (opportunityRule === "REQUIRED" && !opportunityId && !selectedOpportunityId) {
+      setActiveTab("details"); throw new Error(`Related Opportunity is required for ${selectedType.label}`);
     }
-    // BR-ACT-04: Next Action is mandatory for every activity_type except
-    // MANAGER_NOTE, the Sales Development types, and Relationship Support
-    // (none of them carry a follow-up commitment).
+    if (isRelationshipSupport && !notes.trim()) {
+      setActiveTab("details"); throw new Error(`Notes describing what was done are required for ${selectedType.label}`);
+    }
+    // BR-ACT-04: Next Action is mandatory for the types that need one.
     if (!hidesNextAction) {
       if (!nextActionText.trim()) { setActiveTab("nextAction"); throw new Error("Next Action is required"); }
       if (!nextActionDueDate) { setActiveTab("nextAction"); throw new Error("Next Action Due Date is required"); }
@@ -274,7 +251,7 @@ export default function LogActivityModal({
       activity_date: new Date(activityDate).toISOString(),
       notes: notes.trim() || undefined,
       ...(isManagerNote && { is_urgent: isUrgent }),
-      ...(isSalesDevelopment && { outcome_notes: outcomeNotes.trim() }),
+      ...(needsOutcome && { outcome_notes: outcomeNotes.trim() }),
       ...(!hidesNextAction && {
         next_action_text: nextActionText.trim(),
         next_action_due_date: new Date(nextActionDueDate).toISOString(),
@@ -312,7 +289,9 @@ export default function LogActivityModal({
       title="Log Activity"
       onSubmit={handleSubmit}
       submitLabel={mustClose ? "Close next action" : "Log"}
+      submitDisabled={!typesLoaded}
     >
+      {typesFailed && <Alert severity="error">{ACTIVITY_TYPES_LOAD_ERROR}</Alert>}
       <Box sx={{ display: "flex", gap: 1 }}>
         <Button
           type="button"
@@ -363,7 +342,7 @@ export default function LogActivityModal({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label={isSalesDevelopment ? "Select account (optional)" : "Select account"}
+                    label={needsAccount ? "Select account" : "Select account (optional)"}
                     size="small"
                   />
                 )}
@@ -374,24 +353,21 @@ export default function LogActivityModal({
             <TextField
               select
               label="Type *"
-              value={activityType}
+              value={selectedType ? activityType : ""}
               onChange={(e) => {
-                const value = e.target.value as ActivityType;
+                const value = e.target.value;
+                const next = activityTypes.find((t) => t.code === value);
                 setActivityType(value);
-                if (
-                  value === "MANAGER_NOTE"
-                  || value === "RELATIONSHIP_SUPPORT"
-                  || SALES_DEVELOPMENT_ACTIVITY_TYPES.has(value)
-                ) {
+                if (!next?.needs_next_action) {
                   setActiveTab("details");
                 }
                 // BR-ACT-10 / plan D11: Relationship Support picks from a
                 // different list than every other type, so a picked
                 // Opportunity is cleared on switching into or out of it --
-                // and on switching to Sales Development, which has none.
+                // and on switching to a type that offers none.
                 if (
                   (value === "RELATIONSHIP_SUPPORT") !== isRelationshipSupport
-                  || SALES_DEVELOPMENT_ACTIVITY_TYPES.has(value)
+                  || next?.opportunity_rule === "NOT_OFFERED"
                 ) {
                   setSelectedOpportunityId("");
                 }
@@ -405,7 +381,9 @@ export default function LogActivityModal({
               size="small"
             >
               {activityTypes.map((t) => (
-                <MenuItem key={t.value} value={t.value}>{t.label}</MenuItem>
+                <MenuItem key={t.code} value={t.code}>
+                  {getActivityTypeStyle(t.code).icon} {t.label}
+                </MenuItem>
               ))}
             </TextField>
             {!mustClose && (
@@ -452,14 +430,16 @@ export default function LogActivityModal({
             {showsOpportunityPicker && (
               <TextField
                 select
-                label="Opportunity (optional)"
+                label={opportunityRule === "REQUIRED" ? "Related Opportunity *" : "Opportunity (optional)"}
                 value={selectedOpportunityId}
                 onChange={(e) => setSelectedOpportunityId(e.target.value)}
                 fullWidth
                 size="small"
                 slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
               >
-                <MenuItem value="">None — customer-level</MenuItem>
+                <MenuItem value="">
+                  {opportunityRule === "REQUIRED" ? "Select opportunity" : "None — customer-level"}
+                </MenuItem>
                 {ownOpportunityOptions.map((o) => (
                   <MenuItem key={o.id} value={o.id}>{o.name}</MenuItem>
                 ))}
@@ -536,7 +516,7 @@ export default function LogActivityModal({
                 placeholder="What happened? Key discussion points, next steps…"
               />
             )}
-            {isSalesDevelopment && (
+            {needsOutcome && (
               <TextField
                 label="Outcome/Learning *"
                 value={outcomeNotes}

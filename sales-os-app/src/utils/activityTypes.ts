@@ -1,24 +1,28 @@
-import type { ActivityType } from "../types/api-aliases";
-
-// bg/color pairs match the original Tailwind shade names, e.g. VISIT: violet-50 / violet-700.
-// Shared by ActivityTimeline, ReminderRow, and DailyActivityReportScreen — previously
-// duplicated across the first two, extracted here rather than adding a third copy.
-export const ACTIVITY_TYPE_CONFIG: Record<ActivityType, { icon: string; label: string; bg: string; color: string }> = {
-  VISIT: { icon: "🏥", label: "Visit", bg: "#f5f3ff", color: "#6d28d9" },
-  CALL: { icon: "📞", label: "Call", bg: "#eff6ff", color: "#1d4ed8" },
-  EMAIL: { icon: "✉️", label: "Email", bg: "#f0f9ff", color: "#0369a1" },
-  MEETING: { icon: "🤝", label: "Meeting", bg: "#ecfdf5", color: "#047857" },
-  NOTE: { icon: "📝", label: "Note", bg: "#fffbeb", color: "#b45309" },
-  MANAGER_NOTE: { icon: "📋", label: "Manager Note", bg: "#f3f4f6", color: "#4b5563" },
+// The icon and colours of each activity type, in one place (D9 of
+// docs/Activity-Type-Table-Implementation-Plan.md). Names and rules come from
+// the server (activity_type_ref).
+// bg/color are theme colour names, for use in `sx`.
+const ACTIVITY_TYPE_STYLES: Record<string, { icon: string; bg: string; color: string }> = {
+  VISIT: { icon: "🏥", bg: "violet.50", color: "violet.700" },
+  CALL: { icon: "📞", bg: "blue.50", color: "blue.700" },
+  EMAIL: { icon: "✉️", bg: "sky.50", color: "sky.700" },
+  MEETING: { icon: "🤝", bg: "emerald.50", color: "emerald.700" },
+  NOTE: { icon: "📝", bg: "amber.50", color: "amber.700" },
+  MANAGER_NOTE: { icon: "📋", bg: "gray.100", color: "gray.600" },
   // BR-ACT-09: Sales Development Activities — no Account required, no
   // mandatory next action. See docs/Business-Rules.md.
-  CONFERENCE_EXPO: { icon: "🎪", label: "Conference/Expo", bg: "#fdf4ff", color: "#a21caf" },
-  OEM_PRODUCT_TRAINING: { icon: "🎓", label: "OEM/Product Training", bg: "#fff7ed", color: "#c2410c" },
-  CERTIFICATION: { icon: "📜", label: "Certification", bg: "#f0fdf4", color: "#15803d" },
-  SALES_TRAINING: { icon: "📚", label: "Sales Training", bg: "#eef2ff", color: "#4338ca" },
-  SEMINAR_TRADE_SHOW: { icon: "🗣️", label: "Seminar/Trade Show", bg: "#fef2f2", color: "#b91c1c" },
-  OTHER_DEVELOPMENT: { icon: "🌱", label: "Other Development", bg: "#f7fee7", color: "#4d7c0f" },
-  // BR-ACT-10: cross-SBU informal help on a deal the logger has no standing
-  // access to. See docs/Business-Rules.md.
-  RELATIONSHIP_SUPPORT: { icon: "🤲", label: "Relationship Support", bg: "#fdf2f8", color: "#be185d" },
+  CONFERENCE_EXPO: { icon: "🎪", bg: "fuchsia.50", color: "fuchsia.700" },
+  OEM_PRODUCT_TRAINING: { icon: "🎓", bg: "orange.50", color: "orange.700" },
+  CERTIFICATION: { icon: "📜", bg: "green.50", color: "green.700" },
+  SALES_TRAINING: { icon: "📚", bg: "indigo.50", color: "indigo.700" },
+  SEMINAR_TRADE_SHOW: { icon: "🗣️", bg: "red.50", color: "red.700" },
+  OTHER_DEVELOPMENT: { icon: "🌱", bg: "lime.50", color: "lime.700" },
+  // BR-ACT-10: cross-SBU informal help on an Opportunity the logger has no
+  // standing access to. See docs/Business-Rules.md.
+  RELATIONSHIP_SUPPORT: { icon: "🤲", bg: "pink.50", color: "pink.700" },
 };
+
+// A type with no icon yet (one just added to the table) looks like a Note (D9).
+export function getActivityTypeStyle(code: string) {
+  return ACTIVITY_TYPE_STYLES[code] ?? ACTIVITY_TYPE_STYLES.NOTE;
+}

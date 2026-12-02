@@ -1,9 +1,12 @@
 # Activity Type Table — Implementation Plan
 
 **Status:** Approved, 2026-10-31 (Basheer; D1–D12 answered; D13 and D14
-added 2026-11-30). Being built
+added 2026-11-30; D15–D18 added 2026-12-01; D19 and the standing rule
+added 2026-12-02). Being built
 from 2026-11-30 by the Build & Test session on `main`, not `/build`
-(Basheer). Step 1 (the table) is on Dev; steps 2–4 not built. Line
+(Basheer). Steps 1–3 built and committed (`b40f01a`, `caa5f7e`, `4f8d17e`);
+code-reviewed together 2 Dec, fixes committed (`6790b32`, `39872d0`);
+step 4 not done. Line
 references in section 6 were read 2026-10-28 and re-checked 2026-11-30:
 the design holds, some lines have moved. E2E test plan written
 2026-10-31, ahead of the build: `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`.
@@ -71,6 +74,39 @@ the design holds, some lines have moved. E2E test plan written
   that a type is named as before. Two sentences are new: "This activity
   type does not exist." (a type not in the table) and "This activity type
   cannot be the first activity of a new lead." — Basheer, 2026-11-30.
+- D15. The UAT data-quality script reads the types from the table where the
+  database has it, and uses its old list where it doesn't (UAT, until the
+  next move from Dev to UAT), so its UAT run keeps working. The old list is
+  removed after that move (Backlog) — Basheer, 2026-12-01 (changed the same
+  day from leaving the script unchanged).
+- D16. The server sends the type's name along with each activity, so the
+  activity timeline, the Daily Activity Report and next-action rows show the
+  right name for a type that is switched off, or added while the app is
+  open; the screens don't look names up in their own copy of the list —
+  Basheer, 2026-12-01.
+- D17. The app loads the type list at sign-in and keeps it, and refreshes it
+  quietly when a form that uses it opens. If it can't be loaded, the form
+  says so and doesn't save, and tries again when reopened — Basheer,
+  2026-12-01.
+- D18. The server refuses to save an activity without an Opportunity when
+  its type's answer is "Must be chosen", both from the Log Activity form
+  and when closing a next action that has no Opportunity. Before, the
+  server checked this for Relationship Support only — Basheer, 2026-12-01.
+- D19. The server refuses a new activity of a type that is switched off in
+  the table ("This activity type is no longer available."), on all four
+  routes: Log Activity, a new lead's first activity, a stage or status
+  change note, and closing a next action. Past activities of that type stay
+  and still count. Found in the 2 Dec code review: before, the server
+  checked only that the type exists — Basheer, 2026-12-02.
+- Standing rule for this table (Basheer, 2026-12-02): a rule that belongs
+  to one type alone (Manager Note's privacy, writers and notification;
+  Relationship Support's Opportunity picker; Other Development's
+  Description; Note as the type the system writes itself) stays in the code
+  under that type's fixed `code`, which is never renamed or deleted. A new
+  column is added to the table only when a second type would share the
+  behaviour, or when Basheer wants to change it himself from the Reference
+  Data screen. The one report that still names Manager Note in code is in
+  the Backlog ("Team Activity count: Manager Note named in code").
 
 ## Figures and sources
 
@@ -115,7 +151,8 @@ Emails.
 
 **What changes.** One table in the database holds the answers for every
 type (D1). Every place above except the vendor pipeline report script
-(D10) reads the table instead of its own copy.
+(D10) reads the table instead of its own copy (the UAT data-quality
+script keeps its old list for a database without the table, D15).
 Changing how a type behaves then means changing one line in the table.
 
 **The table, starting with today's answers (D2):**
@@ -149,8 +186,10 @@ What each answer controls today:
   (they close it instead).
 - **Hospital must be chosen** — the Log Activity form won't save without a
   hospital.
-- **Opportunity** — "Must be chosen": the form won't save without one;
-  "Not offered": the form doesn't show the Opportunity picker.
+- **Opportunity** — "Must be chosen": the form won't save without one, and
+  the server refuses it too, including when closing a next action that has
+  no Opportunity (D18); "Not offered": the form doesn't show the
+  Opportunity picker.
 - **Outcome/Learning must be filled in** — the form shows the
   Outcome/Learning box and won't save it empty (D4).
 
@@ -199,14 +238,19 @@ changes.
    app with the other fixed lists. The Customer with No Activity report
    also sends the names of the types it counts (D13). Full backend tests;
    checkpoint commit. *Stops working:* nothing.
-3. **Screens and script.** The Log Activity form, the close-next-action
-   form and the new-lead form read the table; every screen takes icons
+3. **Screens and script.** First, the server sends each activity's type
+   name with it (D16) and refuses a missing Opportunity for a "Must be
+   chosen" type (D18; full backend tests). The Log Activity form, the
+   close-next-action form and the new-lead form read the table; every screen takes icons
    and colours from the one shared function (D9); Customer with No
    Activity builds its two sentences from the names sent (D13); the UAT
-   data-quality script reads the table too. Type check, lint, checkpoint
-   commit. *Stops working:* nothing.
-4. **Docs and test.** Business rules, the rule matrix, the data model
-   docs; pre-E2E review; manual E2E on Dev.
+   data-quality script reads the table too (D15). Type check, lint,
+   checkpoint commit. *Stops working:* nothing.
+4. **Docs and test.** Business rules (D19, the switched-off refusal, goes
+   into the activity rules' wording; the rule to carry it is picked when
+   this step is written), the rule matrix, the data model docs;
+   manual E2E on Dev. (The code review of steps 1–3 was done 2 Dec, before
+   this step.)
 
 ## 3. What could be affected
 
@@ -225,7 +269,7 @@ Found by a code search on 2026-10-28:
 - (c) **Screens that show a type:** the activity timeline, next-action
   rows, the Daily Activity Report and the Log Activity dropdown show its
   icon and name — unchanged (D9). Script: the UAT data-quality check
-  (same results). The vendor pipeline report is not touched (D10).
+  (same results, D15). The vendor pipeline report is not touched (D10).
 
 Each gets a check before and after, in the E2E test plan.
 
@@ -277,14 +321,15 @@ Each gets a check before and after, in the E2E test plan.
 `sales-os-app/src/utils/activityTypes.ts:6` (icons, colours, names for the
 timeline, `ReminderRow.tsx` and `DailyActivityReportScreen.tsx`) becomes
 the one shared function, e.g. `getActivityTypeStyle(code)` (D9): icon
-and colour from the app, name from the table; an unknown code gets the
-Note style, as `ActivityTimeline.tsx:57` and
+and colour from the app, name sent with the activity (D16); an unknown
+code gets the Note style, as `ActivityTimeline.tsx:57` and
 `DailyActivityReportScreen.tsx:26` do today. `LogActivityModal.tsx:26`'s
 own emoji labels and `ReminderRow.tsx:54,154`'s inline fallbacks switch
 to it.
 
 **Single-type rules that stay in code:** `schemas.py:101` (urgent,
-Manager Note), `:119`/`:128` (Relationship Support), `:154` (Other
+Manager Note), `:128` (Relationship Support's description; its Opportunity
+check at `:119` moved to the service, D18), `:154` (Other
 Development), `activity/router.py:153`, `activity/service.py:204`, `:237`,
 `opportunity/schemas.py:314`, `LogActivityModal.tsx:100-102`, `:217`,
 `:495`. Added 2026-11-30: the Manager Note privacy policy
@@ -326,8 +371,18 @@ these refer to.
 - D13: `NoActivityCustomersResponse` gains the labels of the types with
   `counts_as_contact`, ordered by `sort_order`, not filtered on
   `is_active` — the same rows the count reads.
+- D16 (built in step 3): `ActivityResponse`, `ActivityReportRow` and
+  `ActivityContextNested` (`activity/schemas.py`) gain the type's label,
+  read from `activity_type_ref` whether or not the row is active. `api.ts`
+  regenerated.
+- D18 (built in step 3): `_require_opportunity_for_type` in
+  `activity/service.py`, called from `log_activity`'s field checks and from
+  `patch_reminder` before anything changes (not when
+  `produced_opportunity_id` is given: no closing activity is saved then).
 
-**Frontend:** `services` call for `/master-data/activity-types` (cached);
+**Frontend:** `services` call for `/master-data/activity-types` (fetched at
+sign-in, kept for the session, re-fetched in the background when a form
+opens; D17);
 `LogActivityModal.tsx`, `CloseReminderModal.tsx` and `QuickLeadModal.tsx`
 build their lists and show/hide fields from it; `activityTypes.ts` keeps
 icons and colours. `NoActivityCustomersReportScreen.tsx` (`:47`, `:205`
@@ -335,7 +390,8 @@ on 2026-11-30) joins the labels sent: "A, B, C or D" in the box, "A, B, C
 and D" in the line (D13). `api.ts` regenerated.
 
 **Scripts:** `uat_data_quality_check.py` joins `activity_type_ref`
-instead of naming types. `vendor_pipeline_report.py` unchanged (D10).
+instead of naming types, and keeps the named list for a database without
+the table (D15). `vendor_pipeline_report.py` unchanged (D10).
 
 **Tests:**
 - every group the old lists held equals the table's answers (13 rows,
@@ -347,5 +403,8 @@ instead of naming types. `vendor_pipeline_report.py` unchanged (D10).
 - the No Activity report's names follow `counts_as_contact`: a counting
   type added to the table is named, and a switched-off counting type stays
   named (D13);
+- an activity of a switched-off type is still sent with its name (D16);
+- a "Must be chosen" type is refused without an Opportunity, on logging and
+  on closing a next action, and saved with one (D18);
 - existing activity, reminder, opportunity and reporting tests pass
   unchanged in what they assert; frontend type check and lint.

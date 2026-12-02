@@ -3508,6 +3508,8 @@ export interface components {
             id: string;
             /** Activity Type */
             activity_type: string;
+            /** Activity Type Label */
+            activity_type_label: string;
             /**
              * Activity Date
              * Format: date-time
@@ -3565,6 +3567,8 @@ export interface components {
             id: string;
             /** Activity Type */
             activity_type: string;
+            /** Activity Type Label */
+            activity_type_label: string;
             /**
              * Activity Date
              * Format: date-time
@@ -3600,6 +3604,8 @@ export interface components {
             user_id: string;
             /** Activity Type */
             activity_type: string;
+            /** Activity Type Label */
+            activity_type_label: string;
             /**
              * Activity Date
              * Format: date-time

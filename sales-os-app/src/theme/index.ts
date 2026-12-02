@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 import type { CSSProperties } from 'react';
-import { amber, blue, emerald, gray, green, indigo, orange, red, report, rose, teal, violet, type ColorScale } from './colors';
+import { amber, blue, emerald, fuchsia, gray, green, indigo, lime, orange, pink, red, report, rose, sky, teal, violet, type ColorScale } from './colors';
 
 // The named colour scales (./colors) and text styles below, typed so `sx`
 // and Typography accept them (Frontend standards §6.11 rules 4 and 5).
@@ -8,12 +8,14 @@ declare module '@mui/material/styles' {
   interface Palette {
     gray: ColorScale; blue: ColorScale; red: ColorScale; green: ColorScale; emerald: ColorScale;
     amber: ColorScale; orange: ColorScale; violet: ColorScale; indigo: ColorScale; teal: ColorScale;
-    rose: ColorScale; report: typeof report;
+    rose: ColorScale; sky: ColorScale; fuchsia: ColorScale; lime: ColorScale; pink: ColorScale;
+    report: typeof report;
   }
   interface PaletteOptions {
     gray?: ColorScale; blue?: ColorScale; red?: ColorScale; green?: ColorScale; emerald?: ColorScale;
     amber?: ColorScale; orange?: ColorScale; violet?: ColorScale; indigo?: ColorScale; teal?: ColorScale;
-    rose?: ColorScale; report?: typeof report;
+    rose?: ColorScale; sky?: ColorScale; fuchsia?: ColorScale; lime?: ColorScale; pink?: ColorScale;
+    report?: typeof report;
   }
   interface TypographyVariants {
     body3: CSSProperties; caption2: CSSProperties; tiny: CSSProperties; micro: CSSProperties; lead: CSSProperties;
@@ -36,7 +38,8 @@ const theme = createTheme({
     // Matches the app-wide Tailwind bg-gray-50 convention exactly (was #f8fafc,
     // a close-but-not-exact drift — see Frontend-Implementation-Standards §6.7).
     background: { default: '#f9fafb' },
-    gray, blue, red, green, emerald, amber, orange, violet, indigo, teal, rose, report,
+    gray, blue, red, green, emerald, amber, orange, violet, indigo, teal, rose,
+    sky, fuchsia, lime, pink, report,
   },
   shape: { borderRadius: 12 },
   typography: {

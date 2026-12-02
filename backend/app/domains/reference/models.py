@@ -209,7 +209,7 @@ class ActivityTypeRef(Base):
     needs_account: Mapped[bool] = mapped_column(Boolean, nullable=False)
     opportunity_rule: Mapped[str] = mapped_column(String(20), nullable=False)
     needs_outcome_notes: Mapped[bool] = mapped_column(Boolean, nullable=False)
-    is_active: Mapped[bool | None] = mapped_column(Boolean, server_default="true")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
 
 
 class OpportunityStage(Base):

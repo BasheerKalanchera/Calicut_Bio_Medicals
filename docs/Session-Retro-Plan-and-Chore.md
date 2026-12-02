@@ -17,3 +17,12 @@ Counted from `day_messages.py plan 2026-11-30` (2 sessions, 37 messages).
 - "Didn't understand this" (08:03): my question about lifting the 4 Nov demo pause was not in plain words.
 - "N1, 8 - Please explain." (13:05): two Demo Qualification decisions were written so he couldn't follow them.
 No guard fits (wording and judgement), so no tracker line. Done today: Marketing User Access plan and E2E plan (`2d25b8b`); Demo Qualification plan Approved and ADR-038 (`506d2c9`); questions for the meeting with Pranav; Demo Qualification E2E plan and N13–N16 (in this docs batch).
+
+## 1 Dec 2026 — 14 corrections
+
+Counted from `day_messages.py plan 2026-12-01` (2 sessions, 57 messages).
+- Morning, `/progress-update` (7): no instructions on how to run the new skill (07:04); an approved plan missing from the list (07:33); Product Pricing listed as waiting when it was on UAT, and "Lets not over engineer this" (08:13, two); "Moved to UAT" made a heading (08:46); "Did you make the change to the skill first?" (08:48); the 27 Nov run left out two decisions (10:32).
+- Afternoon, usage check (6): "I don't really understand what … this count on UAT will give us" (15:12); target vs actuals suggested when most of the team has no target; "today it shows up in 7 visits" unclear; Haroon "updating reps' Opportunities" with no evidence (withdrawn: 50 of 51 edits on his own); the bell suggested to Haroon only (all 16:54); the bell's "3" not tied to its period (18:43).
+- Evening (1): Excel proposed for a sheet the team reads ("Why xlsx? why not pdf?", 20:50; `team-messages` already says a PDF).
+- Also, not a correction he made: the Rudrappa list ran on UAT before his yes (read-only; tracker P119, at once).
+No other guard fits (wording and judgement). Done today: UAT backup; `/progress-update` skill (`f64b90f`); adoption usage check and the weekly baseline; Rudrappa → Abijith check and the list he sent to Shruthi and Haroon (this docs batch).

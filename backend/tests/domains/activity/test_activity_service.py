@@ -1178,11 +1178,6 @@ class TestRelationshipSupportValidation:
         assert data.account_id == ACCOUNT_ID
         assert data.opportunity_id == OPP_ID
 
-    def test_without_opportunity_raises(self):
-        # BR-ACT-10: the whole point is tying support to a specific deal.
-        with pytest.raises(pydantic.ValidationError):
-            ActivityCreate(**self._data(opportunity_id=None))
-
     def test_without_next_action_succeeds(self):
         data = ActivityCreate(**self._data())
         assert data.next_action_text is None

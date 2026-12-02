@@ -452,7 +452,9 @@ class OpportunityService:
         # BR-OP-22: only a note that closes a next action chooses its type (the
         # schema fixes the other at Note).
         note = data.change_note
-        if note is not None and note.close_reminder_id is not None and self.activity_service is not None:
+        if note is not None and note.close_reminder_id is not None:
+            if self.activity_service is None:
+                raise RuntimeError("OpportunityService was built without its activity service")
             self.activity_service.check_change_note_type(note.activity_type)
 
         opportunity = self.repository.get_for_update(opportunity_id)

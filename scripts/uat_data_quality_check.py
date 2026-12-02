@@ -373,23 +373,31 @@ def main() -> None:
     # 7. Activities not following best practice
     # Leaves out the Activity saved when a next action is marked done (it is
     # checked from the other side: since 2026-10-16 a close needs a follow-up
-    # unless exempt, BR-ACT-05), the exempt types (NOT_CUSTOMER_FACING_TYPES,
-    # backend/app/domains/activity/schemas.py), and a Note on a Won or Lost
+    # unless exempt, BR-ACT-05), the types that need no next action
+    # (activity_type_ref.needs_next_action), and a Note on a Won or Lost
     # Opportunity -- a stage or status change by someone with no open next
     # action is saved as a Note, with no next action needed on Won/Lost
     # (docs/Next-Action-Rules-Implementation-Plan.md D12).
     # Until 2026-10-11 the first two were counted: 256 of the 258 found that day.
     section("7a. Fresh Activities missing a mandatory next action (BR-ACT-04, via reminder table)")
-    rows_7a = run("""
+    # A database without the table yet (UAT until the next move) gets the same
+    # types from a fixed list (D15,
+    # docs/Activity-Type-Table-Implementation-Plan.md; Backlog "UAT
+    # data-quality check: remove the old activity type list").
+    cur.execute("SELECT to_regclass('public.activity_type_ref') IS NOT NULL AS present")
+    if cur.fetchone()["present"]:
+        exempt_types = "SELECT code FROM activity_type_ref WHERE NOT needs_next_action"
+    else:
+        exempt_types = """'MANAGER_NOTE', 'RELATIONSHIP_SUPPORT',
+                'CONFERENCE_EXPO', 'OEM_PRODUCT_TRAINING', 'CERTIFICATION',
+                'SALES_TRAINING', 'SEMINAR_TRADE_SHOW', 'OTHER_DEVELOPMENT'"""
+    rows_7a = run(f"""
         SELECT act.activity_type, a.name AS account_name, up.display_name AS rep,
                act.notes, act.created_at::date AS logged
         FROM activity act
         LEFT JOIN account a ON a.id = act.account_id
         JOIN user_profile up ON up.id = act.user_id
-        WHERE act.activity_type NOT IN (
-                'MANAGER_NOTE', 'RELATIONSHIP_SUPPORT',
-                'CONFERENCE_EXPO', 'OEM_PRODUCT_TRAINING', 'CERTIFICATION',
-                'SALES_TRAINING', 'SEMINAR_TRADE_SHOW', 'OTHER_DEVELOPMENT')
+        WHERE act.activity_type NOT IN ({exempt_types})
           AND NOT EXISTS (SELECT 1 FROM reminder r WHERE r.activity_id = act.id)
           AND NOT EXISTS (SELECT 1 FROM reminder rc WHERE rc.closing_activity_id = act.id)
           AND NOT (act.activity_type = 'NOTE' AND EXISTS (

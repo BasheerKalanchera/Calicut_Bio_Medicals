@@ -446,6 +446,7 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Rationale:** The vendor quotes each set as one price that Cabio can't split into machine and probes, so a priced set fits how Cabio buys and sells; separate machine and probe lines would need a price and cost per probe that Cabio doesn't have (Progress-Archive-2026-11, 25 Nov midday).
 * **Enforcement:** None needed — the catalog already takes it: one active product per Model (`uq_product_model_id_active`), and the four EDAN CX12 entries on UAT are set up this way (UAT read-only check, 18 Nov). No build.
 * **Side effect to know:** an Opportunity whose only lines are Accessory products (e.g. just extra probes) is not counted as customer contact by the No-activity customers report (`docs/Physical-Schema.sql`, last-contact function, `product_type <> 'ACCESSORY'`).
+* **Not now (Basheer, 2026-12-02):** a set keeps one total cost and lists its probes in the description; a proper parts list per set (machine and each probe, with its share of the cost) waits for the Phase 2 Quotation module, after Cabio's tax consultant has answered whether the purchase cost may be split (Backlog "Machine-and-probe sets in Phase 2").
 
 ---
 
@@ -838,6 +839,12 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   types, where it's optional) — same reasoning as `OTHER_DEVELOPMENT`'s
   requirement (BR-ACT-09): without a description, the entry is a name
   attached to someone else's deal with no record of what was actually done.
+* **Opportunity check from the activity type table (agreed 2026-12-01; built,
+  `4f8d17e`; not yet tested on Dev):** the server refuses any activity type whose
+  table answer is "Opportunity must be chosen" when no Opportunity is given,
+  on logging an activity and on closing a next action that has none.
+  Relationship Support is the only such type today
+  (`docs/Activity-Type-Table-Implementation-Plan.md` D18).
 * **Exempt from BR-ACT-04/BR-ACT-05** (`NOT_CUSTOMER_FACING_TYPES`, same
   mechanism as `MANAGER_NOTE`/BR-ACT-09): no mandatory Next Action, not a
   valid Reminder-closing activity type — the logger has no standing access

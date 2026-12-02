@@ -5,6 +5,7 @@ import { alpha } from "@mui/material/styles";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useAuth } from "./contexts/AuthContext";
+import useActivityTypes from "./hooks/useActivityTypes";
 import ErrorBoundary from "./components/ErrorBoundary";
 import QuickLeadModal from "./components/QuickLeadModal";
 import LogActivityModal from "./components/LogActivityModal";
@@ -140,6 +141,8 @@ const MARKETING_NAV_SECTIONS = [
 export default function DemoApp() {
   const { userProfile, signOut } = useAuth();
   const queryClient = useQueryClient();
+  // Loads the activity type list at sign-in, so forms have it when opened.
+  useActivityTypes();
   const isMarketingUser = (userProfile as { role_name?: string } | null)?.role_name === MARKETING_ROLE;
   // The signed-in person's name, shown in the top header.
   const headerName = (userProfile as { display_name?: string } | null)?.display_name;

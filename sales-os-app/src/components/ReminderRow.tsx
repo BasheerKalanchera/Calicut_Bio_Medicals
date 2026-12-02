@@ -1,5 +1,6 @@
 import { Box, Button } from "@mui/material";
-import { ACTIVITY_TYPE_CONFIG } from "../utils/activityTypes";
+import { getActivityTypeStyle } from "../utils/activityTypes";
+import { shadows } from "../theme/shadows";
 import type { ReminderResponse } from "../types/api-aliases";
 
 function formatDate(iso: string) {
@@ -51,16 +52,16 @@ export default function ReminderRow({
   hideOpportunity?: boolean;
 }) {
   const overdue = isOverdue(reminder);
-  const icon = ACTIVITY_TYPE_CONFIG[reminder.activity.activity_type]?.icon ?? "📝";
+  const { icon } = getActivityTypeStyle(reminder.activity.activity_type);
 
   const badge = reminder.is_completed
-    ? { bg: "#ecfdf5", color: "#047857", label: "Done" }
+    ? { bg: "emerald.50", color: "emerald.700", label: "Done" }
     : overdue
-    ? { bg: "#fef2f2", color: "#dc2626", label: "Overdue" }
-    : { bg: "#eff6ff", color: "#1d4ed8", label: "Due " + formatDateOnly(reminder.due_date) };
+    ? { bg: "red.50", color: "red.600", label: "Overdue" }
+    : { bg: "blue.50", color: "blue.700", label: "Due " + formatDateOnly(reminder.due_date) };
 
   return (
-    <Box sx={{ bgcolor: "#fff", borderRadius: "1rem", boxShadow: "0 1px 2px rgba(0,0,0,0.05)", border: "1px solid #f3f4f6", p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box sx={{ bgcolor: "common.white", borderRadius: "1rem", boxShadow: shadows.sm, border: "1px solid", borderColor: "gray.100", p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
       <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 1 }}>
         <Box
           component="span"
@@ -68,7 +69,7 @@ export default function ReminderRow({
             px: 1,
             py: 0.25,
             borderRadius: "0.375rem",
-            fontSize: "9px",
+            typography: "micro",
             fontWeight: 900,
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -86,13 +87,13 @@ export default function ReminderRow({
               px: 1.5,
               py: 0.75,
               borderRadius: "0.75rem",
-              fontSize: "10px",
+              typography: "tiny",
               fontWeight: 900,
-              color: "#059669",
-              bgcolor: "#ecfdf5",
+              color: "emerald.600",
+              bgcolor: "emerald.50",
               letterSpacing: "0.05em",
               flexShrink: 0,
-              "&:hover": { bgcolor: "#d1fae5" },
+              "&:hover": { bgcolor: "emerald.100" },
             }}
           >
             Mark to complete
@@ -101,11 +102,11 @@ export default function ReminderRow({
       </Box>
 
       {/* pre-line: a follow-up written from several closed at once (plan D22) has one per line. */}
-      <Box sx={{ fontSize: "0.875rem", fontWeight: 700, color: "#1f2937", lineHeight: 1.375, whiteSpace: "pre-line" }}>
+      <Box sx={{ typography: "body2", letterSpacing: "normal", fontWeight: 700, color: "gray.800", lineHeight: 1.375, whiteSpace: "pre-line" }}>
         {reminder.reminder_text}
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, typography: "caption2", color: "gray.500", fontWeight: 500 }}>
         <span>{icon}</span>
         {/* reminder.activity.account is typed optional (BR-ACT-09 widened
             ActivityContextNested), but a Reminder can only ever descend from
@@ -125,7 +126,7 @@ export default function ReminderRow({
         )}
         {!hideOpportunity && reminder.activity.opportunity && (
           <>
-            <Box component="span" sx={{ color: "#d1d5db" }}>•</Box>
+            <Box component="span" sx={{ color: "gray.300" }}>•</Box>
             <Box
               component="span"
               onClick={() => onSelectOpportunity?.(reminder.activity.opportunity!)}
@@ -137,11 +138,11 @@ export default function ReminderRow({
         )}
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1, fontSize: "10px", color: "#9ca3af", fontWeight: 500 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1, typography: "tiny", color: "gray.400", fontWeight: 500 }}>
         <Box component="span">Due: {formatDateOnly(reminder.due_date)}</Box>
-        <Box component="span" sx={{ color: "#e5e7eb" }}>•</Box>
+        <Box component="span" sx={{ color: "gray.200" }}>•</Box>
         <Box component="span">Owner: {reminder.assigned_to_user.display_name}</Box>
-        <Box component="span" sx={{ color: "#e5e7eb" }}>•</Box>
+        <Box component="span" sx={{ color: "gray.200" }}>•</Box>
         <Box component="span">Logged by: {reminder.activity.user.display_name}</Box>
       </Box>
 
@@ -149,9 +150,9 @@ export default function ReminderRow({
           that already appears in the Activity tab, surfaced here too since
           it's the whole point of capturing it. */}
       {reminder.closing_activity && (
-        <Box sx={{ borderTop: "1px solid #f3f4f6", pt: 1, fontSize: "0.75rem", color: "#4b5563" }}>
-          <Box sx={{ fontSize: "10px", fontWeight: 900, color: "#059669", textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.25 }}>
-            {ACTIVITY_TYPE_CONFIG[reminder.closing_activity.activity_type]?.icon ?? "📝"} Closed via {reminder.closing_activity.activity_type.replace("_", " ").toLowerCase()} on {formatDate(reminder.closing_activity.activity_date)}
+        <Box sx={{ borderTop: "1px solid", borderColor: "gray.100", pt: 1, typography: "caption", lineHeight: "inherit", letterSpacing: "normal", color: "gray.600" }}>
+          <Box sx={{ typography: "tiny", fontWeight: 900, color: "emerald.600", textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.25 }}>
+            {getActivityTypeStyle(reminder.closing_activity.activity_type).icon} Closed via {reminder.closing_activity.activity_type_label.toLowerCase()} on {formatDate(reminder.closing_activity.activity_date)}
           </Box>
           <Box sx={{ whiteSpace: "pre-wrap" }}>{reminder.closing_activity.notes}</Box>
         </Box>

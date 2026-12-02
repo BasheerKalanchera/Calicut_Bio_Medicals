@@ -9,8 +9,8 @@ import type {
 } from "../types/api-aliases";
 
 export interface LogActivityPayload {
-  // BR-ACT-01/BR-ACT-09: required unless activity_type is one of the six
-  // Sales Development Activity types.
+  // BR-ACT-01/BR-ACT-09: required unless the type needs no Account
+  // (activity_type_ref.needs_account).
   account_id?: string;
   opportunity_id?: string;
   project_id?: string;
@@ -18,10 +18,9 @@ export interface LogActivityPayload {
   activity_type: string;
   activity_date: string;
   notes?: string;
-  // BR-ACT-09: required when activity_type is a Sales Development type.
+  // BR-ACT-09: required when the type needs Outcome/Learning notes.
   outcome_notes?: string;
-  // BR-ACT-04: required unless activity_type is MANAGER_NOTE, a Sales
-  // Development type, or RELATIONSHIP_SUPPORT (BR-ACT-10).
+  // BR-ACT-04: required when the type needs a next action.
   next_action_text?: string;
   next_action_due_date?: string;
   next_action_owner_id?: string;

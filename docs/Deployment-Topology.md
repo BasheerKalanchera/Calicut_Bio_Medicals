@@ -197,6 +197,12 @@ that never re-fetches couldn't have shown.
 4. Cherry-pick the fix into `main` too, so ongoing feature work doesn't lose it or
    reintroduce the same bug at the next weekly promotion.
 
+**UAT moves wait for adoption (Basheer, 2026-12-01)**
+Features built after the 29 Nov UAT move stay on Dev until the team's use
+of the features already on UAT has gone up after the training (from 11
+Dec). Fixes to what is already on UAT are not held back. How much use is
+enough is not yet decided (Backlog "Adoption first").
+
 **Fix to UAT ahead of a full promotion** (used 2026-09-14 Admin/GM split,
 2026-09-30 Opportunity editing, 2026-10-06 Next Actions; written down 2026-10-08)
 

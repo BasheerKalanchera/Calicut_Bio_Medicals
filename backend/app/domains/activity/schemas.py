@@ -3,8 +3,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-# Activity types and what each one needs (next action, hospital, outcome
-# notes) are rows in activity_type_ref, so those checks are in service.py
+# Activity types and what each one needs (next action, hospital, Opportunity,
+# outcome notes) are rows in activity_type_ref, so those checks are in service.py
 # (docs/Activity-Type-Table-Implementation-Plan.md). Only rules belonging to
 # one type alone are validated here, by its code.
 
@@ -73,15 +73,6 @@ class ActivityCreate(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def _require_opportunity_for_relationship_support(self) -> "ActivityCreate":
-        # BR-ACT-10: the whole point is tying support to a specific deal --
-        # without an opportunity_id this would just be an ordinary Account
-        # note, which any Note/Call/etc. already covers.
-        if self.activity_type == "RELATIONSHIP_SUPPORT" and not self.opportunity_id:
-            raise ValueError("Related Opportunity is required for Relationship Support.")
-        return self
-
-    @model_validator(mode="after")
     def _require_notes_for_relationship_support(self) -> "ActivityCreate":
         # BR-ACT-10: without a description, a Relationship Support entry is
         # just a name tied to someone else's deal with no record of what
@@ -109,6 +100,7 @@ class ActivityResponse(BaseModel):
     project_id: uuid.UUID | None
     user_id: uuid.UUID
     activity_type: str
+    activity_type_label: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None
@@ -144,6 +136,7 @@ class ActivityReportRow(BaseModel):
 
     id: uuid.UUID
     activity_type: str
+    activity_type_label: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None
@@ -243,6 +236,7 @@ class ActivityContextNested(BaseModel):
 
     id: uuid.UUID
     activity_type: str
+    activity_type_label: str
     activity_date: datetime
     notes: str | None
     outcome_notes: str | None

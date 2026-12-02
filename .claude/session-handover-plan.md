@@ -5,7 +5,10 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **30 Nov:** Marketing User Access plan + E2E plan, demo paper D12–D16, Forecast machine counts — committed and pushed `2d25b8b` (archive 30 Nov). Build & Test builds Activity Type table, then Marketing User Access (message 08:14). Message "both Marketing User files in `main`" sent to Build & Test 10:50 (Basheer yes). Demo planning (Basheer lifted the 4 Nov pause): `docs/Demo-Qualification-Implementation-Plan.md` Approved 30 Nov (N1–N12; N8: report its own plan); Configuration screen direction → ADR-038; committed and pushed `506d2c9`. E2E plan `docs/Demo-Qualification-Manual-E2E-Test-Plan.md` written (56 steps + 3 pre-flight, 9 "zz DQ" test Opportunities; Dev checked 30 Nov; not committed); Q1–Q4 decided → plan N13–N16 (not committed); checklist questions are placeholders until Pranav meeting (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them). Day wound up 30 Nov 20:17; retro written. **Next:** docs batch commit (if not done at wind-up); message to Build; then Stage moves + stage-limit alerts plan.
+- **Adoption first (Basheer, 1 Dec):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next:** Basheer's yes to a UAT query naming who viewed others' My Work (7 visits); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **Probe sets paper (2 Dec, archive 2 Dec):** paper PDF, GIF and MP4 on Desktop\Cabio, plus clickable page https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH (private, not shared); Basheer picks which to send, not sent yet; after sending, one archive line and wait for the 8 answers (Backlog "Machine-and-probe sets in Phase 2"). Both Sales OS changes: wait (decided).
+- **Rudrappa → Abijith P (1 Dec, archive):** list of his 153 open next actions sent by Basheer to Shruthi and Haroon (PDF on Desktop\Cabio). **Waiting:** their choice (all / Opportunity / + overdue / row numbers) → move script (Dev trial, `scripts/`, shown first, UAT on its own yes). Row-number map `Rudrappa-open-next-actions-2026-12-01-ids.json` is in the 1 Dec scratchpad — may be lost; re-run `uat_rudrappa_list.py` logic if so. Open: in-app "Hand over to…" to Backlog? (asked, not answered).
+- **Pranav meeting:** checklist questions are placeholders until he answers (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them into the Demo Qualification plan and E2E plan). 30 Nov work all pushed (`f90f86a`, archive 30 Nov).
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
 - **Parked to 30 Nov (Basheer):** My Work timing — F12 on laptop + read-only UAT timing for Basheer, Haroon, Fahad (his yes); slow for Admin/GM, fast for Fahad (archive 29 Nov).
@@ -28,15 +31,9 @@ session edits this note._
 - Salesperson Performance paper section 10 (`d5b6a96`). 10.4 answered 9 Nov
   (archive 9 Nov). Product-cost question: Basheer checking with him.
 
-## Build queue for `/build` (all Approved, E2E plans written)
+## Builds
 
-- Next: Activity Type table (Approved 31 Oct, D1–D12; E2E plan
-  `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`, 35 steps, Dev data
-  checked 31 Oct 15:20 IST; `8c7a445`). Demo Qualification (Approved
-  30 Nov): built by Build, not Build & Test (Basheer, 30 Nov); E2E plan
-  written 30 Nov (Q1–Q4 decided, N13–N16); no message sent yet. Simpler table and Planning tabs
-  are built and in `main`. Plan & Chore confirms plan and step before
-  each `/build` starts.
+- Build & Test: Activity Type table (steps 1–2 of 4 pushed), then Marketing User Access. Build: shut down 1 Dec.
 
 ## Rollout: when planning counts — to plan (Basheer, 30 Oct)
 
@@ -68,6 +65,11 @@ session edits this note._
 
 ## Chores
 
+- **Next documentation tidy-up (Basheer, 1 Dec):** three Product Pricing
+  fixes, parked: plan status first sentence ("only step 4 waits" → loaded
+  Dev 23 Nov, UAT 29 Nov); Backlog margin line "built and on Dev" → "on UAT
+  since 29 Nov"; message to Build to drop its stale "pricing sheet (step 4)
+  waits on him" line (show Basheer first). Archive 1 Dec.
 - UAT User Manual says "SBU Target & Plans" (now three cards, D75): on hold until Part 2 E2E passes.
 - Delete Dev test data from Duplicate hospitals Part A (five "zz Test
   duplicate guard…" hospitals, "zz Test contact") and "kims" (Rudrappa,

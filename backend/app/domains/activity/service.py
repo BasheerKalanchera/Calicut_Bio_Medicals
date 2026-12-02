@@ -29,6 +29,10 @@ def _require_activity_type(repository: ActivityRepository, code: str) -> Activit
     activity_type = repository.get_activity_type(code)
     if activity_type is None:
         raise BusinessRuleViolation("This activity type does not exist.")
+    # D19: a type switched off in the table takes no new activity; its past
+    # activities stay.
+    if not activity_type.is_active:
+        raise BusinessRuleViolation("This activity type is no longer available.")
     return activity_type
 
 
@@ -41,8 +45,16 @@ def _require_fields_for_type(activity_type: ActivityTypeRef, data: ActivityCreat
             raise BusinessRuleViolation("Next Action Due Date is required to log this activity.")
     if activity_type.needs_account and not data.account_id:  # BR-ACT-01/BR-ACT-09
         raise BusinessRuleViolation("Account is required to log this activity.")
+    _require_opportunity_for_type(activity_type, data.opportunity_id)
     if activity_type.needs_outcome_notes and not data.outcome_notes:  # BR-ACT-09
         raise BusinessRuleViolation("Outcome/Learning is required to log this activity.")
+
+
+def _require_opportunity_for_type(activity_type: ActivityTypeRef, opportunity_id: uuid.UUID | None) -> None:
+    # D18: BR-ACT-10 (Relationship Support), and any type later added with the
+    # same answer.
+    if activity_type.opportunity_rule == "REQUIRED" and not opportunity_id:
+        raise BusinessRuleViolation(f"Related Opportunity is required for {activity_type.label}.")
 
 
 def _maybe_create_next_action_reminder(
@@ -168,7 +180,8 @@ class ActivityService:
         activity_type = _require_activity_type(self.repository, data.activity_type)
         _require_fields_for_type(activity_type, data)
 
-        # BR-ACT-02: who is logging, before any look-up of what they submitted.
+        # BR-ACT-02: who is logging, checked before the account and Opportunity
+        # look-ups (the type table's answers were checked above).
         if data.activity_type == "MANAGER_NOTE" and role_name not in _MANAGER_NOTE_ROLES:
             raise AuthorizationError(
                 "Only Admin, General Manager, SBU Manager or Area Manager can log a Manager Note."
@@ -528,10 +541,11 @@ class ReminderService:
         updated_by: uuid.UUID,
     ) -> Reminder:
         # BR-ACT-05: only a type that needs a next action can close one.
-        if data.is_completed and not _require_activity_type(
-            self.activity_repository, data.activity_type
-        ).needs_next_action:
-            raise BusinessRuleViolation(f"{data.activity_type} is not a valid closing activity type.")
+        closing_type = None
+        if data.is_completed:
+            closing_type = _require_activity_type(self.activity_repository, data.activity_type)
+            if not closing_type.needs_next_action:
+                raise BusinessRuleViolation(f"{data.activity_type} is not a valid closing activity type.")
         reminder = self.repository.get_by_id(reminder_id)
         if not reminder:
             raise NotFoundError(f"Reminder {reminder_id} not found")
@@ -540,6 +554,11 @@ class ReminderService:
         if data.is_completed and reminder.is_completed:
             raise BusinessRuleViolation("This next action is already closed.")
         also_close = self._others_to_close(reminder, data.also_close_ids)
+        # D18: the closing activity takes the next action's Opportunity, which
+        # a hospital-level next action doesn't have. With
+        # produced_opportunity_id no closing activity is saved.
+        if closing_type and not data.produced_opportunity_id:
+            _require_opportunity_for_type(closing_type, reminder.activity.opportunity_id)
 
         reminder.is_completed = data.is_completed
         reminder.updated_by = updated_by
