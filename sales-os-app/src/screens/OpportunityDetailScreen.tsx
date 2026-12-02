@@ -2009,6 +2009,12 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
               <TextField select label="Referred By" value={editReferredByUserId} onChange={(e) => setEditReferredByUserId(e.target.value)} fullWidth size="small" slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}>
                 <MenuItem value="">Select colleague</MenuItem>
                 {referralUsers.map((u) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
+                {/* A stored referrer who is a Marketing User is not in the rep list;
+                    keep their name showing so the field isn't blank (it is resent
+                    unchanged on save). Marketing User access plan, step 3 review. */}
+                {opp.referred_by && opp.referred_by.id === editReferredByUserId && !referralUsers.some((u) => u.id === opp.referred_by?.id) && (
+                  <MenuItem key={opp.referred_by.id} value={opp.referred_by.id}>{opp.referred_by.display_name}</MenuItem>
+                )}
               </TextField>
             )}
           </Box>
@@ -2024,6 +2030,11 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
         >
           <MenuItem value="">Select owner</MenuItem>
           {users.map((u) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
+          {/* A stored owner who is a Marketing User is not in the rep list; keep
+              their name showing so the field isn't blank (resent unchanged on save). */}
+          {opp.owner.id === editOwnerId && !users.some((u) => u.id === opp.owner.id) && (
+            <MenuItem key={opp.owner.id} value={opp.owner.id}>{opp.owner.display_name}</MenuItem>
+          )}
         </TextField>
         <TextField label="Win Probability %" type="number" value={editWinProb} onChange={(e) => setEditWinProb(e.target.value)} placeholder="0–100" fullWidth size="small" slotProps={{ htmlInput: { min: 0, max: 100 } }} />
         {(editStageOrder >= STAGE_ORDER_QUALIFIED || hasItems || editValue !== "") && (
