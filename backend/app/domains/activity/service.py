@@ -29,6 +29,10 @@ def _require_activity_type(repository: ActivityRepository, code: str) -> Activit
     activity_type = repository.get_activity_type(code)
     if activity_type is None:
         raise BusinessRuleViolation("This activity type does not exist.")
+    # D19: a type switched off in the table takes no new activity; its past
+    # activities stay.
+    if not activity_type.is_active:
+        raise BusinessRuleViolation("This activity type is no longer available.")
     return activity_type
 
 
@@ -176,7 +180,8 @@ class ActivityService:
         activity_type = _require_activity_type(self.repository, data.activity_type)
         _require_fields_for_type(activity_type, data)
 
-        # BR-ACT-02: who is logging, before any look-up of what they submitted.
+        # BR-ACT-02: who is logging, checked before the account and Opportunity
+        # look-ups (the type table's answers were checked above).
         if data.activity_type == "MANAGER_NOTE" and role_name not in _MANAGER_NOTE_ROLES:
             raise AuthorizationError(
                 "Only Admin, General Manager, SBU Manager or Area Manager can log a Manager Note."
