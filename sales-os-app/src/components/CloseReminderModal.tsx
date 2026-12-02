@@ -152,8 +152,11 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
   // themselves need a next action (activity_type_ref), so not a Manager Note.
   const { types, loaded: typesLoaded, failed: typesFailed } = useActivityTypes(isOpen && !productChange);
   const closingTypes = types.filter((t) => t.needs_next_action);
-  // A type carried in from Log Activity that this form doesn't offer shows as Call.
-  const activityType = closingTypes.some((t) => t.code === typeInState) ? typeInState : "CALL";
+  // A type carried in from Log Activity that this form doesn't offer shows as
+  // the first type the form does offer.
+  const activityType = (
+    closingTypes.some((t) => t.code === typeInState) ? typeInState : closingTypes[0]?.code ?? ""
+  ) as ActivityType;
   const [activityDate, setActivityDate] = useState(nowLocal());
   const [notes, setNotes] = useState("");
   // Follow-up is required (BR-ACT-05 change), so these start filled in:
@@ -564,7 +567,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
         title={firstActivity ? "First activity" : stageChange ? "Why this change?" : "Close Next Action"}
         onSubmit={handleSubmit}
         submitLabel={firstActivity ? "Create" : stageChange ? "Save" : "Complete"}
-        submitDisabled={!typesLoaded}
+        submitDisabled={!typesLoaded || closingTypes.length === 0}
         disableEnforceFocus={showNewOpportunity}
       >
         {typesFailed && <Alert severity="error">{ACTIVITY_TYPES_LOAD_ERROR}</Alert>}
