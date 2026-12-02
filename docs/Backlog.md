@@ -792,11 +792,28 @@ to clear. Remove a screen from here when it is committed clean.
 - Helper files, colours only: `utils/activityTypes.ts` 13,
   `utils/businessPotential.ts` 4, `utils/marketingLeadMilestone.ts` 4.
 
-### Marketing User sees only the Marketing module — code fix sweep, needs planning (6 Nov 2026)
+### Marketing User sees only the Marketing module — built 2 Dec 2026; leftovers below (6 Nov 2026)
 
 **Plan:** `docs/Marketing-User-Access-Implementation-Plan.md` (Approved
-30 Nov, D1–D8); E2E plan `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`.
-Built by Build & Test after the Activity Type table (Basheer, 30 Nov).
+30 Nov, D1–D8); rule BR-ORG-04; E2E plan
+`docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`. Built 2 Dec on the
+Build branch by the parallel Build session (moved from Build & Test); the
+entry closes when the E2E is Done.
+
+Leftovers from the build and its review (2 Dec; none blocks the E2E):
+- A Marketing User's hidden screens (My Work, Pipeline, Customers,
+  Product Catalog) are still mounted and make background calls the server
+  now refuses. Silent (no sign-out), but noisy in the logs. Fix: don't
+  start those calls for a Marketing User.
+- `get_user_role_name` is copied into the activity, opportunity and project
+  repositories (`activity/repository.py:319`, `opportunity/repository.py:129`,
+  `project/repository.py:75`); move to one shared helper.
+- No guard test for a router route hidden from the API schema; none exists
+  today (the check lists routes from `app.openapi()`).
+- Fixed at build, kept for the record: Edit Opportunity showed a blank
+  field for a saved Marketing User owner or referrer (`f9b7329`).
+
+The text below is the original 6 Nov entry, kept for the record.
 
 Basheer (6 Nov): a Marketing User is an anomaly. They should see only the
 Marketing module (today just the Marketing Leads entry screen, more to come)
@@ -823,6 +840,18 @@ Left for the sweep (read 6 Nov, all 17 places that fetch the user list):
 - Server side: a rule on `/users` and the other lists, rather than each
   screen filtering. Target vs Actuals people list (entry above, 25 Oct).
 - Marketing Lead pop-ups already leave them out (`NON_REP_ROLES`).
+
+### Build session can't empty or write the mailbox file (2 Dec 2026)
+
+The parallel Build session works inside its own folder and Claude Code
+refuses writes outside it, so it can't write or empty
+`.claude/inbox/to-build.md` in the main folder. Messages already read keep
+showing, and Basheer emptied the file by hand on 2 Dec. He said go to a
+narrow permission rule for that one file, but none is in the worktree's
+settings files, so it is not confirmed to be in place. Open: add the rule
+(or move the mailbox somewhere the worktree may write) so the Build session
+can empty it and send messages itself. Also blocks the unsent Payment Terms
+message to Build & Test. Process item; no product impact.
 
 ### Team Targets: let the GM (and Admin) see reps' targets, view only — waits for the leadership demo (Basheer, 4 Nov 2026)
 

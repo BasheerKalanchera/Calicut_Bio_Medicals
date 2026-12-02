@@ -1,6 +1,8 @@
 # Marketing User Access — Implementation Plan
 
-**Status:** Approved 2026-11-30 (Basheer; D1–D8).
+**Status:** Approved 2026-11-30 (Basheer; D1–D8). Built 2026-12-02 on the
+Build branch, not yet merged to `main`; manual E2E pending (Build & Test,
+after the merge). Rule: Business-Rules BR-ORG-04.
 **Traceability rows:** none — beyond the signed scope (internal access
 clean-up; signed rows 12.1/12.2 are already Done).
 **Design / discussion:** Backlog "Marketing User sees only the Marketing
@@ -95,17 +97,27 @@ No screen changes beyond shorter people lists.
 
 0. Read-only check on Dev (and UAT, with Basheer's go-ahead) for records
    naming a Marketing User (D7). Shown to Basheer first.
+   Built: done 2 Dec. Dev none; UAT one Oximag referral, left as it is
+   (Basheer).
 1. Server: refuse a Marketing User as owner, split partner, next-action
    person, referring colleague and override approver (D2–D4). Tests.
    Checkpoint commit. Nothing stops working on Dev.
+   Built: `f6cd622` (also refuses a Marketing User as project owner; the
+   approver was already limited to Area Manager or General Manager).
 2. Server: the "Marketing data only" check (D6), with tests that a
    Marketing User gets "not allowed" on every other group and still
    works on the allowed ones. Checkpoint commit. Nothing stops working
    for other roles; the screens a Marketing User can't open already are
    not on their menu.
+   Built: `89f3a44` (the product detail page is now refused for them too).
 3. Screens: the 8 pickers plus the referral and approver pickers switch
    to the list without Marketing Users. Checkpoint commit.
+   Built: `4109f11`; the sign-in Activity Type load is skipped for a
+   Marketing User.
 4. Pre-E2E review and manual E2E: `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md` (written 30 Nov, before the build; 25 steps plus 3 pre-flight checks).
+   Built: review done 2 Dec (no bugs, 6 nits); its one fix is `f9b7329`
+   (Edit Opportunity keeps showing a saved Marketing User owner or
+   referrer). E2E not yet run.
 
 ## 3. What could be affected
 

@@ -249,3 +249,54 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   probe count and sale price can be changed; a "Why this matters" box at
   each step) and a GIF + MP4 animation. Paper PDF, GIF and MP4 copied to
   `Desktop\Cabio` (Basheer, 2 Dec). Not sent; link not shared.
+## 2026-12-02 — Messages received (Build, parallel)
+
+- From Plan & Chore, 2 Dec 08:06: remove the stale "Haroon's pricing sheet
+  (step 4) waits on him" line from the Build handover note. Basheer: take
+  it up now. Found only in the main folder's old copy of the note, not in
+  the live worktree copy; nothing to change.
+- From Plan & Chore, 2 Dec 16:29: build Marketing User Access, then Hand-Over
+  Work (check in before each step; merge both together; ask Basheer before
+  the merge because of Build & Test's E2E; UAT check in Marketing step 0
+  needs his go; no UAT for the hand-over). Basheer: start with Marketing
+  User Access. `main` brought into the branch first (`5dc1389`; only clash
+  was this file, both sides kept). Hand-Over Work plan is untracked in the
+  main folder, not yet in the worktree.
+
+## 2026-12-02 — Marketing User Access built, reviewed, pushed (Build, parallel)
+
+- **Step 0 (read-only check, D7):** Dev has no record naming a Marketing
+  User as owner, split partner or next-action person. UAT has one: an
+  Oximag referral naming a Marketing User as the referring colleague.
+  Basheer: leave it as it is (option A).
+- **Step 1, `f6cd622`:** the server refuses a Marketing User as Opportunity
+  owner, split partner, next-action person, referring colleague or project
+  owner. Only a changed value is refused, so the saved Oximag referral
+  stays editable. 1885 passed, 10 skipped.
+- **Step 2, `89f3a44`:** the "Marketing data only" check on each router
+  group in `main.py`. Open to a Marketing User: health, sign-in, marketing
+  leads, notifications, and the read-only lists the New Marketing Lead form
+  uses. The product detail page is now refused for them. 1922 passed,
+  10 skipped.
+- **Step 3, `4109f11`:** 9 people-pickers use `listRepUsers` (keys
+  `["users","reps",...]`, so no clash with the Marketing Lead pop-ups'
+  full list); the sign-in Activity Type load is skipped for a Marketing
+  User.
+- **Step 4 review** (`/code-review high`, `5dc1389..HEAD`): no correctness
+  bug, 6 nits. One fixed in `f9b7329`: Edit Opportunity showed a blank
+  field for a saved Marketing User owner or referrer (Basheer saw this in
+  step 1). Not changed: the Splits tab (edit list uses stored names); the
+  approver picker (the server already requires an Area Manager or General
+  Manager); `root_path` (unused); project-create owner (required on
+  create). To the Backlog: the role lookup copied into 3 repositories, a
+  guard for routes hidden from the API schema (none today).
+- **Known, not fixed:** a Marketing User's hidden screens (My Work,
+  Pipeline, Customers, Product Catalog) still make background calls the
+  server now refuses. Silent, no sign-out. Backlog entry.
+- Backend 1922 passed, 10 skipped; ruff, tsc and lint clean. Pushed up to
+  `f9b7329`. Not merged to `main`; waits for Hand-Over Work and Build & Test's
+  E2E timing.
+- Mailbox: the worktree can't write the mailbox file in the main folder, so
+  Basheer emptied it himself. He said go to a narrow permission rule for
+  that one file; no such rule is in the worktree's settings files, so it is
+  not confirmed to be in place. The lasting fix is still open.

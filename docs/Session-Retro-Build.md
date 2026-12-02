@@ -8,6 +8,14 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 2 Dec 2026 — 1 correction
+- "What is this? Both mailbox messages are the ones already logged earlier"
+  — the hook showed two old messages again and I answered with the same
+  "Basheer empties the mailbox" line instead of fixing it for him.
+- Not counted: his referral-edit question and "I am unable to edit it"
+  (a real gap found in step 1, fixed in `f9b7329`), and his question about
+  the permission rule (a question, not a correction). No guard to add.
+
 ## 1 Dec 2026 — 2 corrections
 - "Please check the msg queue again" — Plan & Chore's message arrived after
   my first look, but they had to ask me twice.

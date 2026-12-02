@@ -620,6 +620,12 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Rationale:** Basheer, 2026-10-10. The new marketing user on Dev covers leads for both SBUs.
 * **Enforcement:** `UserService.create_user`/`update_user` (`_SBU_OPTIONAL_ROLES`, `organization/service.py`); `UserDirectoryScreen.tsx` `isSbuAgnosticRole`.
 
+### BR-ORG-04: A Marketing User Is Not Part of the Sales Team (built 2026-12-02 on the Build branch; manual E2E pending)
+* **Rule:** A Marketing User cannot be chosen as an Opportunity owner, a split partner, the person a next action is for, the colleague who referred an Opportunity, a project owner, or the approver for skipping a checkpoint. A referral from marketing staff is written in as an outside recommendation (the free-text referral note). Only a *changed* value is refused: a Marketing User already saved on a record stays, can be seen and can be saved again unchanged. The User Directory still lists Marketing Users (Admin and General Manager manage their accounts there).
+* **Reach:** a Marketing User can use only the Marketing Lead screens and comments, their own sign-in and profile, their bell notifications, and the read-only lists the New Marketing Lead form reads (hospital search, products without prices, lead sources, SBUs, and the people a lead can go to). Every other server address answers "not allowed" (403, "A Marketing User can only use Marketing Leads."). This is a check in the server, not a database access rule.
+* **Rationale:** Basheer, 2026-11-30 (D1–D8 of `docs/Marketing-User-Access-Implementation-Plan.md`). Marketing staff enter leads; they are not sales staff, and the menu alone was the only thing keeping them out of sales data.
+* **Enforcement:** the refusals in the opportunity, activity and project services; the shared router check in `backend/app/api/dependencies.py` applied per router group in `backend/app/main.py`; screens use `listRepUsers` (`services/masterData.ts`) for every rep picker. Tests: `backend/tests/test_marketing_user_server_check.py`.
+
 ---
 
 # 6. Activity & Interaction Rules
