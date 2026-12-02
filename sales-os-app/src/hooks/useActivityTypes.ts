@@ -9,18 +9,21 @@ const NONE: ActivityTypeOption[] = [];
 // D17 of docs/Activity-Type-Table-Implementation-Plan.md: loaded at sign-in
 // (DemoApp calls this) and kept, then refreshed in the background each time a
 // form that uses it opens. `failed` is true only when there is no list at all;
-// a failed refresh keeps the list already held.
-export default function useActivityTypes(isFormOpen = false) {
+// a failed refresh keeps the list already held. `enabled` is false for a
+// Marketing User, who logs no Activity and whom the server refuses this list
+// (Marketing User access plan D6).
+export default function useActivityTypes(isFormOpen = false, enabled = true) {
   const { data, isError, refetch } = useQuery({
     queryKey: ["master-data", "activity-types"],
     queryFn: listActivityTypes,
     staleTime: Infinity,
     gcTime: Infinity,
+    enabled,
   });
 
   useEffect(() => {
-    if (isFormOpen) refetch();
-  }, [isFormOpen, refetch]);
+    if (enabled && isFormOpen) refetch();
+  }, [enabled, isFormOpen, refetch]);
 
   return { types: data ?? NONE, loaded: !!data, failed: isError && !data };
 }

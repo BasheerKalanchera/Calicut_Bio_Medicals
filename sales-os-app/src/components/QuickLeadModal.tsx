@@ -10,7 +10,7 @@ import OpportunityItemAddRow from "./OpportunityItemAddRow";
 import OpportunityItemsList from "./OpportunityItemsList";
 import { listAccounts, getAccount, listProjects, createOpportunity } from "../services/accounts";
 import { listProducts } from "../services/products";
-import { listStages, listStatuses, listUsers, listLeadSources, listSbus, listGateOverrideReasons } from "../services/masterData";
+import { listStages, listStatuses, listRepUsers, listLeadSources, listSbus, listGateOverrideReasons } from "../services/masterData";
 import { useAuth } from "../contexts/AuthContext";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import type { DraftOpportunityItem, ProductOption } from "../types/opportunityItems";
@@ -202,10 +202,10 @@ export default function QuickLeadModal({
   });
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "all"],
+    queryKey: ["users", "reps", "scoped"],
     enabled: isOpen,
     queryFn: async () => {
-      const d = await listUsers();
+      const d = await listRepUsers();
       return Array.isArray(d) ? (d as UserOption[]) : [];
     },
   });
@@ -241,17 +241,18 @@ export default function QuickLeadModal({
   const activeStatusId = statuses.find((s) => s.status_code === "ACTIVE")?.id;
   const selectedStageOrder = stages.find((s) => s.id === stageId)?.display_order ?? 0;
 
-  // Distinct query key -- must not reuse ["users","all"] above, which (despite its
-  // name) actually calls listUsers() with no scope arg, defaulting to "scoped".
+  // Distinct query key -- must not reuse ["users","reps","scoped"] above, which
+  // calls listRepUsers() with no scope arg, defaulting to "scoped".
   // Also doubles as the gate override approver picker's source (role_name/
   // manager_id, via AllUserOption) -- the approver can be outside the current
   // viewer's own scoped visibility (any Area Manager tier or GM company-wide),
   // so it's enabled whenever the modal is open, not just for REFERRAL.
+  // Rep list (no Marketing Users): a Marketing User is never a referrer or approver.
   const { data: referralUsers = [] } = useQuery({
-    queryKey: ["users", "referral-picker"],
+    queryKey: ["users", "reps", "all"],
     enabled: isOpen,
     queryFn: async () => {
-      const d = await listUsers("all");
+      const d = await listRepUsers("all");
       return Array.isArray(d) ? (d as AllUserOption[]) : [];
     },
   });

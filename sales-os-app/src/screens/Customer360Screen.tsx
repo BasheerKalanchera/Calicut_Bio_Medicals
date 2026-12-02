@@ -41,7 +41,7 @@ import {
 } from "../services/opportunities";
 import {
   listProjectStatuses,
-  listUsers,
+  listRepUsers,
   searchZonesForCustomer,
 } from "../services/masterData";
 import type { ZoneSearchResult } from "../services/masterData";
@@ -789,8 +789,8 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
   });
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "all"],
-    queryFn: () => listUsers() as Promise<any[]>,
+    queryKey: ["users", "reps", "scoped"],
+    queryFn: () => listRepUsers() as Promise<any[]>,
     enabled: showCreateProject || editingProject !== null,
     staleTime: Infinity,
   });

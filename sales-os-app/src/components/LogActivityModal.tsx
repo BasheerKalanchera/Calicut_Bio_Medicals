@@ -11,7 +11,7 @@ import { SilentModalError } from "../lib/formErrors";
 import { DATE_TIME_TOOLBAR } from "../utils/datePicker";
 import { getActivityTypeStyle } from "../utils/activityTypes";
 import useActivityTypes, { ACTIVITY_TYPES_LOAD_ERROR } from "../hooks/useActivityTypes";
-import { listUsers } from "../services/masterData";
+import { listRepUsers } from "../services/masterData";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import { useAuth } from "../contexts/AuthContext";
 import type { ActivityType, ReminderResponse } from "../types/api-aliases";
@@ -96,10 +96,10 @@ export default function LogActivityModal({
   const isRelationshipSupport = activityType === "RELATIONSHIP_SUPPORT";
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "assignable"],
+    queryKey: ["users", "reps", "all"],
     enabled: isOpen,
     queryFn: async () => {
-      const d = await listUsers("all");
+      const d = await listRepUsers("all");
       return Array.isArray(d) ? (d as UserOption[]) : [];
     },
   });

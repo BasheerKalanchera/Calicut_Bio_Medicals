@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import FormModal from "./FormModal";
 import QuickLeadModal from "./QuickLeadModal";
 import { completeReminder, listAccountReminders, listOpportunityReminders } from "../services/activities";
-import { listUsers } from "../services/masterData";
+import { listRepUsers } from "../services/masterData";
 import { getOpportunity } from "../services/opportunities";
 import { useAuth } from "../contexts/AuthContext";
 import { SilentModalError } from "../lib/formErrors";
@@ -240,10 +240,10 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
   const projectId = isCustomerLevel ? reminder?.activity.project?.id : undefined;
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "assignable"],
+    queryKey: ["users", "reps", "all"],
     enabled: isOpen && !productChange,
     queryFn: async () => {
-      const d = await listUsers("all");
+      const d = await listRepUsers("all");
       return Array.isArray(d) ? (d as UserOption[]) : [];
     },
   });

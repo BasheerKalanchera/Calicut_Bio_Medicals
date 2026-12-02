@@ -8,7 +8,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CheckIcon from "@mui/icons-material/Check";
 import { listAllProjects } from "../services/projects";
 import { listAccounts, createProject, updateProject, listOpportunities } from "../services/accounts";
-import { listProjectStatuses, listUsers } from "../services/masterData";
+import { listProjectStatuses, listRepUsers } from "../services/masterData";
 import { useAuth } from "../contexts/AuthContext";
 import FormModal from "../components/FormModal";
 import QuickLeadModal from "../components/QuickLeadModal";
@@ -315,8 +315,8 @@ export default function ProjectDirectoryScreen({
     staleTime: Infinity,
   });
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "all"],
-    queryFn: () => listUsers() as Promise<any[]>,
+    queryKey: ["users", "reps", "scoped"],
+    queryFn: () => listRepUsers() as Promise<any[]>,
     enabled: showCreateProject || editingProject !== null,
     staleTime: Infinity,
   });

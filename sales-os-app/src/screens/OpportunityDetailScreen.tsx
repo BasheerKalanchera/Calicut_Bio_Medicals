@@ -35,7 +35,7 @@ import {
 } from "../services/opportunities";
 import { listStakeholders, listProjects } from "../services/accounts";
 import { listActivitiesByOpportunity, listOpportunityReminders } from "../services/activities";
-import { listStages, listStatuses, listUsers, listHoldReasons, listLossReasons, listLeadSources, listGateOverrideReasons } from "../services/masterData";
+import { listStages, listStatuses, listRepUsers, listHoldReasons, listLossReasons, listLeadSources, listGateOverrideReasons } from "../services/masterData";
 import { listProducts } from "../services/products";
 import { listOpportunityDocuments, uploadOpportunityDocument, getDocumentDownloadUrl, deleteDocument } from "../services/documents";
 import type { PipelineOpportunity, PipelinePage, DocumentResponse, ReminderResponse } from "../types/api-aliases";
@@ -585,10 +585,10 @@ function SplitsTab({ opportunityId, statusCode, ownerId }: { opportunityId: stri
   const [saveError, setSaveError]   = useState<string | null>(null);
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "sbu"],
+    queryKey: ["users", "reps", "sbu"],
     enabled:  editing,
     queryFn:  async () => {
-      const d = await listUsers("sbu");
+      const d = await listRepUsers("sbu");
       return Array.isArray(d) ? (d as UserOption[]) : [];
     },
   });
@@ -1397,27 +1397,29 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
   });
 
   const { data: users = [] } = useQuery({
-    queryKey: ["users", "all"],
+    queryKey: ["users", "reps", "scoped"],
     enabled:  showEditOpp,
     queryFn:  async () => {
-      const d = await listUsers();
+      const d = await listRepUsers();
       return Array.isArray(d) ? (d as UserOption[]) : [];
     },
     staleTime: Infinity,
   });
 
-  // Distinct query key -- must not reuse ["users","all"] above (despite its name,
-  // that one calls listUsers() with no scope arg, defaulting to "scoped") or
-  // ["users","sbu"] (line ~484, Splits tab) -- this needs a genuine scope="all" list.
+  // Distinct query key -- must not reuse ["users","reps","scoped"] above (that one
+  // calls listRepUsers() with no scope arg, defaulting to "scoped") or
+  // ["users","reps","sbu"] (Splits tab) -- this needs a genuine scope="all" list.
+  // Rep lists throughout: a Marketing User is never an owner, split partner,
+  // referrer or approver.
   // Also doubles as the gate override approver picker's source (role_name/
   // manager_id, via AllUserOption) -- the approver can be outside the current
   // viewer's own scoped visibility (any Area Manager tier or GM company-wide),
   // same reason the referral picker already needed scope="all".
   const { data: referralUsers = [] } = useQuery({
-    queryKey: ["users", "referral-picker"],
+    queryKey: ["users", "reps", "all"],
     enabled:  showEditOpp,
     queryFn:  async () => {
-      const d = await listUsers("all");
+      const d = await listRepUsers("all");
       return Array.isArray(d) ? (d as AllUserOption[]) : [];
     },
     staleTime: Infinity,
