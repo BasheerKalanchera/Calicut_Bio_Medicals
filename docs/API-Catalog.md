@@ -14,7 +14,7 @@
 ### 1.1 Get Reference Data
 **Purpose:** Fetch master lookup lists for UI dropdowns.
 - **Endpoint:** `GET /master-data/{entity_name}`
-- **Path Parameters:** `stages`, `statuses`, `project-statuses`, `lead-sources`, `loss-reasons`, `hold-reasons`, `sbus`, `zones`.
+- **Path Parameters:** `stages`, `statuses`, `project-statuses`, `lead-sources`, `loss-reasons`, `hold-reasons`, `sbus`, `zones`, `activity-types` (the activity type table: label, sort order and what each type needs; added 2 Dec 2026). The code also serves `roles`, which this list did not name.
 - **Justification:** Required for Phase 1. `project-statuses` added to the path list to support Project creation.
 
 ### 1.2 List Users

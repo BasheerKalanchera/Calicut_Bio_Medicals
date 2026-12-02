@@ -220,6 +220,7 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   tab's Manager Note exclusion goes to the Backlog.
 - Slip: I named the Team Activity tab "Activity Levels report" from the
   function name without reading the screen (Basheer corrected).
+
 ## 2026-12-02 — Old Waiting-on-people questions, first three (Plan & Chore)
 
 - Overdue paper Q1–Q5: no answers from the leadership team; clearing
@@ -326,3 +327,73 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   E2Es. Messages to both sessions 16:29 (the 16:22 one to Build & Test,
   unread, replaced).
 
+### Build & Test — 2 Dec, Activity Type table E2E start
+- Mailbox, Plan & Chore 16:29: Build builds Marketing User Access and Hand
+  Over Work; Build & Test finishes Activity Type step 4 and its E2E, then
+  runs both E2Es after Build's merge. Basheer's answer: not given — his
+  "Yes. Go ahead." was for the P4 check, and was misread as taking up the
+  message (corrected same day; asked again). Handover line updated.
+- E2E plan: section I added (D17: list kept when a refresh fails; red
+  message and disabled buttons when it never loaded; recovers on reopen).
+- P4 live-data re-check, Dev read-only, 2 Dec (as Haroon, General Manager,
+  all three settings verified, rolled back): alembic `0070`; 13 types in
+  the table, all switched on; 163 activities of 11 types, none outside the
+  13 (same counts as 30 Nov); testers' roles as planned (Vivek: Sales
+  Staff, Critical Care); "Mims calicut" is Basheer K's, Demo, Active, no
+  open next action. One change: Aster MIMS Calicut now has 21
+  Opportunities, not 20 (new "zz NA E2E – project", Basheer K, Lost).
+- Finding, E2E A2 (plan data gap, not a build fault): the plan said Aster
+  MIMS Calicut had no open next action of anyone's; P4 only looked at the
+  "Mims calicut" Opportunity. At hospital level Basheer K has "zz E2E HR A4
+  follow-up" (Visit, due 7 Nov) and Haroon "zz E2E HR C1 Haroon", left from
+  the 31 Oct run, so the Log Activity form with no Opportunity picked showed
+  "Close next action". Dev read-only check 2 Dec: Basheer K has no such open
+  action at KIMS Hospital Trivandrum (also aster medicity, four more).
+  A2 Pass there. Lesson for P4: check next actions at every level the form
+  blocks on (Opportunity, Project, hospital).
+- Finding, E2E B5: two activities were saved by mistake during section A/B
+  (Dev read-only check 2 Dec, 165 activities now, was 163), both Basheer K:
+  18:25 IST Manager Note at KIMS Hospital Trivandrum (no text, no next
+  action), 18:37 IST Visit at Aster MIMS Calicut on "Mims calicut" (notes
+  "adfafd", next action "asdf" due 3 Dec). Activities can't be deleted.
+  Effect: "Mims calicut" now has an open next action of Basheer K's, so B5
+  (and C2, D1, D2, which assume none) show "Close next action" there.
+  Stagnant-days for "Mims calicut" are already 0 (E1/E2 expect that).
+- **E2E done, 2 Dec: all 41 steps have a Pass line**
+  (`docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`; counted from the
+  plan: P1–P4 and 37 numbered steps). No build fault found; every change
+  below was to the plan's data or route.
+  - C2: the close form on "asdf" (Call) replaced Log Activity on "Mims
+    calicut" (the mistaken save left an open next action there). D1 and G3
+    now read the Opportunity's Next Actions: My Work → Next actions lists
+    only what is due by this Sunday (`reporting/service.py`, week Monday to
+    Sunday, India time), and C2's follow-up is due 9 Dec. That list is not
+    covered by D1 or G3. Not a bug.
+  - E1/E2: 43 and 21 rows against the before-snapshot's S1 and S2; "Mims
+    calicut" gone (stagnant days 0 after the mistaken save), two new "zz HR"
+    rows, +2/+3 days from the gap since 30 Nov. E2's ₹25.0L drop is inferred
+    from the totals, its value not looked up.
+  - E3 (Vivek) same 3 rows as S3; E4 (Dev script, read-only, 7a: 1 found,
+    same as S4); E5 read on screen (Gone quiet 3, Never contacted 26, days
+    silent 152, 108, 106); F1 12 types without Manager Note, F2 and F3 all
+    13; G1–G3 read on screen. C1, C2, D1–D3 and A/B steps were run by
+    Basheer K "as described" (saves read back as he reported them).
+  - H1/H2 phone layout: Pass at 390, 768, 1280 by measurement inside a page
+    frame of that width (a real window can't be set below about 500 px and
+    reset itself); a real window at 768 also showed the 13 types in full.
+    One-time width trial (handover): it works, exact, no screenshots needed
+    for the verdict; about 25 browser calls for H1 and H2 (estimate, not
+    counted), not timed. No change to `cabio-e2e-testing` until Basheer
+    decides.
+  - I1 Pass (backend stopped: 13 types kept, no red message). I2 and I3 Pass,
+    but I2 was done with a page-frame script that sends the type-list request
+    to a dead address, not Chrome developer tools (Basheer: "Do it yourself").
+    Gap, not tested: the D17 quiet refresh when the list was loaded and the
+    request fails while a form is open is covered by I1 only.
+  - Left on Dev permanently: C1's Conference/Expo, C2's Call and follow-up,
+    plus the two mistaken saves above (165 activities after those two,
+    before C1 and C2; not counted again since).
+  - Retro material: "Yes. Go ahead." misread (taken as the mailbox answer);
+    P4 looked at one level only (found at A2); E2E steps written for
+    My Work lists that stop at Sunday (D1, G3).
+- **Step 4 (docs wording) written, 2 Dec, not committed.** `Business-Rules.md`: BR-ACC-06 now "built", merged 5 Nov (`28112eb`), E2E 39 of 39; BR-OP-20 E2E line (28–31 Oct, 51 of 51); BR-ACT-01 names the table and carries D19 as a bullet; BR-ACT-01 to 05, 09, 10, 11 name the table instead of the old lists (`NOT_CUSTOMER_FACING_TYPES` is gone from the text); BR-ACT-03 says migration 0070 replaced the CHECK with a trigger (checked against `0070_activity_type_ref.py`); BR-ACT-10 "not yet tested on Dev" now "manual E2E passed 2 Dec". Matrix rows 47, 73, 77, 79, 80, 81, 85, 86 updated from the code. `Enterprise-Data-Model.md` and `physical-data-model.md`: new table and the `activity.activity_type` link. `API-Catalog.md` 1.1: `activity-types` added (and `roles`, which was missing). Exception Report plan: D16 pointer to the table plan's D13, scope note updated. Activity Type plan: status line and step 4 note. **Added beyond the plan shown to Basheer:** BR-ACT-03 and matrix row 79 (stale CHECK wording), BR-OP-20 and BR-ACT-10 E2E wording, the `roles` mention in the API catalogue.

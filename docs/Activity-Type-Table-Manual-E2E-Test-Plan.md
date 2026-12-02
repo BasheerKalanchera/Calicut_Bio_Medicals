@@ -2,7 +2,7 @@
 # Activity Type Table — Manual E2E Test Plan
 
 **Covers:** `docs/Activity-Type-Table-Implementation-Plan.md`, steps 1–3
-(D1–D18; the D17 step is added once built), one run after the build. Written 2026-10-31, ahead of the build;
+(D1–D18; section I covers D17), one run after the build. Written 2026-10-31, ahead of the build;
 D13 steps added 2026-11-30.
 **Built:** steps 1–3 (`b40f01a`, `caa5f7e`, `4f8d17e`); step 3 not yet
 reviewed.
@@ -31,8 +31,14 @@ report. Re-run at P4 just before the run.
 - **Who can approve:** n/a — nothing in this feature is approved.
 - **Who can save:** C1 and C2 are Basheer K's own activities; C2 is on
   "Mims calicut" (Aster MIMS Calicut): Imaging, owner Basheer K, stage
-  Demo, Active, no open next action of anyone's. B4's "Related
-  Opportunity *" list: Aster MIMS Calicut has 20 Opportunities of both
+  Demo, Active, no open next action of anyone's (at P4 on 2 Dec; a
+  mistaken save that day then gave Basheer K "asdf" there, so C2, D1 and
+  D2 need a change when reached). At the hospital level (no Opportunity)
+  Aster MIMS Calicut holds Basheer K's open "zz E2E HR A4 follow-up" and
+  Haroon's "zz E2E HR C1 Haroon" (31 Oct), which hide the "Next Action *"
+  tab in the Log Activity form (checked 2 Dec); KIMS Hospital Trivandrum
+  has none of his. B4's "Related
+  Opportunity *" list: Aster MIMS Calicut has 21 Opportunities of both
   SBUs (e.g. "critical care icu", Nishad K V, Critical Care).
 - **Existing values:** (30 Nov) 163 activities on Dev, of 11 types — every
   one among the 13 (OEM/Product Training and Seminar/Trade Show have
@@ -65,7 +71,7 @@ word (plan step 2); re-read them from the built code before the run.
   are required for Relationship Support", "Next Action is required" —
   `LogActivityModal.tsx:236-264`, 2026-10-31
 - Labels "Select account", "Select account (optional)", "Opportunity
-  (optional)", "None — hospital-level", "Related Opportunity *",
+  (optional)", "None — customer-level", "Related Opportunity *",
   "Description *", "Notes", "Outcome/Learning *", "Urgent — notify
   immediately", "Linked to this opportunity" — `LogActivityModal.tsx`,
   2026-10-31
@@ -132,24 +138,40 @@ brackets.
   covered by automated tests.
 
 **Left on Dev permanently:** C1's Conference/Expo and C2's Call with its
-next action "zz ATT E2E C2 follow-up". Activities can't be deleted.
+next action "zz ATT E2E C2 follow-up". Also, saved by mistake on 2 Dec
+(Basheer K): a Manager Note at KIMS Hospital Trivandrum (18:25 IST, no
+text) and a Visit on "Mims calicut" (18:37, notes "adfafd", next action
+"asdf" due 3 Dec); activities on Dev were 165 after them (163 on 30 Nov).
+Activities can't be deleted.
 
 ## Pre-flight
 
 - P1. [Simple] Before the build reaches Dev: section S done on the old
   code, the same day the new code goes on Dev (the "days" go up by one
-  each day). —
+  each day). — Pass with a note, 2 Dec: S ran 30 Nov on the old code; the
+  screens that read the table reached Dev later (steps 2–3, 30 Nov–1 Dec),
+  so the "days" in E differ by the gap (noted at E1–E5).
 - P2. [Simple] Dev backend restarted after the build's last backend
   change; `alembic current` on Dev = the new head; Physical-Schema.sql
-  regenerated. —
+  regenerated. — Pass, 2 Dec: Dev at `0070` (P4 read, 2 Dec);
+  Physical-Schema.sql regenerated in `b40f01a`; Dev backend restarted by
+  Basheer on 2 Dec (during I1), after the last backend commit `39872d0`.
 - P3. [Simple] Signed in as Basheer K in one window; private windows for
-  Haroon, Arun Adarsh and the non-manager tester (F1). —
+  Haroon, Arun Adarsh and the non-manager tester (F1). — Pass, set up
+  differently (as in the 7 Nov Customer with No Activity E2E): every login
+  used from one browser window, Basheer signing out and in as Vivek, Arun
+  Adarsh and Haroon; no private windows.
 - P4. [Simple] Live-data check above re-run (Claude, read-only): stored
   types all among the 13; "Mims calicut" (Aster MIMS Calicut) still
   Basheer K's with no open next action of his; the F1 tester is not a
   manager; "Related Opportunity *" offers Basheer K at least one
   Opportunity at Aster MIMS Calicut (B4). Records as described, or this
-  plan updated first. —
+  plan updated first. — Pass with changes, 2 Dec (Claude, Dev read-only as
+  Haroon, three settings verified, rolled back): alembic `0070`; 13 types,
+  all on; 163 activities, none outside the 13; Vivek is Sales Staff;
+  "Mims calicut" Basheer K's, no open next action then. Two gaps found and
+  fixed in the plan at A2 and B5 (hospital-level next actions; two
+  mistaken saves). Detail: Progress-Archive 2 Dec.
 
 ## S — Before snapshot (old code, Basheer K; step 3 as Vivek)
 
@@ -195,30 +217,37 @@ next action "zz ATT E2E C2 follow-up". Activities can't be deleted.
    **Expected:** 13 types in this order: 🏥 Visit, 📞 Call, ✉️ Email, 🤝
    Meeting, 📝 Note, 📋 Manager Note, 🎪 Conference/Expo, 🎓 OEM/Product
    Training, 📜 Certification, 📚 Sales Training, 🗣️ Seminar/Trade Show,
-   🌱 Other Development, 🤲 Relationship Support. —
-2. [Complex: five types in one form] "Select account" Aster MIMS Calicut,
-   then pick in turn Visit, Call, Email, Meeting, Note. **Expected for
+   🌱 Other Development, 🤲 Relationship Support. — Pass, 2 Dec (Basheer
+   K, new code on Dev).
+2. [Complex: five types in one form] "Select account" KIMS Hospital
+   Trivandrum (not Aster MIMS Calicut: Basheer K has an open next action
+   there, so the tab is hidden), then pick in turn Visit, Call, Email,
+   Meeting, Note. **Expected for
    each:** the box is "Select account"; "Opportunity (optional)" shows,
-   starting at "None — hospital-level"; a "Next Action *" tab; "Notes"
-   box; no "Outcome/Learning *" box. —
+   starting at "None — customer-level"; a "Next Action *" tab; "Notes"
+   box; no "Outcome/Learning *" box. — Pass, 2 Dec (Basheer K, run at KIMS
+   Hospital Trivandrum: at Aster MIMS Calicut he has an open hospital-level
+   next action, so the form showed "Close next action" and no tab).
 3. [Simple] Same form, pick 📋 Manager Note. **Expected:** "Urgent —
    notify immediately" tick box; no "Next Action *" tab; "Opportunity
-   (optional)" still shows. —
+   (optional)" still shows. — Pass, 2 Dec (Basheer K, KIMS Hospital
+   Trivandrum).
 4. [Complex: six types in one form] Pick in turn Conference/Expo,
    OEM/Product Training, Certification, Sales Training, Seminar/Trade
    Show. **Expected for each:** the box is "Select account (optional)";
    no Opportunity picker; no "Next Action *" tab; an "Outcome/Learning *"
    box; the notes box is "Notes". Then Other Development. **Expected:**
-   the same, except the notes box is "Description *". —
+   the same, except the notes box is "Description *". — Pass, 2 Dec
+   (Basheer K).
 5. [Simple] Pick 🤲 Relationship Support. **Expected:** "Related
    Opportunity *" (starting at "Select opportunity") instead of
    "Opportunity (optional)"; "Description *"; no "Next Action *" tab; no
-   "Outcome/Learning *". Cancel. —
+   "Outcome/Learning *". Cancel. — Pass, 2 Dec (Basheer K).
 6. [Complex: opened from an Opportunity] Open "Mims calicut" (Aster MIMS
    Calicut) → Log Activity, type 🎪 Conference/Expo. **Expected:** as on
    the old code — "Linked to this opportunity" shows, no Opportunity
    picker, "Outcome/Learning *" box (plan section 4: the form only hides
-   the picker; nothing new here). Cancel. —
+   the picker; nothing new here). Cancel. — Pass, 2 Dec (Basheer K).
 
 ## B — Form refusals, nothing saved (D3, D4)
 
@@ -226,22 +255,25 @@ Each step presses "Log" with one field left empty; the form must refuse
 with the exact message and not save.
 
 1. [Simple] Top bar Log Activity, type 🏥 Visit, no account, Notes
-   filled. **Expected:** "Account is required". —
+   filled. **Expected:** "Account is required". — Pass, 2 Dec (Basheer K).
 2. [Simple] Type 🎪 Conference/Expo, no account, "Outcome/Learning *"
    empty. **Expected:** "Outcome/Learning is required" (not "Account is
-   required"). —
+   required"). — Pass, 2 Dec (Basheer K).
 3. [Simple] Type 🌱 Other Development, "Outcome/Learning *" filled,
    "Description *" empty. **Expected:** "Description is required for
-   Other Development". —
+   Other Development". — Pass, 2 Dec (Basheer K).
 4. [Simple] Type 🤲 Relationship Support, account Aster MIMS Calicut,
    "Related Opportunity *" left on "Select opportunity". **Expected:**
    "Related Opportunity is required for Relationship Support". Pick any
    Opportunity, leave "Description *" empty. **Expected:** "Notes
    describing what was done are required for Relationship Support". —
-5. [Simple] Type 📞 Call, account Aster MIMS Calicut, Opportunity "Mims
-   calicut" (Aster MIMS Calicut), the "Next Action *" tab left empty.
+   Pass, 2 Dec (Basheer K).
+5. [Simple] Type 📞 Call, account Aster MIMS Calicut, Opportunity "New
+   Cath Lab Equipment" (Aster MIMS Calicut; not "Mims calicut", which has
+   Basheer K's open next action "asdf" from a mistaken save), the "Next
+   Action *" tab left empty.
    **Expected:** the form moves to the "Next Action *" tab with "Next
-   Action is required". Cancel. —
+   Action is required". Cancel. — Pass, 2 Dec (Basheer K).
 
 ## C — Two saves (D3, D8)
 
@@ -251,72 +283,125 @@ with the exact message and not save.
    **Expected:** saved with no hospital (the database's new hospital
    check lets the six through, D8). **Read back:** Reports → Daily
    Activity Report for today shows the row with 🎪 Conference/Expo. —
-2. [Complex: save, then read back] Open "Mims calicut" (Aster MIMS
-   Calicut) → Log Activity, type 📞 Call, Notes filled, "Next Action *"
-   tab: "zz ATT E2E C2 follow-up", due one week out, "Log". Basheer
+   Pass, 2 Dec (Basheer K, saved; read-back as reported by Basheer).
+2. [Complex: save, then read back] (Changed 2 Dec: a mistaken save left
+   Basheer K's open next action "asdf" on "Mims calicut", so Log Activity
+   there shows "Close next action"; the close form does the same job.) As
+   Basheer K, My Work → Next actions → "asdf" (Mims calicut, Aster MIMS
+   Calicut) → close it, type 📞 Call, details filled; on the follow-up tab:
+   "zz ATT E2E C2 follow-up", due one week out, "Complete". Basheer
    clicks, Claude watches. **Expected:** saved. **Read back:** the
    Opportunity's activity timeline shows 📞 Call; its Next Actions show
-   "zz ATT E2E C2 follow-up" with the Call icon, owner Basheer K. —
+   "zz ATT E2E C2 follow-up" with the Call icon, owner Basheer K, and
+   "asdf" no longer open. — Pass, 2 Dec (Basheer K, as described; read-back
+   as reported by Basheer).
 
 ## D — Closing a next action and the first activity (D3)
 
-1. [Simple] Next Actions → "zz ATT E2E C2 follow-up" (Mims calicut,
-   Aster MIMS Calicut) → close it, open "Type *". **Expected:** exactly
-   🏥 Visit, 📞 Call, ✉️ Email, 🤝 Meeting, 📝 Note — no Manager Note,
-   no training types, no Relationship Support. Cancel, nothing saved. —
+1. [Simple] (Changed 2 Dec: C2's follow-up is due 9 Dec, after this
+   week's Sunday, so My Work → Next actions doesn't list it.) Open the
+   Opportunity "Mims calicut" (Aster MIMS Calicut) → its Next Actions →
+   "zz ATT E2E C2 follow-up" → close it, open "Type *". **Expected:**
+   exactly 🏥 Visit, 📞 Call, ✉️ Email, 🤝 Meeting, 📝 Note — no Manager
+   Note, no training types, no Relationship Support. Cancel, nothing
+   saved. — Pass, 2 Dec (Basheer K, as described).
 2. [Simple] Log Activity on "Mims calicut" (Aster MIMS Calicut) again,
    type 🏥 Visit. **Expected:** the open next action warning and the
    "Close next action" button (a type that needs a next action, D3).
    Pick 🎪 Conference/Expo instead. **Expected:** no warning, button
-   "Log". Cancel. —
+   "Log". Cancel. — Pass, 2 Dec (Basheer K, as described).
 3. [Complex: multi-step, cancel before save] Pipeline → new Opportunity
    (quick form), fill it in for Aster MIMS Calicut, press Create; in the
    First activity pop-up open "Type *". **Expected:** the same five types
    as D1. Cancel the pop-up — nothing is created (the Opportunity, its
    first activity and next action save together). Check Pipeline: no new
-   Opportunity. —
+   Opportunity. — Pass, 2 Dec (Basheer K, as described).
 
 ## E — Reports after (D2)
 
 1. [Complex: compare with S1] Stagnant Opportunities, 30 days.
    **Expected:** the same rows and days as S1, except "Mims calicut"
    (Aster MIMS Calicut), gone from the list — C2's Call reset its days to
-   0. —
+   0. — Pass, 2 Dec (Claude read the screen, Basheer K signed in): 43
+   rows. "Mims calicut" gone. Every other S1 row is still there, 2 or 3 days
+   higher (time has passed; the 2-or-3 split is a guess: time of day). Two
+   rows are new, both 32 days idle: "zz HR E2E – produced" (aster medicity)
+   and "zz HR E2E – project produced" (Aster MIMS Calicut) — about 30 days
+   on 30 Nov, so they crossed the 30-day line since S1 (a guess; not
+   checked against the data). Top five: New Cath Lab Equipment 159, MRI Deal
+   159, New lead 156, USG m/c 156, Ultrasound m/c 156.
 2. [Complex: compare with S2] My Work → Opportunities, 30 days.
-   **Expected:** the same as S2, with the same one exception. —
+   **Expected:** the same as S2, with the same one exception. — Pass,
+   2 Dec (same way): 21 rows, ₹201.0L (S2: 20 rows, ₹226.0L). "Mims calicut"
+   gone; the same two "zz HR E2E" rows added at ₹0.0L, so the ₹25.0L drop
+   should be "Mims calicut" alone (inferred from the totals; its value not
+   looked up). Top five as in E1.
 3. [Complex: compare with S3] As Vivek, My Work → My customers.
    **Expected:** the same hospitals and "Last visit" as S3 (C1 and C2 are
-   Basheer K's, so neither changes Vivek's list). —
+   Basheer K's, so neither changes Vivek's list). — Pass, 2 Dec (Claude read
+   the screen, Vivek signed in by Basheer): 3 rows, same as S3 — KIMS
+   Hospital Trivandrum, Never; Test hospital 3, Never; Test hospital 2,
+   29 Oct (now 34 days ago, was 32 on 30 Nov; 30 days overdue).
 4. [Complex: Claude — script output] Claude re-runs the data-quality
    script on Dev, read-only. **Expected:** section 7a gives the same
-   answer as S4. —
+   answer as S4. — Pass, 2 Dec (Basheer's yes; `--env dev --no-log`, exit 0,
+   one read-only transaction, nothing written): 7a "Missing next action
+   (fresh activities)", 1 found: Meeting, another hospital, Basheer K,
+   logged 30 Jun 2026 — same as S4. The new Visit on "Mims calicut" and the
+   Conference/Expo and Call from this run are not listed.
 5. [Complex: compare with S5] Reports → Customer with No Activity.
    **Expected:** the same two numbers and the same five rows as S5 (C1 has
    no hospital, and C2's hospital isn't on this list). The "Never
    contacted" box now reads "No Visit, Call, Email or Meeting yet", and the
    line above the numbers "only Imaging Visit, Call, Email and Meeting
-   activities count" (D13). —
+   activities count" (D13). — Pass, 2 Dec (Claude read the screen, Basheer K
+   signed in): Gone quiet 3, Never contacted 26, "29 of 39 customers", same
+   five rows; days silent 152, 108, 106 (S5: 150, 106, 104, two days on).
+   New wording on screen as expected.
 
 ## F — Roles and SBUs (D7; Manager Note rule stays in code)
 
 1. [Simple] As Vivek (Sales Staff, Critical Care), top bar Log Activity, open
    "Type *". **Expected:** the 12 types of A1 without 📋 Manager Note
-   (hide-check). —
+   (hide-check). — Pass, 2 Dec (Claude read the screen, Vivek signed in by
+   Basheer): 12 types offered, A1's order, no 📋 Manager Note, no red
+   message. Cancelled, nothing saved.
 2. [Simple] As Arun Adarsh (Area Manager, Critical Care), the same.
    **Expected:** all 13, in A1's order — the list isn't limited by SBU
-   (D7). —
+   (D7). — Pass, 2 Dec (Claude read the screen, Arun Adarsh signed in by
+   Basheer): 13 types, A1's order, 📋 Manager Note included, no red message.
+   Cancelled, nothing saved.
 3. [Simple] As Haroon (General Manager), the same. **Expected:** all 13.
-   —
+   — Pass, 2 Dec (Claude read the screen, Haroon Sidheeq signed in by
+   Basheer): 13 types, A1's order, no red message. Cancelled, nothing
+   saved.
 
 ## G — Icons and names on other screens (D9)
 
 1. [Simple] As Basheer K, Customer 360 → Aster MIMS Calicut → Activity
    tab. **Expected:** C2's Call shows 📞 and "Call"; older activities show
-   the same icons and names as before the build. —
+   the same icons and names as before the build. — Pass, 2 Dec (Claude read
+   the screen, Basheer K signed in): Activity (32), newest first: 📞 CALL
+   2 Dec 7:27 pm (C2), 🏥 VISIT 2 Dec 6:37 pm (the mistaken save), then older
+   rows. Names on screen (28 of the 32 counted by a script over the page
+   text): CALL 19, VISIT 2, MEETING 2, EMAIL 2, NOTE 1, MANAGER NOTE 1,
+   RELATIONSHIP SUPPORT 1. Not compared with a before shot.
 2. [Simple] Reports → Daily Activity Report, today. **Expected:** C1 with
-   🎪 Conference/Expo and C2 with 📞 Call, colours as before. —
-3. [Simple] My Work → Next actions tab. **Expected:** "zz ATT E2E C2
-   follow-up" with the Call icon, as other rows. —
+   🎪 Conference/Expo and C2 with 📞 Call, colours as before. — Pass,
+   2 Dec (Claude read the screen, Basheer K signed in): rows, newest first:
+   📞 CALL 7:27 pm (Aster MIMS Calicut · Mims calicut); 🎪 CONFERENCE/EXPO
+   7:10 pm, "zz ATT E2E C1 outcome"; the mistaken VISIT 6:37 pm; the mistaken
+   MANAGER NOTE 6:25 pm. "As before" colours not compared with a before
+   shot — each type has its own icon and badge colour.
+3. [Simple] (Changed 2 Dec, Basheer's go: the follow-up is due 9 Dec, after
+   this week's Sunday, so My Work → Next actions doesn't list it; as in D1.)
+   Open the Opportunity "Mims calicut" (Aster MIMS Calicut) → its Next
+   Actions. **Expected:** "zz ATT E2E C2 follow-up" with the Call icon, as
+   other rows. The My Work → Next actions list is not covered by this
+   step. — Pass, 2 Dec (Claude read the screen, Basheer K signed in):
+   Opportunity "Mims calicut" (Aster MIMS Calicut) → Next Actions → Pending
+   (1): "zz ATT E2E C2 follow-up", 📞 Call icon, due 9 Dec 2026, owner and
+   logged by Basheer K.
 
 ## H — Phone
 
@@ -324,9 +409,61 @@ with the exact message and not save.
    1280 px), top bar Log Activity, with 🏥 Visit, then 🎪 Conference/
    Expo, then 🤲 Relationship Support picked; open "Type *" and every
    tab. **Expected:** the type list reads in full, fields and tabs fit
-   the form, nothing runs past its edge — as before the build. —
+   the form, nothing runs past its edge — as before the build.
+   **Pass (Claude, 2 Dec, in the browser):** 13 types read in full at all
+   three widths; Visit shows Details and Next Action tabs, Conference/Expo
+   and Relationship Support show Details only; no field, tab or button runs
+   past the form and the page never scrolls sideways. Widths were tested in
+   a frame of that exact width, not a real phone or resized window (a real
+   window at 768 also showed the 13 types in full). Nothing saved.
 2. [Complex: phone layout] Phone, tablet and laptop widths (390, 768,
    1280 px), Reports → Customer with No Activity, as Basheer K.
    **Expected:** the line above the numbers and the "Never contacted" box
    read in full, wrapping inside their space; nothing runs past the screen
-   edge. —
+   edge.
+   **Pass (Claude, 2 Dec, in the browser, widths in a frame):** at 390 the
+   line wraps to 2 lines and the "Never contacted" text to 2 lines, both
+   inside their boxes; at 768 and 1280 each is one line; no clipped text, no
+   element past the right edge, no sideways page scroll (29 of 39
+   customers, Gone quiet 3, Never contacted 26). —
+
+## I — The type list: kept, and failing to load (D17)
+
+The list loads at sign-in and is refreshed quietly each time a form that
+uses it opens. Nothing is saved in this section; the form's button is
+never pressed. A type can't be added or switched off from the app, so
+only the failure paths can be checked here.
+
+1. [Complex: backend stopped] As Basheer K, signed in, open top bar Log
+   Activity once (the list loads) and close it. Basheer stops the Dev
+   backend, then opens Log Activity again and opens "Type *".
+   **Expected:** all 13 types still offered, in A1's order, and no red
+   message — a failed refresh keeps the list already held. Cancel.
+   Basheer starts the backend again. — Pass, 2 Dec (Basheer stopped and
+   restarted the Dev backend; Claude read the screen, Basheer K signed in):
+   with the backend stopped, Log Activity opened, "Type *" offered all 13 in
+   A1's order, no red message; the page behind showed a red error banner
+   from the stopped backend. Cancelled, nothing saved.
+2. [Complex: list never loaded] In Chrome developer tools (F12 → Network),
+   block the address ending "/master-data/activity-types", then reload the
+   page, staying signed in (if the reload signs Basheer K out, mark this
+   step not run). Open top bar Log Activity. **Expected:** the red message
+   "Activity types could not be loaded. Close this form and open it
+   again.", and the "Log" button cannot be pressed. Then My Work → Next
+   actions → any open next action → close it: the same red message, and the
+   "Complete" button cannot be pressed. Cancel both. — Pass, 2 Dec (Claude,
+   at Basheer's "Do it yourself"; different way from the step: not Chrome
+   developer tools but a page frame reloaded with a script that sends every
+   request ending "/master-data/activity-types" to a dead address, so it
+   fails as if blocked; 3 requests caught; sign-in kept). Log Activity: the
+   red message showed and "Log" was disabled. Close form (opened from the
+   Opportunity "Mims calicut" → Next Actions, on the next action "no next
+   action" due 9 Sep, not from My Work → Next actions): the same red message
+   and "Complete" disabled. Both cancelled, nothing saved.
+3. [Simple] Remove the block, close and reopen Log Activity.
+   **Expected:** no red message, "Type *" offers all 13 (do not press
+   "Log"). The next action's close form offers its five types. Cancel
+   both. — Pass, 2 Dec (Claude; page reloaded with no block): Log Activity
+   no red message, "Type *" offered all 13 in A1's order; close form (same
+   path as I2) no red message, offered 🏥 Visit, 📞 Call, ✉️ Email, 🤝 Meeting,
+   📝 Note. Both cancelled, nothing saved.
