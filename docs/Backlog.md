@@ -69,6 +69,24 @@ about any line older than 14 days (Basheer, 2026-10-16).
 
 ## Parked initiatives
 
+### Machine-and-probe sets in Phase 2 — Quotation module packages and Tally (Basheer, 2026-12-02)
+
+- **Why:** SonoScape sells a machine with a fixed probe set on one invoice
+  at one price; Cabio sells it with fewer probes and keeps the rest in
+  stock (left-over probes do sell — Cabio leadership team, via Basheer).
+- **Phase 2 direction (proposed, in the discussion paper for the Cabio
+  leadership team, 2 Dec):** the rep builds the quote from the machine and
+  ticked probes, one package price, probes "included"; cost adds up from
+  the parts; when Won, the sale goes to Tally for a stock entry (machine +
+  probes out, one set in) and a one-line invoice. Sets from Phase 1 become
+  package templates.
+- **First step when built (Basheer, 2 Dec — wait until then):** a parts
+  list per set (machine and each probe, with its share of the cost). Not in
+  Phase 1 (BR-CAT-08).
+- **Waits on:** the paper's 8 answers (split rule, tax consultant, Tally
+  stock entry, GST codes, set names — Haroon, shared item list). Archive
+  2 Dec.
+
 ### "What is pending" skill — after `/progress-update` works well (Basheer, 2026-12-01)
 
 A separate skill listing everything pending: approved plans not yet built
@@ -475,6 +493,11 @@ steps 1–3. Pick up when prices are in real use.
 - **For now (Basheer, 24 Nov):** the rep enters the quoted price on the
   machine's line and records the setup ("quoted with 2 probes") in the
   activity note, at Opportunity level.
+- **Wait (Basheer, 2 Dec):** not before training (from 11 Dec) or while
+  usage is low; the note wouldn't fix the margin anyway (the set's cost is
+  still used). Phase 2's Quotation module handles one-offs with an exact
+  margin (entry "Machine-and-probe sets in Phase 2"). Open: how often
+  one-offs happen (ask Haroon? not decided).
 - **The idea:** let the rep type a short note on a product or accessory
   line, shown under the product name. The database already stores a
   description on every line (today only the trade-in line uses it, as
@@ -483,10 +506,10 @@ steps 1–3. Pick up when prices are in real use.
   e.g. an "Add note" link that opens the box only when pressed. The items
   list now shows the description *instead of* the product name; it must
   show both.
-- **Related, not decided:** a quotation module (setup, price and discount
+- **Related:** a quotation module (setup, price and discount
   per quote, as in Salesforce CPQ or Dynamics Quotes) is beyond the signed
   Phase 1 scope — the PRD has quotations only as attached documents
-  (B.2.13). The GST question on selling a machine with fewer probes belongs
+  (B.2.13) — and is in the Phase 2 requirements (Basheer, 2 Dec). The GST question on selling a machine with fewer probes belongs
   to wherever Cabio makes its quotations and invoices, with Cabio's tax
   adviser (archive 24 Nov).
 

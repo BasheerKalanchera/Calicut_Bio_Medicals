@@ -198,3 +198,38 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   tab's Manager Note exclusion goes to the Backlog.
 - Slip: I named the Team Activity tab "Activity Levels report" from the
   function name without reading the screen (Basheer corrected).
+## 2026-12-02 — Ultrasound machine-and-probe sets: buying vs selling (Plan & Chore, discussion, not decided)
+
+- Basheer shared a Cabio internal call (translated from Malayalam): SonoScape
+  sells a machine with a fixed probe set on one invoice at one price and
+  won't split it; Cabio sells with fewer probes (made-up example in the call:
+  S50, 6 probes in, 4 out); wants stock per item, one-price package quote,
+  true margin, and one invoice line at full value (maintenance-contract % is
+  on machine value; e-invoice lines can't be changed after upload). Tax
+  consultant to be asked whether the purchase cost can be split in Tally.
+- Proposed in chat (not decided): split the package cost in proportion to
+  one-off prices ("basket purchase" method); invoice one line with probes
+  named in the description; "assemble the set in stock just before
+  invoicing" (Tally stock journal — Tally person to confirm); Sales OS keeps
+  BR-CAT-08 with set cost = machine share + shipped probes' shares.
+- Industry check (web, 2 Dec): SAP sales kit (price on package line or on
+  parts), Salesforce bundles ("Included" at zero, hide on quote), Dynamics
+  and Zoho kits (assemble, parts leave stock). Sources in chat.
+- **Fact (Cabio leadership team, via Basheer, 2 Dec):** left-over probes do
+  sell — no mark-down rule needed.
+- Quotation module is in the Phase 2 requirements (Basheer, 2 Dec; Backlog
+  "Selling to a set margin" already says so).
+- Discussion paper PDF for the Cabio leadership team written (4 pages, 8
+  questions, Phase 2 Sales OS–Tally sale diagram), in the session
+  scratchpad `probe-sets-paper/`; with Basheer for review, not sent.
+- **Decided (Basheer, 2 Dec): wait on both Sales OS changes** — no parts
+  list per set in Phase 1 (BR-CAT-08 "Not now"; Phase 2 first step), and no
+  line note for one-offs before training/usage rises (Backlog entry
+  updated). New Backlog entry "Machine-and-probe sets in Phase 2".
+- Two moving versions of the paper's Phase 2 diagram built for Basheer to
+  choose from (made-up figures, same as the paper): a clickable page
+  (private link https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH; Next/Back,
+  probe count and sale price can be changed; a "Why this matters" box at
+  each step) and a GIF + MP4 animation. Paper PDF, GIF and MP4 copied to
+  `Desktop\Cabio` (Basheer, 2 Dec). Not sent; link not shared.
+
