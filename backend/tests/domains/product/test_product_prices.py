@@ -68,10 +68,17 @@ class TestProductPageVisibility:
         prices = _get_prices(client, role_name)["prices"]
         assert set(prices) == {"full_price_lakhs", "rep_floor_lakhs"}
 
-    def test_marketing_user_sees_no_prices(self, client):
-        assert _get_prices(client, "Marketing User")["prices"] is None
+    def test_marketing_user_cannot_open_the_product_page(self, client):
+        # Marketing User access plan D6: only the product list is open to them
+        # (TestProductListVisibility checks it carries no prices).
+        _setup_overrides(MagicMock(), "Marketing User")
+        try:
+            response = client.get(f"/api/v1/products/{TEST_PRODUCT_ID}")
+        finally:
+            _teardown_overrides()
+        assert response.status_code == 403
 
-    @pytest.mark.parametrize("role_name", ["Sales Staff", "Area Manager", "SBU Manager", "Marketing User"])
+    @pytest.mark.parametrize("role_name", ["Sales Staff", "Area Manager", "SBU Manager"])
     def test_hidden_figures_are_absent_not_null(self, client, role_name):
         body = _get_prices(client, role_name)
         text = str(body)

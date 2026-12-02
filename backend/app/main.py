@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.dependencies import block_marketing_user, block_marketing_user_except_lead_form_lists
 from app.api.routers import auth, health, marketing_leads, master_data
 from app.api.schemas import ErrorResponse
 from app.core.config import settings
@@ -149,27 +150,37 @@ def _register_exception_handlers(application: FastAPI) -> None:
 
 
 def _register_routers(application: FastAPI) -> None:
+    # Marketing User access plan D6: a Marketing User reaches only Marketing
+    # data. `closed` refuses them on the whole group; `lists_only` refuses them
+    # except for the read-only lists the New Marketing Lead form reads. Health,
+    # auth, marketing-leads and notifications are left open to them. A router
+    # added later is closed to Marketing Users by default: give it `closed`
+    # unless it must be open to them (the test in
+    # tests/test_marketing_user_server_check.py fails if it has neither).
+    closed = [Depends(block_marketing_user)]
+    lists_only = [Depends(block_marketing_user_except_lead_form_lists)]
+
     application.include_router(health.router, prefix="/api/v1")
     application.include_router(auth.router, prefix="/api/v1")
-    application.include_router(master_data.router, prefix="/api/v1")
-    application.include_router(account_router.router, prefix="/api/v1")
-    application.include_router(stakeholder_router.router, prefix="/api/v1")
-    application.include_router(asset_router.router, prefix="/api/v1")
-    application.include_router(project_router.router, prefix="/api/v1")
-    application.include_router(opportunity_router.router, prefix="/api/v1")
-    application.include_router(activity_router.router, prefix="/api/v1")
-    application.include_router(product_router.router, prefix="/api/v1")
-    application.include_router(document_router.router, prefix="/api/v1")
+    application.include_router(master_data.router, prefix="/api/v1", dependencies=lists_only)
+    application.include_router(account_router.router, prefix="/api/v1", dependencies=lists_only)
+    application.include_router(stakeholder_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(asset_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(project_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(opportunity_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(activity_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(product_router.router, prefix="/api/v1", dependencies=lists_only)
+    application.include_router(document_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(notification_router.router, prefix="/api/v1")
-    application.include_router(reference_router.router, prefix="/api/v1")
-    application.include_router(catalog_reference_router.router, prefix="/api/v1")
-    application.include_router(audit_router.router, prefix="/api/v1")
-    application.include_router(reporting_router.router, prefix="/api/v1")
+    application.include_router(reference_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(catalog_reference_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(audit_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(reporting_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(marketing_leads.router, prefix="/api/v1")
-    application.include_router(planning_router.router, prefix="/api/v1")
-    application.include_router(planning_router.brand_vendor_router, prefix="/api/v1")
-    application.include_router(planning_router.sbu_target_router, prefix="/api/v1")
-    application.include_router(planning_router.annual_target_router, prefix="/api/v1")
+    application.include_router(planning_router.router, prefix="/api/v1", dependencies=closed)
+    application.include_router(planning_router.brand_vendor_router, prefix="/api/v1", dependencies=closed)
+    application.include_router(planning_router.sbu_target_router, prefix="/api/v1", dependencies=closed)
+    application.include_router(planning_router.annual_target_router, prefix="/api/v1", dependencies=closed)
 
 
 app = create_app()
