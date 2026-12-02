@@ -144,3 +144,7 @@ meetings and emails all count.
 
 **Q6, who sees it (Basheer, 2026-11-04):** each rep sees their own list;
 managers see their own and their team's.
+
+**Q1–Q5 (Basheer, 2026-12-02):** no answers from the Cabio leadership team
+yet; their focus is adoption. Clearing overdue next actions is taken up
+with the training from 11 Dec (Backlog "Adoption first").

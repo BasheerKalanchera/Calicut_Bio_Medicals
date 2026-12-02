@@ -36,8 +36,9 @@ section 4c and question Q4 (Q4a, Q4b answered 12 Nov).
 - Which option fits is decided by who the hospital pays the EMIs to, not
   how many there are: EMIs paid to Cabio = Advance + instalments; a lender
   pays Cabio in full and the hospital repays the lender = a loan option —
-  Basheer, 2026-11-12 (Ambalpadi waits until Fahad says who its EMIs are
-  paid to)
+  Basheer, 2026-11-12. Ambalpadi: the customer pays the EMIs directly to
+  Cabio, no finance company (Fahad, via Basheer, 2026-12-02) — so both its
+  Opportunities are Advance + instalments
 - The choice must be filled in to move from Order to Delivery & Installation,
   the same step that already asks for PO number and PO date (terms are
   known once the PO is in) — Basheer, 2026-11-12

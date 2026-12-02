@@ -1,8 +1,9 @@
 # Product Pricing Sheet and Product Cost — Implementation Plan
 
 **Status:** Approved 2026-11-16 (Basheer). Haroon asked for it on priority
-(phone call to Basheer, 16 Nov). Steps 1–3 are built without waiting for
-Haroon's pricing sheet (D14, 18 Nov); only step 4 (loading it) waits.
+(phone call to Basheer, 16 Nov). Steps 1–3 were built without waiting for
+Haroon's pricing sheet (D14, 18 Nov); step 4 (loading it) was done on Dev
+23 Nov and on UAT 29 Nov.
 **Progress (19 Nov 2026):** steps 1–3 built, pre-E2E review done and its
 fixes in; merged to `main` (`ebd3bdd`, 19 Nov); migration 0066 applied to Dev
 19 Nov (`alembic current` = 0066; schema file `290386a`). **E2E 51 of 51 Pass
@@ -57,7 +58,9 @@ of it).
   separate later Margin Report plan — Basheer, 2026-11-18 (changed from
   "cost and margin (full price minus cost)", 2026-11-16)
 - D10. Margin targets and incentives stay with the Cabio leadership team;
-  this plan doesn't wait for them — Basheer, 2026-11-16
+  this plan doesn't wait for them — Basheer, 2026-11-16. Their answer: not
+  now; Phase 2, with the incentive and Quotation modules — Basheer,
+  2026-12-02
 - D11. Time-bound special prices (Latheef Bhai, 14 Sep) not in this plan —
   Basheer, 2026-11-16
 - D12. Latheef Bhai sees the plan before it is approved (his leak concern,
@@ -234,8 +237,9 @@ checked as a rep, an Area Manager and the GM, before and after.
 - **Margin Report, and any margin figure** — a report of its own; separate
   plan once cost exists. It will work margin on the quoted price on the
   Opportunity line, not on the full price (D9).
-- **Selling to a set margin, incentives** — Cabio leadership team to
-  decide first (D10).
+- **Selling to a set margin, incentives** — not now (Basheer,
+  2026-12-02): Phase 2, with the incentive and Quotation modules (D10;
+  Backlog "Selling to a set margin").
 - **Time-bound special prices** — Latheef Bhai's second problem; needs its
   own design (D11).
 - **Blocking a price below the lowest, or a manager approval step** —

@@ -2,8 +2,8 @@
 
 **Status:** Discussion. Basheer's decisions recorded (section 3). Waiting
 on Haroon (checklist items, Q-H1, which Basheer now works out with Haroon
-and Pranav, D12; two repeat-order questions, Q-H3 and
-Q-H4; Q-H2 dropped, see D11). Q-L1 and D13 decided 30 Nov in
+and Pranav, D12; Q-H2 dropped, see D11; Q-H3 and Q-H4 dropped 2 Dec,
+D7 covers them). Q-L1 and D13 decided 30 Nov in
 `docs/Demo-Qualification-Implementation-Plan.md` (Approved 30 Nov: a
 product tick box picks the machines, N5; GM urgent override, N4). The
 demo-to-sale report is its own plan (N8). Nothing built.
@@ -102,12 +102,17 @@ Proposed, not decided:
   and which must be filled in before the demo? Recommendation: the five
   marked required.
 - ~~Q-H2 (Haroon): what counts as a Win~~ — dropped 14 Nov (D11).
-- **Q-H3 (Haroon): the repeat order with a demo date.** Your Edan M3A
+- **Q-H3 and Q-H4 dropped (Basheer, 2026-12-02):** not needed — D7
+  refuses Repeat Order on an Opportunity with a demo date and no approved
+  checklist, whatever the answers. A UAT read on 2 Dec found 3 Repeat
+  Orders at Lead or Qualified (1 open) and the same one with a demo date,
+  all Haroon's; no note sent. The two questions as asked:
+- ~~**Q-H3 (Haroon): the repeat order with a demo date.**~~ Your Edan M3A
   pulse oximeter at Dr. Moopen's Medical College (created 1 Sep, Won) is
   marked Repeat Order but has a demo date of 3 Sep. Was a demo held, and
   was the Repeat Order mark set before or after the demo date? The change
   history on UAT starts on 8 Sep, so the app can't tell (UAT check, 10 Nov).
-- **Q-H4 (Haroon): 6 repeat orders at Lead or Qualified** (section 6). Are
+- ~~**Q-H4 (Haroon): 6 repeat orders at Lead or Qualified**~~ (section 6). Are
   any of them new sales marked Repeat Order by mistake?
 - **Q-L1 (leadership): which demos need manager approval?** Basheer leans
   towards expensive machines only. Recommendation: decide it by product
