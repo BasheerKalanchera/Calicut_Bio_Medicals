@@ -25,26 +25,29 @@ session edits this note._
   E2E "not allowed" wording at P3.
 - E2E S1–S5 Pass on old code, 30 Nov (5 of 38; lists in Progress-Archive).
   If E runs later, days differ by the gap.
-- **Step 3 (screens): D15–D18** decided (in plan). Server sends
-  `activity_type_label`; D18 server refuses a missing Opportunity; screens and
-  data-quality script (not run) done; three files moved to theme styling
-  (Basheer yes, 1 Dec).
+- Step 3: D15–D18 in plan; data-quality script not run.
 - **Open, asked 1 Dec:** Reference Data Add form to refuse "Needs a next
   action" together with "Outcome/Learning must be filled in" (the close form
   and a new lead's first activity save no Outcome/Learning)? Changes that
   screen's plan, not this one.
-- **Step 3 committed `4f8d17e` (1 Dec 21:50, Basheer yes)**
-  (23 files; pytest 1857 passed, 10 skipped; ruff, tsc pass; lint 0 errors).
-  Not reviewed, not tried on Dev.
-- First next step, tomorrow: code review of `4f8d17e` (he wants it thorough,
-  "not sure this is done right"), then for each of the 23 files, plain words:
-  what changed, whether needed, plan or styling clean-up. He decides what
-  stays; fixes or a revert are a new commit.
-- Then: restart Dev backend, add the D17 E2E step, E2E. Review changes to
-  docs go in a second docs batch.
+- **Step 3 committed `4f8d17e` (1 Dec 21:50, Basheer yes); pushed 1 Dec 22:00
+  with the docs batch `9251b0e`** (23 files; pytest 1857 passed, 10 skipped; ruff, tsc pass; lint 0 errors).
+  Not tried on Dev.
+- **2 Dec: `/code-review high` of steps 1–3 done** (`b40f01a^..4f8d17e`; step 1
+  clean). **D19 committed and pushed `6790b32`** (server refuses a switched-off
+  type; also the stale comment). **Review fixes committed `39872d0`** (close
+  form fallback + empty-list guard, `is_active` model, no silent skip in
+  `opportunity/service.py`); both pushed 2 Dec. pytest 1862 passed, 10 skipped;
+  ruff, tsc, lint 0 errors. Plan D19 + standing rule and the Team Activity
+  Backlog entry are edited, **not committed** (docs batch). Basheer dropped the
+  length-limit edit. The 23-file explanation was given 2 Dec; no files reverted.
+- Next: docs batch (plan, Backlog via `stage_docs.py`, archive, handover; own
+  yes), then restart Dev backend, add the D17 E2E step, E2E. Process fix
+  (dependency-based review trigger, "Reviewed up to" line, P120) still waits
+  for his go; show the plan first.
 - Pre-E2E review item: a real save on Dev returns the type name.
-- Docs in this tree include another session's Backlog entry ("People
-  changes SOP") — leave it; stage with `.claude/tools/stage_docs.py`.
+- Backlog holds another session's "People changes SOP"; stage docs with
+  `.claude/tools/stage_docs.py`.
 - Step 4: BR-ACC-06 heading still says "not built".
   Check in before each build step; stop and ask if the plan's shape changes.
 - **One-time trial on the next screen build** (Basheer, 29 Nov): after the
@@ -53,7 +56,6 @@ session edits this note._
   screenshots, no clicking around, nothing saved. Report findings, rough time
   and browser steps so he can decide on a rule. Don't edit
   `cabio-e2e-testing` until he does.
-- 30 Nov docs batch pushed `fc1e7f2`; retro for 30 Nov written.
 - Google Meet agent question: feasibility answered; what he wants it to do in
   a meeting is unanswered; offered a Backlog entry.
 - `b`/`bt`/`pc` no longer set `MSYS_NO_PATHCONV` (seen in the files, 27 Nov); a

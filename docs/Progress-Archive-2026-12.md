@@ -173,3 +173,28 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
 - Basheer doubts it is done right (23 changed files against the 5–6 screens
   Basheer expected) and had it committed for now: thorough review and a
   file-by-file explanation on 2 Dec; fixes, or a revert, as new commits.
+
+## 2026-12-02 — Code review of Activity Type table steps 1–3; fixes committed (Build & Test)
+
+- Basheer asked for the review of all three commits (`b40f01a`, `caa5f7e`,
+  `4f8d17e`), not step 3 only, and for the process gap to be looked at.
+  `/code-review high` over `b40f01a^..4f8d17e`: nothing in step 1; 7 points in
+  steps 2–3. One review claim was wrong (product-change form's Save is not
+  tied to the type list; it returns its own form before that line).
+- Gap (third repeat of P102, after 28 and 31 Oct): the review rule starts
+  only when a feature is "built", so a multi-step build can pile up
+  unreviewed steps; the P102 guard reminds only on docs-only commits.
+  Basheer: trigger by dependency (a step later steps read from), not file
+  count. Process change not yet made; asked to wait until after the review.
+- Fixed (committed and pushed 2 Dec: D19 `6790b32`, the rest `39872d0`): server
+  refuses a switched-off type
+  (plan D19); close form falls back to the first offered type and disables
+  Save with an empty list; stale comment; `ActivityTypeRef.is_active` not
+  nullable; no silent skip of the change-note type check. pytest 1862
+  passed, 10 skipped; ruff, tsc, lint 0 errors.
+- Decided (Basheer): length limit on `activity_type` dropped; standing rule
+  added to the plan (a column only when a second type shares the behaviour
+  or he wants to change it from the Reference Data screen); Team Activity
+  tab's Manager Note exclusion goes to the Backlog.
+- Slip: I named the Team Activity tab "Activity Levels report" from the
+  function name without reading the screen (Basheer corrected).

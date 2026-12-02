@@ -1,10 +1,12 @@
 # Activity Type Table — Implementation Plan
 
 **Status:** Approved, 2026-10-31 (Basheer; D1–D12 answered; D13 and D14
-added 2026-11-30; D15–D18 added 2026-12-01). Being built
+added 2026-11-30; D15–D18 added 2026-12-01; D19 and the standing rule
+added 2026-12-02). Being built
 from 2026-11-30 by the Build & Test session on `main`, not `/build`
-(Basheer). Steps 1–3 built and committed (`b40f01a`, `caa5f7e`, `4f8d17e`;
-step 3 not yet reviewed); step 4 not done. Line
+(Basheer). Steps 1–3 built and committed (`b40f01a`, `caa5f7e`, `4f8d17e`);
+code-reviewed together 2 Dec, fixes committed (`6790b32`, `39872d0`);
+step 4 not done. Line
 references in section 6 were read 2026-10-28 and re-checked 2026-11-30:
 the design holds, some lines have moved. E2E test plan written
 2026-10-31, ahead of the build: `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`.
@@ -90,6 +92,21 @@ the design holds, some lines have moved. E2E test plan written
   its type's answer is "Must be chosen", both from the Log Activity form
   and when closing a next action that has no Opportunity. Before, the
   server checked this for Relationship Support only — Basheer, 2026-12-01.
+- D19. The server refuses a new activity of a type that is switched off in
+  the table ("This activity type is no longer available."), on all four
+  routes: Log Activity, a new lead's first activity, a stage or status
+  change note, and closing a next action. Past activities of that type stay
+  and still count. Found in the 2 Dec code review: before, the server
+  checked only that the type exists — Basheer, 2026-12-02.
+- Standing rule for this table (Basheer, 2026-12-02): a rule that belongs
+  to one type alone (Manager Note's privacy, writers and notification;
+  Relationship Support's Opportunity picker; Other Development's
+  Description; Note as the type the system writes itself) stays in the code
+  under that type's fixed `code`, which is never renamed or deleted. A new
+  column is added to the table only when a second type would share the
+  behaviour, or when Basheer wants to change it himself from the Reference
+  Data screen. The one report that still names Manager Note in code is in
+  the Backlog ("Team Activity count: Manager Note named in code").
 
 ## Figures and sources
 
@@ -229,8 +246,11 @@ changes.
    Activity builds its two sentences from the names sent (D13); the UAT
    data-quality script reads the table too (D15). Type check, lint,
    checkpoint commit. *Stops working:* nothing.
-4. **Docs and test.** Business rules, the rule matrix, the data model
-   docs; pre-E2E review; manual E2E on Dev.
+4. **Docs and test.** Business rules (D19, the switched-off refusal, goes
+   into the activity rules' wording; the rule to carry it is picked when
+   this step is written), the rule matrix, the data model docs;
+   manual E2E on Dev. (The code review of steps 1–3 was done 2 Dec, before
+   this step.)
 
 ## 3. What could be affected
 

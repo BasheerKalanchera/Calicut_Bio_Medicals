@@ -108,6 +108,19 @@ Once UAT has the table `activity_type_ref`, remove the named list that
 `scripts/uat_data_quality_check.py` section 7a keeps for a database without
 it (`docs/Activity-Type-Table-Implementation-Plan.md` D15).
 
+### Team Activity count: Manager Note named in code — add a table column only when a second internal-only type appears (2026-12-02)
+
+Insights Dashboard, Team Activity tab (manager roles): the count of
+activities per rep leaves out Manager Notes by naming the type in the
+query (`backend/app/domains/reporting/repository.py`, `activity_levels`,
+`Activity.activity_type != "MANAGER_NOTE"`), because Manager Notes are
+private to the rep and their managers and counting them would make a rep's
+number depend on who views the report. Every other place takes its type
+rules from `activity_type_ref`. Works correctly today. When a second
+type that must stay out of counts is added, give the table a "hidden from
+counts" column and read it here. Rule of thumb: plan
+`docs/Activity-Type-Table-Implementation-Plan.md`, standing rule 2 Dec.
+
 ### Query load fixes — fixes 1–3 on UAT; fix 4 low priority, no date (2026-10-06)
 
 Eight screens fetch far more than they show (the cause of the Next Actions
