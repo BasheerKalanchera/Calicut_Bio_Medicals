@@ -13,54 +13,42 @@ session edits this note._
   ahead of a full promotion go by the hotfix-branch route
   (`docs/Deployment-Topology.md` "Fix to UAT ahead of a full promotion").
 
-## NEXT — Activity Type table: show the docs-batch commit, then retro
-- Plan `docs/Activity-Type-Table-Implementation-Plan.md` (D1–D19); E2E plan
-  `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`. Built here on `main`.
-- Steps 1–3 and the review fixes are committed and pushed (`b40f01a`,
-  `caa5f7e`, `4f8d17e`, `6790b32`, `39872d0`, docs `465a155`). 0070 on Dev.
-- **E2E done 2 Dec: 41 of 41 have a Pass line** (P1–P4 and 37 numbered
-  steps; P1–P4 written 2 Dec from the evidence, with notes). Results and
-  findings: Progress-Archive 2 Dec "Build & Test — 2 Dec, Activity Type
-  table E2E start". Plan and archive edits are **not committed yet**.
-- Left on Dev (activities can't be deleted): C1 Conference/Expo, C2 Call and
-  follow-up (due 9 Dec), two mistaken saves from A/B.
-- **Step 4 (docs wording) written 2 Dec, approved "go ahead.", not committed**:
-  Business-Rules, rule matrix, both data-model docs, API-Catalog,
-  Exception-Report plan, this plan's status line. Extras beyond what he saw
-  are listed in the archive entry; report them.
-- Docs batch next: stage with `.claude/tools/stage_docs.py`; Business-Rules.md
-  also holds Plan & Chore's uncommitted hunks, so stage only mine. Leave out
-  CLAUDE.md, Backlog, discussion papers, Payment Terms, Pricing, Sweep log,
-  Hand Over Work plan/E2E, `scripts/move_next_actions.py`,
-  `.scratch/c_drive_advisor.py`. Check the last 3 commits for duplicate
-  archive entries. Show file list and message to Basheer first.
-- Retro for 2 Dec written at wind-up (15 corrections,
-  `docs/Session-Retro-Build-and-Test.md`); goes in the docs batch.
-- **Open questions for Basheer:** (1) the Plan & Chore mailbox message (Build
-  & Test finishes Activity Type, then runs Marketing and Hand Over Work E2Es
-  after `/build` merges): my suggestion is "after this E2E", not yet
-  answered, and the archive line says "asked again". (2) Process fix
-  (dependency-based review trigger, "Reviewed up to" line, P120): waits for
-  his go; show the plan first. (3) Reference Data Add form refusing "Needs a
-  next action" with "Outcome/Learning must be filled in" (asked 1 Dec;
-  changes that screen's plan). (4) Add the D17 quiet-refresh gap (list loaded,
-  later request fails while a form is open; only I1 covers it) to the plan's
-  "Not tested on Dev" list: offered, not approved.
-- **One-time width trial** (Basheer, 29 Nov) was run on this E2E's H1/H2:
-  exact measurement in a page frame of 390/768/1280 px, no screenshots needed
-  for the verdict, about 25 browser calls (estimate, not counted), not
-  timed; a real window can't go below about 500 px. Report it to Basheer;
-  don't edit `cabio-e2e-testing` until he decides.
-- After `/build` merges (it asks him first): Marketing User Access E2E
-  (`docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`; UAT half of step 0
-  needs his yes; fill its "not allowed" wording then), then Hand Over Work
-  E2E (swap its quoted labels for the code's text; re-run its Dev check).
-- Notification prompt "10 next actions due" is open in Haroon's session on
-  the test tab; left alone.
-- Google Meet agent question: feasibility answered; what he wants it to do in
-  a meeting is unanswered; offered a Backlog entry.
-- `b`/`bt`/`pc` no longer set `MSYS_NO_PATHCONV` (27 Nov); a session started
-  before that still needs `env -u MSYS_NO_PATHCONV git commit`.
+## NEXT — docs batch for 3 Dec, then Hand Over Work E2E (when built)
+- **Marketing User Access E2E done 3 Dec: 25 of 25 Pass** (A as Basheer K, B as
+  Marketing Test User, C as Haroon Sidheeq), on Dev after the merge to `main`
+  (`e1d49d7`). Results in `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`;
+  findings and the D9 decision (hospital and user lists readable in full:
+  accepted, narrowing in the Backlog): Progress-Archive 3 Dec "Marketing User
+  Access E2E: 25 of 25 Pass (Build & Test)". Left on Dev: lead #EA68C0 (now
+  Discarded) and its comment.
+- **Docs batch: shown to Basheer for approval 3 Dec; check `git status`.** If
+  these are still modified it is not committed: the E2E plan, the Marketing
+  plan (Status, D9), `Business-Rules.md` and the Matrix (BR-ORG-05), `Backlog.md`
+  (narrow-the-lists entry; Marketing entry wording), the Activity Type E2E
+  plan (D17 line), the Reference Data plan (needs-a-next-action refusal),
+  Progress-Archive 3 Dec (my entry only), `Session-Retro-Build-and-Test.md`
+  (3 Dec, 9 corrections), this note. Leave out Plan & Chore's: its handover
+  note, `.claude/skills/progress-update/SKILL.md`, `.scratch/c_drive_advisor.py`,
+  and the archive's UAT backup, /progress-update and Hand Over Work entries
+  (stage the archive with `.claude/tools/stage_docs.py build`). Trailer:
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.
+- **Next E2E: Hand Over Work** once Build has built it (plan
+  `docs/Hand-Over-Work-Implementation-Plan.md`, E2E plan
+  `docs/Hand-Over-Work-E2E-Test-Plan.md`): swap its quoted labels for the
+  code's text; re-run its Dev check (Fazal → Test - Sales Manager). Run
+  by me in the test tab with Basheer signing in; ask before each save.
+- Server checks method: token read in-page from localStorage (`sb-…-auth-token`),
+  never printed; requests to `/api/v1/…` from the test tab; a page frame
+  (iframe) of fixed width reaches 390 px; reload `/demo` to restore the page.
+- **Width rule decided 3 Dec: stays as is** (who measures depends on usage
+  tokens); `cabio-e2e-testing` not edited. Whether to add "2026-12-03
+  uat-backup" to `.claude/due-today-skipped`: still open (he said, 3 Dec,
+  to ignore the UAT backup task in this session).
+- Activity Type table is done (E2E 41 of 41, 2 Dec; docs batch `c943c84`).
+- **Open questions for Basheer:** (1) process fix (dependency-based review
+  trigger, "Reviewed up to" line, P120): waits for his go; show the plan
+  first. (2) Google Meet agent: feasibility answered; what he wants it to do
+  in a meeting is unanswered; offered a Backlog entry.
 - Leave `scripts/uat_case_study_scan.py`, the Trim-CLAUDE-md plan (Plan &
   Chore's) and the Plan & Chore note alone.
 
@@ -71,4 +59,3 @@ wording at 9b and step 21 (Annual Target plan).
 - Annual Target E2E section L (11 steps, three widths): re-read against the
   new screens; Tabs plan covers its L1–L3 (D11). Detail: Progress-Archive
   28–30 Oct. Dev test data left as found (Maquet ₹100 L; Medion ₹100 L).
-- Other deferred items live in the Backlog.

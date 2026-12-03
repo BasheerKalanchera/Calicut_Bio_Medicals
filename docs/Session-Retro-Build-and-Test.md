@@ -80,3 +80,34 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
   shows; Pass lines written the moment each step finished.
 - Only the review trigger could be stopped by a guard (above); the rest are
   P3, accepted; no tracker change yet.
+
+## 3 Dec 2026 — 9 corrections
+- Sessions: 2 (06:01; 11:21 to wind-up), 45 typed messages
+  (`day_messages.py build 2026-12-03`). Counted from his words; the first
+  session's reasons are read from his messages, not re-read from that session.
+- Did not understand me and had to ask again (7): the width-trial report
+  "explain this 5." and then "What is this — do you want the full report…"
+  (06:04, 06:10); the two open items on the Reference Data form and the
+  quiet-refresh gap, "Explain these two" (06:19); "Show me the steps for
+  these 2" and "Tell me the steps required to run these server checks"
+  (08:12); "Why is choice a better than b?" (08:30); "What is B7 check.
+  Please explain again.." and "What is the decision you want me to make?"
+  (11:42, 11:44). Common cause: I named steps, items and options by number
+  or letter without saying on which screen or what the user would see.
+- Ignored a standing instruction (1): he had told me to ignore the UAT backup
+  task and it came up again — "I asked you to ignore uat backup task right?"
+  (06:16, two messages, one issue).
+- Changed what he approved (1): A6 and A7 were run with my reworded steps;
+  "A6 & A7 I want the original steps not the modified one." (08:14). A6's
+  rewording stayed (an open next action blocks the Log pop-up); A7 passed as
+  written.
+- Not counted: the typo "pe" (12:05), which I did not act on; the 07:02
+  "Skip UAT check" (cannot tell from his message alone whether I had
+  proposed one).
+- What worked: Pass lines written the moment each step finished; the
+  hospital and user list exposure was put to him as one question with what
+  it changes, and his answer went into the plan, the rule and the Backlog
+  in the same turn; every claim about the bell, the allow-list and the
+  product `prices` field was read from code before it was stated.
+- No guard fits (wording and judgement), so no tracker line; the numbered-
+  steps cause is P3, accepted.

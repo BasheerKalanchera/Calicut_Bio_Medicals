@@ -162,6 +162,21 @@ type that must stay out of counts is added, give the table a "hidden from
 counts" column and read it here. Rule of thumb: plan
 `docs/Activity-Type-Table-Implementation-Plan.md`, standing rule 2 Dec.
 
+### Marketing User: narrow the hospital and user lists to what the lead form shows — accepted as is, not planned (Basheer, 2026-12-03)
+
+Found in the Marketing User Access E2E (B6). The server lets a Marketing
+User read the lists behind the New Marketing Lead pop-up in full, because
+the check goes by address only
+(`MARKETING_USER_ALLOWED_GETS`, `backend/app/api/dependencies.py:48`):
+all 39 hospitals with zone, customer type, payer behaviour and business
+potential (no contacts; notes empty), and all 17 users including inactive
+ones, with role, zone and manager. Basheer accepted this (plan
+`docs/Marketing-User-Access-Implementation-Plan.md` D9, BR-ORG-05). To
+narrow later: for the Marketing User role, return only hospital id and
+name, and only active reps for the assign-to list; then re-run B6 and B7.
+Do it if marketing staff ever include someone outside Cabio, or if payer
+behaviour and business potential get filled in widely.
+
 ### Query load fixes — fixes 1–3 on UAT; fix 4 low priority, no date (2026-10-06)
 
 Eight screens fetch far more than they show (the cause of the Next Actions
@@ -818,8 +833,9 @@ to clear. Remove a screen from here when it is committed clean.
 **Plan:** `docs/Marketing-User-Access-Implementation-Plan.md` (Approved
 30 Nov, D1–D8); rule BR-ORG-05; E2E plan
 `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`. Built 2 Dec on the
-Build branch by the parallel Build session (moved from Build & Test); the
-entry closes when the E2E is Done.
+Build branch by the parallel Build session (moved from Build & Test).
+Manual E2E passed on Dev 3 Dec (25 of 25); the leftovers below stay open,
+so the entry stays until they are done or dropped.
 
 Leftovers from the build and its review (2 Dec; none blocks the E2E):
 - A Marketing User's hidden screens (My Work, Pipeline, Customers,
