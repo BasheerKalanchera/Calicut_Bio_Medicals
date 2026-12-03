@@ -110,6 +110,36 @@ Basheer). The lowest-price levels are already on UAT (29 Nov,
   Dec, BR-ORG-04); write the SOP after it is built, so it describes the
   real steps.
 
+### Moving a manager's direct reports at hand-over — approvals follow the reporting line (Basheer, 2026-12-03)
+
+- **Decided (Basheer, 3 Dec):** kept out of the Hand Over Work build.
+  Changing each report's manager on the User Directory edit form is the
+  step for now, and the people-changes SOP will list it. It gets its own
+  small plan only when a manager change is coming (for example, a Sales
+  General Manager hire).
+- **Gap:** Hand Over Work (`docs/Hand-Over-Work-Implementation-Plan.md`)
+  moves a person's own work, not the people who report to them. Plan
+  approvals go to the owner's manager, read live from
+  `user_profile.manager_id` (`planning/service.py` lines 117–129, 414–417);
+  a gate override must name the owner's own manager and the name is saved
+  on the Opportunity (`opportunity/service.py` lines 47, 330). So after a
+  manager hands over, their reports' plan approvals and gate overrides
+  still point to them until each report's manager is changed (a plan
+  already waiting is not stuck, see "To decide").
+- **When it matters:** a manager leaves, or a Sales General Manager is
+  hired and Haroon hands over. Not for a sales rep leaving (the Rudrappa
+  case).
+- **Meanwhile:** General Manager or Admin changes each report's manager on
+  the User Directory edit form, and can approve plans themselves.
+- **To decide:** whether the new manager may manage that person (SBU, zone);
+  plans already waiting for approval: not stuck — approval re-reads the
+  owner's manager at the moment of approval (`planning/service.py`
+  `approve_or_reject_target_plan`), and Admin or General Manager can always
+  approve; only the "sent for approval" notification went to the old
+  manager; gate
+  overrides already saved with the old manager's name; whether it is an
+  "also move direct reports" tick on the Hand-over screen or its own step.
+
 ### "What is pending" skill — after `/progress-update` works well (Basheer, 2026-12-01)
 
 A separate skill listing everything pending: approved plans not yet built
@@ -817,9 +847,9 @@ to clear. Remove a screen from here when it is committed clean.
 
 **Plan:** `docs/Marketing-User-Access-Implementation-Plan.md` (Approved
 30 Nov, D1–D8); rule BR-ORG-05; E2E plan
-`docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`. Built 2 Dec on the
-Build branch by the parallel Build session (moved from Build & Test); the
-entry closes when the E2E is Done.
+`docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`. Built 2 Dec by the
+parallel Build session (moved from Build & Test); on `main` 3 Dec
+(`e1d49d7`); the entry closes when the E2E is Done.
 
 Leftovers from the build and its review (2 Dec; none blocks the E2E):
 - A Marketing User's hidden screens (My Work, Pipeline, Customers,

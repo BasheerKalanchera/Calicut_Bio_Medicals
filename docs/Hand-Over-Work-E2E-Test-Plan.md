@@ -1,8 +1,11 @@
 <!-- e2e-template v1: checked on save by .claude/hooks/test_plan_guard.py -->
 # Hand Over Work — Manual E2E Test Plan
 
-**Covers:** `docs/Hand-Over-Work-Implementation-Plan.md` (D1–D13, BR-ORG-04).
-**Built:** not yet built.
+**Covers:** `docs/Hand-Over-Work-Implementation-Plan.md` (D1–D16, BR-ORG-04).
+**Built:** 3 Dec on the Build branch (`a9ee5ea` server, `588d30d` screens,
+`78e911f` review fix); not yet merged to `main`. Steps 9, 12 and 18 were
+brought in line with the build on 3 Dec (Build session); Build & Test still
+replaces the rest with the code's exact text before step 1.
 **Where:** Dev. (Abijith P exists only on UAT; Dev people are used.)
 
 Written ahead of the build (Plan & Chore, 2 Dec). Button labels and
@@ -60,7 +63,9 @@ not the design doc — at build (see top).
 - Rudrappa on Dev: 1 open Opportunity, 1 new lead, 0 next actions — Dev
   query, 2 Dec
 - Due dates 9 and 10 Sep 2026 — Dev query, 2 Dec
-- Notification wording "… handed to you by …" — plan D7 (wording at build)
+- Notification wording "<name> handed work over to you" and the pop-up
+  title "What was handed to you" — `notificationDescribe.ts` and
+  `ReceivedHandoverDialog.tsx`, read 3 Dec
 - Setup visits' text ("Hand-over test …") — made-up example
 
 **Tags:** every step starts with `[Simple]` (one click/type/verify-a-value,
@@ -140,9 +145,11 @@ Basheer's yes on the day, before it runs.
    due 1. —
 8. [Simple] Open one moved Opportunity, "New USG m/c" (aster medicity).
    **Expected:** owner Test - Sales Manager. —
-9. [Complex: history, cross-screen] Change history for the hand-over (where
-   the build puts it, D8). **Expected:** one line: Admin, Fazal → Test -
-   Sales Manager, today, with what moved. —
+9. [Complex: history, cross-screen] Audit Log screen, table "Work
+   hand-over" (D8, D16). **Expected:** one "Added" line for the hand-over,
+   today, naming Fazal and Test - Sales Manager (the hand-over is its own
+   record; the counts and list of what moved are in it). Each moved
+   Opportunity, project and lead also has its own "Changed" line. —
 10. [Complex: cross-screen] Fazal's own past visits (any screen listing
     his activities) and the split shares on his Opportunities.
     **Expected:** still 15 visits and calls in Fazal's name; 3 split
@@ -156,8 +163,12 @@ Basheer's yes on the day, before it runs.
 
 ## B — As Test - Sales Manager (the receiver)
 
-12. [Simple] Notifications bell. **Expected:** one notification for the
-    whole hand-over (D7), not eight. —
+12. [Complex: cross-screen] Notifications bell. **Expected:** one
+    notification for the whole hand-over (D7), not eight, reading "<name>
+    handed work over to you". Click it: the pop-up "What was handed to
+    you" opens, read-only, listing the Opportunities, projects, marketing
+    leads and next actions as they were at hand-over time (D14), and the
+    notification is marked read. —
 13. [Simple] My Work → next actions. **Expected:** the moved ones — "Follow
     up" on "New opportunity for hospital pick" (Al Shifa Hospital
     Perinthalmanna), due 10 Sep 2026, and Aster DM due 9 Sep 2026 — with
@@ -171,23 +182,28 @@ Basheer's yes on the day, before it runs.
     action on this … for this person. Close it, saying what happened,
     instead of logging a new activity." Do not log it. —
 
-## C — As Shruthi (hide check) and as Fazal
+## C — Hide checks (Shruthi, a Marketing User's row) and as Fazal
 
 17. [Simple] As Shruthi: User Directory. **Expected:** no "Hand over
     work…" on any row (D2). —
-18. [Simple] As Fazal: My Work → next actions. **Expected:** only "Hand-over
+18. [Simple] As Admin, User Directory → the row of any active Marketing
+    User on Dev (Build & Test picks one; not checked on Dev yet).
+    **Expected:** no "Hand over work…" on that row (D15), and the
+    Deactivate pop-up for them has no "Hand over work…" button. Do not
+    deactivate. —
+19. [Simple] As Fazal: My Work → next actions. **Expected:** only "Hand-over
     test — not yet due" (Al Shifa Hospital Perinthalmanna) is left. —
 
 ## D — As Admin: second case (Rudrappa, leads only) and putting Dev back
 
-19. [Complex: Dev write] "Hand over work…" for Rudrappa → Test - Sales
+20. [Complex: Dev write] "Hand over work…" for Rudrappa → Test - Sales
     Manager, tick marketing leads only, Move. **Expected:** 1 lead moved;
     his Opportunity "Good Marketing lead" (another hospital) stays his (an
     unticked group does not move). —
-20. [Simple] Reports → overdue actions and weekly follow-up, filtered to
+21. [Simple] Reports → overdue actions and weekly follow-up, filtered to
     Test - Sales Manager. **Expected:** the moved Aster DM next action
     shows under him, not under Fazal. —
-21. [Complex: Dev write, put back] Hand everything from Test - Sales
+22. [Complex: Dev write, put back] Hand everything from Test - Sales
     Manager back: the lead to Rudrappa (leads only), then to Fazal with
     Opportunities, projects and customer-level "overdue only" ticked (so
     the receiver's own S2 next action, not yet due, stays). **Expected:** Fazal back to 8 Opportunities, 1 project and his
