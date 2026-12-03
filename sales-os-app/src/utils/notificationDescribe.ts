@@ -35,6 +35,11 @@ export function describeNotification(n: NotificationResponse): string {
     // is_urgent branch, unlike MANAGER_NOTE_ADDED above.
     return `${who} commented on an activity`;
   }
+  if (n.type === "WORK_HANDED_OVER") {
+    // Hand Over Work: one line for the whole hand-over; the click opens the
+    // receiver's "what was handed to you" list.
+    return `${who} handed work over to you`;
+  }
   if (n.type === "TARGET_PLAN_SUBMITTED" || n.type === "TARGET_PLAN_APPROVED" || n.type === "TARGET_PLAN_REJECTED") {
     // Who and which quarter only -- the plan itself is on the screen the
     // click opens (Annual Target Planning D18-D21; Basheer, 2026-10-25).

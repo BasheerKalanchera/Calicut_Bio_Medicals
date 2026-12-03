@@ -1,5 +1,13 @@
 import api from "../lib/api";
-import type { UserBlastRadius, UserCreate, UserListResponse, UserUpdate } from "../types/api-aliases";
+import type {
+  HandoverRecord,
+  HandoverRequest,
+  HandoverResult,
+  UserBlastRadius,
+  UserCreate,
+  UserListResponse,
+  UserUpdate,
+} from "../types/api-aliases";
 
 export async function listSbus(): Promise<unknown> {
   const response = await api.get("/master-data/sbus");
@@ -97,6 +105,18 @@ export async function listRepUsers(
 
 export async function getUserBlastRadius(userId: string): Promise<UserBlastRadius> {
   const response = await api.get(`/users/${userId}/blast-radius`);
+  return response.data.data;
+}
+
+// Hand Over Work: moves the giver's open work to another person in one go.
+export async function handOverWork(fromUserId: string, body: HandoverRequest): Promise<HandoverResult> {
+  const response = await api.post(`/users/${fromUserId}/hand-over`, body);
+  return response.data.data;
+}
+
+// The receiver's read-only "what was handed to you" list, newest first.
+export async function listReceivedHandovers(): Promise<HandoverRecord[]> {
+  const response = await api.get("/work-handovers/received");
   return response.data.data;
 }
 

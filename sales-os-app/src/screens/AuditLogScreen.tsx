@@ -32,6 +32,7 @@ const TABLE_OPTIONS = [
   { value: "target_plan_brand_split", label: "Plan Brand Split" },
   { value: "marketing_lead", label: "Marketing Lead" },
   { value: "project", label: "Project" },
+  { value: "work_handover", label: "Work hand-over" },
   { value: "installed_asset", label: "Installed Equipment" },
   { value: "document", label: "Document" },
   { value: "user_zone", label: "User Zone" },

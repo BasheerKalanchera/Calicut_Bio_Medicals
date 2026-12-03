@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Typography, Button, TextField, MenuItem, List, ListItemButton, ListItemText, Chip, IconButton, Alert, ListSubheader } from "@mui/material";
 import FormModal from "../components/FormModal";
 import ZonePicker from "../components/ZonePicker";
+import HandOverWorkDialog from "../components/HandOverWorkDialog";
 import {
   listUsers,
   listRoles,
@@ -40,6 +41,7 @@ export default function UserDirectoryScreen() {
   const [deactivatingUser, setDeactivatingUser] = useState<UserListResponse | null>(null);
   const [userBlastRadius, setUserBlastRadius] = useState<UserBlastRadius | null>(null);
   const [blastRadiusError, setBlastRadiusError] = useState<string | null>(null);
+  const [handOverUser, setHandOverUser] = useState<UserListResponse | null>(null);
 
   // Always fetches the full roster (active + inactive) -- name lookups
   // (manager labels, the Manager dropdown) need to resolve a deactivated
@@ -228,6 +230,21 @@ export default function UserDirectoryScreen() {
                     {inactive && <Chip label="Inactive" size="small" sx={{ mr: 1 }} />}
                     <Chip label={u.role_name} size="small" sx={{ mr: 1 }} />
                   </Box>
+                  {/* A Marketing User owns no work, so can't give any (BR-ORG-04). */}
+                  {!inactive && u.role_name !== "Marketing User" && (
+                    <IconButton
+                      size="small"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setHandOverUser(u);
+                      }}
+                      title="Hand over work…"
+                      aria-label="Hand over work"
+                      sx={{ color: "text.primary" }}
+                    >
+                      <Box component="span">📤</Box>
+                    </IconButton>
+                  )}
                   <IconButton
                     size="small"
                     onClick={(e) => {
@@ -344,7 +361,7 @@ export default function UserDirectoryScreen() {
                     size="small"
                     onClick={() => setForm({ ...form, additionalZones: form.additionalZones.filter((z) => z !== zid) })}
                   >
-                    <Box component="span" sx={{ fontWeight: 900, fontSize: "1.125rem", lineHeight: 1 }}>×</Box>
+                    <Box component="span" sx={{ typography: "lead", fontWeight: 900, lineHeight: 1 }}>×</Box>
                   </IconButton>
                 </Box>
               );
@@ -413,19 +430,48 @@ export default function UserDirectoryScreen() {
           <Typography color="text.secondary">Checking current assignments…</Typography>
         ) : (
           <>
-            <Typography>
-              {userBlastRadius.direct_report_count} direct report{userBlastRadius.direct_report_count === 1 ? "" : "s"} and{" "}
-              {userBlastRadius.open_opportunity_count} open opportunit
-              {userBlastRadius.open_opportunity_count === 1 ? "y" : "ies"} are currently tied to this person.
-            </Typography>
+            <Typography>This person currently has:</Typography>
+            <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+              {[
+                `${userBlastRadius.direct_report_count} direct report${userBlastRadius.direct_report_count === 1 ? "" : "s"}`,
+                `${userBlastRadius.open_opportunity_count} open Opportunit${userBlastRadius.open_opportunity_count === 1 ? "y" : "ies"}, with ${userBlastRadius.opportunity_next_action_count} next action${userBlastRadius.opportunity_next_action_count === 1 ? "" : "s"} on Opportunities`,
+                `${userBlastRadius.customer_overdue_next_action_count} overdue and ${userBlastRadius.customer_not_yet_due_next_action_count} not yet due customer-level next action${userBlastRadius.customer_overdue_next_action_count + userBlastRadius.customer_not_yet_due_next_action_count === 1 ? "" : "s"}`,
+                `${userBlastRadius.open_project_count} open project${userBlastRadius.open_project_count === 1 ? "" : "s"}, with ${userBlastRadius.project_next_action_count} next action${userBlastRadius.project_next_action_count === 1 ? "" : "s"} on projects`,
+                `${userBlastRadius.open_marketing_lead_count} open marketing lead${userBlastRadius.open_marketing_lead_count === 1 ? "" : "s"}`,
+              ].map((line) => (
+                <li key={line}>
+                  <Typography variant="body2">{line}</Typography>
+                </li>
+              ))}
+            </Box>
             <Alert severity="info">
               They'll keep working exactly as before — deactivating only stops this person from logging in
               and being picked for <strong>new</strong> assignments going forward. Reactivate any time from
               this same screen.
             </Alert>
+            {deactivatingUser?.role_name !== "Marketing User" && (
+              <Button
+                type="button"
+                variant="outlined"
+                onClick={() => {
+                  setHandOverUser(deactivatingUser);
+                  closeDialog();
+                }}
+                sx={{ alignSelf: "flex-start" }}
+              >
+                Hand over work…
+              </Button>
+            )}
           </>
         )}
       </FormModal>
+
+      <HandOverWorkDialog
+        isOpen={handOverUser !== null}
+        onClose={() => setHandOverUser(null)}
+        fromUser={handOverUser}
+        users={users}
+      />
     </Box>
   );
 }

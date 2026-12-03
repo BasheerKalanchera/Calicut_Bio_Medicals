@@ -5,6 +5,7 @@ import { getUnreadCount, listNotifications, markNotificationRead } from "../serv
 import type { NotificationResponse } from "../types/api-aliases";
 import { describeNotification } from "../utils/notificationDescribe";
 import { shadows } from "../theme/shadows";
+import ReceivedHandoverDialog from "./ReceivedHandoverDialog";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-IN", {
@@ -41,6 +42,7 @@ export default function NotificationBell({
   onSelectTargetPlan: (focus: { period: string; sbuId: string; planId: string; kind: "submitted" | "decided" }) => void;
 }) {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [handoverListOpen, setHandoverListOpen] = useState(false);
   const queryClient = useQueryClient();
   const open = Boolean(anchorEl);
 
@@ -71,6 +73,18 @@ export default function NotificationBell({
       // entity_type read on view (mark_read_for_type), same read-receipt
       // idea as opening an Opportunity below.
       onSelectMarketingLead();
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: ["notifications", "unread-count"] });
+        queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });
+      }, 500);
+      return;
+    }
+    if (n.entity_type === "user_profile") {
+      // WORK_HANDED_OVER (Hand Over Work D7/D14): entity_id is the giver. No
+      // detail screen to piggyback a read receipt on, so mark it explicitly,
+      // then open the read-only list of what was handed over.
+      markNotificationRead("user_profile", n.entity_id);
+      setHandoverListOpen(true);
       setTimeout(() => {
         queryClient.invalidateQueries({ queryKey: ["notifications", "unread-count"] });
         queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });
@@ -204,6 +218,8 @@ export default function NotificationBell({
           )}
         </Box>
       </Popover>
+
+      <ReceivedHandoverDialog isOpen={handoverListOpen} onClose={() => setHandoverListOpen(false)} />
     </>
   );
 }
