@@ -563,6 +563,95 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   Dev, capture width, video length, redo with the User Manual catch-up).
 - **Approved 3 Dec (Basheer):** D1–D3, D5, D6 as recommended; D4 phone
   width (390 px) — reps mostly use the app on a phone.
+- **Step 1 checks (3 Dec, read-only Dev query, rolled back):** no spare
+  Rep login on Dev (Fahad, Rudrappa, Vivek all used in E2E plans); Fazal
+  must not get a new direct report (Hand Over Work E2E expects 1); the "My
+  customers" box needs an approved plan for the quarter. A demo record list
+  was proposed; Basheer: too formal — make the trial with an existing login
+  first (plan D7).
+- **Trial video 1 built (3 Dec):** My Work as Fahad on Dev, view only, no
+  saves; 7 screens + title card, 51 s; MP4 and clickable page in
+  `Desktop\Cabio\Explainers` (`01-My-Work-Rep-TRIAL.*`). Captured at 500 px
+  (Chrome's narrowest window; still the phone layout), not 390 px. Shows
+  Dev test names ("zz E2E…", real hospital names), so it is for Basheer's
+  review only, not for the team. Waiting for his review.
+- **Trial video 1, versions 2–4 (3 Dec):** Basheer: tapping like a Rep
+  (v2: finger dot, tap ripple); sliding screens "look weird", plain cuts
+  as before; try a voice with what the PC has (v3: Windows Zira voice, 85 s);
+  the voice only read the caption, it should explain more. A second
+  reviewer's notes were weighed: test data → demo setup (D3, made-up
+  hospital, not their real-hospital example); "tap Done" → not here (Done
+  opens the Close Next Action form; completing it saves a permanent
+  activity) — it is video 3; "deal" wording refused (Opportunity). v4:
+  fuller voice script, orange rings on the numbers each line talks about,
+  "Every morning" end card (order is Claude's suggestion, open), step 7
+  heading "Open an Opportunity or customer"; 2 min 15 s (Basheer: 2 min
+  is fine). Waiting for his review of v4.
+- **Trial video 1, version 5 (3 Dec):** a second reviewer sent a full
+  script for v4. Basheer asked why not use it as given; agreed: use it word
+  for word except "deal" → Opportunity, "accounts" → customers, "approved
+  coverage plan" → "approved plan" (the app's words), "Finally, clear
+  overdue" → "Then" (end card puts overdue first). Kept: finger points at
+  Done (the form isn't captured), "TRIAL — test data" label while test data
+  shows. Their end-card order matches the earlier one, so that question is
+  settled for the trial. New rings: section names, high-priority count and
+  value, the "30" box, Edit and + Log. v5 is 2 min 31 s. Waiting for his
+  review.
+- **Trial video 1, version 6 (3 Dec):** a new, third reviewer (given full
+  context) rated v5 8/10, approved with small changes. Their catch was right:
+  the "Not visited in 30+ days" list is Opportunities, not customers
+  (BR-OP-20; reporting service), so the end card now says Opportunities.
+  Their "high priority or 70 %+" wording not taken: the app also counts
+  everything past Demo automatically (BR-OP-15). Basheer: use their Why →
+  What → How → Outcome flow "for this video first"; whether it becomes the
+  rule for all 12 videos is still open. v6: a Why card, Summary as "What it
+  shows" (section names ringed first, numbers after), six "How" screens,
+  "Outcome" end card with 5 points (plan customers added), their opening and
+  closing lines, a short pause after each tap. 2 min 55 s. Waiting for his
+  review.
+- **Trial video 1, v6 reviewed (3 Dec):** the first reviewer's second
+  review: "follow-ups" read as "follow U-P-S" (write "follow ups" in the
+  voice text); rings on How 6 of 6 said to be missing, but frames at
+  2:12–2:30 show them (take only: rings one at a time); closing line "Review
+  customers on your quarterly plan". Basheer chose to show the Done form
+  (option B): captured as Fahad on Dev, both tabs (Details, Follow-up), then
+  Cancel, nothing saved (Overdue still 3). Build files copied to
+  `Desktop\Cabio\Explainers\source`. v7 with the other three fixes:
+  not yet approved; session restarted first.
+- **Trial video 1, version 7 (3 Dec, Basheer's yes):** two Done-form
+  screens after Overdue (finger taps Done, then the Follow-up tab, then
+  points at Complete; nothing saved, shots from the capture above); "follow
+  ups" without the hyphen in the voice text; Opportunity-screen rings one at
+  a time, each timed to its words (chance and value, Edit, + Log; checked on
+  video frames); the closing line says "Review customers on your quarterly
+  plan". Done-form screens are labelled "How · 5 of 6", so the count stays
+  6. The clickable page still shows all three Opportunity rings together.
+  3 min 10 s (v6: 2 min 55 s). Files `01-My-Work-Rep-TRIAL-v7.mp4/.html`
+  in `Desktop\Cabio\Explainers`; script `source\build_video1_v7.py`.
+  Waiting for his review.
+- **Trial video 1, version 8 — Indian voice (3 Dec):** edge-tts 7.4.2
+  (already on this machine, Python 3.11) offers three Indian English voices
+  (Neerja, Neerja Expressive, Prabhat); samples in
+  `Desktop\Cabio\Explainers\voice-samples`. Stated once: it sends the
+  script text to Microsoft's online Edge voice service, is unofficial (can
+  stop working; fallback Windows Zira), and commercial terms are unclear
+  (Azure Speech if videos go outside Cabio). Basheer chose Neerja
+  Expressive. v8 = v7 with that voice; 3 min 22 s. Files
+  `01-My-Work-Rep-TRIAL-v8.mp4/.html`; script `source\build_video1_v8.py`.
+  Basheer: "much better"; accepted as the template and voice (plan D8, D9).
+- **Other tool's My Work video reviewed (3 Dec, Basheer asked):**
+  `.scratch/01-My-Work-Rep-enIN-v2-neerja.mp4`, 2 min 15 s, checked from
+  frames every 4 s (the voice not heard: no speech-to-text here). Good:
+  shorter, a purpose word per step ("Coverage", "Closest to revenue",
+  "Keep forecast honest"…), a progress bar, sharper screens. Against
+  Cabio's rules or the code: "deal" on screen in 9 places (counted from the frames), "quota",
+  "your assigned hospitals" (it is customers on the approved quarterly
+  plan), high priority as "past demo and closest to a PO" (BR-OP-15 also
+  counts marked high priority; Payment Pending is already past the PO),
+  "one screen instead of ten menus" (unsupported); the Done form's
+  Follow-up tab is never shown. Recommended: not as is; borrow its length,
+  purpose words and progress bar into the D8 template.
+
 ## 2026-12-03 — Hand Over Work E2E prepared (Build & Test)
 - Pre-E2E review found
   no defects, but two build wordings were changed on Basheer's call (plan

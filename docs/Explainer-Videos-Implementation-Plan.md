@@ -36,6 +36,24 @@
   press highlighted, about 30–60 seconds (estimate) — Basheer, 2026-12-03
 - D6. When a screen changes, the videos that show it are redone in the
   same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03
+- D7. The trial video uses an existing Dev login and its existing data,
+  with no demo setup and no saves; the demo Rep, customer and plan (D3)
+  are set up only if the trial is accepted — Basheer, 2026-12-03
+- D8. Trial accepted (version 8); its layout is the template for all 12
+  videos: a title card, a "Why" card, "What it shows", numbered "How"
+  screens (real screens, a finger that taps, orange rings on what the
+  voice is talking about, one ring at a time when there are several),
+  and an "Outcome" card with a short checklist; a voice-over on every
+  screen, each screen held until the voice ends, plain cuts; the
+  clickable page has the same screens and voice, with a dot to tap to go
+  on — Basheer, 2026-12-03
+- D9. Voice-over: the Indian English voice "Neerja Expressive"
+  (Microsoft's online Edge voices, through the free edge-tts tool). Known
+  and accepted: the script text goes to Microsoft's service, the tool is
+  unofficial and could stop working (fallback: the Windows voice used in
+  versions 3–7), and commercial terms are unclear (move to Microsoft's
+  paid Azure speech service if the videos go outside Cabio) — Basheer,
+  2026-12-03
 
 ## Figures and sources
 
@@ -105,8 +123,10 @@ No screen changes in the app. The videos are captured at phone width (D4), so th
 2. **Trial video:** write the steps and captions from `MyWorkScreen.tsx`,
    capture the screens on Dev in the browser, build the MP4 and the
    clickable page. Basheer reviews both (look, length, caption wording).
+   Done 3 Dec: eight versions; version 8 accepted (D7, D8), files in
+   `Desktop\Cabio\Explainers`, build script `source\build_video1_v8.py`.
 3. **Adjust the method** from his review; record what changed in the
-   Decisions.
+   Decisions. Done 3 Dec: D8 (template) and D9 (voice).
 4. **Videos 2–12**, in batches Basheer picks, each reviewed before the
    next batch; the Drive folder set up (D2) once the first batch is
    accepted.

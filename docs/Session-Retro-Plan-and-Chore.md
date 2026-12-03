@@ -36,3 +36,11 @@ Counted from `day_messages.py plan 2026-12-02` (3 sessions, 69 messages).
 - Hand Over Work (1): a Dev trial set up for Abijith, who exists only on UAT (15:39).
 - Also (not counted as a correction): he proposed Build for Hand Over Work after I had queued it behind Marketing User Access in Build & Test (16:23).
 No guard fits (wording, judgement, facts only he had), so no tracker line. Done today: UAT backup; documentation tidy-up; three old Waiting-on-people questions closed; probe sets paper, GIF, video and page (`704ef75`); Rudrappa → Abijith P, 7 next actions moved on UAT; Hand Over Work plan Approved, its E2E plan, BR-ORG-04, and the build handed to Build (this docs batch).
+
+## 3 Dec 2026 — 8 corrections
+
+Counted from `day_messages.py plan 2026-12-03` (3 sessions, 47 messages).
+- Morning (3): the 2 Dec progress update "does not read well" (06:24; the skill then got a check-before-showing step); Build & Test's open questions were already answered in the docs (07:01–07:04); the first explainer-video idea list was not what he wanted ("No. I don't want any of these", 12:28).
+- Afternoon, trial video (5): demo data setup "too formal" before a trial (15:16); the slide-in transition I added (16:03); "Why not use the script given by the reviewer?" (16:48); the WhatsApp note assumed the earlier reviewer, but it was a new one needing full context (17:31); "Why commit now?" before a refresh (19:13).
+- Evening (0): v7, the edge-tts check, v8 with the Neerja Expressive voice (accepted as the template, D8–D9), and a review of another tool's video.
+No guard fits (wording and judgement), so no tracker line. Done today: UAT backup; `/progress-update` skill and the 2 Dec entry; Hand Over Work direct reports kept out of the build; Explainer Videos plan Approved (`6d6c3e3`), trial video versions 1–8, D7–D9 (this docs batch).
