@@ -5,9 +5,12 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next:** 2 Dec — run the UAT query naming who viewed others' My Work (7 visits; Basheer: "run this query tomorrow" — still say what it runs and get his go on the day); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **NOW — Explainer videos (3 Dec):** `docs/Explainer-Videos-Implementation-Plan.md` **Approved 3 Dec** (D1–D6; phone width 390 px; archive 3 Dec). **Next, step 1 (asked, waiting for his go after the session refresh):** three read-only checks — `MyWorkScreen.tsx` (what fills each tile), Dev test Rep logins and their data (rolled back), Marketing User Access / Hand Over Work E2E plans' people (keep the demo Rep out of them) — then show the demo record list; save on Dev only on his yes. Then trial video 1 (My Work, Rep): MP4 + clickable page for his review.
+- **/progress-update skill (3 Dec, archive 3 Dec; not committed):** "How it reads" rules, "Check before showing", 2 Dec standard entry done. **Waiting for his yes:** add to "Gather" that Build's worktree (its commits, archive copy, handover note) is read too — the 2 Dec entry missed Build's Marketing User Access work.
+- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next (overdue since 2 Dec, not run):** the UAT query naming who viewed others' My Work (7 visits; Basheer: "run this query tomorrow" — still say what it runs and get his go on the day); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
 - **Probe sets paper (2 Dec, archive 2 Dec; pushed `704ef75`):** paper PDF, GIF and MP4 on Desktop\Cabio, plus clickable page https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH (private, not shared); Basheer picks which to send, not sent yet; after sending, one archive line and wait for the 8 answers (Backlog "Machine-and-probe sets in Phase 2"). Both Sales OS changes: wait (decided).
-- **Hand Over Work plan (2 Dec):** `docs/Hand-Over-Work-Implementation-Plan.md`, **Approved 2 Dec** (all 13 decided; BR-ORG-04; Backlog SOP entry points to it). E2E plan written 2 Dec (`docs/Hand-Over-Work-E2E-Test-Plan.md`, Dev people: Fazal → Test - Sales Manager). Build builds Marketing User Access then this; Build & Test keeps Activity Type and runs both E2Es after Build's merge (Basheer, 2 Dec; messages to both sent 16:29). Nothing left here but the docs commit. Rudrappa → Abijith P done (7 moved on UAT, archive 2 Dec); `scripts/move_next_actions.py` kept (D12), not committed — its own commit, shown first.
+- **Hand Over Work:** Build's work (step 1 `a9ee5ea`, step 2 in its worktree). Direct reports kept out of this build (Basheer, 3 Dec, archive 3 Dec); Basheer handed the note to Build himself. Nothing left here.
+- **Build & Test's 4 open questions (checked 3 Dec):** 1, 3, 4 settled (3 and 4 in Build & Test's uncommitted edits); **2 (when code reviews happen on multi-step builds) — no answer found; asked Basheer what he decided.**
 - **Pranav meeting:** checklist questions are placeholders until he answers (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them into the Demo Qualification plan and E2E plan). 30 Nov work all pushed (`f90f86a`, archive 30 Nov).
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
@@ -23,17 +26,11 @@ session edits this note._
 - Forecast plan (written by Antigravity; committed `8490bc9`): who reviews and finishes it? Open. At review, line 110 → BR-FIN-09. Parked to 5 Nov (Basheer): `docs/Marketing-Lead-To-Project-Implementation-Plan.md`, Draft; **next:** discuss D1–D9.
 - Backlog: remove Audit Trail Redesign and Milestone 2, move the Target vs Actuals Marketing User bullet into the sweep entry (check `git diff docs/Backlog.md` first). Annual SBU card: ignore quarters before 2026-Q3? (Basheer).
 
-## 3 Nov — papers with Haroon; scorecard republish
-
-- Overdue next actions paper `docs/Discussion-Overdue-Next-Actions-2026-11.md`
-  (Q1–Q6), committed and pushed `58e7de2`. Already sent to the Cabio
-  leadership team (Basheer, 6 Nov). **Next:** record their answers.
-- Salesperson Performance paper section 10 (`d5b6a96`). 10.4 answered 9 Nov
-  (archive 9 Nov). Product-cost question: Basheer checking with him.
+- Salesperson Performance paper section 10 (`d5b6a96`): product-cost question — Basheer checking with Haroon (overdue paper settled 2 Dec: Q1–Q5 → training).
 
 ## Builds
 
-- Build & Test: Activity Type table (steps 1–2 of 4 pushed), then Marketing User Access. Build: shut down 1 Dec.
+- Build & Test: Activity Type table done (E2E 41 of 41, `c943c84`); Marketing User Access E2E done 3 Dec (25 of 25, `98797d4`); Hand Over Work E2E after Build's merge. Build: Marketing User Access merged to `main` locally 3 Dec 06:33 (`e1d49d7`); building Hand Over Work.
 
 ## Rollout: when planning counts — to plan (Basheer, 30 Oct)
 
@@ -65,7 +62,7 @@ session edits this note._
 
 ## Chores
 
-- **Tidy-up 2 Dec done** (archive 2 Dec; not committed). **Next:** the 6
+- **Tidy-up 2 Dec done** (archive 2 Dec; committed `5db43f3`). **Next:** the 6
   Waiting-on-people lines older than 14 days, one by one with Basheer
   (overdue Q1–Q5 done → with training; set margin done → Phase 2; Haroon Q-H3/4 dropped, Q-H1 → Pranav; Fahad Ambalpadi done → EMIs to Cabio; payment
   terms review → checked, after training; **next: leak-concern reply**); still open → "checked 2 Dec".

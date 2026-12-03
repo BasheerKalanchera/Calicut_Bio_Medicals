@@ -1,0 +1,145 @@
+# Explainer Videos for Reps and Managers — Implementation Plan
+
+**Status:** Approved 2026-12-03 (Basheer).
+**Traceability rows:** none (training material, not an app feature).
+**Design / discussion:** chat with Basheer, 3 Dec 2026; supports
+`docs/User-Manual-And-Help-Catchup-Implementation-Plan.md` and the
+"Adoption first" training (Backlog "Adoption first").
+
+## Decisions
+
+- Short explainer videos (MP4) and clickable step-by-step pages for the
+  everyday workflows, for onboarding new Reps and Managers and for the
+  current team; supporting material for the User Manual — Basheer, 2026-12-03
+- Start with the basics, not the newer features — Basheer, 2026-12-03
+- English on screen; a voice-over in another language can be added to the
+  same videos later — Basheer, 2026-12-03
+- Stored on a server where the sales team can refer to them — Basheer, 2026-12-03
+- One trial video first: "Using the My Work screen"; the rest only after
+  Basheer reviews it — Basheer, 2026-12-03
+- D1. The 12 videos in section 1's list (Basheer's 8, with "lead to Won"
+  split into three, a Manager version of My Work, and "close a next action
+  and set the next one" added) — Basheer, 2026-12-03
+- D2. Where they are stored: MP4s in a shared Google Drive folder now
+  (plays on any phone, no app login); the clickable pages later from the
+  app's own address, next to in-app help (Google Drive shows an HTML page
+  as text, not as a page), so until then the clickable pages are used in
+  training sessions only — Basheer, 2026-12-03
+- D3. One made-up demo customer followed through all 12 videos, set up on
+  Dev under a test Rep login: a made-up hospital (e.g. "Demo Hospital,
+  Kozhikode") with SonoScape Opportunities. Activities can't be deleted, so
+  these rows stay on Dev; the exact list of records is shown to Basheer
+  before anything is saved — Basheer, 2026-12-03
+- D4. Screens captured at phone width (390 px): reps mostly use the app on
+  a phone — Basheer, 2026-12-03
+- D5. Each video: 5–8 screens, a one-line caption each, the button to
+  press highlighted, about 30–60 seconds (estimate) — Basheer, 2026-12-03
+- D6. When a screen changes, the videos that show it are redone in the
+  same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03
+
+## Figures and sources
+
+- 12 videos — counted from the list in section 1
+- 8 workflows — Basheer, 3 Dec 2026
+- 88 next actions closed or changed vs 31 activities logged directly, one
+  week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
+- 8 stages from Lead to Payment Pending; Won only after Payment Pending —
+  `docs/Business-Rules.md` BR-OP-01, BR-OP-17
+- Every stage change needs a note — BR-OP-22
+- A new Opportunity is saved with its first activity, also when a
+  marketing lead is converted — BR-OP-21
+- Only the owner, their managers or Admin/General Manager change a split —
+  BR-FIN-08
+- My Work sections (My customers this quarter, High priority, Closing date
+  passed, Not visited, Overdue next actions, Next actions due this week;
+  "Showing" person picker) — `sales-os-app/src/screens/MyWorkScreen.tsx`,
+  read 3 Dec 2026
+- "Demo Hospital, Kozhikode" — made-up example
+- Reps mostly use the app on a phone — Basheer, 3 Dec 2026
+
+## 1. In plain terms
+
+Each workflow gets two things: a short video the team can watch on a
+phone, and a clickable page that walks through the same steps one screen
+at a time. Both use real screenshots of the app with a short caption and
+the button to press highlighted. One made-up customer runs through all
+the videos, so watched in order they tell the whole sales cycle: the
+customer is added, an Opportunity is created, visits are logged, a
+colleague gets a split, and it is Won.
+
+The screenshots come from Dev, the test copy of the app, not UAT, so no
+real customer appears.
+
+| # | Video | For |
+|---|---|---|
+| 1 | Using the My Work screen (**trial**) | Rep |
+| 2 | Using My Work as a Manager | Manager |
+| 3 | Close a next action and set the next one | Both |
+| 4 | Add a new customer | Both |
+| 5 | Log an activity at a customer | Both |
+| 6 | Add a new Opportunity for a customer (with its first activity) | Both |
+| 7 | Log an activity on an Opportunity | Both |
+| 8 | Move an Opportunity: Lead → Qualified → Demo | Both |
+| 9 | Move an Opportunity: Demo → Clinical Evaluation → Negotiation → Order | Both |
+| 10 | Move an Opportunity: Order → Delivery & Installation → Payment Pending → mark Won | Both |
+| 11 | Give a colleague a split | Owner or their manager |
+| 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
+
+**The trial video (My Work, Rep):** what the screen shows when a Rep signs
+in — the summary tiles (my customers this quarter, high priority, closing
+date passed, not visited, overdue next actions, next actions due this
+week), tapping a tile to open its list, and opening a customer or
+Opportunity from a list. Captions say what each tile means and when to
+act on it. Exact steps are written from the screen's code before capture.
+
+### On a phone
+
+No screen changes in the app. The videos are captured at phone width (D4), so they show the screens as reps see them, and play on a phone (MP4).
+
+## 2. Build order
+
+1. **Demo data on Dev** (D3): list the made-up records for the trial
+   (one test Rep, the demo customer and a few Opportunities and next
+   actions so every My Work tile has something), show the list to
+   Basheer, save only on his yes.
+2. **Trial video:** write the steps and captions from `MyWorkScreen.tsx`,
+   capture the screens on Dev in the browser, build the MP4 and the
+   clickable page. Basheer reviews both (look, length, caption wording).
+3. **Adjust the method** from his review; record what changed in the
+   Decisions.
+4. **Videos 2–12**, in batches Basheer picks, each reviewed before the
+   next batch; the Drive folder set up (D2) once the first batch is
+   accepted.
+
+Nothing in the app changes, so nothing stops working on Dev at any step.
+
+## 3. What could be affected
+
+None — no app code, data fetching or saving changes. The only writes are
+the demo records on Dev in step 1, shown first.
+
+## 4. Not in this plan (with reasons)
+
+- Newer features (target plan approval, bell, comments, Sales Loss
+  Report): Basheer chose the basics first (3 Dec).
+- Voice-overs in Malayalam or Kannada: later, on the same videos
+  (Basheer, 3 Dec); needs someone at Cabio to record them.
+- Showing the videos inside the app: needs app code (in-app help);
+  a later step with the help plan.
+
+## 5. Business rules and records to update
+
+- None in Business-Rules. User Manual plan: a pointer to the videos once
+  the first batch is accepted.
+
+## 6. Technical addendum
+
+- Capture: Claude in Chrome on Dev (`localhost` frontend, Dev backend),
+  signed in as the demo test Rep; screenshots at 390 px wide (D4).
+- MP4: Python (Pillow for captions and highlight boxes, ffmpeg to join),
+  scripts in the session scratchpad; finished files in `Desktop\Cabio\Explainers`.
+- Clickable page: one self-contained HTML file per video (images
+  embedded, Next/Back), like the 2 Dec probe-sets page.
+- Demo data: entered through the app's own screens (so every rule
+  applies), not by script; names start with "Demo" so they are easy to
+  find on Dev.

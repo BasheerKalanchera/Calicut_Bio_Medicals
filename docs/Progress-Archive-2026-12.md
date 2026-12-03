@@ -467,6 +467,33 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
     My Work lists that stop at Sunday (D1, G3).
 - **Step 4 (docs wording) written, 2 Dec, not committed.** `Business-Rules.md`: BR-ACC-06 now "built", merged 5 Nov (`28112eb`), E2E 39 of 39; BR-OP-20 E2E line (28–31 Oct, 51 of 51); BR-ACT-01 names the table and carries D19 as a bullet; BR-ACT-01 to 05, 09, 10, 11 name the table instead of the old lists (`NOT_CUSTOMER_FACING_TYPES` is gone from the text); BR-ACT-03 says migration 0070 replaced the CHECK with a trigger (checked against `0070_activity_type_ref.py`); BR-ACT-10 "not yet tested on Dev" now "manual E2E passed 2 Dec". Matrix rows 47, 73, 77, 79, 80, 81, 85, 86 updated from the code. `Enterprise-Data-Model.md` and `physical-data-model.md`: new table and the `activity.activity_type` link. `API-Catalog.md` 1.1: `activity-types` added (and `roles`, which was missing). Exception Report plan: D16 pointer to the table plan's D13, scope note updated. Activity Type plan: status line and step 4 note. **Added beyond the plan shown to Basheer:** BR-ACT-03 and matrix row 79 (stale CHECK wording), BR-OP-20 and BR-ACT-10 E2E wording, the `roles` mention in the API catalogue.
 
+## 2026-12-03 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-03_0615.dump`,
+  1,098,441 bytes, 537 entries on read-back; oldest dump (19 Nov) pruned,
+  14 kept (20 Nov–3 Dec). Basheer copied it to Google Drive.
+## 2026-12-03 — /progress-update skill: writing rules and a check before showing (Plan & Chore)
+
+- Basheer found the 2 Dec entry hard to read (same topic split across
+  headings, separate "Decided:" lines, repeated line openings, app labels).
+  With his yes, the skill now has a "How it reads" rule list, a "Check
+  before showing" step (re-read the draft against the rules, then show only
+  the checked version) and the approved 2 Dec entry as the standard to match.
+## 2026-12-03 — Hand Over Work: direct reports stay out of this build (Plan & Chore)
+
+- Build's Backlog entry "Moving a manager's direct reports at hand-over"
+  (Build's copy, 3 Dec) reviewed. Code read 3 Dec: plan approval re-reads
+  the owner's manager at the moment of approval (`planning/service.py`
+  `approve_or_reject_target_plan`), and Admin/GM can always approve, so a
+  waiting plan is not stuck once the report's manager is changed; only the
+  "sent for approval" notification went to the old manager. Past gate
+  overrides keep the old manager's name (correct history).
+- **Decided (Basheer, 3 Dec): keep it out of the Hand Over Work build.**
+  Changing each report's manager on the User Directory edit form is easy;
+  the people-changes SOP lists that step. A small plan of its own only
+  when a manager change is coming (e.g. a Sales General Manager hire).
+  Basheer handed the note to Build himself (3 Dec).
+
 ## 2026-12-03 — Marketing User Access E2E: 25 of 25 Pass (Build & Test)
 
 - **Result:** A1–A14 as Basheer K, B1–B8 as Marketing Test User, C1–C3 as
@@ -507,3 +534,16 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
 - **Open:** the leftovers in the Backlog entry "Marketing User sees only the
   Marketing module" (hidden screens still mounted) stay open. The Hand Over
   Work E2E follows once that plan is built.
+## 2026-12-03 — Explainer videos for Reps and Managers: plan drafted (Plan & Chore)
+
+- Basheer: explainer videos and clickable pages for the everyday
+  workflows, for onboarding and the current team, as supporting material
+  for the User Manual; basics first (his 8 workflows), English on screen,
+  voice-over in another language later; stored on a server the team can
+  reach; one trial video (My Work) first. Newer-feature list from the
+  1 Dec usage check not wanted.
+- `docs/Explainer-Videos-Implementation-Plan.md` (Draft): his answers
+  recorded; D1–D6 proposed (12-video list, storage, one demo customer on
+  Dev, capture width, video length, redo with the User Manual catch-up).
+- **Approved 3 Dec (Basheer):** D1–D3, D5, D6 as recommended; D4 phone
+  width (390 px) — reps mostly use the app on a phone.
