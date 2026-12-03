@@ -6,7 +6,8 @@ added 2026-12-02). Being built
 from 2026-11-30 by the Build & Test session on `main`, not `/build`
 (Basheer). Steps 1–3 built and committed (`b40f01a`, `caa5f7e`, `4f8d17e`);
 code-reviewed together 2 Dec, fixes committed (`6790b32`, `39872d0`);
-step 4 not done. Line
+manual E2E finished on Dev 2 Dec (41 of 41 steps have a Pass line); step 4
+docs wording written 2 Dec (committed with the docs batch). Line
 references in section 6 were read 2026-10-28 and re-checked 2026-11-30:
 the design holds, some lines have moved. E2E test plan written
 2026-10-31, ahead of the build: `docs/Activity-Type-Table-Manual-E2E-Test-Plan.md`.
@@ -250,7 +251,10 @@ changes.
    into the activity rules' wording; the rule to carry it is picked when
    this step is written), the rule matrix, the data model docs;
    manual E2E on Dev. (The code review of steps 1–3 was done 2 Dec, before
-   this step.)
+   this step.) *Done 2 Dec:* D19 is a bullet in BR-ACT-01; BR-OP-20, BR-ACC-06,
+   BR-ACT-01 to 05, 09, 10 and 11, the rule matrix, both data model docs,
+   the API catalogue and the Exception Report plan (D16 and its scope note)
+   now name the table instead of the old lists.
 
 ## 3. What could be affected
 

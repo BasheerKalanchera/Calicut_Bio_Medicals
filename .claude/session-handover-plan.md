@@ -5,9 +5,9 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **Adoption first (Basheer, 1 Dec):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next:** Basheer's yes to a UAT query naming who viewed others' My Work (7 visits); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
-- **Probe sets paper (2 Dec, archive 2 Dec):** paper PDF, GIF and MP4 on Desktop\Cabio, plus clickable page https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH (private, not shared); Basheer picks which to send, not sent yet; after sending, one archive line and wait for the 8 answers (Backlog "Machine-and-probe sets in Phase 2"). Both Sales OS changes: wait (decided).
-- **Rudrappa → Abijith P (1 Dec, archive):** list of his 153 open next actions sent by Basheer to Shruthi and Haroon (PDF on Desktop\Cabio). **Waiting:** their choice (all / Opportunity / + overdue / row numbers) → move script (Dev trial, `scripts/`, shown first, UAT on its own yes). Row-number map `Rudrappa-open-next-actions-2026-12-01-ids.json` is in the 1 Dec scratchpad — may be lost; re-run `uat_rudrappa_list.py` logic if so. Open: in-app "Hand over to…" to Backlog? (asked, not answered).
+- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next:** 2 Dec — run the UAT query naming who viewed others' My Work (7 visits; Basheer: "run this query tomorrow" — still say what it runs and get his go on the day); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **Probe sets paper (2 Dec, archive 2 Dec; pushed `704ef75`):** paper PDF, GIF and MP4 on Desktop\Cabio, plus clickable page https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH (private, not shared); Basheer picks which to send, not sent yet; after sending, one archive line and wait for the 8 answers (Backlog "Machine-and-probe sets in Phase 2"). Both Sales OS changes: wait (decided).
+- **Hand Over Work plan (2 Dec):** `docs/Hand-Over-Work-Implementation-Plan.md`, **Approved 2 Dec** (all 13 decided; BR-ORG-04; Backlog SOP entry points to it). E2E plan written 2 Dec (`docs/Hand-Over-Work-E2E-Test-Plan.md`, Dev people: Fazal → Test - Sales Manager). Build builds Marketing User Access then this; Build & Test keeps Activity Type and runs both E2Es after Build's merge (Basheer, 2 Dec; messages to both sent 16:29). Nothing left here but the docs commit. Rudrappa → Abijith P done (7 moved on UAT, archive 2 Dec); `scripts/move_next_actions.py` kept (D12), not committed — its own commit, shown first.
 - **Pranav meeting:** checklist questions are placeholders until he answers (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them into the Demo Qualification plan and E2E plan). 30 Nov work all pushed (`f90f86a`, archive 30 Nov).
 - **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
@@ -19,7 +19,7 @@ session edits this note._
 - **Training sessions for Haroon's team** (plan `docs/Target-Plan-Training-Implementation-Plan.md`, Draft; archive 5–10 Nov). Open: Naeem and Gopika pv not on Dev; Irfan leaving? (Basheer asking Haroon); Session 3 question; instalments; 9 tidy-up fixes (archive 6 Nov); Haroon's questions 12, 13, 15, 17–21 and screen suggestions, then the four fixes' own plan.
 - **Waiting on Basheer:** price fields on products (5 questions); NPS hide/delete and Neutral/Passive; Traceability beyond-contract row 3 wording; demo qualification paper to send, P1 filter yes/no, Requested-list client diff; Backlog B5's three answers, then B6, B7 and the three yes/no plans (archive 13 Nov); Marketing User sweep plan and season-percentages carry-over (yes/no each); Chrome tab refresh to confirm SQL "Untitled query" is gone.
 - **Also urgent:** doc set for running 2–3 sessions in parallel, including the archive split (three decisions open).
-- **Payment terms plan APPROVED 12 Nov;** build waits for Basheer's review with the Cabio leadership team; E2E plan after that. UAT fill-in list (7 Opportunities) with Haroon; Ambalpadi waits on Fahad (EMIs to Cabio or a lender?); 5 bank-loan customers not yet checked. Open on UAT: IQRAA value/lender, Gulf 5L line, SABA S50 Elite (archive 12–13 Nov).
+- **Payment terms plan APPROVED 12 Nov;** build waits for Basheer's review with the Cabio leadership team; E2E plan after that. UAT fill-in list (7 Opportunities) with Haroon; Ambalpadi: EMIs to Cabio (Fahad, 2 Dec) → Advance + instalments; 5 bank-loan customers not yet checked. Open on UAT: IQRAA value/lender, Gulf 5L line, SABA S50 Elite (archive 12–13 Nov).
 - Forecast plan (written by Antigravity; committed `8490bc9`): who reviews and finishes it? Open. At review, line 110 → BR-FIN-09. Parked to 5 Nov (Basheer): `docs/Marketing-Lead-To-Project-Implementation-Plan.md`, Draft; **next:** discuss D1–D9.
 - Backlog: remove Audit Trail Redesign and Milestone 2, move the Target vs Actuals Marketing User bullet into the sweep entry (check `git diff docs/Backlog.md` first). Annual SBU card: ignore quarters before 2026-Q3? (Basheer).
 
@@ -65,11 +65,10 @@ session edits this note._
 
 ## Chores
 
-- **Next documentation tidy-up (Basheer, 1 Dec):** three Product Pricing
-  fixes, parked: plan status first sentence ("only step 4 waits" → loaded
-  Dev 23 Nov, UAT 29 Nov); Backlog margin line "built and on Dev" → "on UAT
-  since 29 Nov"; message to Build to drop its stale "pricing sheet (step 4)
-  waits on him" line (show Basheer first). Archive 1 Dec.
+- **Tidy-up 2 Dec done** (archive 2 Dec; not committed). **Next:** the 6
+  Waiting-on-people lines older than 14 days, one by one with Basheer
+  (overdue Q1–Q5 done → with training; set margin done → Phase 2; Haroon Q-H3/4 dropped, Q-H1 → Pranav; Fahad Ambalpadi done → EMIs to Cabio; payment
+  terms review → checked, after training; **next: leak-concern reply**); still open → "checked 2 Dec".
 - UAT User Manual says "SBU Target & Plans" (now three cards, D75): on hold until Part 2 E2E passes.
 - Delete Dev test data from Duplicate hospitals Part A (five "zz Test
   duplicate guard…" hospitals, "zz Test contact") and "kims" (Rudrappa,

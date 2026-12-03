@@ -22,7 +22,10 @@ database count, open next-action piles per person), compared in the
 Progress-Archive with the 1 Dec baseline; next run about 8 Dec (needs a
 new temporary Render key). Still open: training mode (Haroon suggests in
 person, during his area visits) and content per role; how much usage
-counts as "gone up".
+counts as "gone up". Training content includes clearing each person's
+overdue next actions (Basheer, 2026-12-02): the overdue paper's Q1–Q5
+(`docs/Discussion-Overdue-Next-Actions-2026-11.md`) are taken up with the
+training, not ahead of it; the leadership team's focus is adoption.
 
 ## Waiting on people
 
@@ -32,28 +35,25 @@ this is the single list to call from. When answered, record the answer in
 its home doc and delete the line. The tidy-up sweep (check 8) asks Basheer
 about any line older than 14 days (Basheer, 2026-10-16).
 
-- **Haroon** (sent 2026-11-28, leadership WhatsApp group) — 5 questions on
-  his new price sheet with probe sets (what happens to the 14 current
-  SonoScape machines, X3, the duplicate E1 EXP row, the P9 elite price, the
-  probes as accessories); then the sheet's Dev trial, then UAT with
-  Basheer's yes (UAT plan D4c). Detail: Progress-Archive 28 Nov "Haroon's new
+- **Haroon** (sent 2026-11-28, leadership WhatsApp group) — his new price
+  sheet with probe sets is not final: how product variations are named
+  (especially the SonoScape ultrasound machine variations) and priced is
+  still not settled (Basheer, 2026-12-02). Only once it is settled does
+  the final sheet come, and the product catalog is updated from it. Within
+  it, 5 questions (what happens to the 14 current SonoScape machines, X3,
+  the duplicate E1 EXP row, the P9 elite price, the probes as
+  accessories). Then the final sheet's Dev trial, then UAT with Basheer's
+  yes (pricing plan D7). Detail: Progress-Archive 28 Nov "Haroon's new
   price sheet".
-- **Cabio leadership team** (sent 2026-11-06) — Q1–Q6 of
-  `docs/Discussion-Overdue-Next-Actions-2026-11.md`; answers go in its
-  section 6.
-- **Cabio leadership team** (raised 2026-11-09) — should reps sell to a
-  set margin, with incentives tied to it? (The lowest-price part is now
-  built and on Dev: `docs/Product-Pricing-And-Cost-Implementation-Plan.md`.)
-- **Haroon** (raised 2026-11-10) — the demo qualification checklist items
-  and which are required (Q-H1); the Dr. Moopen's repeat order with a demo
-  date (Q-H3); and
-  6 repeat orders at Lead or Qualified (Q-H4).
+- **Cabio leadership team** (sent 2026-11-06) — Q1–Q5 of
+  `docs/Discussion-Overdue-Next-Actions-2026-11.md` (Q6 answered 4 Nov);
+  answers go in its section 6. Checked 2 Dec: no answers yet; taken up
+  with the training from 11 Dec (Basheer; "Adoption first" above).
+- **Haroon / Pranav** (raised 2026-11-10) — the demo qualification
+  checklist items and which are required (Q-H1): Basheer asks Pranav,
+  Cabio's SonoScape vendor contact, 2 Dec — he promised Cabio the
+  checklist its sales staff should use. (Q-H3, Q-H4 dropped 2 Dec.)
   `docs/Discussion-Demo-Qualification-2026-11.md` section 4.
-- **Cabio leadership team** (raised 2026-11-10) — which demos need manager
-  approval: expensive machines only, by product category (Q-L1).
-  `docs/Discussion-Demo-Qualification-2026-11.md` section 4.
-- **Fahad** (sent 2026-11-14) — Ambalpadi: are the EMIs paid to Cabio or
-  to a lender? Progress-Archive 12 Nov.
 - **Cabio leadership team** — the reply to the pricing plan summary
   (Latheef Bhai's view on the leak concern; sent 2026-11-16). The sheet
   answers came 23 Nov (4 rows corrected; the 13 blank products aren't sold
@@ -64,12 +64,17 @@ about any line older than 14 days (Basheer, 2026-10-16).
   `docs/Product-Pricing-And-Cost-Implementation-Plan.md` D7, D12.
 - **Cabio leadership team** (raised 2026-11-13) — review of
   `docs/Payment-Terms-Implementation-Plan.md` before it is built (Basheer).
-  Then Build & Test builds it, after the Activity Type table and Marketing
-  User Access (Basheer, 2026-11-30).
-- *Not yet sent* — Basheer to send the two demo qualification lines above
-  (Haroon Q-H1, Q-H3, Q-H4; leadership Q-L1).
+  Checked 2 Dec: still open; taken up after the training starts (11 Dec) —
+  not urgent under "Adoption first" (Basheer).
 
 ## Parked initiatives
+
+### Selling to a set margin, with incentives tied to it — Phase 2 (Basheer, 2026-12-02)
+
+Not now. Comes once the system is mature, with the incentive and
+Quotation modules in Phase 2 (Cabio leadership team's answer, via
+Basheer). The lowest-price levels are already on UAT (29 Nov,
+`docs/Product-Pricing-And-Cost-Implementation-Plan.md` D10; BR-CAT-04).
 
 ### Machine-and-probe sets in Phase 2 — Quotation module packages and Tally (Basheer, 2026-12-02)
 
@@ -88,6 +93,22 @@ about any line older than 14 days (Basheer, 2026-10-16).
 - **Waits on:** the paper's 8 answers (split rule, tax consultant, Tally
   stock entry, GST codes, set names — Haroon, shared item list). Archive
   2 Dec.
+
+### People changes SOP — what Admin, GM and Area Managers do in the app when someone leaves, joins or moves (Basheer, 2026-12-01)
+
+- From Rudrappa leaving (archive 1 Dec): Basheer moved his Opportunities
+  to Abijith P, but his 153 open next actions stayed in his name — the
+  app has no way to hand them over, and nobody knew to check.
+- Basheer: build an SOP document for this and similar events, for the
+  Admin, GM and Area Managers. Not started; scope (which events, who does
+  each step) to agree with him. Likely events: someone leaves, someone
+  joins, a manager changes, zones change, someone moves SBU (see the
+  split-shares gap above, "moving a person to another SBU").
+- The SOP should say what the app does and doesn't move today (read the
+  User Directory and Opportunity code before writing it). The in-app
+  step is now `docs/Hand-Over-Work-Implementation-Plan.md` (approved 2
+  Dec, BR-ORG-04); write the SOP after it is built, so it describes the
+  real steps.
 
 ### "What is pending" skill — after `/progress-update` works well (Basheer, 2026-12-01)
 
@@ -795,7 +816,7 @@ to clear. Remove a screen from here when it is committed clean.
 ### Marketing User sees only the Marketing module — built 2 Dec 2026; leftovers below (6 Nov 2026)
 
 **Plan:** `docs/Marketing-User-Access-Implementation-Plan.md` (Approved
-30 Nov, D1–D8); rule BR-ORG-04; E2E plan
+30 Nov, D1–D8); rule BR-ORG-05; E2E plan
 `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`. Built 2 Dec on the
 Build branch by the parallel Build session (moved from Build & Test); the
 entry closes when the E2E is Done.

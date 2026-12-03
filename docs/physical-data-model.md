@@ -88,6 +88,15 @@ Supabase natively handles authentication via `auth.users`. We extend this with b
 *   `reason_name` (VARCHAR 100), NOT NULL
 *   `is_active` (BOOLEAN), DEFAULT TRUE
 
+#### `activity_type_ref` (migration 0070, 2 Dec 2026)
+One row per activity type and what it needs. `Physical-Schema.sql` is authoritative; plan `docs/Activity-Type-Table-Implementation-Plan.md`.
+*   `code` (VARCHAR 50) - **PK**; the fixed key stored in `activity.activity_type`, never renamed or deleted
+*   `label` (VARCHAR 100), NOT NULL
+*   `sort_order` (SMALLINT), NOT NULL
+*   `counts_as_contact`, `needs_next_action`, `needs_account`, `needs_outcome_notes` (BOOLEAN), all NOT NULL
+*   `opportunity_rule` (VARCHAR 20), NOT NULL, CHECK IN ('REQUIRED', 'OPTIONAL', 'NOT_OFFERED')
+*   `is_active` (BOOLEAN), NOT NULL, DEFAULT TRUE
+
 ---
 
 ### 2.3 Planning Entities
@@ -186,7 +195,7 @@ Supabase natively handles authentication via `auth.users`. We extend this with b
 *   `project_id` (UUID) - FK `project.id`, NULLABLE
 *   `opportunity_id` (UUID) - FK `opportunity.id`, NULLABLE
 *   `user_id` (UUID) - FK `user_profile.id`, NOT NULL
-*   `activity_type` (VARCHAR 50), NOT NULL
+*   `activity_type` (VARCHAR 50), NOT NULL, FK `activity_type_ref.code` (`fk_activity_activity_type`, since migration 0070)
 *   `activity_date` (TIMESTAMPTZ), NOT NULL
 *   `notes` (TEXT), NULLABLE
 

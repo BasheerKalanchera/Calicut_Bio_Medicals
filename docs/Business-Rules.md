@@ -375,14 +375,14 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 
 ### BR-OP-20: Not Visited (agreed 2026-10-14, built 2026-10-28 on the Build branch)
 * **Rule:** An Active Opportunity appears on the "Not visited" list when nobody has logged a visit, call, meeting or email on it for N days or more (Basheer, 2026-10-25; was "more than N"). The person viewing types N; the screen opens at 30 each time (Basheer, 2026-10-11). On Hold, Stalled, Won and Lost Opportunities are not listed (Basheer, 2026-10-14).
-* **What counts:** visits, calls, meetings and emails only. Notes, Manager Notes, Relationship Support and Sales Development activities (BR-ACT-09) don't reset the count (Basheer, 2026-10-12), so a Note written for a stage change (BR-OP-22) doesn't hide an Opportunity nobody has visited.
+* **What counts:** the activity types whose row in the activity type table says "Counts as a visit" (`docs/Activity-Type-Table-Implementation-Plan.md`) — today visits, calls, meetings and emails only. Notes, Manager Notes, Relationship Support and Sales Development activities (BR-ACT-09) don't reset the count (Basheer, 2026-10-12), so a Note written for a stage change (BR-OP-22) doesn't hide an Opportunity nobody has visited.
 * **No activity yet:** days are counted from the date the Opportunity was created.
 * **Effect:** a list only. Nothing on the Opportunity changes — status, forecast and notifications stay as they are.
 * **Exit:** logging a visit, call, meeting or email on it takes it off the list.
 * **Who sees what:** a rep sees their own. On My Work a manager sees their own or picks one person from their team, never the whole team at once (Basheer, 2026-10-28); the Stagnant Opportunities report shows a manager their whole team (same scoping as the other reports).
 * **Where shown:** Weekly Follow-up ("My Work") and the Stagnant Opportunities report, which use this same measure (Basheer, 2026-10-14). On the Stagnant Opportunities report the viewer types the number of days, starting at 30 (Basheer, 2026-10-28, plan D25).
 * **Not the same as BR-OP-06:** that rule is about time spent in one stage; this one is about nobody visiting.
-* **Enforcement:** built on the Build branch (`42bd5f8` data and Stagnant Opportunities report, `8d4bdac` My Work screen), reaching Dev at the merge; manual E2E pending — see `docs/Weekly-Follow-up-Daily-Hub-Implementation-Plan.md` (D6, D6a, D6c, D23, D25).
+* **Enforcement:** built (`42bd5f8` data and Stagnant Opportunities report, `8d4bdac` My Work screen), merged to `main` 28 Oct; manual E2E passed on Dev 28–31 Oct (51 of 51). The types that count are read from the activity type table since 2 Dec (`counts_as_contact`). See `docs/Weekly-Follow-up-Daily-Hub-Implementation-Plan.md` (D6, D6a, D6c, D23, D25).
 
 ### BR-OP-21: A New Opportunity Starts With an Activity (agreed 2026-10-12, built 2026-10-16)
 * **Rule:** An Opportunity cannot be saved without its first activity (the conversation that made it an Opportunity), entered in the same step. A call, visit or similar also sets a next action, as BR-ACT-04 already requires, so the Opportunity starts with both. Applies to every way an Opportunity is created, including converting a marketing lead.
@@ -424,7 +424,7 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Price levels (Basheer, 2026-11-16 and 2026-11-18):** each product carries a full price and three lowest prices — the rep's lowest, the Area Manager's lowest and the CEO's lowest. Who sees which: General Manager and Admin see all four prices and the cost; a Sales Staff (and any role not named here) sees the full price and the rep's lowest; an Area Manager and, for now, an SBU Manager see the full price and the Area Manager's lowest; a Marketing User sees none. The Product Catalog list carries prices (full price and cost) for General Manager and Admin only; one product's page and the Opportunity line show the person's own levels. Only General Manager and Admin edit prices and cost.
 * **Rationale:** Cost and the lowest prices are commercially sensitive, unlike the rest of the catalog — the opposite premise from BR-CAT-01's open-to-everyone default. A rep must not learn a manager's lowest price.
 * **Enforcement:** Field-level, not row-level. Postgres RLS on `product` only governs row visibility (BR-CAT-01's `product_read_all` stays unrestricted for everything else), so price and cost fields are trimmed per role in the serialized response at the application layer (`backend/app/domains/product/schemas.py`, one role table) — same "never a frontend-only hide" posture as every other access restriction in this app. Tests cover every role (`tests/domains/product/test_product_prices.py`). Product details nested inside Opportunity and customer data carry no price or cost.
-* **Still open:** selling to a set margin, with incentives tied to it, is for the Cabio leadership team to discuss first (Backlog "Waiting on people"). Haroon's price sheet is loaded by a one-off script (plan step 4, not yet built).
+* **Not now (Basheer, 2026-12-02):** selling to a set margin, with incentives tied to it, comes in Phase 2 with the incentive and Quotation modules (Backlog "Selling to a set margin"). Haroon's price sheet is loaded by a one-off script (plan step 4: loaded on Dev 23 Nov, on UAT 29 Nov).
 
 ### BR-CAT-05: Below-the-Lowest Price Warning (2026-11-18)
 * **Rule:** On an Opportunity line (adding or editing a product, including the New Opportunity pop-up), a price below the person's lowest is flagged with a warning, and the line can still be saved. The price compared is the unit price minus the line's discount spread over its quantity. A person is warned against the lowest they see: a rep against the rep's lowest, an Area Manager (and SBU Manager) against the Area Manager's lowest, General Manager and Admin against the smallest lowest price (the CEO's). There is no block and no approval step (plan D5; Basheer, 2026-11-16 and 2026-11-18).
@@ -586,16 +586,16 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Enforcement:** none — withdrawn before it was built
   (`docs/Next-Action-Rules-Implementation-Plan.md` D21).
 
-### BR-ACC-06: Customer With No Activity (agreed 2026-11-04, not built)
+### BR-ACC-06: Customer With No Activity (agreed 2026-11-04, built; merged to `main` 5 Nov)
 * **Rule:** a customer is on the "Customer with No Activity" report when nobody has logged a visit, call, meeting or email on it, or on one of its Opportunities, for 90 days or more, or ever. The 90 days are fixed, with no box to change them.
-* **What counts:** visits, calls, meetings and emails only, as in BR-OP-20. An activity dated in the future doesn't count. Activity on an Opportunity whose products are all accessories doesn't count; an Opportunity with no products yet does.
+* **What counts:** the types the activity type table marks "Counts as a visit" — today visits, calls, meetings and emails only — as in BR-OP-20. The screen's two sentences name them from the table, so a type switched on or off there changes the wording too. An activity dated in the future doesn't count. Activity on an Opportunity whose products are all accessories doesn't count; an Opportunity with no products yet does.
 * **Which customers:** every customer, dealers included. Each branch is its own line; a visit to the main hospital doesn't clear its branch.
 * **Per SBU:** an Imaging list ignores a Critical Care visit, and the reverse. A visit by someone with no SBU (General Manager, Admin) counts for both. The all-customers view of a General Manager or Admin counts anyone's visit.
 * **Who sees what:** customers have no owner, so a rep's list is every customer in their zones, including zones below them. An Area Manager's is the same for their own zones plus their team's. An SBU Manager, General Manager and Admin see all customers. A rep sees a colleague's last activity date, name and Active Opportunity count on a line, never the Opportunity or the notes.
 * **Order:** customers that went quiet come first, longest silence at the top; never-contacted customers follow. Two numbers above the list count each group.
 * **Effect:** a list only. Nothing on the customer or an Opportunity changes, and nobody gets a notification.
 * **Not the same as BR-OP-20:** that rule is about one Active Opportunity nobody has visited; this one is about a whole customer.
-* **Enforcement:** none yet — see `docs/Exception-Report-Implementation-Plan.md` (D2–D13, D15); E2E plan `docs/Customer-No-Activity-Report-Manual-E2E-Test-Plan.md`.
+* **Enforcement:** built; merged to `main` 5 Nov (`28112eb`), manual E2E passed on Dev 5–7 Nov (39 of 39) — see `docs/Exception-Report-Implementation-Plan.md` (D2–D13, D15); E2E plan `docs/Customer-No-Activity-Report-Manual-E2E-Test-Plan.md`. The types that count are read from the activity type table since 2 Dec (D13 of the Activity Type Table plan).
 
 ---
 
@@ -620,7 +620,14 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Rationale:** Basheer, 2026-10-10. The new marketing user on Dev covers leads for both SBUs.
 * **Enforcement:** `UserService.create_user`/`update_user` (`_SBU_OPTIONAL_ROLES`, `organization/service.py`); `UserDirectoryScreen.tsx` `isSbuAgnosticRole`.
 
-### BR-ORG-04: A Marketing User Is Not Part of the Sales Team (built 2026-12-02 on the Build branch; manual E2E pending)
+### BR-ORG-04: Handing Over Work (Basheer, 2026-12-02 — approved, not yet built)
+* **Rule:** General Manager and Admin (only) can hand a person's open work to another person, from the User Directory, for someone leaving or staying. What moves: open Opportunities, the next actions on them, open projects, open marketing leads, and customer-level next actions chosen by group (all / overdue only / not yet due only / none). What stays with the person: past visits and calls, Won and Lost Opportunities, split shares and targets. Moved next actions keep their wording and due dates.
+* **Checks:** the receiver must be active and in the same SBU (otherwise the hand-over is refused); all-or-nothing. If the receiver already has an open next action at the same customer, Opportunity or project, the move still happens and those places are listed afterwards (BR-ACT one-open-next-action guard).
+* **Records:** one notification to the receiver for the whole hand-over; one change-history line per hand-over. The Deactivate pop-up counts open next actions, projects and marketing leads as well as direct reports and open Opportunities, and offers the hand-over.
+* **Why:** Rudrappa left on 1 Dec with 153 open next actions still in his name, unseen (Progress-Archive 1–2 Dec 2026).
+* **Reference:** `docs/Hand-Over-Work-Implementation-Plan.md` D1–D13.
+
+### BR-ORG-05: A Marketing User Is Not Part of the Sales Team (built 2026-12-02 on the Build branch; manual E2E pending)
 * **Rule:** A Marketing User cannot be chosen as an Opportunity owner, a split partner, the person a next action is for, the colleague who referred an Opportunity, a project owner, or the approver for skipping a checkpoint. A referral from marketing staff is written in as an outside recommendation (the free-text referral note). Only a *changed* value is refused: a Marketing User already saved on a record stays, can be seen and can be saved again unchanged. The User Directory still lists Marketing Users (Admin and General Manager manage their accounts there).
 * **Reach:** a Marketing User can use only the Marketing Lead screens and comments, their own sign-in and profile, their bell notifications, and the read-only lists the New Marketing Lead form reads (hospital search, products without prices, lead sources, SBUs, and the people a lead can go to). Every other server address answers "not allowed" (403, "A Marketing User can only use Marketing Leads."). This is a check in the server, not a database access rule.
 * **Rationale:** Basheer, 2026-11-30 (D1–D8 of `docs/Marketing-User-Access-Implementation-Plan.md`). Marketing staff enter leads; they are not sales staff, and the menu alone was the only thing keeping them out of sales data.
@@ -631,9 +638,11 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 # 6. Activity & Interaction Rules
 
 ### BR-ACT-01: Activity Account Requirement (ADR-006 — clarified June 20, 2026; exception added BR-ACT-09, 2026-08-27)
-* **Rule:** Every Activity must be associated with an Account, **except the six Sales Development Activity types (BR-ACT-09), which are deliberately unattached.** Activities may optionally be linked to a Project and/or Opportunity to provide additional business context.
+* **Rule:** Every Activity must be associated with an Account, **except the types the activity type table marks as not needing a hospital — today the six Sales Development Activity types (BR-ACT-09), which are deliberately unattached.** Activities may optionally be linked to a Project and/or Opportunity to provide additional business context.
+* **The list of types lives in a table (approved 2026-10-31, built 2026-11-30 to 2026-12-02):** the activity types, and what each one needs (counts as a visit, needs a next action, needs a hospital, Opportunity rule, Outcome/Learning), are rows of `activity_type_ref`, not lists in the code. BR-ACT-01, 02, 04, 05, 09, 10, 11, BR-OP-20 and BR-ACC-06 read their lists of types from it; see `docs/Activity-Type-Table-Implementation-Plan.md` (D1–D19). A rule that belongs to one type alone stays in the code under that type's fixed `code`, which is never renamed or deleted.
+* **A switched-off type takes no new activity (D19, Basheer, 2026-12-02):** the server refuses a new activity of a type that is switched off in the table ("This activity type is no longer available."), on all four routes — Log Activity, a new lead's first activity, a stage or status change note, and closing a next action. Past activities of that type stay and still count.
 * **Database Constraints:**
-  * `account_id` — nullable; required for every `activity_type` except the six BR-ACT-09 types, enforced by `chk_activity_account_required` (see BR-ACT-03)
+  * `account_id` — nullable; required for every `activity_type` the table marks as needing a hospital (all but the six BR-ACT-09 types), enforced by the trigger `trg_activity_account_required_fn`, constraint name `chk_activity_account_required` (see BR-ACT-03)
   * `project_id` — nullable (optional Project linkage)
   * `opportunity_id` — nullable (optional Opportunity linkage)
 * **Classification Logic:**
@@ -641,20 +650,20 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   * Activities linked to a Project (with no Opportunity) are classified as "Project Engagement" activities.
   * Activities linked only to an Account (with no Project or Opportunity) are classified as "Account Scanning/Profiling" and do not contribute to forecast confidence scores.
   * Sales Development Activities (BR-ACT-09) are none of the above — no Account, no forecast contribution, no pipeline classification.
-* **Constraint:** An Activity without an Account reference must be rejected at both the application layer and the database layer, unless `activity_type` is one of the six BR-ACT-09 types.
+* **Constraint:** An Activity without an Account reference must be rejected at both the application layer and the database layer, unless the activity type's row in the table says it needs no hospital (the six BR-ACT-09 types today).
 
 ### BR-ACT-02: Manager Push (Logging)
-*   **Rule:** Managers can log "Manager Notes" on any Opportunity. Managers here are Admin, General Manager, SBU Manager and Area Manager; no other role can choose Manager Note (Basheer, 2026-10-25; built 2026-10-31 — Log Activity hides it from other roles and `activity/service.py` refuses it with a 403). Manager Notes logged earlier by other roles stay (Activities can't be changed).
+*   **Rule:** Managers can log "Manager Notes" on any Opportunity. Managers here are Admin, General Manager, SBU Manager and Area Manager; no other role can choose Manager Note (Basheer, 2026-10-25; built 2026-10-31 — Log Activity hides it from other roles and `activity/service.py` refuses it with a 403). Manager Notes logged earlier by other roles stay (Activities can't be changed). Manager Note is one row of the activity type table (`code` `MANAGER_NOTE`, never renamed or deleted); the manager-only and privacy rules stay in the code under that code, not in the table.
 *   **Visibility:** These are highlighted in the activity timeline and cannot be deleted or edited by the Sales Executive owner. A Manager Note is private (decided 2026-11-20, `docs/Manager-Note-Privacy-Implementation-Plan.md`; database rule, migration `0067`): it is seen only by the rep it is about (`user_id`), the manager who wrote it (`created_by`), Admin, the General Manager, the SBU Manager of the rep's SBU, and an Area Manager who is above the rep in the reporting line or who covers the customer's zone and is in the rep's SBU. This holds for notes linked to an Opportunity and for those that are not. The Split / assigned-Reminder carve-out does not apply to Manager Notes. The 5 Sep tier hide still applies: an Area Manager never sees a note about an SBU Manager, General Manager or Admin, and an SBU Manager never sees one about a General Manager or Admin. Comments on the note follow it. All other activity types keep their existing visibility.
 
 ### BR-ACT-03: Activity Account Constraint — Database Enforcement (amended BR-ACT-09, 2026-08-27)
 * **Rule:** The Activity Account Requirement (BR-ACT-01) must be enforced at the database level in addition to application-layer validation.
-* **Constraint:** `account_id` is nullable in the `activity` table physical schema (as of migration `0028`, down from blanket NOT NULL), but a `CHECK` constraint — `chk_activity_account_required` — reinstates the same guarantee for every `activity_type` except the six BR-ACT-09 Sales Development Activity types: `account_id IS NOT NULL OR activity_type IN ('CONFERENCE_EXPO', 'OEM_PRODUCT_TRAINING', 'CERTIFICATION', 'SALES_TRAINING', 'SEMINAR_TRADE_SHOW', 'OTHER_DEVELOPMENT')`. This, not the column's own nullability, is the authoritative database-level enforcement mechanism.
+* **Constraint:** `account_id` is nullable in the `activity` table physical schema (as of migration `0028`, down from blanket NOT NULL), but a database rule reinstates the same guarantee for every `activity_type` the activity type table marks as needing a hospital — all but the six BR-ACT-09 Sales Development Activity types (`CONFERENCE_EXPO`, `OEM_PRODUCT_TRAINING`, `CERTIFICATION`, `SALES_TRAINING`, `SEMINAR_TRADE_SHOW`, `OTHER_DEVELOPMENT`). Migration `0028` made it a `CHECK` constraint, `chk_activity_account_required`, with those six names written into it; migration `0070` (2 Dec 2026) replaced the CHECK with the trigger `trg_activity_account_required_fn`, which reads `activity_type_ref.needs_account` and raises the same constraint name. This, not the column's own nullability, is the authoritative database-level enforcement mechanism.
 * **Nullability Summary:**
 
   | Column | Nullability | Purpose |
   | :--- | :--- | :--- |
-  | `account_id` | NULLABLE, conditionally required via `chk_activity_account_required` | Mandatory for every Activity except the six BR-ACT-09 types. |
+  | `account_id` | NULLABLE, conditionally required via the `trg_activity_account_required_fn` trigger (`chk_activity_account_required`) | Mandatory for every Activity whose type needs a hospital — all but the six BR-ACT-09 types today. |
   | `project_id` | NULLABLE | Optional. Provides Project context when applicable. |
   | `opportunity_id` | NULLABLE | Optional. Provides Opportunity context when applicable. |
 
@@ -662,15 +671,15 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 
 ### BR-ACT-04: Mandatory Next Action Capture (PRD §4.3; exemption widened BR-ACT-09, 2026-08-27; widened again BR-ACT-10, 2026-08-27)
 * **Rule:** Every logged Activity must capture a Next Action (free text),
-  a Due Date, and an Owner, EXCEPT when `activity_type == MANAGER_NOTE`,
-  `activity_type` is one of the six BR-ACT-09 Sales Development Activity
-  types, or `activity_type == RELATIONSHIP_SUPPORT` (BR-ACT-10). The
-  interaction cannot be saved without these fields for any other
-  activity_type.
-* **Implementation:** Enforced at the Pydantic schema layer via a
-  conditional validator (`ActivityCreate.next_action_text` /
-  `.next_action_due_date` are required unless `activity_type` is in
-  `NOT_CUSTOMER_FACING_TYPES`) and realized as a
+  a Due Date, and an Owner, EXCEPT for the types whose row in the activity
+  type table says "Needs a next action: No" — today `MANAGER_NOTE`, the six
+  BR-ACT-09 Sales Development Activity types, and `RELATIONSHIP_SUPPORT`
+  (BR-ACT-10). The interaction cannot be saved without these fields for any
+  other activity_type.
+* **Implementation:** Enforced in `ActivityService` (`_require_fields_for_type`,
+  `activity/service.py`), which reads `needs_next_action` from
+  `activity_type_ref` (the old schema-layer validator and its
+  `NOT_CUSTOMER_FACING_TYPES` list were removed in steps 2–3 of the table build, 30 Nov–1 Dec 2026) and realized as a
   Reminder record auto-created in the
   same transaction as the Activity it belongs to (see ADR-023 — Reminders
   are Activity-linked, not a separate user-initiated entity in this flow).
@@ -678,8 +687,9 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Owner default:** If no explicit owner is provided, the Next Action Owner
   defaults to the Activity's `user_id` (the person the interaction is
   logged against).
-* **Scope / exemption:** Applies to all activity_type values EXCEPT
-  MANAGER_NOTE, the six BR-ACT-09 types, and RELATIONSHIP_SUPPORT
+* **Scope / exemption:** Applies to all activity_type values EXCEPT those
+  with "Needs a next action: No" in the table — today MANAGER_NOTE, the six
+  BR-ACT-09 types, and RELATIONSHIP_SUPPORT
   (BR-ACT-10). A Manager Note is internal
   manager-to-rep guidance (BR-ACT-02), not a customer interaction — it
   carries no follow-up commitment to an account, so mandatory next-action
@@ -702,16 +712,18 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   (marking it incomplete again) requires none of this.
 * **Implementation:** Enforced at the Pydantic schema layer via a conditional
   validator (`ReminderUpdate`'s `activity_type`/`activity_date`/`notes` are
-  required whenever `is_completed=True`) and realized as a new Activity
+  required whenever `is_completed=True`), with the type checked in
+  `ReminderService.patch_reminder` against the activity type table, and realized as a new Activity
   record created atomically with the completion, in `ReminderService.patch_reminder`.
   The new Activity inherits its `account_id`/`opportunity_id`/`project_id`
   from the Reminder's own (creating) Activity — same customer/deal thread —
   and is linked back via `Reminder.closing_activity_id` (distinct from
   `Reminder.activity_id`, which points to the Activity that *created* the
-  Reminder, per BR-ACT-04). `MANAGER_NOTE`, the six BR-ACT-09 Sales
+  Reminder, per BR-ACT-04). Only a type that "Needs a next action" can close
+  one: `MANAGER_NOTE`, the six BR-ACT-09 Sales
   Development Activity types, and `RELATIONSHIP_SUPPORT` (BR-ACT-10) are not
-  valid closing Activity Types (rejected by the same validator,
-  `NOT_CUSTOMER_FACING_TYPES`) — none of them represent a customer
+  valid closing Activity Types (refused by `patch_reminder`, reading
+  `needs_next_action` from the table) — none of them represent a customer
   interaction, so none can describe what closed a customer follow-up.
 * **Scope:** Mirrors BR-ACT-04 in the opposite direction — that rule requires
   every logged Activity to produce a Next Action; this rule requires every
@@ -787,7 +799,11 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   Development"). Unlike every other Activity type, these do not require an
   Account (BR-ACT-01 exception) and do not require a Next Action (BR-ACT-04
   exemption); they are also not a valid closing Activity Type for a Reminder
-  (BR-ACT-05 exclusion).
+  (BR-ACT-05 exclusion). Since 2 Dec 2026 these are the answers in their six
+  rows of the activity type table (Needs a hospital: No; Needs a next action:
+  No; Outcome/Learning must be filled in: Yes), not a list in the code.
+  `OTHER_DEVELOPMENT`'s extra Description requirement stays in the code under
+  its fixed `code`.
 * **Required field:** `outcome_notes` — a distinct free-text field from the
   general-purpose `notes`, required for all six types, capturing what the rep
   actually got out of the activity. This is deliberate: it's the one thing
@@ -846,13 +862,13 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   requirement (BR-ACT-09): without a description, the entry is a name
   attached to someone else's deal with no record of what was actually done.
 * **Opportunity check from the activity type table (agreed 2026-12-01; built,
-  `4f8d17e`; not yet tested on Dev):** the server refuses any activity type whose
+  `4f8d17e`; manual E2E passed on Dev 2 Dec):** the server refuses any activity type whose
   table answer is "Opportunity must be chosen" when no Opportunity is given,
   on logging an activity and on closing a next action that has none.
   Relationship Support is the only such type today
   (`docs/Activity-Type-Table-Implementation-Plan.md` D18).
-* **Exempt from BR-ACT-04/BR-ACT-05** (`NOT_CUSTOMER_FACING_TYPES`, same
-  mechanism as `MANAGER_NOTE`/BR-ACT-09): no mandatory Next Action, not a
+* **Exempt from BR-ACT-04/BR-ACT-05** (its row says "Needs a next action:
+  No", same mechanism as `MANAGER_NOTE`/BR-ACT-09): no mandatory Next Action, not a
   valid Reminder-closing activity type — the logger has no standing access
   to the deal, so neither promising nor completing a follow-up on it fits.
 * **Database/RLS mechanism (migration `0029`):** two `SECURITY DEFINER`
@@ -895,7 +911,8 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   screen. Only next actions assigned to that person count: Haroon's open
   reminder on an Opportunity doesn't stop Fazal logging there.
 * **Unchanged:** activities with no Opportunity (hospital-level work); the
-  types that never need a next action (`NOT_CUSTOMER_FACING_TYPES`); a
+  types that never need a next action (the table's "Needs a next action:
+  No" rows); a
   stage-change note under BR-OP-22.
 * **Rationale:** Haroon, 2026-10-12, chose the strict version (C) in
   `docs/Discussion-Next-Action-Driven-Activity-Logging-2026-10.md`

@@ -51,3 +51,32 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
 - Addendum, after wind-up (3 more): "What is this supporting App code?"; my
   "one commit" read as one commit for the whole build; my file list read as
   23 files of screen changes only.
+
+## 2 Dec 2026 — 15 corrections
+- Sessions: 2 (06:28; 16:21 to wind-up), 68 typed messages
+  (`day_messages.py build`). Counted from his words; the first session's
+  reasons are read from his messages, not re-read from that session.
+- Review and process (2): the code review of Activity Type steps 1–3 had not
+  been proposed ("we should do code review of all the commits … right?",
+  then "a big miss from our code review process flow", 06:30–06:40); he
+  pushed back on my file-count review trigger (06:47). A tool check could
+  stop the first: the dependency-based review trigger and a "Reviewed up
+  to" line, proposed 2 Dec, waits for his go (tracker number to be given then).
+- Did not understand me and had to ask again (4): the pasted block
+  (06:59); "max 50 activities?" and the Backlog entry (07:04, two points);
+  "so many files for such a simple code change" (10:06); "Was the docs
+  update made for session refresh?" was a question, not counted.
+- My answer was wrong or missed the obvious (9): called a report "Activity
+  levels" when it is the Daily Activity report (07:09), and had to check
+  the Daily Activity code again (07:12); staged 4 files while 10 more were
+  modified, "What and who made those changes?" (13:03); took "Yes. Go
+  ahead." as the mailbox answer (16:39); A2 assumed no open next action,
+  and the P4 check looked at one level only (16:45–16:47); "Still as Basheer
+  K?", the login not stated (18:22); a step hit "you have an Open next
+  action" again (18:42); D1 and G3 assumed My Work lists past Sunday
+  (19:32–19:33); asked him to run a step he had told me to do himself
+  (20:03, "Do it yourself").
+- What worked: the full question asked again, tied to what the screen
+  shows; Pass lines written the moment each step finished.
+- Only the review trigger could be stopped by a guard (above); the rest are
+  P3, accepted; no tracker change yet.

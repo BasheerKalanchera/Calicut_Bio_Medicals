@@ -149,6 +149,13 @@ The Enterprise Data Model (EDM) serves as the structural foundation for the Cabi
   * *Cardinality:* 1 LossReason value is referenced by M Opportunities.
   * *Reference:* BR-OP-03 (Lost Status Validation).
 
+* **ActivityType** (table `activity_type_ref`, built 2 Dec 2026)
+  * *Description:* Master reference entity listing the activity types and what each one needs when logged: counts as a visit, needs a next action, needs a hospital, Opportunity rule (required, optional, not offered), Outcome/Learning must be filled in. Rules belonging to a single type alone stay in the code under that type's fixed `code`.
+  * *Relationships:* Activity (1:Many).
+  * *Key Attributes:* `code` (PK, never renamed or deleted), `label`, `sort_order`, `counts_as_contact`, `needs_next_action`, `needs_account`, `opportunity_rule`, `needs_outcome_notes`, `is_active` (Boolean; a switched-off type takes no new activity, BR-ACT-01).
+  * *Cardinality:* 1 ActivityType is referenced by M Activities (`activity.activity_type` is a foreign key to `code`).
+  * *Reference:* BR-ACT-01, BR-ACT-04, BR-ACT-05, BR-ACT-09, BR-ACT-10, `docs/Activity-Type-Table-Implementation-Plan.md`.
+
 * **HoldReason**
   * *Description:* Master reference entity categorizing why an Opportunity is placed On-Hold.
   * *Relationships:* Opportunity (1:Many).
@@ -233,7 +240,7 @@ The Enterprise Data Model (EDM) serves as the structural foundation for the Cabi
 * **Activity**
   * *Description:* A logged interaction (Call, Visit, Demo, Email) that must be associated with an Account. Activities may optionally be linked to a Project and/or Opportunity to provide additional business context. (Immutable entity — cannot be edited or deleted).
   * *Relationships:* Account (Many:1, **mandatory**), Project (Many:1, **nullable**), Opportunity (Many:1, **nullable**), User/Owner (Many:1).
-  * *Key Attributes:* `account_id` (FK → Account, **NOT NULL**), `project_id` (FK → Project, nullable), `opportunity_id` (FK → Opportunity, nullable), `activity_type`, `activity_date`, `notes`.
+  * *Key Attributes:* `account_id` (FK → Account, **NOT NULL**), `project_id` (FK → Project, nullable), `opportunity_id` (FK → Opportunity, nullable), `activity_type` (FK → ActivityType), `activity_date`, `notes`.
   * *Database Constraint:* `account_id NOT NULL`. No OR-based CHECK constraint is required. Project and Opportunity linkages are optional and enforced at the application layer.
   * *Cardinality:* 1 Account has M Activities. 1 Project has M Activities (optional linkage). 1 Opportunity has M Activities (optional linkage).
   * *Reference:* ADR-006 (Activity Account Requirement), BR-ACT-01, BR-ACT-03.

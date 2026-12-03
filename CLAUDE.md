@@ -15,7 +15,7 @@ Rule origins (the incident behind each dated tag) live in
 
 ## Architecture
 - Stack: PostgreSQL 17 (Supabase) · FastAPI · React + Vite + TypeScript
-- UI framework: Material UI (MUI) is the sole styling/component framework (ADR-031). No Tailwind classes; lint refuses them (`scripts/check-no-tailwind.js`), only the `App.jsx` prototype is exempt. *(2026-07-05, 2026-11-29)*
+- UI framework: Material UI (MUI) is the sole styling/component framework (ADR-031). No Tailwind classes; lint refuses them (`sales-os-app/scripts/check-no-tailwind.js`), only the `App.jsx` prototype is exempt. *(2026-07-05, 2026-11-29)*
 - SBUs: Imaging, Critical Care (also RLS security boundaries)
 - Zones: North Kerala, South Kerala, Bangalore, Mangalore (Central Kerala deprecated 2026-08-21 — accounts moved to South Kerala, zone deactivated; see docs/Zone-Hierarchy-Territory-Data-2026-08.md)
 - Fiscal year: Indian FY April–March; period format YYYY-Qn

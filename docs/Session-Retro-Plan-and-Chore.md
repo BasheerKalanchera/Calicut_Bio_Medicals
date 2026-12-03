@@ -26,3 +26,13 @@ Counted from `day_messages.py plan 2026-12-01` (2 sessions, 57 messages).
 - Evening (1): Excel proposed for a sheet the team reads ("Why xlsx? why not pdf?", 20:50; `team-messages` already says a PDF).
 - Also, not a correction he made: the Rudrappa list ran on UAT before his yes (read-only; tracker P119, at once).
 No other guard fits (wording and judgement). Done today: UAT backup; `/progress-update` skill (`f64b90f`); adoption usage check and the weekly baseline; Rudrappa → Abijith check and the list he sent to Shruthi and Haroon (this docs batch).
+
+## 2 Dec 2026 — 10 corrections
+
+Counted from `day_messages.py plan 2026-12-02` (3 sessions, 69 messages).
+- Morning, tidy-up and old questions (3): the usage-check dates queried, and the source then fixed to 25 Nov–1 Dec (06:36); the price-sheet line was missing that variation naming and pricing is not settled (08:05); "What are we trying to solve with this question to Haroon?" (12:40; the note was dropped).
+- Probe sets paper (4): the catalogue search answered the wrong question ("What I was looking for is How are the names…", 10:18); leftover probes do sell, and the Quotation module is already Phase 2 (13:02); two "Please elaborate this" on points he couldn't follow (13:02, 15:08).
+- Session refresh (2): I didn't know two Plan & Chore sessions were running ("Hope you are aware of that", 16:03), then took the other for Build & Test (16:08).
+- Hand Over Work (1): a Dev trial set up for Abijith, who exists only on UAT (15:39).
+- Also (not counted as a correction): he proposed Build for Hand Over Work after I had queued it behind Marketing User Access in Build & Test (16:23).
+No guard fits (wording, judgement, facts only he had), so no tracker line. Done today: UAT backup; documentation tidy-up; three old Waiting-on-people questions closed; probe sets paper, GIF, video and page (`704ef75`); Rudrappa → Abijith P, 7 next actions moved on UAT; Hand Over Work plan Approved, its E2E plan, BR-ORG-04, and the build handed to Build (this docs batch).

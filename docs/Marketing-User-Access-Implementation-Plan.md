@@ -2,7 +2,7 @@
 
 **Status:** Approved 2026-11-30 (Basheer; D1–D8). Built 2026-12-02 on the
 Build branch, not yet merged to `main`; manual E2E pending (Build & Test,
-after the merge). Rule: Business-Rules BR-ORG-04.
+after the merge). Rule: Business-Rules BR-ORG-05.
 **Traceability rows:** none — beyond the signed scope (internal access
 clean-up; signed rows 12.1/12.2 are already Done).
 **Design / discussion:** Backlog "Marketing User sees only the Marketing
