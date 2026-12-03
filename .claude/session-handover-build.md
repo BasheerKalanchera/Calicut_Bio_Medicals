@@ -13,7 +13,9 @@ session edits this note._
   ahead of a full promotion go by the hotfix-branch route
   (`docs/Deployment-Topology.md` "Fix to UAT ahead of a full promotion").
 
-## NEXT — docs batch for 3 Dec, then Hand Over Work E2E (when built)
+## NEXT — Hand Over Work E2E, resume 4 Dec at S2 (wound up 3 Dec 18:55)
+- Wind-up 3 Dec done: retro (11 corrections) and archive entry written;
+  docs batch awaits Basheer's approval of the file list. Servers stay as is.
 - **Marketing User Access E2E done 3 Dec: 25 of 25 Pass** (A as Basheer K, B as
   Marketing Test User, C as Haroon Sidheeq), on Dev after the merge to `main`
   (`e1d49d7`). Results in `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`;
@@ -21,22 +23,26 @@ session edits this note._
   accepted, narrowing in the Backlog): Progress-Archive 3 Dec "Marketing User
   Access E2E: 25 of 25 Pass (Build & Test)". Left on Dev: lead #EA68C0 (now
   Discarded) and its comment.
-- **Docs batch: shown to Basheer for approval 3 Dec; check `git status`.** If
-  these are still modified it is not committed: the E2E plan, the Marketing
-  plan (Status, D9), `Business-Rules.md` and the Matrix (BR-ORG-05), `Backlog.md`
-  (narrow-the-lists entry; Marketing entry wording), the Activity Type E2E
-  plan (D17 line), the Reference Data plan (needs-a-next-action refusal),
-  Progress-Archive 3 Dec (my entry only), `Session-Retro-Build-and-Test.md`
-  (3 Dec, 9 corrections), this note. Leave out Plan & Chore's: its handover
-  note, `.claude/skills/progress-update/SKILL.md`, `.scratch/c_drive_advisor.py`,
-  and the archive's UAT backup, /progress-update and Hand Over Work entries
-  (stage the archive with `.claude/tools/stage_docs.py build`). Trailer:
-  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>.
-- **Next E2E: Hand Over Work** once Build has built it (plan
-  `docs/Hand-Over-Work-Implementation-Plan.md`, E2E plan
-  `docs/Hand-Over-Work-E2E-Test-Plan.md`): swap its quoted labels for the
-  code's text; re-run its Dev check (Fazal → Test - Sales Manager). Run
-  by me in the test tab with Basheer signing in; ask before each save.
+- **Docs batch committed and pushed 3 Dec: `98797d4`** (E2E plan results, D9,
+  BR-ORG-05 and Matrix, Backlog, the Activity Type and Reference Data plan
+  lines, my archive entry, the 3 Dec retro, this note). Nothing of mine is
+  owed. Still modified and not mine: `.claude/session-handover-plan.md`,
+  `.claude/skills/progress-update/SKILL.md`, `.scratch/c_drive_advisor.py`,
+  and Plan & Chore's 3 Dec archive entries (stage with
+  `.claude/tools/stage_docs.py build`, never `plan`'s sections).
+- **Hand Over Work E2E in progress (3 Dec, 22 steps; 0 run).** Pre-E2E
+  review done, no defects. E2E plan reworded to the code's text, login =
+  Haroon (GM); done: P1, P2, S1 Pass (Basheer renamed the receiver to
+  "Test - Sales Rep", Sales Staff, Imaging, Mangalore, manager Fazal; plan
+  renamed throughout and step 2 says 2 direct reports, both approved 3
+  Dec). **Next:** S2 as Test - Sales Rep, S3 as Fazal (announce each
+  save, wait for yes); then steps 1–22, Pass/Fail recorded at once,
+  "Test run: N of 22".
+  **Uncommitted, not staged:** D17/D18 fixes (`organization/service.py`,
+  notification `repository/router/schemas`, 2 test files,
+  `notificationDescribe.ts`, `api.ts`): ONE `fix:` commit at the end of the
+  E2E (Basheer, 3 Dec), tests 1966 passed, tsc/ruff clean; re-run before
+  committing. Docs (plan D17/D18, E2E plan) go in the docs batch.
 - Server checks method: token read in-page from localStorage (`sb-…-auth-token`),
   never printed; requests to `/api/v1/…` from the test tab; a page frame
   (iframe) of fixed width reaches 390 px; reload `/demo` to restore the page.

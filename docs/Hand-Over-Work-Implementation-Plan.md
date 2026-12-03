@@ -81,6 +81,15 @@ ahead of the build).
   line. This needs one migration (the first plan said none) — Basheer,
   2026-12-03. Found at build: the database refuses the app writing into
   the change history, and a receiver cannot read it.
+- D17. The bell line names both people: "Abdul Latheef P handed Fazal's
+  work over to you" (who did it, then whose work). The first build showed
+  only who did it, so the receiver learned whose work it was only after
+  clicking. Replaces the D7 example wording — Basheer, 2026-12-03
+- D18. When the receiver's SBU does not fit the work (D5), the refusal
+  reads "Vivek is in a different SBU from Fazal's work, so nothing was
+  handed over." — the receiver, then the giver. No Opportunity names or
+  counts in it. The first build listed the Opportunities that did not fit
+  — Basheer, 2026-12-03
 
 ## Figures and sources
 

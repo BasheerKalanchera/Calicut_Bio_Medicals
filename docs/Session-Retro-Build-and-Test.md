@@ -111,3 +111,18 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
   product `prices` field was read from code before it was stated.
 - No guard fits (wording and judgement), so no tracker line; the numbered-
   steps cause is P3, accepted.
+
+### Addendum, wind-up (3 Dec)
+- Final count for the day: 58 typed messages in 3 sessions
+  (`day_messages.py build 2026-12-03`); **11 corrections** (9 above + 2).
+- Changed what he had already said (1): for the receiver's-SBU refusal I
+  proposed "…different SBU from this work…" after he had said the message
+  should show the Giver's name — "Why 'This work' instead of the Giver's
+  name" (16:00).
+- Went against a standing rule (1): I proposed the two wording fixes as two
+  separate commits, against "batch small code fixes" — "Why 2 separate
+  commits?… Can we combine these into a fix batch at the end of e2e
+  testing?" (16:45). One fix commit at the end of the E2E now.
+- Not counted: his 15:48 review of the Build wording ("the msg is not
+  correct") — a design call on the built text, not a slip of mine.
+- No guard fits; no tracker line.

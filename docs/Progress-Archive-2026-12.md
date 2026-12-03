@@ -545,6 +545,7 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
 - **Open:** the leftovers in the Backlog entry "Marketing User sees only the
   Marketing module" (hidden screens still mounted) stay open. The Hand Over
   Work E2E follows once that plan is built.
+
 ## 2026-12-03 — Explainer videos for Reps and Managers: plan drafted (Plan & Chore)
 
 - Basheer: explainer videos and clickable pages for the everyday
@@ -558,3 +559,15 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   Dev, capture width, video length, redo with the User Manual catch-up).
 - **Approved 3 Dec (Basheer):** D1–D3, D5, D6 as recommended; D4 phone
   width (390 px) — reps mostly use the app on a phone.
+## 2026-12-03 — Hand Over Work E2E prepared (Build & Test)
+- Pre-E2E review found
+  no defects, but two build wordings were changed on Basheer's call (plan
+  D17 and D18): the bell line now names both people ("Abdul Latheef P handed
+  Fazal's work over to you"), and the different-SBU refusal reads "Vivek is
+  in a different SBU from Fazal's work, so nothing was handed over." with no
+  Opportunity names or counts. Fixes are built, uncommitted (tests 1966
+  passed, tsc and ruff clean); Basheer: one `fix:` commit at the end of the
+  E2E, not two now. E2E plan reworded to the code's text; login is Haroon
+  (GM); the receiver is "Test - Sales Rep" (Sales Staff, Imaging, Mangalore,
+  manager Fazal). P1, P2 and S1 Pass; steps 1–22 not run. Resumes 4 Dec
+  at S2.
