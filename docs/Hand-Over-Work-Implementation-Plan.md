@@ -1,10 +1,10 @@
 # Hand Over Work — Implementation Plan
 
 **Status:** Approved 2026-12-02 (Basheer; D14–D16 added 3 Dec). Built 3 Dec
-on the Build branch (`a9ee5ea`, `588d30d`, review fix `78e911f`), not yet
-merged to `main`; migration 0071 not yet applied to Dev; manual E2E pending
-(Build & Test, after the merge). To UAT with the next move after usage
-rises (D13).
+on the Build branch (`a9ee5ea`, `588d30d`, review fix `78e911f`), merged to
+`main` 3 Dec (`f880c2c`); migration 0071 applied to Dev 3 Dec (`alembic
+current` = `0071 (head)`); manual E2E pending (Build & Test). To UAT with
+the next move after usage rises (D13).
 **Traceability rows:** none found — beyond contract (search for "deactivat"
 and "User Directory" in Traceability, 2 Dec, no hits).
 **Design / discussion:** Backlog "People changes SOP"; Progress-Archive

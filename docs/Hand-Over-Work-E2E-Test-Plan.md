@@ -3,7 +3,8 @@
 
 **Covers:** `docs/Hand-Over-Work-Implementation-Plan.md` (D1–D16, BR-ORG-04).
 **Built:** 3 Dec on the Build branch (`a9ee5ea` server, `588d30d` screens,
-`78e911f` review fix); not yet merged to `main`. Steps 9, 12 and 18 were
+`78e911f` review fix); on `main` 3 Dec (`f880c2c`), migration 0071 applied
+to Dev the same day. Steps 9, 12 and 18 were
 brought in line with the build on 3 Dec (Build session); Build & Test still
 replaces the rest with the code's exact text before step 1.
 **Where:** Dev. (Abijith P exists only on UAT; Dev people are used.)

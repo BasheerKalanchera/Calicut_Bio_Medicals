@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-11-30 from the Dev database, catching up migration
--- 0070: activity_type_ref: one table for what each activity type needs
+-- Regenerated 2026-12-03 from the Dev database, catching up migration
+-- 0071: add work_handover table
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict RLyaUMyLFpYAqfod2hb3B25snOeG4xeIhA72wjjSvCbhe0kjUWPNyieEX8n92mz
+\restrict XdtgQw8YciIhH2o5AbtxFGXthvMBNi2hg448wePsbJxklaC36NjN0mmXD48EcI3
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -1203,6 +1203,25 @@ CREATE VIEW public.vw_opportunities_with_value AS
 
 
 --
+-- Name: work_handover; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.work_handover (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    from_user_id uuid NOT NULL,
+    to_user_id uuid NOT NULL,
+    done_by uuid NOT NULL,
+    done_at timestamp with time zone DEFAULT now() NOT NULL,
+    opportunity_count integer DEFAULT 0 NOT NULL,
+    project_count integer DEFAULT 0 NOT NULL,
+    marketing_lead_count integer DEFAULT 0 NOT NULL,
+    next_action_count integer DEFAULT 0 NOT NULL,
+    items jsonb NOT NULL,
+    CONSTRAINT ck_work_handover_different_people CHECK ((from_user_id <> to_user_id))
+);
+
+
+--
 -- Name: zone; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1731,6 +1750,14 @@ ALTER TABLE ONLY public.user_zone
 
 
 --
+-- Name: work_handover work_handover_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.work_handover
+    ADD CONSTRAINT work_handover_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: zone_closure zone_closure_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1999,6 +2026,20 @@ CREATE INDEX idx_user_zone_zone_id ON public.user_zone USING btree (zone_id);
 
 
 --
+-- Name: idx_work_handover_from_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_work_handover_from_user_id ON public.work_handover USING btree (from_user_id, done_at);
+
+
+--
+-- Name: idx_work_handover_to_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_work_handover_to_user_id ON public.work_handover USING btree (to_user_id, done_at);
+
+
+--
 -- Name: idx_zone_closure_descendant; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2248,6 +2289,13 @@ CREATE TRIGGER trg_audit_user_profile AFTER DELETE OR UPDATE ON public.user_prof
 --
 
 CREATE TRIGGER trg_audit_user_zone AFTER INSERT OR DELETE OR UPDATE ON public.user_zone FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change('user_profile', 'user_id');
+
+
+--
+-- Name: work_handover trg_audit_work_handover; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_audit_work_handover AFTER INSERT ON public.work_handover FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change();
 
 
 --
@@ -3397,6 +3445,30 @@ ALTER TABLE ONLY public.user_zone
 
 
 --
+-- Name: work_handover work_handover_done_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.work_handover
+    ADD CONSTRAINT work_handover_done_by_fkey FOREIGN KEY (done_by) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: work_handover work_handover_from_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.work_handover
+    ADD CONSTRAINT work_handover_from_user_id_fkey FOREIGN KEY (from_user_id) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: work_handover work_handover_to_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.work_handover
+    ADD CONSTRAINT work_handover_to_user_id_fkey FOREIGN KEY (to_user_id) REFERENCES public.user_profile(id);
+
+
+--
 -- Name: zone_closure zone_closure_ancestor_zone_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4092,8 +4164,28 @@ CREATE POLICY target_plan_write ON public.target_plan FOR INSERT WITH CHECK ((us
 
 
 --
+-- Name: work_handover; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.work_handover ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: work_handover work_handover_insert; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY work_handover_insert ON public.work_handover FOR INSERT WITH CHECK (((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])) AND (done_by = public.cabio_app_uid())));
+
+
+--
+-- Name: work_handover work_handover_select; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((to_user_id = public.cabio_app_uid()) OR (from_user_id = public.cabio_app_uid()) OR (public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text]))));
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict RLyaUMyLFpYAqfod2hb3B25snOeG4xeIhA72wjjSvCbhe0kjUWPNyieEX8n92mz
+\unrestrict XdtgQw8YciIhH2o5AbtxFGXthvMBNi2hg448wePsbJxklaC36NjN0mmXD48EcI3
 
