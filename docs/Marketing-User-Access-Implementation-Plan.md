@@ -1,8 +1,9 @@
 # Marketing User Access — Implementation Plan
 
 **Status:** Approved 2026-11-30 (Basheer; D1–D8). Built 2026-12-02 on the
-Build branch, merged to `main` 3 Dec (`e1d49d7`); manual E2E pending
-(Build & Test, on Dev). Rule: Business-Rules BR-ORG-05.
+Build branch, merged to `main` 2026-12-03 (`e1d49d7`). Manual E2E passed
+on Dev 2026-12-03, 25 of 25 steps (Build & Test). Rule: Business-Rules
+BR-ORG-05.
 **Traceability rows:** none — beyond the signed scope (internal access
 clean-up; signed rows 12.1/12.2 are already Done).
 **Design / discussion:** Backlog "Marketing User sees only the Marketing
@@ -43,6 +44,14 @@ Chore session, 30 Nov 2026.
   Basheer, 2026-11-30.
 - D8. Built and tested on Dev; reaches UAT with the next normal move from
   Dev to UAT — Basheer, 2026-11-30.
+- D9. The lists the New Marketing Lead form reads (D6) are allowed by
+  address only, so a Marketing User can read them in full, not just what
+  the pop-up shows: all hospitals (name, zone, customer type, payer
+  behaviour, business potential; no contacts, notes empty) and all users
+  (including inactive, with role, zone and manager). Accepted as it is;
+  narrowing them to what the pop-up shows is parked in the Backlog
+  ("Marketing User: narrow the hospital and user lists") — Basheer,
+  2026-12-03, found in the E2E (B6).
 
 ## Figures and sources
 
@@ -117,7 +126,8 @@ No screen changes beyond shorter people lists.
 4. Pre-E2E review and manual E2E: `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md` (written 30 Nov, before the build; 25 steps plus 3 pre-flight checks).
    Built: review done 2 Dec (no bugs, 6 nits); its one fix is `f9b7329`
    (Edit Opportunity keeps showing a saved Marketing User owner or
-   referrer). E2E not yet run.
+   referrer). E2E run 3 Dec on Dev: 25 of 25 Pass; findings and the D9
+   decision are in Progress-Archive 3 Dec.
 
 ## 3. What could be affected
 

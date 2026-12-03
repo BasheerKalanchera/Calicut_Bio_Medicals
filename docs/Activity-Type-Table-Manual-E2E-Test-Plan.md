@@ -136,6 +136,10 @@ brackets.
 - The refusal for a new "Opportunity must be chosen" type, on logging and on
   closing a next action (D18) — no such type can be added from the app;
   covered by automated tests.
+- The quiet refresh of the type list (D17) failing while a form is already
+  open, after the list was loaded earlier — Dev can't produce that moment;
+  section I's step I1 (backend stopped before the form opens) is the
+  nearest check and doesn't hit it.
 
 **Left on Dev permanently:** C1's Conference/Expo and C2's Call with its
 next action "zz ATT E2E C2 follow-up". Also, saved by mistake on 2 Dec

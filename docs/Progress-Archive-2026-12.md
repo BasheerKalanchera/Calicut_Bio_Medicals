@@ -477,3 +477,84 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
 - **Parked (Basheer, 3 Dec):** moving a manager's direct reports at hand-over stays out of this build; Backlog entry updated (change each report's manager on the edit form; plans already waiting are not stuck).
 - **Docs batch (3 Dec):** plan Status and "Built:" lines, BR-ORG-04 and BR-ORG-05 headings, matrix rows, Marketing plan Status, Backlog, E2E plan steps 9, 12 and a new 18 (Marketing User row), now 22 steps.
 - **Not done:** User Manual and in-app help text; merge to `main` (ask Basheer about timing after Build & Test's Marketing E2E); migration 0071 applied to Dev and `Physical-Schema.sql` regenerated after the merge. Wording of findings B, F, G not written to the Backlog (the earlier session's transcript is outside the folders this session can read).
+
+## 2026-12-03 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-03_0615.dump`,
+  1,098,441 bytes, 537 entries on read-back; oldest dump (19 Nov) pruned,
+  14 kept (20 Nov–3 Dec). Basheer copied it to Google Drive.
+## 2026-12-03 — /progress-update skill: writing rules and a check before showing (Plan & Chore)
+
+- Basheer found the 2 Dec entry hard to read (same topic split across
+  headings, separate "Decided:" lines, repeated line openings, app labels).
+  With his yes, the skill now has a "How it reads" rule list, a "Check
+  before showing" step (re-read the draft against the rules, then show only
+  the checked version) and the approved 2 Dec entry as the standard to match.
+## 2026-12-03 — Hand Over Work: direct reports stay out of this build (Plan & Chore)
+
+- Build's Backlog entry "Moving a manager's direct reports at hand-over"
+  (Build's copy, 3 Dec) reviewed. Code read 3 Dec: plan approval re-reads
+  the owner's manager at the moment of approval (`planning/service.py`
+  `approve_or_reject_target_plan`), and Admin/GM can always approve, so a
+  waiting plan is not stuck once the report's manager is changed; only the
+  "sent for approval" notification went to the old manager. Past gate
+  overrides keep the old manager's name (correct history).
+- **Decided (Basheer, 3 Dec): keep it out of the Hand Over Work build.**
+  Changing each report's manager on the User Directory edit form is easy;
+  the people-changes SOP lists that step. A small plan of its own only
+  when a manager change is coming (e.g. a Sales General Manager hire).
+  Basheer handed the note to Build himself (3 Dec).
+
+## 2026-12-03 — Marketing User Access E2E: 25 of 25 Pass (Build & Test)
+
+- **Result:** A1–A14 as Basheer K, B1–B8 as Marketing Test User, C1–C3 as
+  Haroon Sidheeq, all Pass on Dev, 3 Dec, after the merge to `main`
+  (`e1d49d7`). Results are in `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`.
+  Claude ran every step in the test tab at Basheer's instruction (he signed
+  in as each user), except A7 (Basheer, by the steps as written) and B8
+  (Basheer, by eye).
+- **Saved on Dev (permanent):** marketing lead #EA68C0 ("zz MUA E2E lead",
+  hospital aster medicity) and one comment on it, from B2 and B3; discarded
+  in C3 with the note "zz MUA E2E clean-up". Nothing else was saved: every A
+  server check was refused with nothing written.
+- **Finding, B6 (decided by Basheer, 3 Dec: accept):** the server's address
+  list for a Marketing User lets the lead form's lists through in full —
+  all 39 hospitals (name, zone, type, payer behaviour, business potential;
+  no contacts) and all 17 users (inactive too, with role, zone, manager).
+  Checked in `backend/app/api/dependencies.py` (`MARKETING_USER_ALLOWED_GETS`,
+  matched by path only, so `page_size` and `scope=all` pass). Written in as
+  plan D9, the BR-ORG-05 "Reach" line, and Backlog "Marketing User: narrow
+  the hospital and user lists…".
+- **Plan wording defects, fixed in the plan:** A6 ("usg m/c" has an open next
+  action of Basheer K, so its Log pop-up refuses a new log; the step was
+  reworded to the header "+ LOG" and Basheer approved the rewording; A7 he
+  wanted as written, and it passed); B2 (the lead
+  form has no "name" field, the text went in the Note); B4 (a Marketing User
+  has no bell by design, `DemoApp.tsx:622`); B6 ("hospital list with contacts"
+  and "user list" are not refused by design, see D9); B7 ("no price fields" is
+  `prices` present but null on all 50 products).
+- **Changes from the plan as written:** A11 used "New USG opportunity"
+  (Aster MIMS Calicut), not the plan's Opportunity. A13 first request had no
+  reason in the body and was refused for that; it was re-sent with one and
+  not counted as a run. A7 passed as written (Basheer checked it).
+- **Not a Marketing User fault:** the Reference Data Add form refusing "Needs
+  a next action" with "Outcome/Learning must be filled in" — Basheer decided
+  3 Dec to refuse that combination on create; written into the Reference
+  Data screen plan (Backend and Frontend). D17 quiet-refresh gap added to the
+  Activity Type E2E plan's "Not tested on Dev" list (Basheer, 3 Dec).
+- **Open:** the leftovers in the Backlog entry "Marketing User sees only the
+  Marketing module" (hidden screens still mounted) stay open. The Hand Over
+  Work E2E follows once that plan is built.
+## 2026-12-03 — Explainer videos for Reps and Managers: plan drafted (Plan & Chore)
+
+- Basheer: explainer videos and clickable pages for the everyday
+  workflows, for onboarding and the current team, as supporting material
+  for the User Manual; basics first (his 8 workflows), English on screen,
+  voice-over in another language later; stored on a server the team can
+  reach; one trial video (My Work) first. Newer-feature list from the
+  1 Dec usage check not wanted.
+- `docs/Explainer-Videos-Implementation-Plan.md` (Draft): his answers
+  recorded; D1–D6 proposed (12-video list, storage, one demo customer on
+  Dev, capture width, video length, redo with the User Manual catch-up).
+- **Approved 3 Dec (Basheer):** D1–D3, D5, D6 as recommended; D4 phone
+  width (390 px) — reps mostly use the app on a phone.

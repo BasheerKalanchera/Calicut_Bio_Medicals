@@ -213,7 +213,10 @@ Territory Map already uses for `zone` rather than RLS INSERT/UPDATE policies.
   takes the five answers (counts as a visit, needs a next action, hospital
   must be chosen, Opportunity must be chosen / optional / not offered,
   Outcome/Learning must be filled in). Create requires all five; update
-  accepts the name only (Activity Type Table D5, D12).
+  accepts the name only (Activity Type Table D5, D12). Create also refuses
+  a type that has both "needs a next action" and "Outcome/Learning must be
+  filled in": closing a next action and a new lead's first activity can't
+  collect the Outcome/Learning field (Basheer, 3 Dec 2026).
 
 ## Frontend
 
@@ -224,7 +227,10 @@ Territory Map already uses for `zone` rather than RLS INSERT/UPDATE policies.
   just code and label. One screen, not six.
 - **Activity types:** the Add form also asks the five answers listed under
   Backend, none left unset; on an existing type they are shown but cannot
-  be changed, and only the name can (Activity Type Table D5, D12).
+  be changed, and only the name can (Activity Type Table D5, D12). The form
+  refuses to save a type with both "needs a next action" and
+  "Outcome/Learning must be filled in" ticked, and says why (Basheer, 3 Dec
+  2026).
 - `DemoApp.tsx` nav: add under **ADMINISTRATION** (Admin/GM-gated per decision #1,
   same `ADMIN_ROLES` check already used for User Directory/Territory Map/Audit Log) —
   `{ id: "referenceData", label: "Reference Data", icon: "🗂️", adminOnly: true }`.
