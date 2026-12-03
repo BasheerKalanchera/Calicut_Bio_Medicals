@@ -4,7 +4,7 @@ service rules and the repository pieces that don't need a real database."""
 import uuid
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 import pytest
 
@@ -237,6 +237,23 @@ class TestMoves:
         s.notifications.notify_work_handed_over.assert_called_once_with(
             recipient_user_id=s.receiver.id, from_user_id=s.giver.id, actor_id=s.actor.id
         )
+
+    def test_givers_unread_marketing_lead_notifications_are_cleared(self):
+        s = _Setup()
+        lead_a, lead_b = _lead(), _lead()
+        s.repo.list_open_marketing_leads.return_value = [lead_a, lead_b]
+        s.run()
+        assert s.notifications.mark_read_for_entity.call_args_list == [
+            call(s.giver.id, "marketing_lead", lead_a.id),
+            call(s.giver.id, "marketing_lead", lead_b.id),
+        ]
+
+    def test_no_notifications_cleared_when_marketing_leads_are_not_chosen(self):
+        s = _Setup()
+        s.repo.list_open_marketing_leads.return_value = [_lead()]
+        s.repo.list_open_opportunities.return_value = [_opportunity()]
+        s.run(include_marketing_leads=False)
+        s.notifications.mark_read_for_entity.assert_not_called()
 
     def test_next_actions_on_someone_elses_open_opportunity_move_too(self):
         """Plan D3, revised 3 Dec: the giver's follow-ups on an Opportunity

@@ -289,6 +289,12 @@ class UserService:
             self.repository.move_projects(project_ids, data.to_user_id, actor_id)
         if leads:
             self.repository.move_marketing_leads([lead.id for lead in leads], data.to_user_id)
+            # The giver's unread "lead assigned" bell items now point at leads
+            # that are no longer theirs; clear them, as a single reassignment
+            # does (MarketingLeadService).
+            if self.notification_service is not None:
+                for lead in leads:
+                    self.notification_service.mark_read_for_entity(from_user_id, "marketing_lead", lead.id)
         if actions:
             self.repository.move_reminders([a["id"] for a in actions], data.to_user_id, actor_id)
 
