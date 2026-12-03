@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime
 
 from app.core.exceptions import (
     AuthorizationError,
@@ -7,9 +8,20 @@ from app.core.exceptions import (
     NotFoundError,
     ValidationError,
 )
-from app.domains.organization.models import UserProfile
-from app.domains.organization.repository import UserRepository
-from app.domains.organization.schemas import UserCreate, UserUpdate
+from app.core.periods import IST
+from app.core.user_rules import MARKETING_USER_ROLE, refuse_marketing_user
+from app.domains.notification.service import NotificationService
+from app.domains.organization.models import UserProfile, WorkHandover
+from app.domains.organization.repository import BlastRadius, UserRepository
+from app.domains.organization.schemas import (
+    HandoverClash,
+    HandoverItems,
+    HandoverRecord,
+    HandoverRequest,
+    HandoverResult,
+    UserCreate,
+    UserUpdate,
+)
 
 _USER_WRITE_ROLES = {"General Manager", "Admin"}
 # Roles that may have no SBU. Admin/GM are the overlay tier; a Marketing User
@@ -19,9 +31,39 @@ _USER_WRITE_ROLES = {"General Manager", "Admin"}
 _SBU_OPTIONAL_ROLES = _USER_WRITE_ROLES | {"Marketing User"}
 
 
+def _end_of_today() -> datetime:
+    """Same cutoff the Overdue report uses: a next action due on or before the
+    end of today (IST) counts as overdue."""
+    return datetime.now(IST).replace(hour=23, minute=59, second=59, microsecond=999999)
+
+
+def _refuse_other_sbu(receiver: UserProfile, what: str, rows: list[tuple[str, uuid.UUID]]) -> None:
+    wrong = [name for name, sbu_id in rows if sbu_id != receiver.sbu_id]
+    if wrong:
+        shown = ", ".join(wrong[:3]) + (" and more" if len(wrong) > 3 else "")
+        raise BusinessRuleViolation(
+            f"{len(wrong)} of the {what} ({shown}) are in a different SBU from {receiver.display_name}. "
+            "Nothing was handed over."
+        )
+
+
+def _find_clashes(actions: list[dict], receiver_places: set[tuple[str, uuid.UUID]]) -> list[HandoverClash]:
+    seen: set[tuple[str, uuid.UUID]] = set()
+    clashes: list[HandoverClash] = []
+    for action in actions:
+        place = (action["level"], action["target_id"])
+        if place in receiver_places and place not in seen:
+            seen.add(place)
+            clashes.append(
+                HandoverClash(level=action["level"], target_id=action["target_id"], target_name=action["target_name"])
+            )
+    return clashes
+
+
 class UserService:
-    def __init__(self, repository: UserRepository):
+    def __init__(self, repository: UserRepository, notification_service: NotificationService | None = None):
         self.repository = repository
+        self.notification_service = notification_service
 
     def list_active_users(
         self,
@@ -157,12 +199,185 @@ class UserService:
             self.repository.replace_zones(user, data.zone_ids)
         return user
 
-    def user_blast_radius(self, user_id: uuid.UUID, *, role_name: str) -> tuple[int, int]:
+    def user_blast_radius(self, user_id: uuid.UUID, *, role_name: str) -> BlastRadius:
         if role_name not in _USER_WRITE_ROLES:
             raise AuthorizationError("Only General Manager and Admin roles can manage users")
         if not self.repository.get_by_id(user_id):
             raise NotFoundError(f"User {user_id} not found")
-        return self.repository.blast_radius(user_id)
+        return self.repository.blast_radius(user_id, _end_of_today())
+
+    def hand_over_work(
+        self,
+        from_user_id: uuid.UUID,
+        data: HandoverRequest,
+        *,
+        actor_id: uuid.UUID,
+        role_name: str,
+    ) -> HandoverResult:
+        """Hand Over Work plan D1-D11, D16. All or nothing: any refusal raises
+        before the first write, and the request's transaction rolls back if a
+        later step fails (get_db)."""
+        if role_name not in _USER_WRITE_ROLES:
+            raise AuthorizationError("Only General Manager and Admin roles can hand over work")
+        if from_user_id == data.to_user_id:
+            raise BusinessRuleViolation("Choose someone other than the person handing over.")
+        giver = self.repository.get_by_id(from_user_id)
+        if not giver:
+            raise NotFoundError(f"User {from_user_id} not found")
+        receiver = self.repository.get_by_id(data.to_user_id)
+        if not receiver:
+            raise NotFoundError(f"User {data.to_user_id} not found")
+        if giver.role.role_name == MARKETING_USER_ROLE:
+            raise BusinessRuleViolation("A Marketing User owns no work to hand over.")
+        refuse_marketing_user(receiver.role.role_name, "the receiver of handed-over work")
+        if receiver.is_active is False:
+            raise BusinessRuleViolation(f"{receiver.display_name} is not an active user.")
+
+        end_of_today = _end_of_today()
+        opportunities = self.repository.list_open_opportunities(from_user_id) if data.include_opportunities else []
+        projects = self.repository.list_open_projects(from_user_id) if data.include_projects else []
+        leads = self.repository.list_open_marketing_leads(from_user_id) if data.include_marketing_leads else []
+
+        # Opportunities the person doesn't own but holds an open next action on:
+        # those next actions move with them (D3, revised 3 Dec), so the SBU rule
+        # must cover those Opportunities too.
+        others_opportunities = (
+            self.repository.list_others_opportunities_with_next_actions(from_user_id)
+            if data.include_opportunities
+            else []
+        )
+
+        # D5: a receiver with an SBU takes only work in that SBU, checked per
+        # Opportunity (and per marketing lead, which carries an SBU too). A
+        # General Manager or Admin receiver is exempt. Projects have no SBU.
+        if receiver.sbu_id is not None and receiver.role.role_name not in _USER_WRITE_ROLES:
+            _refuse_other_sbu(
+                receiver, "Opportunities", [(o.name, o.sbu_id) for o in [*opportunities, *others_opportunities]]
+            )
+            _refuse_other_sbu(receiver, "marketing leads", [(lead.label, lead.sbu_id) for lead in leads])
+
+        opportunity_ids = [o.id for o in opportunities]
+        project_ids = [p.id for p in projects]
+        # Next actions on any open Opportunity or project move with that choice,
+        # whoever owns it (D3, revised 3 Dec); the customer-level ones are
+        # chosen by group (D4).
+        actions = []
+        if data.include_opportunities:
+            actions += self._next_action_items(from_user_id, "opportunity")
+        if data.include_projects:
+            actions += self._next_action_items(from_user_id, "project")
+        choice = data.customer_next_actions
+        if choice != "none":
+            actions += self._next_action_items(
+                from_user_id,
+                "customer",
+                due_on_or_before=end_of_today if choice == "overdue" else None,
+                due_after=end_of_today if choice == "not_yet_due" else None,
+            )
+
+        if not (opportunities or projects or leads or actions):
+            raise BusinessRuleViolation("There is nothing to hand over with these choices.")
+
+        # D6: places where the receiver already holds an open next action --
+        # found before the move, listed after it.
+        receiver_places = self.repository.open_reminder_places(data.to_user_id)
+        clashes = _find_clashes(actions, receiver_places)
+
+        if opportunity_ids:
+            self.repository.move_opportunities(opportunity_ids, data.to_user_id, actor_id)
+        if project_ids:
+            self.repository.move_projects(project_ids, data.to_user_id, actor_id)
+        if leads:
+            self.repository.move_marketing_leads([lead.id for lead in leads], data.to_user_id)
+        if actions:
+            self.repository.move_reminders([a["id"] for a in actions], data.to_user_id, actor_id)
+
+        items = {
+            "opportunities": [{"id": str(o.id), "label": o.name} for o in opportunities],
+            "projects": [{"id": str(p.id), "label": p.name} for p in projects],
+            "marketing_leads": [{"id": str(lead.id), "label": lead.label} for lead in leads],
+            "next_actions": [
+                {
+                    "id": str(a["id"]),
+                    "level": a["level"],
+                    "target_name": a["target_name"],
+                    "reminder_text": a["reminder_text"],
+                    "due_date": a["due_date"].isoformat(),
+                }
+                for a in actions
+            ],
+        }
+        record = self.repository.add_work_handover(
+            WorkHandover(
+                from_user_id=from_user_id,
+                to_user_id=data.to_user_id,
+                done_by=actor_id,
+                opportunity_count=len(opportunities),
+                project_count=len(projects),
+                marketing_lead_count=len(leads),
+                next_action_count=len(actions),
+                items=items,
+            )
+        )
+
+        if self.notification_service is not None and data.to_user_id != actor_id:
+            self.notification_service.notify_work_handed_over(
+                recipient_user_id=data.to_user_id, from_user_id=from_user_id, actor_id=actor_id
+            )
+
+        return HandoverResult(
+            id=record.id,
+            from_user_id=from_user_id,
+            to_user_id=data.to_user_id,
+            opportunity_count=len(opportunities),
+            project_count=len(projects),
+            marketing_lead_count=len(leads),
+            next_action_count=len(actions),
+            clashes=clashes,
+        )
+
+    def _next_action_items(
+        self,
+        user_id: uuid.UUID,
+        level: str,
+        *,
+        due_on_or_before: datetime | None = None,
+        due_after: datetime | None = None,
+    ) -> list[dict]:
+        rows = self.repository.list_open_reminders(
+            user_id, level=level, due_on_or_before=due_on_or_before, due_after=due_after
+        )
+        return [
+            {
+                "id": r.id,
+                "level": level,
+                "target_id": r.target_id,
+                "target_name": r.target_name,
+                "reminder_text": r.reminder_text,
+                "due_date": r.due_date,
+            }
+            for r in rows
+        ]
+
+    def list_received_handovers(self, user_id: uuid.UUID) -> list[HandoverRecord]:
+        """The receiver's own list (plan D14); filtered to the caller here as
+        well as by the table's read policy."""
+        return [
+            HandoverRecord(
+                id=record.id,
+                from_user_id=record.from_user_id,
+                from_user_name=from_name,
+                to_user_id=record.to_user_id,
+                done_by=record.done_by,
+                done_at=record.done_at,
+                opportunity_count=record.opportunity_count,
+                project_count=record.project_count,
+                marketing_lead_count=record.marketing_lead_count,
+                next_action_count=record.next_action_count,
+                items=HandoverItems.model_validate(record.items),
+            )
+            for record, from_name in self.repository.list_received_handovers(user_id)
+        ]
 
     def deactivate_user(self, user_id: uuid.UUID, *, role_name: str) -> UserProfile:
         if role_name not in _USER_WRITE_ROLES:

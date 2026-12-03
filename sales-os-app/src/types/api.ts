@@ -158,6 +158,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/{user_id}/hand-over": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hand Over Work */
+        post: operations["hand_over_work_api_v1_users__user_id__hand_over_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/work-handovers/received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Received Handovers */
+        get: operations["list_received_handovers_api_v1_work_handovers_received_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/deactivate": {
         parameters: {
             query?: never;
@@ -2090,6 +2124,20 @@ export interface components {
             message: string;
             data: components["schemas"]["DocumentResponse"];
         };
+        /** APIResponse[HandoverResult] */
+        APIResponse_HandoverResult_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            data: components["schemas"]["HandoverResult"];
+        };
         /** APIResponse[InstalledAssetResponse] */
         APIResponse_InstalledAssetResponse_: {
             /**
@@ -2987,6 +3035,21 @@ export interface components {
             message: string;
             /** Data */
             data: components["schemas"]["EligibleAccountResponse"][];
+        };
+        /** APIResponse[list[HandoverRecord]] */
+        APIResponse_list_HandoverRecord__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /** Data */
+            data: components["schemas"]["HandoverRecord"][];
         };
         /** APIResponse[list[MarketingLeadCommentResponse]] */
         APIResponse_list_MarketingLeadCommentResponse__: {
@@ -4061,6 +4124,183 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * HandoverClash
+         * @description D6: a place where the receiver now holds two open next actions.
+         */
+        HandoverClash: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "opportunity" | "project" | "customer";
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /** Target Name */
+            target_name: string;
+        };
+        /** HandoverItem */
+        HandoverItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+        };
+        /** HandoverItems */
+        HandoverItems: {
+            /**
+             * Opportunities
+             * @default []
+             */
+            opportunities: components["schemas"]["HandoverItem"][];
+            /**
+             * Projects
+             * @default []
+             */
+            projects: components["schemas"]["HandoverItem"][];
+            /**
+             * Marketing Leads
+             * @default []
+             */
+            marketing_leads: components["schemas"]["HandoverItem"][];
+            /**
+             * Next Actions
+             * @default []
+             */
+            next_actions: components["schemas"]["HandoverNextActionItem"][];
+        };
+        /** HandoverNextActionItem */
+        HandoverNextActionItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "opportunity" | "project" | "customer";
+            /** Target Name */
+            target_name: string;
+            /** Reminder Text */
+            reminder_text: string;
+            /**
+             * Due Date
+             * Format: date-time
+             */
+            due_date: string;
+        };
+        /**
+         * HandoverRecord
+         * @description One row of the receiver's "what was handed to you" list (D14).
+         */
+        HandoverRecord: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * From User Id
+             * Format: uuid
+             */
+            from_user_id: string;
+            /** From User Name */
+            from_user_name: string;
+            /**
+             * To User Id
+             * Format: uuid
+             */
+            to_user_id: string;
+            /**
+             * Done By
+             * Format: uuid
+             */
+            done_by: string;
+            /**
+             * Done At
+             * Format: date-time
+             */
+            done_at: string;
+            /** Opportunity Count */
+            opportunity_count: number;
+            /** Project Count */
+            project_count: number;
+            /** Marketing Lead Count */
+            marketing_lead_count: number;
+            /** Next Action Count */
+            next_action_count: number;
+            items: components["schemas"]["HandoverItems"];
+        };
+        /**
+         * HandoverRequest
+         * @description Hand Over Work plan D3/D4: the groups to move. Next actions on an
+         *     Opportunity or a project follow it; customer-level ones are chosen by
+         *     group, never one by one.
+         */
+        HandoverRequest: {
+            /**
+             * To User Id
+             * Format: uuid
+             */
+            to_user_id: string;
+            /**
+             * Include Opportunities
+             * @default true
+             */
+            include_opportunities: boolean;
+            /**
+             * Include Projects
+             * @default true
+             */
+            include_projects: boolean;
+            /**
+             * Include Marketing Leads
+             * @default true
+             */
+            include_marketing_leads: boolean;
+            /**
+             * Customer Next Actions
+             * @default all
+             * @enum {string}
+             */
+            customer_next_actions: "all" | "overdue" | "not_yet_due" | "none";
+        };
+        /** HandoverResult */
+        HandoverResult: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * From User Id
+             * Format: uuid
+             */
+            from_user_id: string;
+            /**
+             * To User Id
+             * Format: uuid
+             */
+            to_user_id: string;
+            /** Opportunity Count */
+            opportunity_count: number;
+            /** Project Count */
+            project_count: number;
+            /** Marketing Lead Count */
+            marketing_lead_count: number;
+            /** Next Action Count */
+            next_action_count: number;
+            /** Clashes */
+            clashes: components["schemas"]["HandoverClash"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -6524,6 +6764,36 @@ export interface components {
             direct_report_count: number;
             /** Open Opportunity Count */
             open_opportunity_count: number;
+            /**
+             * Opportunity Next Action Count
+             * @default 0
+             */
+            opportunity_next_action_count: number;
+            /**
+             * Customer Overdue Next Action Count
+             * @default 0
+             */
+            customer_overdue_next_action_count: number;
+            /**
+             * Customer Not Yet Due Next Action Count
+             * @default 0
+             */
+            customer_not_yet_due_next_action_count: number;
+            /**
+             * Open Project Count
+             * @default 0
+             */
+            open_project_count: number;
+            /**
+             * Project Next Action Count
+             * @default 0
+             */
+            project_next_action_count: number;
+            /**
+             * Open Marketing Lead Count
+             * @default 0
+             */
+            open_marketing_lead_count: number;
         };
         /** UserCreate */
         UserCreate: {
@@ -7357,6 +7627,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["APIResponse_UserBlastRadius_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hand_over_work_api_v1_users__user_id__hand_over_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoverRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_HandoverResult_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_received_handovers_api_v1_work_handovers_received_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_list_HandoverRecord__"];
                 };
             };
             /** @description Validation Error */

@@ -13,7 +13,7 @@ from app.domains.audit.models import AuditLog
 from app.domains.document.models import Document
 from app.domains.marketing_lead.models import MarketingLead
 from app.domains.opportunity.models import Opportunity, OpportunityItem, OpportunityStakeholder, Split
-from app.domains.organization.models import UserProfile, UserZone
+from app.domains.organization.models import UserProfile, UserZone, WorkHandover
 from app.domains.planning.models import TargetPlan, TargetPlanAccount, TargetPlanBrandSplit
 from app.domains.product.models import Product
 from app.domains.project.models import Project
@@ -54,6 +54,9 @@ _FIELD_RESOLVER_MAP: dict[str, type] = {
     "gate_override_set_by": UserProfile,
     "full_payment_confirmed_by": UserProfile,
     "assigned_to_user_id": UserProfile,
+    "from_user_id": UserProfile,
+    "to_user_id": UserProfile,
+    "done_by": UserProfile,
     "approved_by": UserProfile,
     "reviewed_by": UserProfile,
     "uploaded_by_user_id": UserProfile,
@@ -173,6 +176,8 @@ _TABLE_SPECS: dict[str, _TableSpec] = {
     "target_plan_brand_split": _TableSpec(
         TargetPlanBrandSplit, label=(("fk", "brand_id"),), parents=(_TARGET_PLAN,), is_line=True
     ),
+    # Hand Over Work (migration 0071): one Added line per hand-over.
+    "work_handover": _TableSpec(WorkHandover, label=(("fk", "from_user_id"), ("fk", "to_user_id"))),
     "document": _TableSpec(
         Document,
         label=(("attr", "file_name"),),

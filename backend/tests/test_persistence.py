@@ -79,8 +79,9 @@ def test_all_28_tables_registered():
     # (0062_annual_target_planning.py).
     # 41, not 40: Activity Type table added activity_type_ref
     # (0070_activity_type_ref.py). No relationship().
+    # 42, not 41: Hand Over Work added work_handover (0071_work_handover.py).
     table_count = len(Base.metadata.tables)
-    assert table_count == 41, f"Expected 41 tables, found {table_count}"
+    assert table_count == 42, f"Expected 42 tables, found {table_count}"
 
 
 def test_mapper_configuration_succeeds():

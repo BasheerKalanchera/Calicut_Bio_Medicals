@@ -179,6 +179,26 @@ class NotificationService:
         )
         return self.repository.create(notification)
 
+    def notify_work_handed_over(
+        self,
+        *,
+        recipient_user_id: uuid.UUID,
+        from_user_id: uuid.UUID,
+        actor_id: uuid.UUID,
+    ) -> Notification:
+        # Hand Over Work plan D7: one notification for the whole hand-over, not
+        # one per Opportunity. entity_id is the giver; the receiver's list
+        # (plan D14) is read from the hand-overs table. Non-urgent.
+        notification = Notification(
+            recipient_user_id=recipient_user_id,
+            type="WORK_HANDED_OVER",
+            entity_type="user_profile",
+            entity_id=from_user_id,
+            created_by=actor_id,
+            is_urgent=False,
+        )
+        return self.repository.create(notification)
+
     def notify_plan_submitted(
         self,
         *,

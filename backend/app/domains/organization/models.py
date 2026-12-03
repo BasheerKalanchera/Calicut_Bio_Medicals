@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import UUID, Boolean, ForeignKey, String
+from sqlalchemy import UUID, Boolean, DateTime, ForeignKey, Integer, String, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import AuditMixin, Base
@@ -78,3 +80,29 @@ class UserZone(AuditMixin, Base):
         back_populates="zones", foreign_keys=[user_id], lazy="joined"
     )
     zone: Mapped[Zone] = relationship(back_populates="user_zones", lazy="joined")
+
+
+class WorkHandover(Base):
+    """One row per hand-over of work from one person to another (Hand Over
+    Work plan, D8/D14/D16; migration 0071). A record, never edited -- no
+    updated_* columns. `items` is the list of what moved, read back by the
+    receiver's "what was handed to you" screen."""
+
+    __tablename__ = "work_handover"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    from_user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False
+    )
+    to_user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False
+    )
+    done_by: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False
+    )
+    done_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    opportunity_count: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    project_count: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    marketing_lead_count: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    next_action_count: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    items: Mapped[dict] = mapped_column(JSONB, nullable=False)

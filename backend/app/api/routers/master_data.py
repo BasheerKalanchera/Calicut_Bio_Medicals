@@ -10,9 +10,19 @@ from app.api.dependencies import get_current_user
 from app.api.schemas import APIResponse, PaginatedResponse
 from app.db.base import ReferenceRepository
 from app.db.session import get_db
+from app.domains.notification.repository import NotificationRepository
+from app.domains.notification.service import NotificationService
 from app.domains.organization.models import UserProfile
 from app.domains.organization.repository import UserRepository
-from app.domains.organization.schemas import UserBlastRadius, UserCreate, UserListResponse, UserUpdate
+from app.domains.organization.schemas import (
+    HandoverRecord,
+    HandoverRequest,
+    HandoverResult,
+    UserBlastRadius,
+    UserCreate,
+    UserListResponse,
+    UserUpdate,
+)
 from app.domains.organization.service import UserService
 from app.domains.reference.models import (
     SBU,
@@ -162,7 +172,10 @@ def search_zones_for_customer(
 def _get_user_service(
     db: Session = Depends(get_db),
 ) -> UserService:
-    return UserService(repository=UserRepository(db))
+    return UserService(
+        repository=UserRepository(db),
+        notification_service=NotificationService(repository=NotificationRepository(db)),
+    )
 
 
 def _to_user_list_response(user: UserProfile) -> UserListResponse:
@@ -235,14 +248,29 @@ def get_user_blast_radius(
     current_user: UserProfile = Depends(get_current_user),
     service: UserService = Depends(_get_user_service),
 ) -> APIResponse[UserBlastRadius]:
-    direct_report_count, open_opportunity_count = service.user_blast_radius(
-        user_id, role_name=current_user.role.role_name
+    blast_radius = service.user_blast_radius(user_id, role_name=current_user.role.role_name)
+    return APIResponse(data=UserBlastRadius(**blast_radius._asdict()))
+
+
+@router.post("/users/{user_id}/hand-over")
+def hand_over_work(
+    user_id: uuid.UUID,
+    body: HandoverRequest,
+    current_user: UserProfile = Depends(get_current_user),
+    service: UserService = Depends(_get_user_service),
+) -> APIResponse[HandoverResult]:
+    result = service.hand_over_work(
+        user_id, body, actor_id=current_user.id, role_name=current_user.role.role_name
     )
-    return APIResponse(
-        data=UserBlastRadius(
-            direct_report_count=direct_report_count, open_opportunity_count=open_opportunity_count
-        )
-    )
+    return APIResponse(data=result)
+
+
+@router.get("/work-handovers/received")
+def list_received_handovers(
+    current_user: UserProfile = Depends(get_current_user),
+    service: UserService = Depends(_get_user_service),
+) -> APIResponse[list[HandoverRecord]]:
+    return APIResponse(data=service.list_received_handovers(current_user.id))
 
 
 @router.post("/users/{user_id}/deactivate")
