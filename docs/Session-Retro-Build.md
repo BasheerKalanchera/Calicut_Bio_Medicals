@@ -8,6 +8,24 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 3 Dec 2026 — 4 corrections
+- "Why are you bothered about UAT backup? That is PC session's job" — I
+  made a remark about the UAT backup, a Due-today item the Build session
+  skips.
+- "Why did you leave this one out" — I left a person's next actions on
+  someone else's Opportunity staying with the giver; they must move to the
+  receiver (done, D3 revised).
+- "This should be there in the session transcript, right? Why do you need
+  to re-run the code review" — I said the findings B, F and G wording was
+  unrecoverable without reading the earlier transcript first.
+- "Why don't you do the merge by leaving that blank line from PC session
+  intact" — I stopped and asked about the dirty archive file instead of
+  saving a patch, restoring it after the fast-forward and carrying on.
+- Not counted: his explain-this requests about the checkout question, the
+  "extra database reads" and the "User Directory help text" step (my
+  wording had too many identifiers; no guard possible), and his
+  design questions. No guard to add.
+
 ## 2 Dec 2026 — 1 correction
 - "What is this? Both mailbox messages are the ones already logged earlier"
   — the hook showed two old messages again and I answered with the same
