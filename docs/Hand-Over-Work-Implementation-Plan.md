@@ -180,8 +180,9 @@ The Deactivate pop-up's counts become one line each.
    not real (next actions with no hospital: none on Dev or UAT, read-only
    check 3 Dec; the receiver can see moved next actions). Three left
    alone (B, F, G) and one (E) is the schema apply after the merge. Backend 1965 passed, 10
-   skipped; ruff, tsc and lint clean. E2E pending; User Manual and help
-   text not yet written.
+   skipped; ruff, tsc and lint clean. E2E pending. **User Manual and
+   in-app help text: Build & Test writes them after the E2E, not the Build
+   session (Basheer, 3 Dec).**
 
 Rough size: one to two Build & Test days, plus about half a day for the
 list in D14 (estimate, not counted).
@@ -236,7 +237,8 @@ Each gets a before/after check in the E2E plan.
 - Backlog "People changes SOP": point to this plan; the in-app step is
   now this plan.
 - Traceability: a beyond-contract row, if Basheer wants one.
-- User Manual and in-app help: the User Directory section.
+- User Manual and in-app help: the User Directory section — written by
+  Build & Test once the E2E is done (Basheer, 3 Dec).
 
 ## 6. Technical addendum
 

@@ -7,22 +7,24 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT — Hand-Over Work: User Manual and help text, then the merge question
+## NEXT — Hand-Over Work: merge after lunch (3 Dec)
 - **Hand Over Work (`docs/Hand-Over-Work-Implementation-Plan.md`, D1–D16)
   is built and reviewed.** Step 1 (server) `a9ee5ea`, step 2 (screens)
   `588d30d`, review fix D `78e911f`, all pushed 3 Dec; backend 1965 passed,
   10 skipped, ruff, tsc, lint clean; not run in a browser. Review (7
-  findings): A and C dropped, D fixed, B, F, G left alone (their wording
-  is not written down anywhere; ask Basheer if he wants them in the
-  Backlog), E is the schema apply after the merge.
-- **Docs batch written 3 Dec in the worktree, awaiting Basheer's yes to
-  commit:** plan Status and "Built:" lines, BR-ORG-04 and BR-ORG-05
+  findings): A and C dropped, D fixed, E is the schema apply after the
+  merge; the other three (simultaneous saves, hand-over to self / bell
+  list length, extra reads in the pop-ups) left alone, no Backlog entry
+  (Basheer, 3 Dec). UAT size check 3 Dec (read-only): largest list 31
+  Opportunities, 9 projects, 17 leads; no real impact from the extra reads.
+- **Docs batch committed `50b75e8` and pushed 3 Dec (no code changed
+  since the review):** plan Status and "Built:" lines, BR-ORG-04 and BR-ORG-05
   headings, matrix rows, Marketing plan Status and Backlog entry, direct-
   reports Backlog entry (decided: out of this build), Hand-Over E2E plan
   steps 9, 12 and new 18 (steps now 22), archive entry 3 Dec, this note.
-- **Then:** User Manual and in-app help for the User Directory section,
-  then ask Basheer about merge timing. Merge waits for Build & Test's
-  Marketing User Access E2E on Dev.
+- **Then:** Basheer said (3 Dec) the merge happens after lunch; confirm
+  Build & Test's Marketing User Access E2E on Dev is done first. User Manual and in-app help are
+  Build & Test's, after the E2E (Basheer, 3 Dec) — not this session's.
 - **At the merge:** bring `main` into the branch, rebuild `api.ts`
   (don't merge it), apply migration 0071 to Dev (untested against a DB so
   far), regenerate `Physical-Schema.sql`, record "applied to Dev,
