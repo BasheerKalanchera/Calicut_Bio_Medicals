@@ -664,3 +664,30 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   (GM); the receiver is "Test - Sales Rep" (Sales Staff, Imaging, Mangalore,
   manager Fazal). P1, P2 and S1 Pass; steps 1–22 not run. Resumes 4 Dec
   at S2.
+## 2026-12-04 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-04_0617.dump`,
+  1,109,711 bytes, 537 entries on read-back; oldest dump (20 Nov) pruned,
+  14 kept (21 Nov–4 Dec). Basheer copied it to Google Drive.
+
+## 2026-12-04 — Due today chores made Plan & Chore's only (Plan & Chore)
+
+- Build & Test listed the UAT backup, tidy-up and Harness review as due
+  this morning: the start-up hook told every session to, while its skill
+  said skip them (nothing was run). Cause: the 29 Nov CLAUDE.md trim moved
+  the Due today rule to `plan-and-chore` and dropped the build skills'
+  "overrides" clause, but the hook (unchanged since 6 Oct) still spoke to
+  every session. Basheer: chores are Plan & Chore's only; do it properly.
+- Fixed (Basheer approved the before-and-after of every change, then an
+  outside review added three misses and a full search found four more):
+  the four chore checks moved word for word to `.claude/tools/due_today.sh`,
+  run by the `plan-and-chore` first reply; build skills' skip lines removed;
+  CLAUDE.md names which jobs are Plan & Chore's only (daily retro stays with
+  every session); every pointer to the old hook sections updated.
+  Tested: old hook and new check identical, today (both silent) and with a
+  blank skipped list (both list tidy-up and Harness review). Committed and
+  pushed `4647a29` (P120). Build's worktree gets it at its next merge from
+  `main`.
+- Still open: Backlog UAT backup entry (line 1773) still says "SessionStart
+  reminder" — proposed fix asked, not answered.
+

@@ -44,3 +44,11 @@ Counted from `day_messages.py plan 2026-12-03` (3 sessions, 47 messages).
 - Afternoon, trial video (5): demo data setup "too formal" before a trial (15:16); the slide-in transition I added (16:03); "Why not use the script given by the reviewer?" (16:48); the WhatsApp note assumed the earlier reviewer, but it was a new one needing full context (17:31); "Why commit now?" before a refresh (19:13).
 - Evening (0): v7, the edge-tts check, v8 with the Neerja Expressive voice (accepted as the template, D8–D9), and a review of another tool's video.
 No guard fits (wording and judgement), so no tracker line. Done today: UAT backup; `/progress-update` skill and the 2 Dec entry; Hand Over Work direct reports kept out of the build; Explainer Videos plan Approved (`6d6c3e3`), trial video versions 1–8, D7–D9 (this docs batch).
+
+## 4 Dec 2026 — 13 corrections
+
+Counted from `day_messages.py plan 2026-12-04` (2 sessions, 21 messages).
+- Morning, opening (1): a handover line he couldn't follow ("What is this … And why Video 4?", 06:09).
+- Due today chores fix (12): I didn't first check what the 29 Nov changes broke (07:18); three times he pointed to the simpler fix (move the chores to Plan & Chore only; drop the build skills' lines, 07:44–07:58) and asked to see every item before and after; at 08:23, three points: the hook's other jobs weren't clear, and two of my changes weren't needed; "How can I be sure you have done all…" (10:24); the outside review found three misses (15:52); a line he couldn't place (15:58); his wording replaced mine (16:04); "Hope we have fixed all the places" led to four more pointers (16:32).
+- Evening (0): checking whose changes are uncommitted.
+No new guard: P120 is the structural fix (chore checks now in one tool, run only by Plan & Chore). The misses repeat the 29 Nov one (half-moved rule, stale pointers), and CLAUDE.md's "search for the old wording" rule already covers it. Done today: UAT backup; Due today chores made Plan & Chore's only (`4647a29`); a check of whose changes are uncommitted (this docs batch).
