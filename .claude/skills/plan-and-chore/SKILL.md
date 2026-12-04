@@ -11,7 +11,7 @@ of the code; added 2026-10-17). Written 2026-10-16 from his opening messages sin
 10 Oct (P83 in `docs/Process-Improvements.md`).
 
 ## This session does
-- The Due today items (SessionStart hook), UAT backup first.
+- The Due today items (from the chore check, `.claude/tools/due_today.sh`), UAT backup first.
 - Planning: discussion papers, implementation plans, decisions, E2E test
   plans written ahead of a build.
 - Chores: the handover's "Chores" section, data clean-ups (shown first).
@@ -31,8 +31,9 @@ of the code; added 2026-10-17). Written 2026-10-16 from his opening messages sin
 
 ## First reply
 1. If the arguments say "restarted", do "Recovery" below first.
-2. Open with the "Due today" list from the SessionStart hook, UAT backup
-   first; ask about each and run nothing until Basheer answers.
+2. Run `sh .claude/tools/due_today.sh` and open with the "Due today" list
+   it prints, UAT backup first; ask about each and run nothing until
+   Basheer answers. If it prints nothing, nothing is due.
 3. The every-message hook has shown this session's note
    (`.claude/session-handover-plan.md`); check its claims against git, then
    list, in a few lines, the planning and chore items waiting there.
@@ -43,13 +44,14 @@ of the code; added 2026-10-17). Written 2026-10-16 from his opening messages sin
 
 ## Due today list
 Moved here word for word from CLAUDE.md "Session handoff" on 2026-11-29
-(`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M4); Build and Build & Test
-skip Due today items.
-- **Surfacing hook reminders:** Basheer never sees SessionStart hook output —
+(`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M4). The chore checks themselves
+moved here from the start-up hook on 2026-12-04, so Build and Build & Test
+never see them.
+- **Surfacing due chores:** Basheer never sees the chore check's output —
   only Claude does. Whenever it reports something due, the first reply of the
   session opens with a short "Due today" list, asking whether to run each item,
   before answering anything else — even if his first message is unrelated.
-  *(2026-09-25)*
+  *(2026-09-25, 2026-12-04)*
 
 ## Starting a session and the handover note
 Moved here word for word from CLAUDE.md "Session handoff" on 2026-11-29

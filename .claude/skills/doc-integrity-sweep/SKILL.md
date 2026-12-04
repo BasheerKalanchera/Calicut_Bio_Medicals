@@ -1,6 +1,6 @@
 ---
 name: doc-integrity-sweep
-description: Cabio documentation tidy-up (every alternate day). Load when the session-start hook says a doc-integrity sweep is due, or when Basheer asks for a documentation tidy-up, consistency sweep, or doc-sync check. Compares what the docs claim with what git shows, fixes gaps with one batch approval, and logs the result.
+description: Cabio documentation tidy-up (every alternate day). Load when Plan & Chore's chore check says a doc-integrity sweep is due, or when Basheer asks for a documentation tidy-up, consistency sweep, or doc-sync check. Compares what the docs claim with what git shows, fixes gaps with one batch approval, and logs the result.
 ---
 
 # Documentation tidy-up (every alternate day)
@@ -94,7 +94,7 @@ Append one line to `docs/Doc-Integrity-Sweep-Log.md`:
 
 `- YYYY-MM-DD | found N | fixed N | deferred N | broken links TOTAL | slice: <what was covered> | <one-line summary>`
 
-The session-start hook reads the date on the last line to decide when the
+The chore check (`.claude/tools/due_today.sh`) reads the date on the last line to decide when the
 next sweep is due. A skipped log line means the reminder keeps firing.
 
 ## Frequency
@@ -102,14 +102,14 @@ next sweep is due. A skipped log line means the reminder keeps firing.
 Moved here word for word from CLAUDE.md on 2026-11-29
 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3):
 - **Documentation tidy-up, every alternate day:** counted from the last
-  tidy-up, not tied to any other task. When the SessionStart hook says
+  tidy-up, not tied to any other task. When Plan & Chore's chore check says
   it's due, load the `doc-integrity-sweep` skill and offer to run it.
   *(2026-09-24, 2026-10-07, 2026-10-15)*
 
 Every alternate day (Basheer, 2026-10-07; was daily), counted from the
 last sweep on its own (Basheer, 2026-10-15; was tied to the UAT
 data-quality check, which is now paused). Set in
-`.claude/hooks/session-start.sh` section 2c: due when `SWEEP_EVERY_DAYS`
+`.claude/tools/due_today.sh` (the tidy-up block): due when `SWEEP_EVERY_DAYS`
 (2) have passed since the last sweep-log line. Further cuts proposed, and **Basheer decides each change**:
 - after 14 days, if the last 5 sweeps each found ≤1 real issue → every 3 days
 - after 2 more quiet weeks → weekly

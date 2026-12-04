@@ -68,8 +68,6 @@ of the build**, after Build & Test's E2E is done and Basheer says go
   2026-10-20) runs here too; fix a refusal with
   `sh C:/Users/Basheer/GitHub/Calicut_Bio_Medicals/.githooks/check-api-types.sh --write`.
   At merge, rebuild `api.ts` rather than merging it.
-- Due today items: skip them, don't list them (as Build & Test; the Due
-  today list is Plan & Chore's only).
 - Plan decisions: if building shows a plan's shape must change, stop and
   ask (CLAUDE.md).
 

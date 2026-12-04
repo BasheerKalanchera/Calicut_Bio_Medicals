@@ -24,8 +24,6 @@ afterwards. Written 2026-10-16 from his opening messages since
   goes as a message (`session-messages` skill), shown to Basheer first.
 
 ## It leaves alone
-- Due today items: skip them, don't list them (Basheer, 2026-10-13). The Due
-  today list is Plan & Chore's only.
 - Plan decisions: if building shows a plan's shape must change, stop and
   ask (CLAUDE.md).
 - Docs batches and chores — Plan & Chore.

@@ -37,8 +37,8 @@ ENV_FILES = {
 # almost certainly a Rupees-for-Lakhs slip; the largest real annual brand
 # target is ~₹14 Cr (Basheer, 2026-09-29).
 TARGET_LIMIT_LAKHS = 2000
-# One line per completed run, next to backup_log.txt. The SessionStart hook in
-# .claude/settings.json reads the last line to remind when a run is due
+# One line per completed run, next to backup_log.txt. The chore check
+# (.claude/tools/due_today.sh) reads the last line to remind when a run is due
 # (every alternate day, run under Basheer's supervision).
 RUN_LOG = Path(r"C:\Backups\CabioUAT\data_consistency_reports\data_quality_log.txt")
 # Section 18: look-alike groups a rep has confirmed are different places.

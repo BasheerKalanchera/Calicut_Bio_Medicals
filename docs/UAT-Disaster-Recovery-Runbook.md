@@ -26,8 +26,8 @@ whether that gap is acceptable before proceeding.
 
 - **Primary:** `C:\Backups\CabioUAT\DB_Backups` on Basheer's laptop — the 14 newest
   dumps, produced by `scripts/backup_uat.ps1`.
-  Taken daily, prompted by the Claude session-start reminder
-  (`.claude/hooks/session-start.sh`) whenever no dump is dated today
+  Taken daily, prompted by Plan & Chore's chore check
+  (`.claude/tools/due_today.sh`) whenever no dump is dated today
   (since 2026-09-24).
   The script keeps the 14 newest `cabio_uat_*.dump` files and deletes the
   rest — count-based since 2026-09-25 (was a 14-day window), so missed days

@@ -1,7 +1,7 @@
 # Documentation Tidy-up Log
 
 One line per sweep, newest last. Written by the `doc-integrity-sweep` skill.
-The session-start hook reads the date on the last line to decide when the
+The chore check (`.claude/tools/due_today.sh`) reads the date on the last line to decide when the
 next sweep is due.
 
 **Basheer's weekly two-minute check:** did a sweep happen every alternate day, and are

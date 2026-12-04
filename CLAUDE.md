@@ -58,9 +58,10 @@ code or changing structure. On any conflict, the document wins over this file.
 - **Jobs with a due date** — daily retro and weekly Harness Engineering
   review (`harness-engineering`), documentation tidy-up
   (`doc-integrity-sweep`), UAT data-quality check
-  (`cabio-db-and-scripting`): the SessionStart hook says when each is
-  due; load its skill. Basheer never sees hook output; how it's raised
-  with him is in the `plan-and-chore` skill. *(2026-11-29)*
+  (`cabio-db-and-scripting`): Plan & Chore's chore check says when each
+  is due; load its skill. The tidy-up, Harness review and data-quality
+  check are Plan & Chore's only (see the `plan-and-chore` skill, "Due today
+  list"); the daily retro stays with every session. *(2026-11-29, 2026-12-04)*
 - **Documentation homes:** each kind of fact lives in one doc. Everywhere else
   links to it and never restates it. Feature status → Traceability; E2E
   result → that feature's test plan; environments/rollout/UAT→Prod gates →

@@ -1,6 +1,6 @@
 ---
 name: harness-engineering
-description: Cabio Sales OS daily retro (one per session type per day, at wind-up) and weekly Harness Engineering review (was "process review"; tracker docs/Process-Improvements.md). Load at wind-up for the day for the retro, when a session finds a missed day's retro, and when the SessionStart hook says the Harness Engineering review is due.
+description: Cabio Sales OS daily retro (one per session type per day, at wind-up) and weekly Harness Engineering review (was "process review"; tracker docs/Process-Improvements.md). Load at wind-up for the day for the retro, when a session finds a missed day's retro, and when Plan & Chore's chore check says the Harness Engineering review is due.
 ---
 
 # Cabio — daily retro and weekly Harness Engineering review
@@ -19,9 +19,9 @@ Word for word (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3 and M7):
   (the count of Basheer's corrections across that day's sessions of that
   type); a day with no retro is written first by the next session of that
   type. A slip that touched live data, UAT or lost work goes to the tracker
-  at once. The weekly Harness Engineering review when the hook says it's
+  at once. The weekly Harness Engineering review when Plan & Chore's chore check says it's
   due — load the `harness-engineering` skill for both. *(2026-10-06,
-  2026-10-08, 2026-10-21, 2026-11-29)*
+  2026-10-08, 2026-10-21, 2026-11-29, 2026-12-04)*
 - **A requested retrospective** — show it in chat as its own turn before writing it
   to Progress-Archive and committing. *(2026-09-18)*
 
@@ -64,6 +64,6 @@ says yes. Aim: his time on process work comes down to zero.
    one, shown first.
 3. Watch-list lines with no repeat 14 days after "Added" are deleted.
 4. Add one line under "Reviews" in the tracker: date, corrections this
-   week vs last, what was built. The SessionStart hook (block 2d) reads
-   this line's date.
+   week vs last, what was built. The chore check (`.claude/tools/due_today.sh`)
+   reads this line's date.
 5. Changes go in the next docs batch (own approval).
