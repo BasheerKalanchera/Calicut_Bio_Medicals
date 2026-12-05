@@ -746,3 +746,19 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   then run it (caught before the commit). `generate_scorecard.py --check` OK
   (42 Done, 6 Partial, 1 Not started).
 
+## 2026-12-05 — Build: branch brought up to `main`; two messages to Plan & Chore (Build)
+
+- Worktree `build` brought up to `main` (9e23779, fast-forward; branch not
+  pushed). Its old uncommitted handover note (pre-merge text) was saved to
+  the session scratchpad and replaced by `main`'s current one.
+- Nothing to build: Hand Over Work is on `main` and through its E2E (22 of
+  22); Demo Qualification (N1–N16) stays parked until Plan & Chore sends
+  back a replanned, approved plan.
+- Messages sent to Plan & Chore (Basheer's yes each time): a test message
+  (the worktree can write the mailbox); the Payment Terms message — take
+  it up, ask whether the leadership review is done, re-check code
+  references and BR-ORG-04/05, say who builds it (the 30 Nov plan had it for
+  Build & Test; Basheer changed the recipient, 5 Dec); the Demo
+  Qualification message — parked, open gaps listed, next migration 0072.
+  The mailbox showed only the last one afterwards; the first two were
+  probably already taken up and cleared (not confirmed).

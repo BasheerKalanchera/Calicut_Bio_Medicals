@@ -8,6 +8,17 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 5 Dec 2026 — 2 corrections
+- "No need to make it this elaborate" — I drafted the Payment Terms message
+  to Plan & Chore as a long brief for a message Basheer wanted as a short
+  test.
+- "Send it" — he had to ask twice: I sent only the short test message and
+  said the Payment Terms one was still unsent, instead of sending the
+  shortened Payment Terms text he had asked for.
+- Not counted: "Send the Payment Terms message to PLAN & CHORE now" (a
+  changed recipient from the 30 Nov plan, a new instruction). No guard to
+  add.
+
 ## 3 Dec 2026 — 4 corrections
 - "Why are you bothered about UAT backup? That is PC session's job" — I
   made a remark about the UAT backup, a Due-today item the Build session
