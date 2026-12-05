@@ -22,7 +22,16 @@ def _get_service(db: Session = Depends(get_db)) -> NotificationService:
 
 
 def _to_response(row: NotificationRow) -> NotificationResponse:
-    notification, opportunity_name, account_name, account_id, opportunity_id, plan_period, plan_sbu_id = row
+    (
+        notification,
+        opportunity_name,
+        account_name,
+        account_id,
+        opportunity_id,
+        plan_period,
+        plan_sbu_id,
+        entity_user_name,
+    ) = row
     return NotificationResponse(
         id=notification.id,
         type=notification.type,
@@ -38,6 +47,7 @@ def _to_response(row: NotificationRow) -> NotificationResponse:
         opportunity_id=opportunity_id,
         plan_period=plan_period,
         plan_sbu_id=plan_sbu_id,
+        entity_user_name=entity_user_name,
     )
 
 

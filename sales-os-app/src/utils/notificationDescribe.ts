@@ -36,9 +36,12 @@ export function describeNotification(n: NotificationResponse): string {
     return `${who} commented on an activity`;
   }
   if (n.type === "WORK_HANDED_OVER") {
-    // Hand Over Work: one line for the whole hand-over; the click opens the
-    // receiver's "what was handed to you" list.
-    return `${who} handed work over to you`;
+    // Hand Over Work: one line for the whole hand-over, naming the doer and
+    // the giver (D17); the click opens the receiver's "what was handed to
+    // you" list.
+    return n.entity_user_name
+      ? `${who} handed ${n.entity_user_name}'s work over to you`
+      : `${who} handed work over to you`;
   }
   if (n.type === "TARGET_PLAN_SUBMITTED" || n.type === "TARGET_PLAN_APPROVED" || n.type === "TARGET_PLAN_REJECTED") {
     // Who and which quarter only -- the plan itself is on the screen the

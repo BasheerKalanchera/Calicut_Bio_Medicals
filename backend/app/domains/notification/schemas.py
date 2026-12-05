@@ -36,6 +36,10 @@ class NotificationResponse(BaseModel):
     # & Coverage Planning there and the bell can name the quarter.
     plan_period: str | None = None
     plan_sbu_id: uuid.UUID | None = None
+    # Only populated for entity_type == "user_profile" (WORK_HANDED_OVER,
+    # Hand Over Work D17) -- the giver's name, so the bell reads "<doer>
+    # handed <giver>'s work over to you".
+    entity_user_name: str | None = None
 
 
 class UnreadCountResponse(BaseModel):

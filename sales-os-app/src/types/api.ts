@@ -4771,6 +4771,8 @@ export interface components {
             plan_period?: string | null;
             /** Plan Sbu Id */
             plan_sbu_id?: string | null;
+            /** Entity User Name */
+            entity_user_name?: string | null;
         };
         /** OpportunitiesOnHoldResponse */
         OpportunitiesOnHoldResponse: {

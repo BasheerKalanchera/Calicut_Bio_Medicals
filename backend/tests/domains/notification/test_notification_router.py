@@ -67,7 +67,7 @@ class TestListNotifications:
         notification = _mock_notification()
         mock_db = MagicMock()
         mock_db.execute.return_value.all.return_value = [
-            (notification, "Radiology Upgrade", "Test Hospital", None, None, None, None)
+            (notification, "Radiology Upgrade", "Test Hospital", None, None, None, None, None)
         ]
 
         _setup_overrides(mock_db)
@@ -94,7 +94,7 @@ class TestListNotifications:
         )
         mock_db = MagicMock()
         mock_db.execute.return_value.all.return_value = [
-            (notification, None, "Test Hospital", account_id, opportunity_id, None, None)
+            (notification, None, "Test Hospital", account_id, opportunity_id, None, None, None)
         ]
 
         _setup_overrides(mock_db)
@@ -116,7 +116,7 @@ class TestListNotifications:
         )
         mock_db = MagicMock()
         mock_db.execute.return_value.all.return_value = [
-            (notification, None, None, None, None, "2026-Q3", sbu_id)
+            (notification, None, None, None, None, "2026-Q3", sbu_id, None)
         ]
 
         _setup_overrides(mock_db)
@@ -130,6 +130,28 @@ class TestListNotifications:
         assert item["plan_period"] == "2026-Q3"
         assert item["plan_sbu_id"] == str(sbu_id)
         assert item["opportunity_name"] is None
+        assert item["entity_user_name"] is None
+
+    def test_work_handed_over_notification_carries_the_givers_name(self, client: TestClient) -> None:
+        """Hand Over Work D17: the bell says whose work was handed over."""
+        notification = _mock_notification(
+            type="WORK_HANDED_OVER", entity_type="user_profile", entity_id=uuid.uuid4()
+        )
+        mock_db = MagicMock()
+        mock_db.execute.return_value.all.return_value = [
+            (notification, None, None, None, None, None, None, "Fazal")
+        ]
+
+        _setup_overrides(mock_db)
+        try:
+            response = client.get("/api/v1/notifications")
+        finally:
+            _teardown_overrides()
+
+        assert response.status_code == 200
+        item = response.json()["data"][0]
+        assert item["entity_user_name"] == "Fazal"
+        assert item["actor"]["display_name"] == "Test Actor"
 
     def test_empty_list_when_no_notifications(self, client: TestClient) -> None:
         mock_db = MagicMock()
@@ -211,7 +233,7 @@ class TestListUrgentUnread:
     def test_returns_serialized_urgent_notifications(self, client: TestClient) -> None:
         notification = _mock_notification(is_urgent=True)
         mock_db = MagicMock()
-        mock_db.execute.return_value.all.return_value = [(notification, None, None, None, None, None, None)]
+        mock_db.execute.return_value.all.return_value = [(notification, None, None, None, None, None, None, None)]
 
         _setup_overrides(mock_db)
         try:

@@ -9,9 +9,11 @@ from app.domains.activity.models import Activity
 from app.domains.marketing_lead.models import MarketingLead
 from app.domains.notification.models import Notification
 from app.domains.opportunity.models import Opportunity
+from app.domains.organization.models import UserProfile
 from app.domains.planning.models import TargetPlan
 
-# (Notification, opportunity name, account name, account_id, opportunity_id)
+# (Notification, opportunity name, account name, account_id, opportunity_id,
+# plan period, plan SBU id, entity user's name -- see the last note below)
 # -- account/opportunity are outer-joined and resolved at read time (no
 # denormalization onto the row), same pattern as ReminderRepository's
 # activity/account context. account name is resolved from whichever
@@ -23,7 +25,10 @@ from app.domains.planning.models import TargetPlan
 # Activity has no detail screen of its own (unlike Opportunity, where
 # entity_id already doubles as the navigable id). The last two (plan
 # period, plan SBU id) are only populated for entity_type == "target_plan"
-# (Annual Target Planning D21: the click opens that quarter and SBU).
+# (Annual Target Planning D21: the click opens that quarter and SBU). The
+# last (the entity user's display name) is only populated for entity_type ==
+# "user_profile" (WORK_HANDED_OVER: entity_id is the giver, so the bell can
+# say whose work -- Hand Over Work D17).
 NotificationRow = tuple[
     Notification,
     str | None,
@@ -32,6 +37,7 @@ NotificationRow = tuple[
     uuid.UUID | None,
     str | None,
     uuid.UUID | None,
+    str | None,
 ]
 
 
@@ -42,6 +48,7 @@ class NotificationRepository(BaseRepository[Notification]):
     def _enriched_select(self):
         marketing_lead_account = Account.__table__.alias("marketing_lead_account")
         activity_account = Account.__table__.alias("activity_account")
+        entity_user = UserProfile.__table__.alias("entity_user")
         return (
             select(
                 Notification,
@@ -55,6 +62,7 @@ class NotificationRepository(BaseRepository[Notification]):
                 Activity.opportunity_id,
                 TargetPlan.planning_period,
                 TargetPlan.sbu_id,
+                entity_user.c.display_name,
             )
             .outerjoin(
                 Opportunity,
@@ -85,6 +93,13 @@ class NotificationRepository(BaseRepository[Notification]):
                 and_(
                     Notification.entity_type == "target_plan",
                     TargetPlan.id == Notification.entity_id,
+                ),
+            )
+            .outerjoin(
+                entity_user,
+                and_(
+                    Notification.entity_type == "user_profile",
+                    entity_user.c.id == Notification.entity_id,
                 ),
             )
             .options(joinedload(Notification.actor))

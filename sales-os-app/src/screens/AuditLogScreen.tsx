@@ -70,6 +70,59 @@ function formatValue(v: unknown): string {
   return String(v);
 }
 
+function formatDay(iso: string) {
+  return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+const HANDOVER_LEVEL_LABEL: Record<string, string> = {
+  opportunity: "Opportunity",
+  project: "Project",
+  customer: "Customer",
+};
+
+// The "Work hand-over" row's `items` field (written by the hand-over service):
+// names only, no ids -- one line per group that has anything in it.
+function formatHandoverItems(v: unknown): string | null {
+  if (!v || typeof v !== "object") return null;
+  const items = v as Record<string, unknown>;
+  const labels = (key: string) =>
+    (Array.isArray(items[key]) ? (items[key] as { label?: string }[]) : []).map((x) => x.label ?? "—").join(", ");
+  const lines: string[] = [];
+  const groups: [string, string][] = [
+    ["opportunities", "Opportunities"],
+    ["projects", "Projects"],
+    ["marketing_leads", "Marketing leads"],
+  ];
+  for (const [key, title] of groups) {
+    const text = labels(key);
+    if (text) lines.push(`${title}: ${text}`);
+  }
+  const actions = Array.isArray(items.next_actions)
+    ? (items.next_actions as { level?: string; target_name?: string; reminder_text?: string; due_date?: string }[])
+    : [];
+  if (actions.length > 0) {
+    lines.push(
+      "Next actions: " +
+        actions
+          .map((a) => {
+            const where = `${HANDOVER_LEVEL_LABEL[a.level ?? ""] ?? a.level ?? ""} ${a.target_name ?? "—"}`.trim();
+            return `${where} — "${a.reminder_text ?? "—"}"${a.due_date ? `, due ${formatDay(a.due_date)}` : ""}`;
+          })
+          .join("; "),
+    );
+  }
+  return lines.length > 0 ? lines.join("\n") : "Nothing moved";
+}
+
+// Readable text for one field of a logged row; falls back to the raw value.
+function formatField(table: string, field: string, v: unknown): string {
+  if (table === "work_handover") {
+    if (field === "items") return formatHandoverItems(v) ?? formatValue(v);
+    if (field === "done_at" && typeof v === "string") return formatDateTime(v);
+  }
+  return formatValue(v);
+}
+
 interface AuditLogScreenProps {
   // Same click-through pattern NotificationBell/UrgentNotificationDialog
   // already use (DemoApp.tsx) -- lets a card jump straight to the
@@ -106,19 +159,19 @@ function EntryRow({ entry, isOwner }: { entry: AuditLogResponse; isOwner: boolea
           // *_data_display only carry fields the backend could resolve to a
           // name (a known foreign key, e.g. zone_id -> "North Kerala"); anything
           // else falls back to its raw stored value.
-          const oldDisplay = entry.old_data_display?.[field] ?? formatValue(entry.old_data?.[field]);
-          const newDisplay = entry.new_data_display?.[field] ?? formatValue(entry.new_data?.[field]);
+          const oldDisplay = entry.old_data_display?.[field] ?? formatField(entry.table_name, field, entry.old_data?.[field]);
+          const newDisplay = entry.new_data_display?.[field] ?? formatField(entry.table_name, field, entry.new_data?.[field]);
           return (
             <Box key={field} sx={{ display: "flex", gap: 1, typography: "caption" }}>
               <Box component="span" sx={{ fontWeight: 700, minWidth: 140 }}>{field}</Box>
               {isUpdate ? (
-                <Box component="span">
+                <Box component="span" sx={{ whiteSpace: "pre-line" }}>
                   <Box component="span" sx={{ color: "text.secondary" }}>{oldDisplay}</Box>
                   {" → "}
                   <Box component="span" sx={{ fontWeight: 700 }}>{newDisplay}</Box>
                 </Box>
               ) : (
-                <Box component="span" sx={{ color: "text.secondary" }}>
+                <Box component="span" sx={{ color: "text.secondary", whiteSpace: "pre-line", minWidth: 0, overflowWrap: "anywhere" }}>
                   {entry.action === "INSERT" ? newDisplay : oldDisplay}
                 </Box>
               )}
