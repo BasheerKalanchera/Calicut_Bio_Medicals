@@ -664,6 +664,7 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   (GM); the receiver is "Test - Sales Rep" (Sales Staff, Imaging, Mangalore,
   manager Fazal). P1, P2 and S1 Pass; steps 1–22 not run. Resumes 4 Dec
   at S2.
+
 ## 2026-12-04 — UAT backup (Plan & Chore)
 
 - UAT backup run (Basheer's yes): `cabio_uat_2026-12-04_0617.dump`,
@@ -690,4 +691,58 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   `main`.
 - Still open: Backlog UAT backup entry (line 1773) still says "SessionStart
   reminder" — proposed fix asked, not answered.
+
+## 2026-12-04 — Hand Over Work E2E: 22 of 22 Pass; a different-SBU gap found, fixed (D19) (Build & Test)
+
+- **E2E result:** steps 1–22 all Pass on Dev (4 Dec; Basheer clicked, Claude
+  watched); detail in `docs/Hand-Over-Work-E2E-Test-Plan.md`.
+- **Gap found (during the red-box check, Basheer as Haroon):** a hand-over
+  from Fazal (Imaging) to Vivek (Critical Care) went through when "Open
+  Opportunities" was unticked: "Moved 0 Opportunities, 1 project, 0 marketing
+  leads and 3 next actions." Cause (code read): the different-SBU check
+  looked only at Opportunities and marketing leads, the only items that carry
+  an SBU; projects and customer-level next actions have none, so they were
+  never checked. Basheer expected nothing of Fazal's to reach another SBU.
+- **Decision (Basheer, 4 Dec), plan D19:** if giver and receiver both have an
+  SBU and the SBUs differ, the whole hand-over is refused whatever is ticked
+  ("<receiver> is in a different SBU from <giver>'s work, so nothing was
+  handed over."). A giver with no SBU (General Manager, Admin) keeps the
+  per-Opportunity and per-lead check; a General Manager or Admin receiver
+  stays exempt. Option A, accepted gaps: a no-SBU giver moving only projects
+  and customer-level next actions; a single project's owner edit on the
+  Project screen (`update_project` has no SBU check). In plan D19 and
+  BR-ORG-04.
+- **Built, uncommitted:** D19 in `organization/service.py` + 4 tests
+  (pytest 1971 passed, 10 skipped; ruff clean). Same session, also
+  uncommitted: the red refusal box in `FormModal.tsx` now clears when
+  anything is edited (not yet seen working); Audit Log "Work hand-over" card
+  shows readable lines (seen working on the 04 Dec 10:29 am card); D17/D18
+  from 3 Dec.
+- **Dev put back through the app (Basheer):** project owner edited back to
+  Fazal; Vivek → Fazal hand-over moved 2 not-yet-due next actions back.
+  Left: Vivek holds 1 overdue next action (Aster DM, 09 Sept) that could not
+  be separated from his own; two extra hand-over rows (03:38 pm, 04:13 pm).
+- **Not yet done:** D19 retest and red-box check on Dev (E1–E3 in the E2E
+  plan); `/code-review` of the code that landed after the 3 Dec review; the
+  `fix:` commit(s); the docs batch. Session refresh at 2 h 4 min.
+
+## 2026-12-05 — Hand Over Work: retest, review, commits (Build & Test)
+
+- Dev backend confirmed running the D19 code (started 08:01 on 5 Dec; the D19
+  edit was saved 18:30 on 4 Dec). Basheer retested as Haroon, the full list
+  of 6 checks (red box on a different-SBU hand-over, clears when edited,
+  Fazal → Vivek with Opportunities unticked now refused): Pass.
+- Pre-step `/code-review` (medium) of D17/D18/D19, red-box clear and Audit
+  Log lines: 5 nits, none blocking. Checked against the code: the different-SBU
+  refusal of project-only hand-overs is D19 as decided; `user_profile` has no
+  row-level security in `Physical-Schema.sql`, so the bell's giver name always
+  resolves; the Audit Log update-row wrapping fix was skipped because
+  `trg_audit_work_handover` fires on INSERT only. pytest 1971 passed, 10
+  skipped; ruff clean; tsc clean; lint 0 errors (134 existing warnings).
+- Pushed 5 Dec: `c2bb9e6` (D18 wording + D19 rule) and `433fd1f` (D17 bell
+  names both people, red box clears on edit, readable Audit Log lines).
+  Lesson: the api.ts guard run with nothing backend staged yet regenerated
+  api.ts from HEAD and dropped the new field; stage the backend files first,
+  then run it (caught before the commit). `generate_scorecard.py --check` OK
+  (42 Done, 6 Partial, 1 Not started).
 

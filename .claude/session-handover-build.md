@@ -7,42 +7,32 @@ session edits this note._
 
 ## Reminders
 - api.ts guard is on (`5ca17aa`): a backend fix commit must carry the
-  matching api.ts (`sh .githooks/check-api-types.sh --write` stages it).
+  matching api.ts (`sh .githooks/check-api-types.sh --write` stages it) —
+  stage the backend files first, or it regenerates from HEAD and drops the
+  new field (happened 5 Dec, caught before the commit).
 - UAT code is at `0b36a75` since the 29 Nov move (`origin/uat`, checked 16:13;
   Basheer: move happened; database version not checked by this session). UAT fixes
   ahead of a full promotion go by the hotfix-branch route
   (`docs/Deployment-Topology.md` "Fix to UAT ahead of a full promotion").
 
-## NEXT — Hand Over Work E2E, resume 4 Dec at S2 (wound up 3 Dec 18:55)
-- Wind-up 3 Dec done: retro (11 corrections) and archive entry written;
-  docs batch awaits Basheer's approval of the file list. Servers stay as is.
-- **Marketing User Access E2E done 3 Dec: 25 of 25 Pass** (A as Basheer K, B as
-  Marketing Test User, C as Haroon Sidheeq), on Dev after the merge to `main`
-  (`e1d49d7`). Results in `docs/Marketing-User-Access-Manual-E2E-Test-Plan.md`;
-  findings and the D9 decision (hospital and user lists readable in full:
-  accepted, narrowing in the Backlog): Progress-Archive 3 Dec "Marketing User
-  Access E2E: 25 of 25 Pass (Build & Test)". Left on Dev: lead #EA68C0 (now
-  Discarded) and its comment.
-- **Docs batch committed and pushed 3 Dec: `98797d4`** (E2E plan results, D9,
-  BR-ORG-05 and Matrix, Backlog, the Activity Type and Reference Data plan
-  lines, my archive entry, the 3 Dec retro, this note). Nothing of mine is
-  owed. Still modified and not mine: `.claude/session-handover-plan.md`,
-  `.claude/skills/progress-update/SKILL.md`, `.scratch/c_drive_advisor.py`,
-  and Plan & Chore's 3 Dec archive entries (stage with
-  `.claude/tools/stage_docs.py build`, never `plan`'s sections).
-- **Hand Over Work E2E in progress (3 Dec, 22 steps; 0 run).** Pre-E2E
-  review done, no defects. E2E plan reworded to the code's text, login =
-  Haroon (GM); done: P1, P2, S1 Pass (Basheer renamed the receiver to
-  "Test - Sales Rep", Sales Staff, Imaging, Mangalore, manager Fazal; plan
-  renamed throughout and step 2 says 2 direct reports, both approved 3
-  Dec). **Next:** S2 as Test - Sales Rep, S3 as Fazal (announce each
-  save, wait for yes); then steps 1–22, Pass/Fail recorded at once,
-  "Test run: N of 22".
-  **Uncommitted, not staged:** D17/D18 fixes (`organization/service.py`,
-  notification `repository/router/schemas`, 2 test files,
-  `notificationDescribe.ts`, `api.ts`): ONE `fix:` commit at the end of the
-  E2E (Basheer, 3 Dec), tests 1966 passed, tsc/ruff clean; re-run before
-  committing. Docs (plan D17/D18, E2E plan) go in the docs batch.
+## NEXT — Hand Over Work: docs batch, then wind-up (5 Dec)
+- **Pushed 5 Dec, on main:** `c2bb9e6` (D18 wording + D19 rule) and
+  `433fd1f` (D17 bell, red-box clear, Audit Log lines). Dev backend runs the
+  D19 code (started 08:01). Pre-step review: pytest 1971, ruff, tsc, lint
+  clean; 5 nits, none fixed (reasons in the archive, 5 Dec).
+- **E2E:** 22 of 22 Pass; E1+E2 (D19 retest, 6 checks) Pass by Basheer 5 Dec;
+  E3 optional. Scorecard `--check` OK. No Traceability row (plan says none).
+- **Left on Dev:** Vivek holds 1 stray overdue next action (Aster DM, 09
+  Sept); extra hand-over rows 03:38 pm (Fazal→Vivek), 04:13 pm (Vivek→Fazal).
+- **Next:** docs batch, uncommitted (needs Basheer's yes on file list +
+  message): E2E plan, plan Status, BR-ORG-04, archive (4 + 5 Dec), 4 Dec
+  retro, this note; stage with `.claude/tools/stage_docs.py build`. Then
+  5 Dec retro at wind-up. Backlog "people changes SOP" can now be written
+  (Hand Over Work is built and tested) — Plan & Chore's call.
+- Browser tab 631303403 on localhost:5173/demo, signed in as Haroon.
+- Not mine, still modified: the Plan & Chore and parallel-build notes,
+  `.claude/due-today-skipped`, `docs/Process-Improvements.md`, `.scratch/*`
+  (5 untracked), Plan & Chore's archive entries (never stage `plan`'s).
 - Server checks method: token read in-page from localStorage (`sb-…-auth-token`),
   never printed; requests to `/api/v1/…` from the test tab; a page frame
   (iframe) of fixed width reaches 390 px; reload `/demo` to restore the page.

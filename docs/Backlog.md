@@ -289,6 +289,28 @@ date (Basheer, 2026-10-14).
 - **Leave alone:** query keys, web addresses (`/accounts`), prop names and comments are code names; they wait for the code-names step of the wording plan.
 - **Then:** a short plan or a plan step, with the exact lines shown first; E2E re-checks the changed labels.
 
+### Business rule matrix: review that it still shows where every rule is enforced — for Plan & Chore, not started (Basheer, 2026-12-05)
+
+- **Ask (Basheer, 5 Dec):** Plan & Chore reviews whether
+  `docs/Business-Rule-Implementation-Matrix.md` is correct for every change
+  made to `docs/Business-Rules.md` since the matrix was last checked against
+  the code (header says 2026-10-08).
+- **Why now:** found while committing the Hand Over Work docs batch (5 Dec).
+  BR-ORG-04 gained the D19 rule, and the commit hook refused it until the
+  matrix changed too. The BR-ORG-04 row already holds status text ("Built 3
+  Dec… E2E pending", now stale), although the matrix header says it holds
+  where each rule is enforced "nothing else"; status belongs in the plan and
+  Traceability. Other rows may have the same fault.
+- **What to check, per rule:** (1) every rule in Business-Rules has exactly
+  one row; (2) the "Where it's enforced" cell names the code that really
+  enforces it today, read from the code and not from the rule's wording
+  (helper names, tests, screens); (3) Notes carry no build status, hashes or
+  E2E results; (4) each rule changed since 8 Oct (from `git log` on
+  Business-Rules.md) has its row updated.
+- **Output:** a list of rows that are wrong or stale, then one fix batch for
+  Basheer's approval. A reply on how long it will take comes first, as it is
+  a broad check across all rules ("Expensive jobs" in CLAUDE.md).
+
 ### Business rules vs code — 6 gaps awaiting decision (2026-10-08)
 
 Found while checking all 59 rules for the matrix rewrite (Progress-Archive

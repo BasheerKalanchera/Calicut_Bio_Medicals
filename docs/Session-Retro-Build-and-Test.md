@@ -126,3 +126,40 @@ Build & Test session. Retros before 29 Nov 2026 are in Progress-Archive.
 - Not counted: his 15:48 review of the Build wording ("the msg is not
   correct") — a design call on the built text, not a slip of mine.
 - No guard fits; no tracker line.
+
+## 4 Dec 2026 — 12 corrections
+62 typed messages in 3 sessions (`day_messages.py build 2026-12-04`). Counted
+from his messages; where the message does not show my cause it says so.
+- Due today list shown in Build & Test (1): "why is BT looking at Due today
+  list? That is PC's responsibility right?" (06:12). Cause was the start-up
+  hook, fixed by Plan & Chore (P120, `4647a29`).
+- Asked him to do what I should do (1): I asked him to log in as Haroon and
+  click; "I want you to do it in your browser tab" (06:14).
+- Plan names wrong or stale (3 issues): "The plan is handing over
+  Fazal's work to Test - Sales Rep? Fazal is area manager right?" and "Please
+  check the plan…" (06:46, 06:49); "I thought this was fixed — … 'Test - Sales
+  Manager'" (06:58). Step 21 labels "Weekly Follow-up" and the Overdue tab were
+  wrong in the plan; he gave the right screen names (10:22).
+- Dropped the progress line (1): "What happened to the progress line? Why are
+  you not showing it this time?" (07:08).
+- Asked leave for routine edits (1): "Why such statements today… What changed
+  today?" about "say if you'd rather not" on plan edits (07:29).
+- Did not update the plan after a step (1): "Did you update the plan
+  accordingly?" (08:06).
+- Step order (1): "Why these steps were not done when we had Haroon signed
+  in before?" (08:25); my explanation of the saved login switch was unclear
+  too, "I didn't understand… How would you have saved 1 login switch?" (08:32).
+- Claimed a review not yet done (1): I offered a code review of the whole
+  Hand Over code; "Isn't it mentioned in the progress Archive notes?" (10:57).
+- D19 rule explained unclearly (1 issue, 3 messages): the no-SBU giver case
+  took three messages before it made sense (16:21, 16:25, 16:29).
+- Not counted: the different-SBU gap and the red box not clearing (15:40,
+  15:48) — gaps in the built code found by the E2E, which is what it is for;
+  "Did you make the fix?" (16:17) — cannot tell from his message whether I
+  had promised one.
+- What worked: Pass lines and the plan kept current once he asked; the gap
+  put to him as options with a recommendation and his answer (D19) written into
+  plan and BR-ORG-04 in the same turn; Dev put back through the app, not the
+  database.
+- No guard fits new items (wording, judgement); the Due today slip is already
+  P120. No tracker line.

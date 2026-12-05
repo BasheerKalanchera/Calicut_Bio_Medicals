@@ -3,7 +3,8 @@
 **Status:** Approved 2026-12-02 (Basheer; D14–D16 added 3 Dec). Built 3 Dec
 on the Build branch (`a9ee5ea`, `588d30d`, review fix `78e911f`), merged to
 `main` 3 Dec (`f880c2c`); migration 0071 applied to Dev 3 Dec (`alembic
-current` = `0071 (head)`); manual E2E pending (Build & Test). To UAT with
+current` = `0071 (head)`); E2E fixes D17/D18/D19 pushed 5 Dec (`c2bb9e6`,
+`433fd1f`); manual E2E 22 of 22 Pass (Build & Test). To UAT with
 the next move after usage rises (D13).
 **Traceability rows:** none found — beyond contract (search for "deactivat"
 and "User Directory" in Traceability, 2 Dec, no hits).
@@ -90,6 +91,18 @@ ahead of the build).
   handed over." — the receiver, then the giver. No Opportunity names or
   counts in it. The first build listed the Opportunities that did not fit
   — Basheer, 2026-12-03
+- D19. The SBU check also looks at the people, not only the Opportunities
+  and leads (D5 refined 4 Dec). Found in the E2E: with Opportunities
+  unticked, Fazal's project and customer-level next actions went to Vivek
+  (Critical Care) because they carry no SBU, so nothing was checked.
+  Now: if the giver and the receiver both have an SBU and the SBUs
+  differ, the whole hand-over is refused, whatever is ticked (same
+  wording as D18). A giver with no SBU (General Manager or Admin) keeps the
+  per-Opportunity and per-lead check; a General Manager or Admin receiver
+  stays exempt. Not covered, accepted (option A): a giver with no SBU
+  handing over only project and customer-level next actions, which carry
+  no SBU, and a single project's owner edit on the Project screen —
+  Basheer, 2026-12-04
 
 ## Figures and sources
 
