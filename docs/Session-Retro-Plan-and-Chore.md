@@ -52,3 +52,11 @@ Counted from `day_messages.py plan 2026-12-04` (2 sessions, 21 messages).
 - Due today chores fix (12): I didn't first check what the 29 Nov changes broke (07:18); three times he pointed to the simpler fix (move the chores to Plan & Chore only; drop the build skills' lines, 07:44–07:58) and asked to see every item before and after; at 08:23, three points: the hook's other jobs weren't clear, and two of my changes weren't needed; "How can I be sure you have done all…" (10:24); the outside review found three misses (15:52); a line he couldn't place (15:58); his wording replaced mine (16:04); "Hope we have fixed all the places" led to four more pointers (16:32).
 - Evening (0): checking whose changes are uncommitted.
 No new guard: P120 is the structural fix (chore checks now in one tool, run only by Plan & Chore). The misses repeat the 29 Nov one (half-moved rule, stale pointers), and CLAUDE.md's "search for the old wording" rule already covers it. Done today: UAT backup; Due today chores made Plan & Chore's only (`4647a29`); a check of whose changes are uncommitted (this docs batch).
+
+## 5 Dec 2026 — 4 corrections
+
+Counted from `day_messages.py plan 2026-12-05` (2 sessions, 27 messages).
+- Morning (3): "When did we run these two last time?" (08:23; the Due today list didn't say when the Harness review and tidy-up last ran); "Hopy you have documented today's progress in the docs." and "But I didn't see you update the docs." (08:42, 08:43; I was about to let him exit with the UAT backup and the parked review not yet in the archive).
+- Afternoon (1): "Simplify 3,4" (15:04; two Demo Qualification questions too complex to answer).
+- My own slip, not counted: the two Backlog changes missed `569d110` (the staging tool printed them, but they were not in the commit); offered as a follow-up commit.
+No new guard: the archive-before-exit miss is the trial rule in CLAUDE.md "Show before you act" (archive written without asking); it needed doing, not a tool. Done today: UAT backup; weekly Harness review, P102 check 6 and weekly tidy-up (`1ab9574`); Demo Qualification replanned, N17–N22 (`569d110`); both pushed.

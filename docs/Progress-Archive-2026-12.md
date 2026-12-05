@@ -823,3 +823,5 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   6, 14, 15, 26, 38, 53–56 reworded; Backlog Q-H1 line updated. N18 has no
   manual E2E step (needs a demo ending while switched off); left to the
   build's automated tests. Next: message to Build (shown first).
+
+- 16:32 — Docs batch pushed: `1ab9574` (P102 reminder, weekly tidy-up) and `569d110` (Demo Qualification replan, Harness review, archive). The two Backlog changes (Build mailbox entry closed, Q-H1 line) did not get into `569d110` though `stage_docs.py --backlog` listed them as staged; they go in the wind-up docs batch. Cause not found; if it happens again, look at how the tool stages Backlog. Wind-up 16:36: 4 corrections (retro file).

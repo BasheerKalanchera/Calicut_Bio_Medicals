@@ -52,7 +52,9 @@ about any line older than 14 days (Basheer, 2026-10-16).
 - **Haroon / Pranav** (raised 2026-11-10) — the demo qualification
   checklist items and which are required (Q-H1): Basheer asks Pranav,
   Cabio's SonoScape vendor contact, 2 Dec — he promised Cabio the
-  checklist its sales staff should use. (Q-H3, Q-H4 dropped 2 Dec.)
+  checklist its sales staff should use. (Q-H3, Q-H4 dropped 2 Dec.) The
+  build doesn't wait for it (plan N19, 5 Dec): placeholders until then,
+  replaced on screen before the feature is turned on.
   `docs/Discussion-Demo-Qualification-2026-11.md` section 4.
 - **Cabio leadership team** — the reply to the pricing plan summary
   (Latheef Bhai's view on the leak concern; sent 2026-11-16). The sheet
@@ -930,18 +932,6 @@ Left for the sweep (read 6 Nov, all 17 places that fetch the user list):
 - Server side: a rule on `/users` and the other lists, rather than each
   screen filtering. Target vs Actuals people list (entry above, 25 Oct).
 - Marketing Lead pop-ups already leave them out (`NON_REP_ROLES`).
-
-### Build session can't empty or write the mailbox file (2 Dec 2026)
-
-The parallel Build session works inside its own folder and Claude Code
-refuses writes outside it, so it can't write or empty
-`.claude/inbox/to-build.md` in the main folder. Messages already read keep
-showing, and Basheer emptied the file by hand on 2 Dec. He said go to a
-narrow permission rule for that one file, but none is in the worktree's
-settings files, so it is not confirmed to be in place. Open: add the rule
-(or move the mailbox somewhere the worktree may write) so the Build session
-can empty it and send messages itself. Also blocks the unsent Payment Terms
-message to Build & Test. Process item; no product impact.
 
 ### Team Targets: let the GM (and Admin) see reps' targets, view only — waits for the leadership demo (Basheer, 4 Nov 2026)
 
