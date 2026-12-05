@@ -24,11 +24,17 @@ session edits this note._
   E3 optional. Scorecard `--check` OK. No Traceability row (plan says none).
 - **Left on Dev:** Vivek holds 1 stray overdue next action (Aster DM, 09
   Sept); extra hand-over rows 03:38 pm (Fazal→Vivek), 04:13 pm (Vivek→Fazal).
-- **Next:** docs batch, uncommitted (needs Basheer's yes on file list +
-  message): E2E plan, plan Status, BR-ORG-04, archive (4 + 5 Dec), 4 Dec
-  retro, this note; stage with `.claude/tools/stage_docs.py build`. Then
-  5 Dec retro at wind-up. Backlog "people changes SOP" can now be written
-  (Hand Over Work is built and tested) — Plan & Chore's call.
+- **Docs batch pushed 5 Dec: `9e23779`** (plans, BR-ORG-04 + its matrix row,
+  archive 3–5 Dec, 4 Dec retro, Backlog entry for Plan & Chore to review the
+  rule matrix). Hand Over Work is finished on my side.
+- **Wind-up 5 Dec (16:36).** Nothing in progress; no code or test is
+  half-done; Dev backend and frontend were running. The 5 Dec retro is
+  written (4 corrections) in `docs/Session-Retro-Build-and-Test.md`; it and
+  this note are uncommitted, waiting for his approval of a docs batch.
+- **Next session:** nothing queued to build. Backlog "people
+  changes SOP" can now be written — Plan & Chore's call. Staging tip:
+  `stage_docs.py`'s `--backlog` took no file path; `git add` of a wholly-mine
+  file worked.
 - Browser tab 631303403 on localhost:5173/demo, signed in as Haroon.
 - Not mine, still modified: the Plan & Chore and parallel-build notes,
   `.claude/due-today-skipped`, `docs/Process-Improvements.md`, `.scratch/*`
@@ -37,9 +43,9 @@ session edits this note._
   never printed; requests to `/api/v1/…` from the test tab; a page frame
   (iframe) of fixed width reaches 390 px; reload `/demo` to restore the page.
 - **Width rule decided 3 Dec: stays as is** (who measures depends on usage
-  tokens); `cabio-e2e-testing` not edited. Whether to add "2026-12-03
-  uat-backup" to `.claude/due-today-skipped`: still open (he said, 3 Dec,
-  to ignore the UAT backup task in this session).
+  tokens); `cabio-e2e-testing` not edited. The UAT backup skip question is
+  closed: due-today chores are Plan & Chore's only since `4647a29` (P120),
+  so this session never sees them.
 - Activity Type table is done (E2E 41 of 41, 2 Dec; docs batch `c943c84`).
 - **Open questions for Basheer:** (1) process fix (dependency-based review
   trigger, "Reviewed up to" line, P120): waits for his go; show the plan

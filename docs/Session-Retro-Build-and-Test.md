@@ -163,3 +163,27 @@ from his messages; where the message does not show my cause it says so.
   database.
 - No guard fits new items (wording, judgement); the Due today slip is already
   P120. No tracker line.
+
+## 5 Dec 2026 — 4 corrections
+18 typed messages in 2 sessions (`day_messages.py build 2026-12-05`). Counted
+from his messages; where the message does not show my cause it says so.
+- Review summary not in plain words (1): "What is this for - I make the one
+  wrapping fix in AuditLogScreen.tsx (the update-row line, about 168)."
+  (08:26).
+- Commit proposal without the file count (1): "How many files to be
+  committed?" (08:29).
+- Matrix edit aimed at the wrong thing (1): "But the implementation matrix
+  should say where the business rule is actually implemented in the code
+  right?" (08:46).
+- Carried a stale open question from the handover note (1): "Why are you
+  still worried about 3. UAT backup task…" (14:31). I repeated the note's
+  claim without checking it against the P120 commit; he then asked me to
+  correct the note (14:34, not counted again).
+- Not counted: "step 2 full list of 6 subsets." (08:07) — cannot tell from
+  his message whether it corrects or instructs; the pasted lines inside
+  08:50 are my own text.
+- What worked: D19 retest and both fixes pushed in one morning; the matrix
+  gap turned into a Backlog entry for Plan & Chore at his word; the note's
+  stale line fixed the same turn he pointed it out.
+- No guard fits (wording, judgement); the stale-note slip is already covered
+  by "check claims against git" at session start. No tracker line.
