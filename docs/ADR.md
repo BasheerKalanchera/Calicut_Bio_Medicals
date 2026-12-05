@@ -363,7 +363,7 @@ This document serves as the formal Architecture Decision Register for the Cabio 
 * **Status:** Accepted (Basheer, 2026-11-30). First uses: Demo Qualification (`docs/Demo-Qualification-Implementation-Plan.md`) and Stage-Limit Alerts (BR-OP-06, plan to be written). The exact options per feature are each plan's decision.
 * **Rationale:** Cabio's team takes up new working habits at its own pace, so a built feature should not wait for a release to go live, nor be forced on before the team is ready. Configuration over hard-wiring is also the path to making Cabio Sales OS a general sales product for medical device companies (Basheer, 2026-11-30).
 * **Impact:**
-  * A switch table with each feature's code, its on/off state and its scope; every change written to the Audit Log.
+  * A switch table with each feature's code, the date it is on from (empty = off; Demo Qualification N17, 2026-12-05) and its scope; every change written to the Audit Log.
   * Each feature's checks read its switch in the service layer and pass it to the validators, which stay free of database access.
   * Existing hard-wired settings move onto the screen only through their own plan.
 * **Affected Modules:** Administration, Business Rules Engine, Opportunity Pipeline, Audit Log.

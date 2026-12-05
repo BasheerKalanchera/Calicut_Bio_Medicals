@@ -726,6 +726,12 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   plan); `/code-review` of the code that landed after the 3 Dec review; the
   `fix:` commit(s); the docs batch. Session refresh at 2 h 4 min.
 
+## 2026-12-05 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-05_0807.dump`,
+  1,119,778 bytes, 537 entries on read-back; oldest dump (21 Nov) pruned,
+  14 kept (22 Nov–5 Dec). Basheer copied it to Google Drive.
+
 ## 2026-12-05 — Hand Over Work: retest, review, commits (Build & Test)
 
 - Dev backend confirmed running the D19 code (started 08:01 on 5 Dec; the D19
@@ -746,3 +752,74 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   then run it (caught before the commit). `generate_scorecard.py --check` OK
   (42 Done, 6 Partial, 1 Not started).
 
+## 2026-12-05 — Weekly Harness Engineering review, parked mid-way (Plan & Chore)
+
+- Corrections counted from the three `docs/Session-Retro-*.md` files and
+  the 27–29 Nov retros in Progress-Archive-2026-11: 190 in 8 days, 27 Nov–4
+  Dec (27, 28, 10, 15, 36, 26, 23, 25 a day; 23.8 a day) vs 121 in 9 days,
+  18–26 Nov (13.4 a day). Not caused by the 29 Nov switch to counting from
+  his messages: 27–28 Nov, before it, already had 27 and 28. Biggest kinds
+  (read from the retros, estimate, not counted): explanations he had to ask
+  about again, then claims made without checking.
+- Repeats a tool check could stop: (1) due chores raised in the wrong
+  session (Build 3 Dec, Build & Test 3 and 4 Dec), already fixed by
+  `4647a29` (P120); (2) code review skipped on multi-step builds (P102: 28
+  Oct, 31 Oct, 2 Dec); (3) Build session's mailbox (1 and 2 Dec, Backlog
+  "Build session can't empty or write the mailbox file"); (4) acting before
+  his yes (P114, P118, P119), left as is (his 29 Nov decision against
+  forced "Allow?" prompts); (5) half-moved rules with stale pointers (29 Nov,
+  4 Dec), recommended to leave. Watch list empty, nothing to delete.
+- Basheer: (b) first, then (a). (b): the Build worktree's own
+  `settings.local.json` already lists `.claude/inbox` (added 2 Dec 19:39;
+  `to-build.md` emptied 19:41, by whom not known); not yet proven, as
+  Build's note still says the write is refused and the Payment Terms message
+  to Build & Test is unsent since 30 Nov. Next: Basheer asks Build to send
+  it; if it works, close the Backlog entry. (a): a reminder on every code
+  commit (`shell_guard.py` check 6: "do later steps build on this one? then
+  propose `/code-review` before the next step and write 'Reviewed up to
+  <hash>' in the plan's progress table") plus one line in
+  `cabio-e2e-testing` §1; shown, waiting for his yes.
+- Parked by Basheer (travelling; later today). Not yet written: P102 Seen
+  3 and the tracker's Reviews line (the chore check keeps showing the
+  review as due until then). Documentation tidy-up also due today, not run.
+- Review resumed (afternoon). (b) proven: Basheer asked Build to send a
+  message to Plan & Chore; two arrived in `to-plan-and-chore.md`, so the
+  worktree can now write the mailbox. Backlog entry "Build session can't
+  empty or write the mailbox file" to be closed in the docs batch.
+- Message from Build (5 Dec): test message, nothing to do. Basheer: seen.
+- Message from Build (5 Dec): take up Payment Terms (Activity Type table and
+  Marketing User Access done) — ask whether the leadership review has
+  happened, re-check the plan's 12–13 Nov code references against `main` and
+  BR-ORG-04/05, say which session builds it and when; no decision changes.
+  Basheer: after the code-review reminder (a).
+- (a) built (Basheer: "Go ahead with the reminder"): `shell_guard.py` check
+  6 adds a reminder (never a block) on any commit with staged files under
+  `backend/` or `sales-os-app/`; one line in `cabio-e2e-testing` §1.
+  Pipe-tested in throwaway repos, 6/6 (code+docs, frontend, `git -C` → new
+  note; docs-only → old P102 note; `scripts/` only and non-commit → none).
+  Build's worktree gets it when its branch next takes `main`. P102 Seen 3;
+  Reviews line written; Backlog mailbox entry closed. Review done.
+- Message from Build (5 Dec): Demo Qualification stays parked until Plan &
+  Chore sends back a replanned, approved plan (four plan gaps, Q-H1 reply,
+  "Adoption first" build-or-wait; next migration 0072). Basheer: after the
+  reminder.
+- Documentation tidy-up made weekly (Basheer, 5 Dec; was every alternate
+  day): `due_today.sh` `SWEEP_EVERY_DAYS` 2 → 7, `doc-integrity-sweep` skill
+  (title, description, Frequency; old step-down proposals removed), sweep
+  log's weekly-check line. Next due 9 Dec (last sweep 2 Dec); the chore check
+  now prints nothing today.
+
+## 2026-12-05 — Demo Qualification replanned (Plan & Chore)
+
+- From Build's 5 Dec message: four step-1 gaps (Build, 1 Dec), Q-H1, and
+  "Adoption first" build-or-wait. Put to Basheer one by one with examples;
+  he took every recommendation (3 and 4 after a simpler re-ask): N17 one
+  "On from" date per feature (replaces switch + turn-on date; ADR-038 Impact
+  reworded); N18 latest switch-on date counts after off/on; N19 build with
+  the paper's draft questions as placeholders; N20 build on Dev now, to UAT
+  only after the adoption gate (N10 revised); N21 created at Clinical
+  Evaluation or later: "Recorded", not a qualified demo; N22 who actually
+  decided is stored, each answer linked to its question. E2E plan steps 2,
+  6, 14, 15, 26, 38, 53–56 reworded; Backlog Q-H1 line updated. N18 has no
+  manual E2E step (needs a demo ending while switched off); left to the
+  build's automated tests. Next: message to Build (shown first).
