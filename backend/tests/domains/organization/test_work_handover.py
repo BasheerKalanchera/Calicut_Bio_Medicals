@@ -159,8 +159,12 @@ class TestSbuRule:
         s = _Setup()  # receiver is in Imaging
         s.repo.list_open_opportunities.return_value = [_opportunity(), _opportunity("Ventilator", CRITICAL_CARE)]
         s.repo.list_open_projects.return_value = [_project()]
-        with pytest.raises(BusinessRuleViolation, match="different SBU"):
+        # D18: receiver, then the giver; no Opportunity names or counts.
+        with pytest.raises(BusinessRuleViolation) as refused:
             s.run()
+        assert refused.value.message == (
+            "Receiver is in a different SBU from Leaver's work, so nothing was handed over."
+        )
         s.assert_nothing_written()
 
     def test_marketing_lead_in_another_sbu_stops_everything(self):
@@ -189,9 +193,43 @@ class TestSbuRule:
         s = _Setup()
         s.repo.list_open_opportunities.return_value = [_opportunity()]
         s.repo.list_others_opportunities_with_next_actions.return_value = [_opportunity("Ventilator", CRITICAL_CARE)]
-        with pytest.raises(BusinessRuleViolation, match="Ventilator"):
+        with pytest.raises(BusinessRuleViolation, match="different SBU"):
             s.run()
         s.assert_nothing_written()
+
+    def test_giver_and_receiver_in_different_sbus_is_refused_whatever_is_ticked(self):
+        """D19: a project and customer-level next actions carry no SBU, so the
+        per-item check can't see them -- the people's SBUs are compared first."""
+        s = _Setup(giver=_user(name="Leaver", sbu_id=IMAGING), receiver=_user(name="Receiver", sbu_id=CRITICAL_CARE))
+        s.repo.list_open_projects.return_value = [_project()]
+        with pytest.raises(BusinessRuleViolation) as refused:
+            s.run(include_opportunities=False, include_marketing_leads=False)
+        assert refused.value.message == (
+            "Receiver is in a different SBU from Leaver's work, so nothing was handed over."
+        )
+        s.assert_nothing_written()
+
+    def test_different_sbus_refused_even_with_only_customer_level_next_actions(self):
+        s = _Setup(giver=_user(name="Leaver", sbu_id=IMAGING), receiver=_user(name="Receiver", sbu_id=CRITICAL_CARE))
+        with pytest.raises(BusinessRuleViolation, match="different SBU"):
+            s.run(include_opportunities=False, include_projects=False, include_marketing_leads=False)
+        s.assert_nothing_written()
+
+    @pytest.mark.parametrize("role", ["General Manager", "Admin"])
+    def test_different_sbus_allowed_when_the_receiver_is_general_manager_or_admin(self, role):
+        s = _Setup(giver=_user(sbu_id=IMAGING), receiver=_user(role=role, sbu_id=None))
+        s.repo.list_open_projects.return_value = [_project()]
+        assert s.run(include_opportunities=False, include_marketing_leads=False).project_count == 1
+
+    def test_giver_with_no_sbu_keeps_the_per_item_check(self):
+        """A General Manager or Admin giver has no SBU to compare: a project alone
+        goes through, an Opportunity in another SBU is still refused."""
+        s = _Setup(giver=_user(role="General Manager", sbu_id=None, name="Leaver"))
+        s.repo.list_open_projects.return_value = [_project()]
+        assert s.run(include_opportunities=False, include_marketing_leads=False).project_count == 1
+        s.repo.list_open_opportunities.return_value = [_opportunity("Ventilator", CRITICAL_CARE)]
+        with pytest.raises(BusinessRuleViolation, match="different SBU"):
+            s.run()
 
     def test_someone_elses_opportunity_in_the_same_sbu_is_fine(self):
         s = _Setup()

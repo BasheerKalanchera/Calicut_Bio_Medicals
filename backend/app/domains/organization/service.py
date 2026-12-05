@@ -37,13 +37,12 @@ def _end_of_today() -> datetime:
     return datetime.now(IST).replace(hour=23, minute=59, second=59, microsecond=999999)
 
 
-def _refuse_other_sbu(receiver: UserProfile, what: str, rows: list[tuple[str, uuid.UUID]]) -> None:
-    wrong = [name for name, sbu_id in rows if sbu_id != receiver.sbu_id]
-    if wrong:
-        shown = ", ".join(wrong[:3]) + (" and more" if len(wrong) > 3 else "")
+def _refuse_other_sbu(giver: UserProfile, receiver: UserProfile, work_sbu_ids: list[uuid.UUID]) -> None:
+    # Hand Over Work D18: short wording, no Opportunity names or counts.
+    if any(sbu_id != receiver.sbu_id for sbu_id in work_sbu_ids):
         raise BusinessRuleViolation(
-            f"{len(wrong)} of the {what} ({shown}) are in a different SBU from {receiver.display_name}. "
-            "Nothing was handed over."
+            f"{receiver.display_name} is in a different SBU from {giver.display_name}'s work, "
+            "so nothing was handed over."
         )
 
 
@@ -251,10 +250,18 @@ class UserService:
         # Opportunity (and per marketing lead, which carries an SBU too). A
         # General Manager or Admin receiver is exempt. Projects have no SBU.
         if receiver.sbu_id is not None and receiver.role.role_name not in _USER_WRITE_ROLES:
+            # D19: a giver with an SBU handing to a receiver in another SBU is
+            # refused whatever is ticked -- projects and customer-level next
+            # actions carry no SBU, so the per-item check below cannot see them.
+            # A giver with no SBU (General Manager or Admin) has nothing to
+            # compare, so only the per-item check applies.
+            if giver.sbu_id is not None and giver.sbu_id != receiver.sbu_id:
+                _refuse_other_sbu(giver, receiver, [giver.sbu_id])
             _refuse_other_sbu(
-                receiver, "Opportunities", [(o.name, o.sbu_id) for o in [*opportunities, *others_opportunities]]
+                giver,
+                receiver,
+                [o.sbu_id for o in [*opportunities, *others_opportunities]] + [lead.sbu_id for lead in leads],
             )
-            _refuse_other_sbu(receiver, "marketing leads", [(lead.label, lead.sbu_id) for lead in leads])
 
         opportunity_ids = [o.id for o in opportunities]
         project_ids = [p.id for p in projects]
