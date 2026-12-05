@@ -46,11 +46,11 @@ else
   echo
 fi
 
-# 2c. Documentation tidy-up due (every alternate day, Basheer 2026-10-07):
-#     counted from the last sweep on its own, not tied to any other task
-#     (Basheer, 2026-10-15). See .claude/skills/doc-integrity-sweep/SKILL.md
-#     "Frequency".
-SWEEP_EVERY_DAYS=2
+# 2c. Documentation tidy-up due (weekly, Basheer 2026-12-05; every alternate
+#     day from 2026-10-07): counted from the last sweep on its own, not tied
+#     to any other task (Basheer, 2026-10-15). See
+#     .claude/skills/doc-integrity-sweep/SKILL.md "Frequency".
+SWEEP_EVERY_DAYS=7
 SWEEP_LOG=docs/Doc-Integrity-Sweep-Log.md
 last=$(grep -E '^- [0-9]{4}-[0-9]{2}-[0-9]{2}' "$SWEEP_LOG" 2>/dev/null | tail -n 1 | cut -c3-12)
 if skipped doc-tidy-up; then

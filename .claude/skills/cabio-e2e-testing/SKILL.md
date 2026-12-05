@@ -19,6 +19,9 @@ live-data section, a Simple/Complex tag on each step, or a phone-layout step.
   next step; the small-fixes batch is exempt. The build's docs batch comes
   after the review and its fixes; the plan's "Built:" lines name the fix
   commits. *(2026-10-28, 2026-10-31)*
+- Multi-step builds: review at each step that later steps build on, not
+  only at the end; write "Reviewed up to <commit>" in the plan's progress
+  table. The shell guard reminds on every code commit. *(2026-12-05)*
 - If correctness depends on a DB trigger, generated column or other
   server-side write the ORM doesn't re-read, add "did a real save complete"
   as a review item. *(2026-09-22)*
