@@ -174,6 +174,81 @@ class Sessions(unittest.TestCase):
         self.assertTrue(self.note_cmd("b").endswith(".claude/session-handover-plan-2.md"))
         self.assertTrue(self.note_cmd("unknown").endswith(".claude/session-handover-plan.md"))
 
+    # ---- step 4: plan lock ----
+    def guard(self, session_id, tool, **tool_input):
+        data = {"hook_event_name": "PreToolUse", "session_id": session_id, "tool_name": tool,
+                "tool_input": tool_input, "cwd": str(self.root)}
+        out = subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT, "guard"], input=json.dumps(data),
+                             capture_output=True, text=True, encoding="utf-8", env=self.env, check=True).stdout
+        return json.loads(out)["hookSpecificOutput"]["permissionDecisionReason"] if out.strip() else ""
+
+    def two(self):
+        self.hook("a", self.transcript("a"))
+        self.hook("b", self.transcript("b"))
+
+    def plan(self, name="docs/SonoScape-Demo-Implementation-Plan.md"):
+        return str(self.root / name)
+
+    def test_first_editor_owns_the_plan(self):
+        self.two()
+        self.assertEqual(self.guard("a", "Edit", file_path=self.plan()), "")
+        self.assertEqual(self.entry("a")["claims"], ["docs/SonoScape-Demo-Implementation-Plan.md"])
+        self.assertEqual(self.guard("a", "Write", file_path=self.plan()), "")  # owner carries on
+        why = self.guard("b", "Edit", file_path=self.plan())
+        self.assertIn("belongs to Plan & Chore 1", why)
+        self.assertIn("hand it over", why)
+
+    def test_shared_files_and_non_docs_never_claimed(self):
+        self.two()
+        for name in ("docs/Progress-Archive-2026-01.md", "docs/Backlog.md", "docs/Process-Improvements.md",
+                     "docs/Session-Retro-Plan-and-Chore.md", ".claude/session-handover-plan.md",
+                     "scripts/x.py"):
+            self.assertEqual(self.guard("a", "Edit", file_path=str(self.root / name)), "")
+            self.assertEqual(self.guard("b", "Edit", file_path=str(self.root / name)), "", name)
+        self.assertEqual(self.entry("a")["claims"], [])
+
+    def test_shell_writes_count(self):
+        self.two()
+        self.guard("a", "Bash", command="cat >> docs/SonoScape-Demo-Implementation-Plan.md <<'EOF'\nx\nEOF")
+        self.assertIn("docs/SonoScape-Demo-Implementation-Plan.md", self.entry("a")["claims"])
+        for cmd in ("echo x > docs/SonoScape-Demo-Implementation-Plan.md",
+                    "echo x | tee -a docs/SonoScape-Demo-Implementation-Plan.md",
+                    f"echo x >> '{self.plan()}'"):
+            self.assertIn("belongs to Plan & Chore 1", self.guard("b", "Bash", command=cmd), cmd)
+        self.assertIn("belongs", self.guard(
+            "b", "PowerShell", command="Set-Content -Path docs/SonoScape-Demo-Implementation-Plan.md -Value x"))
+        self.assertEqual(self.guard("b", "Bash", command="grep x docs/SonoScape-Demo-Implementation-Plan.md 2>/dev/null"), "")
+
+    def test_staging_a_claimed_file_whole_refused(self):
+        self.two()
+        self.guard("a", "Edit", file_path=self.plan())
+        why = self.guard("b", "Bash", command="python .claude/tools/stage_docs.py plan2 --whole "
+                                              "docs/SonoScape-Demo-Implementation-Plan.md --archive x")
+        self.assertIn("may not stage", why)
+        self.assertIn("may not stage", self.guard("b", "Bash", command="git add docs/SonoScape-Demo-Implementation-Plan.md && git status"))
+        self.assertEqual(self.guard("b", "Bash", command="git add docs/Other-Implementation-Plan.md"), "")
+
+    def test_claim_freed_when_owner_ends_or_idles(self):
+        self.two()
+        self.guard("a", "Edit", file_path=self.plan())
+        self.hook("a", self.transcript("a"), event="SessionEnd")
+        self.assertEqual(self.guard("b", "Edit", file_path=self.plan()), "")
+        self.assertIn("docs/SonoScape-Demo-Implementation-Plan.md", self.entry("b")["claims"])
+
+    def test_handover_moves_the_claim(self):
+        self.two()
+        self.guard("a", "Edit", file_path=self.plan())
+        r = self.cmd("handover", "docs/SonoScape-Demo-Implementation-Plan.md", "2")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.guard("b", "Edit", file_path=self.plan()), "")
+        self.assertIn("belongs to Plan & Chore 2", self.guard("a", "Edit", file_path=self.plan()))
+        self.assertNotEqual(self.cmd("handover", "docs/Backlog.md", "2").returncode, 0)
+
+    def test_other_session_kinds_not_locked(self):
+        self.two()
+        self.guard("a", "Edit", file_path=self.plan())
+        self.assertEqual(self.guard("build-test-session", "Edit", file_path=self.plan()), "")
+
     def test_bad_input_is_silent(self):
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT, "hook"], input="not json",
                            capture_output=True, text=True, env=self.env)

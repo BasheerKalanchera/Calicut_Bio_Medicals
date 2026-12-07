@@ -26,7 +26,9 @@ Hook use (reads the hook JSON on stdin; never blocks; fails silent):
                      and "Also running: ...".
                      SessionEnd: remove this session's file.
   sessions.py note   print the path of this session's note (hook JSON on stdin)
+  sessions.py guard  PreToolUse plan lock (step 4; see "plan lock" below)
 Command use (Claude, in its own session):
+  sessions.py handover <docs/file> <to-slot>   move a claim, only when Basheer says so
   sessions.py topic <slot> <text>   set the topic shown to the other session
   sessions.py slot <old> <new>      renumber a live session by hand (cut-over)
   sessions.py list                  print the live sessions
@@ -34,6 +36,7 @@ Command use (Claude, in its own session):
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -256,6 +259,134 @@ def command(args) -> int:
     return 2
 
 
+# ---- Step 4: plan lock (Basheer, 2026-12-07) -------------------------------
+# The first Plan & Chore session to edit a doc under docs/ owns it until it ends;
+# the other live Plan & Chore session is refused, and told who owns it. Files
+# every session appends to are never claimed. Shell writes (> / >> / tee, and
+# PowerShell Set-Content / Add-Content / Out-File) count as edits; staging a
+# claimed file whole (stage_docs.py --whole, git add <file>) is refused too.
+NEVER_CLAIMED = re.compile(
+    r"^docs/(?:Progress-Archive-[\w-]+|Backlog|Process-Improvements|Session-Retro-[\w-]+)\.md$", re.I)
+REDIRECT_RE = re.compile(r"(?<![0-9&])>>?\s*(?!&)(['\"]?)([^\s'\";|&<>()]+)\1")
+TEE_RE = re.compile(r"\btee\s+(?:-a\s+|--append\s+)?(['\"]?)([^\s'\";|&<>()]+)\1")
+PS_WRITE_RE = re.compile(r"\b(?:Set-Content|Add-Content|Out-File)\b(?:\s+-(?:Path|FilePath|LiteralPath))?\s+"
+                         r"(['\"]?)([^\s'\";|&<>()]+)\1", re.I)
+WHOLE_RE = re.compile(r"stage_docs\.py\b.*?--whole\s+((?:(?!--)\S+\s*)+)")
+GIT_ADD_RE = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?add\s+((?:[^;&|]\S*\s*)+)")
+
+
+def repo_path(raw: str, cwd: str, root: Path):
+    """Path relative to the main folder (posix), or None if outside it."""
+    raw = raw.strip().strip("'\"")
+    m = re.match(r"^/([a-zA-Z])/(.*)$", raw)  # Git Bash /c/Users/... form
+    if m:
+        raw = f"{m.group(1)}:/{m.group(2)}"
+    p = Path(raw)
+    if not p.is_absolute():
+        p = Path(cwd or root) / p
+    try:
+        return Path(os.path.normpath(p)).relative_to(Path(os.path.normpath(root))).as_posix()
+    except ValueError:
+        try:
+            return Path(os.path.normpath(p)).resolve().relative_to(root.resolve()).as_posix()
+        except (ValueError, OSError):
+            return None
+
+
+def claimable(rel) -> bool:
+    return bool(rel) and rel.lower().startswith("docs/") and not NEVER_CLAIMED.match(rel)
+
+
+def shell_targets(command: str):
+    """(files written, files staged whole) named in a shell command."""
+    written = [m.group(2) for rx in (REDIRECT_RE, TEE_RE, PS_WRITE_RE) for m in rx.finditer(command)]
+    staged = []
+    for rx in (WHOLE_RE, GIT_ADD_RE):
+        for m in rx.finditer(command):
+            staged += [a for a in m.group(1).split() if not a.startswith("-")]
+    return [w for w in written if w != "/dev/null" and not w.startswith("$")], staged
+
+
+def owner_of(rel: str, entries, me: str):
+    for e in entries:
+        if e["id"] != me and any(c.lower() == rel.lower() for c in e.get("claims") or []):
+            return e
+    return None
+
+
+def deny(reason: str) -> None:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                             "permissionDecision": "deny",
+                                             "permissionDecisionReason": reason}}))
+
+
+def refusal(rel: str, owner: dict, mine: dict, doing: str) -> str:
+    return (f"Plan lock: {rel} belongs to {describe(owner)}. This session ({label(mine['slot'])}) may not "
+            f"{doing} it. Tell Basheer which session owns it and what you wanted to change. Only if he "
+            f"says to hand it over, run `python -I -X utf8 .claude/hooks/sessions.py handover {rel} "
+            f"{mine['slot']}` and try again.")
+
+
+def guard() -> None:
+    """PreToolUse on Write/Edit/MultiEdit and Bash/PowerShell. Fails open."""
+    try:
+        data = json.load(sys.stdin)
+        root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or "."))
+        if root is None:
+            return
+        entries = read_all(root)
+        me = str(data.get("session_id") or "")
+        mine = next((e for e in entries if e["id"] == me), None)
+        if mine is None:
+            return  # not a live Plan & Chore session: no lock
+        tool = data.get("tool_name")
+        tin = data.get("tool_input") or {}
+        cwd = str(data.get("cwd") or root)
+        if tool in ("Write", "Edit", "MultiEdit"):
+            written, staged = [str(tin.get("file_path") or "")], []
+        elif tool in ("Bash", "PowerShell"):
+            written, staged = shell_targets(str(tin.get("command") or ""))
+        else:
+            return
+        for raw, doing in [(w, "change") for w in written] + [(s, "stage") for s in staged]:
+            rel = repo_path(raw, cwd, root)
+            if not claimable(rel):
+                continue
+            owner = owner_of(rel, entries, me)
+            if owner:
+                deny(refusal(rel, owner, mine, doing))
+                return
+        new = [r for r in (repo_path(w, cwd, root) for w in written) if claimable(r)
+               and not any(c.lower() == r.lower() for c in mine.get("claims") or [])]
+        if new:
+            mine["claims"] = (mine.get("claims") or []) + new
+            write(root, me, mine)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        return
+
+
+def handover(args) -> int:
+    root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()))
+    if root is None or len(args) != 2 or not args[1].isdigit():
+        print("usage: sessions.py handover <docs/file> <to-slot>", file=sys.stderr)
+        return 2
+    rel, to = repo_path(args[0], os.getcwd(), root), int(args[1])
+    entries = read_all(root)
+    target = next((e for e in entries if e.get("slot") == to), None)
+    if target is None or not claimable(rel):
+        print(f"no live {label(to)}, or {args[0]} is not a lockable doc", file=sys.stderr)
+        return 1
+    for e in entries:
+        kept = [c for c in e.get("claims") or [] if c.lower() != rel.lower()]
+        if e is target:
+            kept.append(rel)
+        if kept != (e.get("claims") or []):
+            e["claims"] = kept
+            write(root, e["id"], e)
+    print(f"{rel} now belongs to {label(to)}")
+    return 0
+
+
 def note() -> None:
     """Print this session's note path (for session-start.sh); session 1's if anything fails."""
     root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()))
@@ -273,5 +404,9 @@ if __name__ == "__main__":
         hook()
     elif sys.argv[1:2] == ["note"]:
         note()
+    elif sys.argv[1:2] == ["guard"]:
+        guard()
+    elif sys.argv[1:2] == ["handover"]:
+        sys.exit(handover(sys.argv[2:]))
     else:
         sys.exit(command(sys.argv[1:]))
