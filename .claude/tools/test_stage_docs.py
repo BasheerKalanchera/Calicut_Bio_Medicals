@@ -78,6 +78,22 @@ class StageDocs(unittest.TestCase):
         with open(os.path.join(self.repo, "docs", "Progress-Archive-2026-01.md"), encoding="utf-8") as fh:
             self.assertIn("0 corrections", fh.read())  # working file untouched
 
+    def test_plan_1_and_plan_2_are_told_apart(self):
+        self.write("docs/Progress-Archive-2026-01.md", ARCHIVE_HEAD
+                   + "\n## 5 Jan 2026 — SonoScape probe page (Plan & Chore 2)\n- second line\n"
+                   + "\n## 5 Jan 2026 — Tidy-up (Plan & Chore)\n- first line\n")
+        out = self.run_tool("plan").stdout
+        text = self.staged("docs/Progress-Archive-2026-01.md")
+        self.assertIn("first line", text)
+        self.assertNotIn("second line", text)
+        self.assertNotIn("WARNING", out)
+        self.git("reset", "-q")
+        out = self.run_tool("plan2").stdout
+        text = self.staged("docs/Progress-Archive-2026-01.md")
+        self.assertIn("second line", text)
+        self.assertNotIn("first line", text)
+        self.assertNotIn("WARNING", out)
+
     def test_build_and_parallel_are_told_apart(self):
         self.write("docs/Progress-Archive-2026-01.md", ARCHIVE_HEAD
                    + "\n## 5 Jan 2026 — Build (parallel): retro\n- parallel line\n"
