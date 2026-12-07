@@ -144,6 +144,13 @@ class Sessions(unittest.TestCase):
         self.assertNotIn("- main item", b)
         self.assertNotIn("- second item", self.hook("b", self.transcript("b"), prompt="carry on"))
 
+    def test_chores_only_in_session_1(self):
+        self.assertNotIn("skip the plan-and-chore skill's chore check",
+                         self.hook("a", self.transcript("a"), prompt="/plan-and-chore"))
+        b = self.hook("b", self.transcript("b"), prompt="/plan-and-chore")
+        self.assertIn("skip the plan-and-chore skill's chore check", b)
+        self.assertIn("to-plan-and-chore-2.md", b)
+
     def test_missing_note_2_is_to_be_created(self):
         self.hook("a", self.transcript("a"))
         self.assertIn("does not exist yet", self.hook("b", self.transcript("b"), prompt="/plan-and-chore"))

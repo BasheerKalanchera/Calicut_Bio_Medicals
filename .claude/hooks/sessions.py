@@ -175,6 +175,11 @@ def on_prompt(data: dict, root: Path):
                          ".claude/session-handover-plan.md (then empty note 2) or leave them for the next "
                          "Plan & Chore 2.")
     if session_of(str(data.get("prompt") or "").strip()) == KIND:
+        if mine["slot"] != 1:  # step 5: chores run once, in session 1 (Basheer, 2026-12-07)
+            parts.append(f"You are {label(mine['slot'])}: skip the plan-and-chore skill's chore check "
+                         "(due_today.sh: UAT backup, data-quality check, tidy-up, Harness review) and its "
+                         "missed-retro check — Plan & Chore 1 does those. Your mailbox is "
+                         f".claude/inbox/to-plan-and-chore-{mine['slot']}.md.")
         parts.append(show_note(note_path(root, mine["slot"])))
     return "\n\n".join(parts) or None
 

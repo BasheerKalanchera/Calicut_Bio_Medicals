@@ -71,6 +71,15 @@ def mailbox(data: dict):
     root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or "."))
     if not session or root is None:
         return None, None
+    # Plan & Chore 2 and up read only their own mailbox, "to-plan-and-chore-2.md";
+    # messages to plain "Plan & Chore" stay with session 1 (Basheer, 2026-12-07,
+    # docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md step 5).
+    if session == "plan-and-chore":
+        from sessions import read_all  # sessions imports this module, so import here
+        me = str(data.get("session_id") or "")
+        slot = next((e.get("slot") for e in read_all(root) if e["id"] == me), 1)
+        if isinstance(slot, int) and slot > 1:
+            return f"{session}-{slot}", root / ".claude" / "inbox" / f"to-{session}-{slot}.md"
     return session, root / ".claude" / "inbox" / f"to-{session}.md"
 
 
@@ -88,7 +97,7 @@ def main() -> None:
     if len(text) > LIMIT:
         text = text[:LIMIT] + "\n[… cut here; read the rest in the file]"
     message = (
-        f"Mailbox for {NAMES[session]} ({path}): message(s) from another session, each approved "
+        f"Mailbox for {NAMES.get(session) or 'Plan & Chore ' + session.rsplit('-', 1)[-1]} ({path}): message(s) from another session, each approved "
         "by Basheer. Open this reply with each one (sender, time, text) and ask Basheer whether to "
         "take it up now or after the current work. Once he has answered, write one Progress-Archive "
         "line per message (what it asked, his answer) and empty the file (session-messages skill).\n\n"
