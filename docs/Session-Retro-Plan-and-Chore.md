@@ -60,3 +60,23 @@ Counted from `day_messages.py plan 2026-12-05` (2 sessions, 27 messages).
 - Afternoon (1): "Simplify 3,4" (15:04; two Demo Qualification questions too complex to answer).
 - My own slip, not counted: the two Backlog changes missed `569d110` (the staging tool printed them, but they were not in the commit); offered as a follow-up commit.
 No new guard: the archive-before-exit miss is the trial rule in CLAUDE.md "Show before you act" (archive written without asking); it needed doing, not a tool. Done today: UAT backup; weekly Harness review, P102 check 6 and weekly tidy-up (`1ab9574`); Demo Qualification replanned, N17–N22 (`569d110`); both pushed.
+
+## 6 Dec 2026 — 9 corrections
+
+Counted from `day_messages.py plan 2026-12-06` (2 sessions, 36 messages); written 7 Dec by the next session (missed at wind-up: Basheer left to travel).
+- `/progress-update` session (5): two 5 Dec summary lines that wouldn't make sense six months on ("What is this…", 06:55; "What does this really mean…", 06:57); "So how can I trust the summary…?" (06:59, no review step); "showing the source of each line will clutter the summary" (07:02); "Can we format this better?" (07:21, Google Docs layout).
+- Same session (1): "Are you not seeing that in the archive / handover doc?" (07:31; I listed the rule matrix check and the UAT backup as still to do, though the other session had finished them).
+- Main session (3): "What about reviewing the Business Rule implementation matrix…?" (07:03; left off the list); "What are these questions?" (07:31; explainer-video questions not in plain words); he preferred the other tool's video to my v8 (09:20).
+- Not counted as single corrections, but the day's main message: "I am getting tired of reviewing small small mistakes" (07:42) and "instead of mistakes going down, it has increased" (08:19) — parked discussion, archive 6 Dec and the handover note.
+No new guard: the 07:31 miss is the open `/progress-update` "Gather reads the other sessions' work" proposal (handover note, waiting for his yes). Done today: UAT backup (copied to Drive); rule matrix full check (uncommitted); `/progress-update` skill changes (uncommitted); Explainer plan D4, D5, D10–D14 and User Manual plan D18–D21 (uncommitted).
+
+## 7 Dec 2026 — 10 corrections
+
+Counted from `day_messages.py plan 2026-12-07` (3 sessions, 85 messages). Written by Plan & Chore 2; Plan & Chore 1 (explainer) wound up at the same time — it adds an addendum if it sees more.
+- Morning session, probe-set diagram and planning (6): "The arrows to steps 8 & 9 should come from Tally step 6 right?" (11:42; the PDF had it right); "I am using darker theme" (12:17; shades picked for a light screen); "We can drop … UAT check … This is not needed right?" (13:20; listed a check that wasn't needed); "I don't remember what you mean by parked session hand-off plan" (15:32); "This is already partly implemented. Please check the progress archive." (15:33); "Please explain these two" (16:33; plan-lock limit and build steps not in plain words).
+- Explainer session, Plan & Chore 1 (2): "By starting the review you mean this … right?" (13:03); "The word page … at 1:05min" (20:38; word not clear in the video). The other tool's pasted reviews are not counted.
+- Parallel-sessions build, Plan & Chore 2 (2): "This PC 2 right?" (20:10; my reply mixed the old "second session" name with the new numbers); "Honestly I didn't understand what you want me to decide" (20:38).
+- The day's main message, not counted as one correction: "you two are stepping over each other because you are sharing the handover doc and updating the progress archive" (15:11). Fixed structurally the same day: the parallel Plan & Chore sessions plan, approved and built.
+No new guard: five of the ten are questions or explanations not in plain words (13:03, 15:32, 16:33, 20:10, 20:38), which no tool check can catch; the rule is already in CLAUDE.md. Done today: UAT backup (copied to Drive); probe-set flow page finished for the leadership team; explainer video 4 drafted; parallel Plan & Chore sessions plan, steps 1–6 (`7cbb8f4`, `f53b007`, `0264443`, `65c8775`, `919ee71`, `878c902`), all pushed.
+
+**Addendum (Plan & Chore 1, explainer): 1 more → 11.** "I have accepted 'Allow remote debugging?' box. Please try again." (18:59): the capture tool gave up after 30 s, before he could click Allow; fixed the same day (it waits 3 minutes, and the skill says to tell him first). Repeat to note for the weekly review: 15:33 is the same kind as 6 Dec's 07:31, a proposal made without reading what the other session had already done. Explainer video 4: two reviews applied, final draft 115.4 s, Basheer's OK at 21:14; video work in this docs batch.

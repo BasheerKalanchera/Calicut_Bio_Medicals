@@ -4,7 +4,9 @@
 manual waiting for Basheer's PDF review. Step 3 (in-app help) follows that
 review and also covers the Annual Target Planning Part 1 screens. It
 reaches UAT a day or two after the full UAT move, not with it (D15,
-Basheer, 2026-10-24; was "with the single full UAT move", 2026-10-21). (Plan vs Actuals Tracking's screens, which step 3 waited for,
+Basheer, 2026-10-24; was "with the single full UAT move", 2026-10-21).
+**From 2026-12-06 the manual (with the explainer videos) is updated as
+the last step of every UAT move and describes UAT only (D18–D21).** (Plan vs Actuals Tracking's screens, which step 3 waited for,
 passed E2E 2026-10-13.) **Reshaped 2026-10-22 (Basheer):** help text
 moves from the app's code into a database table with an Admin/GM editor
 (D1 changed, D7a replaced, D9–D13). Help wording is written screen by
@@ -93,6 +95,28 @@ user manual and in-app `?` help up to date").
   Margin Report added for the same gap — Basheer, 2026-11-28. The Margin
   Report is seen by Admin and GM only (`DemoApp.tsx`,
   `ADMIN_REPORTS_SECTION`), so its help is written for them.
+- D18. **No separate SOP document: Part A of the manual (the "how do I…"
+  tasks by role, D3) is the SOP.** Each explainer video follows its Part A
+  task, and the video's script is built from that section, so the two
+  can't drift apart (Explainer Videos plan D14). Tasks a video needs that
+  Part A lacks (My Work, giving a split, moving through the stages) are
+  added to Part A — Basheer, 2026-12-06
+- D19. **Each Part A task gains a one-line "Why" at the top and an
+  "Outcome" checklist at the end**, matching the videos' cards. Example
+  for "Add a new customer": Why — so visits and Opportunities can be
+  logged against it; Outcome — the customer appears in Account
+  Management, in your zone — Basheer, 2026-12-06
+- D20. **The manual describes UAT only.** Features still only on Dev
+  (held back until adoption rises, `docs/Deployment-Topology.md`) are
+  added when they move to UAT. Replaces D2's "written from Dev" for
+  everything after the first rewrite — Basheer, 2026-12-06
+- D21. **Updating the manual and the explainer videos is the last step of
+  every UAT move of a feature or fix**: the move updates the manual
+  sections and videos for the screens it changes, so they go to the team
+  together with it. Replaces D15's "a day or two after" for the manual,
+  and D7(b)'s "in the same feature commit" for the manual (with D20, the
+  manual can't describe a Dev-only change). Rule recorded in
+  `docs/Deployment-Topology.md` — Basheer, 2026-12-06
 
 ## 1. In plain terms
 
@@ -143,7 +167,8 @@ After this work:
 5. **Ship to UAT a day or two after the full move (D15).** Help content
    loaded into UAT in its own move — after that, UAT's copy is the one that matters, and it is
    copied to Production at go-live. PDF to the team (D5); CLAUDE.md line
-   (D7b); post-commit checklist.
+   (D7b); post-commit checklist. (Manual: from 2026-12-06, the last step
+   of each UAT move instead, D21.)
 
 Total about 4.5–5 days (estimate; was 3 before the 2026-10-22 change). Steps 1–2 can start any time; step 3 touches the same
 frontend as the Plan vs Actuals Tracking build, so it waits until its screens are

@@ -1,0 +1,129 @@
+{
+  "id": "04-add-customer",
+  "title": "Add a New Customer",
+  "footer_label": "Add a New Customer",
+  "output_filename": "04-Add-Customer-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [780, 1688],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Add a New Customer",
+      "body": "For Reps and Managers · about 2 minutes",
+      "voiceover": "Welcome to Cabio Sales OS. In about two minutes, here is how to add a new customer.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Every visit starts with a customer",
+      "bullets": [
+        "Visits and Opportunities are logged against it",
+        "One record per customer, never two copies",
+        "Saved in your zone, so your manager sees it"
+      ],
+      "voiceover": "Every visit, contact and Opportunity in the app belongs to a customer. So before you log your first visit to a new hospital, it needs to be in the app. Once, and in the right zone.",
+      "pad_after": 0.30
+    },
+    {
+      "id": "02_search_add",
+      "kind": "app",
+      "kicker": "1 · SEARCH FIRST",
+      "title": "Check it isn't already there",
+      "body": "Account Management, Customers tab. Search the name first; if it isn't listed, tap + Add.",
+      "screenshot": "01_customers.png",
+      "voiceover": "Open Account Management and stay on the Customers tab. First, search for the name. The customer may already be there, spelt a little differently. If it isn't, tap Plus Add.",
+      "timed_boxes": [
+        {"start_frac": 0.05, "end_frac": 0.30, "boxes": [[32, 260, 254, 332]]},
+        {"start_frac": 0.30, "end_frac": 0.76, "boxes": [[66, 416, 714, 496]]},
+        {"start_frac": 0.76, "end_frac": 1.0, "boxes": [[600, 260, 748, 332]]}
+      ],
+      "tap": {"start_pt": [480, 900], "end_pt": [674, 296], "duration_sec": 0.9},
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_name_zone",
+      "kind": "app",
+      "kicker": "2 · NAME AND ZONE",
+      "title": "Only these two are required",
+      "body": "Your own zone is filled in. To pick another, type its first 2 letters.",
+      "screenshot": "02_new_customer.png",
+      "voiceover": "The New Customer form opens. Only two fields are required: Name and Zone. Your own zone is already filled in. To pick another, type its first two letters. You'll only see zones in your territory.",
+      "timed_boxes": [
+        {"start_frac": 0.18, "end_frac": 0.42, "boxes": [[42, 130, 738, 236], [42, 242, 738, 348]]},
+        {"start_frac": 0.42, "end_frac": 0.98, "boxes": [[42, 242, 738, 348]]}
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_details_create",
+      "kind": "app",
+      "kicker": "3 · THE DETAILS",
+      "title": "Add what you know, then Create",
+      "body": "Parent Customer, Payer Behavior and Customer Type are optional.",
+      "screenshot": "03_filled.png",
+      "voiceover": "Type the full name. Here, Demo Hospital, Mangaluru. The rest is optional: Parent Customer if it's a branch of a group, Pay-er Behavior for how reliably they pay, and Customer Type. Then tap Create.",
+      "timed_boxes": [
+        {"start_frac": 0.04, "end_frac": 0.32, "boxes": [[42, 130, 738, 236]]},
+        {"start_frac": 0.32, "end_frac": 0.56, "boxes": [[42, 354, 738, 460]]},
+        {"start_frac": 0.56, "end_frac": 0.76, "boxes": [[42, 466, 738, 572]]},
+        {"start_frac": 0.76, "end_frac": 0.88, "boxes": [[42, 578, 738, 684]]},
+        {"start_frac": 0.88, "end_frac": 1.0, "boxes": [[572, 1583, 732, 1656]]}
+      ],
+      "tap": {"start_pt": [420, 1100], "end_pt": [652, 1620], "duration_sec": 0.9},
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_customer_page",
+      "kind": "app",
+      "kicker": "4 · READY TO WORK",
+      "title": "The customer's page opens",
+      "body": "Log a visit or add an Opportunity straight away.",
+      "screenshot": "04_customer_page.png",
+      "voiceover": "The page for the new customer opens straight away, ready for you to log a visit or add an Opportunity.",
+      "timed_boxes": [
+        {"start_frac": 0.05, "end_frac": 0.62, "boxes": [[114, 152, 668, 284]]},
+        {"start_frac": 0.62, "end_frac": 0.81, "boxes": [[316, 22, 456, 106]]},
+        {"start_frac": 0.81, "end_frac": 0.98, "boxes": [[496, 330, 720, 432]]}
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06_did_you_mean",
+      "kind": "app",
+      "kicker": "TIP · AVOID DUPLICATES",
+      "title": "Did you mean …?",
+      "body": "Use this one instead is nearly always right. Create Anyway only for a genuinely different customer.",
+      "screenshot": "05_did_you_mean.png",
+      "voiceover": "One thing to watch for when adding a customer: if a similar name is already listed, the form stops and asks, Did you mean? Tap Use this one instead. That's nearly always right. Use Create Anyway only when it really is a different customer, like another branch in another town. And the exact same name can't be added twice.",
+      "timed_boxes": [
+        {"start_frac": 0.06, "end_frac": 0.32, "boxes": [[48, 152, 732, 366]]},
+        {"start_frac": 0.32, "end_frac": 0.50, "boxes": [[148, 276, 469, 338]]},
+        {"start_frac": 0.50, "end_frac": 0.84, "boxes": [[34, 386, 746, 484]]},
+        {"start_frac": 0.84, "end_frac": 1.0, "boxes": [[42, 480, 738, 586]]}
+      ],
+      "tap": {"start_pt": [420, 900], "end_pt": [308, 307], "duration_sec": 0.9},
+      "pad_after": 0.22
+    },
+    {
+      "id": "07_outcome",
+      "kind": "outcome",
+      "kicker": "EVERY NEW CUSTOMER",
+      "title": "Four things to remember",
+      "bullets": [
+        "Search Customers first so there's no second copy.",
+        "Fill Name and Zone (type 2 letters to switch zones).",
+        "Tap Use this one instead if \"Did you mean…?\" appears.",
+        "Log your first visit or add an Opportunity on its page."
+      ],
+      "bullet_fracs": [0.07, 0.21, 0.40, 0.61],
+      "body": "One customer, one record, in the right zone.",
+      "voiceover": "Four things to remember. Search Customers first, so there's no second copy. Fill Name and Zone, and type two letters to switch zones. If the form asks Did you mean, tap Use this one instead. Then log your first visit or add an Opportunity on its page. One customer, one record, in the right zone.",
+      "pad_after": 0.55
+    }
+  ]
+}

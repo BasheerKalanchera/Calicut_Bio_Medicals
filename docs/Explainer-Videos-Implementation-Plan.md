@@ -30,12 +30,19 @@
   Kozhikode") with SonoScape Opportunities. Activities can't be deleted, so
   these rows stay on Dev; the exact list of records is shown to Basheer
   before anything is saved — Basheer, 2026-12-03
-- D4. Screens captured at phone width (390 px): reps mostly use the app on
-  a phone — Basheer, 2026-12-03
+- D4. Screens captured in the app's phone layout: reps mostly use the app
+  on a phone — Basheer, 2026-12-03. Width 500 px, Chrome's narrowest
+  window, which still shows the phone layout (was 390 px) — Basheer,
+  2026-12-06
 - D5. Each video: 5–8 screens, a one-line caption each, the button to
-  press highlighted, about 30–60 seconds (estimate) — Basheer, 2026-12-03
+  press highlighted — Basheer, 2026-12-03. About 2 minutes each (was
+  30–60 s; the accepted trial ran 3 min 22 s with the voice-over) —
+  Basheer, 2026-12-06
 - D6. When a screen changes, the videos that show it are redone in the
-  same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03
+  same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03.
+  **Changed 2026-12-06:** redone as the last step of the UAT move that
+  brings the change, together with the manual (User Manual plan D21) —
+  Basheer, 2026-12-06
 - D7. The trial video uses an existing Dev login and its existing data,
   with no demo setup and no saves; the demo Rep, customer and plan (D3)
   are set up only if the trial is accepted — Basheer, 2026-12-03
@@ -54,6 +61,45 @@
   versions 3–7), and commercial terms are unclear (move to Microsoft's
   paid Azure speech service if the videos go outside Cabio) — Basheer,
   2026-12-03
+- D10. Videos made in the customer's story order: 4, 5, 6, 7, 3, 8, 9, 10,
+  11, 12, 2, then 1 remade (My Work needs the demo customer's activity
+  and Opportunities to show anything) — Basheer, 2026-12-06
+- D11. The demo customer (D3) is set up on Dev now, before video 4, and
+  video 1 is remade with it at the end (D10) — Basheer, 2026-12-06
+- D12. Demo logins: the switched-off "Test - Sales Rep" (Imaging,
+  Mangalore) switched on and renamed "Demo Rep"; "Test - Area Manager"
+  switched on, moved to Imaging and Mangalore, renamed "Demo Manager" and
+  made Demo Rep's manager; Fahad is the colleague given the split in
+  video 11. The demo customer is "Demo Hospital, Mangaluru" (made-up; in
+  the Rep's zone), not Kozhikode. Basheer makes the login changes on the
+  Users screen and signs in himself for each capture — Basheer, 2026-12-06
+- D13. Reusable production tooling (script + skill): extract the rendering
+  mechanics into a generic, JSON-driven script
+  (`scripts/build_explainer_video.py` taking a per-video `storyboard.json`
+  and screenshots folder, running `edge-tts`, `Pillow`, `OpenCV`, and
+  `ffmpeg` with `--only` partial rebuilds), and wrap the creative,
+  browser-capture, and QA steps (`docs/Explainer-Video-Production-Workflow.md`)
+  into a reusable `explainer-video` skill instead of keeping hardcoded
+  one-off scripts in a session scratchpad — Basheer, 2026-12-06
+- D14. Each video's script is built from its task section in Part A of
+  the User Manual (same steps, same order, reworded for speaking, plus
+  the Why and Outcome cards); the manual section is the source (User
+  Manual plan D18, D19) — Basheer, 2026-12-06
+- D15. The demo customer saved in video 4: "Demo Hospital, Mangaluru",
+  zone Mangalore, Customer Type Multispeciality Hospital, Payer Behavior
+  Unknown, no Parent Customer (made-up). The "Did you mean …?" screen is
+  shown by starting a second, similar name and cancelling — nothing else
+  saved — Basheer, 2026-12-07
+- D16. The other tool's 3 Dec video is the template (replaces D8's v8
+  layout; same parts), built with its `scripts/build_explainer_video.py`
+  — reviewed 7 Dec: rebuilding video 1 from its storyboard matched the
+  3 Dec video. Phone screenshots 390 px wide at 2× (replaces D4's 500 px).
+  Only each video's `storyboard.json` goes in the repo; drafts (voice
+  clips, working files, draft MP4) go to `Desktop\Cabio\Explainers\drafts`,
+  screenshots to their own folder under `Desktop\Cabio\Explainers`, and a
+  video moves to `Desktop\Cabio\Explainers` only once Basheer is happy
+  with it. "Deals" in video 1's script becomes "Opportunities" when it is
+  remade (D10) — Basheer, 2026-12-07
 
 ## Figures and sources
 
@@ -127,16 +173,22 @@ No screen changes in the app. The videos are captured at phone width (D4), so th
    `Desktop\Cabio\Explainers`, build script `source\build_video1_v8.py`.
 3. **Adjust the method** from his review; record what changed in the
    Decisions. Done 3 Dec: D8 (template) and D9 (voice).
-4. **Videos 2–12**, in batches Basheer picks, each reviewed before the
-   next batch; the Drive folder set up (D2) once the first batch is
+4. **Standardize tooling (D13):** Extract the trial renderer into
+   `scripts/build_explainer_video.py` (driven by `storyboard.json`) and
+   convert `docs/Explainer-Video-Production-Workflow.md` into the
+   `explainer-video` skill so videos 2–12 reuse one shared pipeline.
+5. **Videos 2–12 and video 1 remade**, in the order of D10, each
+   reviewed before the next; the Drive folder set up (D2) once the first batch is
    accepted.
 
 Nothing in the app changes, so nothing stops working on Dev at any step.
 
 ## 3. What could be affected
 
-None — no app code, data fetching or saving changes. The only writes are
-the demo records on Dev in step 1, shown first.
+None in the app — no app code, data fetching or saving changes. Tooling
+additions (`scripts/build_explainer_video.py` and the `explainer-video`
+skill) sit outside the application runtime; the only writes are the demo
+records on Dev in step 1, shown first.
 
 ## 4. Not in this plan (with reasons)
 
@@ -155,9 +207,14 @@ the demo records on Dev in step 1, shown first.
 ## 6. Technical addendum
 
 - Capture: Claude in Chrome on Dev (`localhost` frontend, Dev backend),
-  signed in as the demo test Rep; screenshots at 390 px wide (D4).
-- MP4: Python (Pillow for captions and highlight boxes, ffmpeg to join),
-  scripts in the session scratchpad; finished files in `Desktop\Cabio\Explainers`.
+  signed in as the demo test Rep; screenshots at 500 px wide (D4).
+- MP4: `scripts/build_explainer_video.py` (JSON-driven `storyboard.json`
+  + screenshots → `edge-tts` `en-IN-NeerjaExpressiveNeural` at
+  `+12%`, `Pillow` + `OpenCV` for slides/highlights/tap animations, `ffmpeg`
+  to mux and concatenate with `--only` partial rebuild support),
+  orchestrated via the `explainer-video` skill per
+  `docs/Explainer-Video-Production-Workflow.md`; finished files in
+  `Desktop\Cabio\Explainers`.
 - Clickable page: one self-contained HTML file per video (images
   embedded, Next/Back), like the 2 Dec probe-sets page.
 - Demo data: entered through the app's own screens (so every rule

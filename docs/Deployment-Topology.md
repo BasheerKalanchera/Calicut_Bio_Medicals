@@ -203,6 +203,13 @@ of the features already on UAT has gone up after the training (from 11
 Dec). Fixes to what is already on UAT are not held back. How much use is
 enough is not yet decided (Backlog "Adoption first").
 
+**Last step of every UAT move: the User Manual and explainer videos (Basheer, 2026-12-06)**
+Every UAT move of a feature or fix — a full move or a fix ahead of one —
+ends by updating the User Manual sections and explainer videos for the
+screens it changes, so they reach the team together with the change. The
+move isn't finished until that's done. Details: User Manual plan D20–D21,
+Explainer Videos plan D6.
+
 **Fix to UAT ahead of a full promotion** (used 2026-09-14 Admin/GM split,
 2026-09-30 Opportunity editing, 2026-10-06 Next Actions; written down 2026-10-08)
 

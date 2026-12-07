@@ -825,3 +825,271 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   build's automated tests. Next: message to Build (shown first).
 
 - 16:32 — Docs batch pushed: `1ab9574` (P102 reminder, weekly tidy-up) and `569d110` (Demo Qualification replan, Harness review, archive). The two Backlog changes (Build mailbox entry closed, Q-H1 line) did not get into `569d110` though `stage_docs.py --backlog` listed them as staged; they go in the wind-up docs batch. Cause not found; if it happens again, look at how the tool stages Backlog. Wind-up 16:36: 4 corrections (retro file).
+
+## 2026-12-06 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-06_0648.dump`,
+  1,126,866 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-22_1646.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-06 — /progress-update skill: read before writing, cold reader (Plan & Chore)
+
+- 5 Dec entry run: one line ("a table of who can do what") was written from
+  `9e23779`'s commit title, not the Backlog entry it pointed to (business
+  rule matrix check); other lines failed a six-months-later read ("two
+  builds", "corrections", "asked Plan & Chore"). The skill's check step
+  covered style and numbers only. Basheer: make the changes (6 Dec).
+- Skill changed: read before writing (every line from the archive entry or
+  the document itself, never a commit title); "Six months from now" rule in
+  "How it reads"; cold reader before showing (fresh agent sees only the
+  draft and flags unclear lines; fixes come from the sources); per-line
+  sources only on request. Not committed; goes in the docs batch.
+- 5 Dec entry redone under the new rules: the cold reader flagged 14 points,
+  about half real (fixed from the sources), the rest terms Basheer knows (Dev,
+  UAT, session names, Pranav). Then laid out as Markdown for Google Docs
+  "Paste from Markdown"; Basheer: "This is better" — made the skill's
+  standard layout. Open: tell the cold reader the reader is Basheer (asked).
+
+## 2026-12-06 — Mistakes not going down; software factory idea — parked (Plan & Chore)
+
+- Basheer: the multi-session setup needs hand-holding on every step; wants a
+  "software factory" (he gives requirements; sessions plan, build and test
+  with little intervention). Proposed shape: three gates for him (product
+  decisions, accept the finished feature, UAT move); builder, reviewer,
+  tester and coordinator roles; machine checks; risk levels; one
+  "waiting for Basheer" list; prerequisite a disposable test database (Dev
+  is live and Activity rows can't be deleted). Would absorb the parked
+  Session Hand-off plan's 8 decisions.
+- Mining past mistakes into role skills: transcripts kept only from 6 Nov
+  (142 files, 571 MB; Claude Code's default 30-day clean-up); older record
+  is the archives (Jul–Dec), Process-Rules-History, Process-Improvements,
+  retros. Asked: raise `cleanupPeriodDays` (not answered).
+- Basheer: harness upgrades haven't reduced mistakes. Counted: 57 in 20
+  sessions 10–17 Nov (2.9 a session), 121 in 40 sessions 18–26 Nov (3.0);
+  190 in 8 days 27 Nov–4 Dec (sessions not counted; counting from his
+  messages since 29 Nov); 5 Dec 10 in 3 sessions. Per-session rate flat;
+  totals up with more sessions. Cause (my reading, not measured): upgrades
+  were mostly more written rules; only machine checks (shell guard, commit
+  hooks) reliably stopped repeats. Proposed: no new written rules, machine
+  checks for the top 3 kinds (unclear explanations → fresh checker on
+  replies; unchecked claims → flag), weekly per-session count with a
+  two-week cut-off, prune rules. Parked by Basheer (travelling).
+
+## 2026-12-06 — Rule matrix checked against the code (Plan & Chore)
+
+- Basheer chose the full check (Backlog "Business rule matrix: review…").
+  77 rules, one matrix row each, none missing or doubled. A scratchpad
+  script looked for every code name in the "Where it's enforced" cells in
+  `backend/`, `sales-os-app/src`, `scripts/` and `Physical-Schema.sql`:
+  two not found, both renamed (`YourTargetLine` → `MyTargetsCard`, `cfa886c`;
+  `stagnant_deals` → `stagnant_opportunities`, `176ec74`). The 31 rules whose
+  wording changed since `c356004` (8 Oct) were read against their code.
+- Wrong row: BR-OP-09 said the Won/Lost product rule is "not built"; it is
+  built (`_product_edit_refusal`, `_replace_closed_items`, `add_item` /
+  `delete_item` refuse on Won/Lost; tests `TestProductsLockOnClosedOpportunity`,
+  `TestClosedProductSaveReasonAndNote`).
+- 22 rows carried build status, hashes or E2E results; proposed copy in the
+  scratchpad drops them (26 lines change). Rules doc itself has stale
+  wording found on the way: BR-FIN-09's "Closing date passed" bullet (the
+  Target vs Actuals late list it describes was removed; `past_closing_by_owner`
+  counts the owner only), BR-OP-16's Enforcement line, BR-ORG-04's heading
+  ("manual E2E pending"; passed 5 Dec) and Reference (D1–D16; plan has D19).
+  Basheer: both (matrix and the rules lines). Applied: matrix (26 lines),
+  Business-Rules BR-OP-16 (also its "Where shown" Build-branch wording),
+  BR-FIN-09, BR-ORG-04; Backlog entry removed (done).
+
+## 2026-12-06 — Explainer videos and User Manual: decisions; plan review (Plan & Chore)
+
+- Basheer's answers (written into the Explainer plan): about 2 min a video
+  (D5), demo customer now (D11), story order 4,5,6,7,3,8,9,10,11,12,2,1
+  (D10), phone layout 500 px (D4). Demo logins (D12): "Test - Sales Rep"
+  → "Demo Rep", "Test - Area Manager" → "Demo Manager" (Imaging,
+  Mangalore), Fahad the colleague, "Demo Hospital, Mangaluru"; Basheer makes
+  the login changes on the Users screen and signs in for each capture.
+  Read-only Dev check first (Basheer's yes): neither test login owns an
+  Opportunity; Test - Area Manager has 2 open next actions due 7 and 15 Aug.
+- User Manual (plan D18–D21, Basheer): Part A is the SOP, no separate
+  document; Why/Outcome per task; manual describes UAT only; manual and
+  videos are the last step of every UAT move (also in
+  Deployment-Topology). Video scripts built from the Part A task (Explainer
+  plan D14).
+- Another tool added Explainer plan D13 (reusable script + `explainer-video`
+  skill, build step 4) and `docs/Explainer-Video-Production-Workflow.md`.
+  My review: the workflow file follows that tool's video
+  (`.scratch/01-My-Work-Rep-enIN-v3-neerja.mp4`), not v8; it lacks the
+  agreed steps (script from the manual, screens and script shown first,
+  Basheer signs in, wording check) and a rule for saving during capture.
+  Basheer: he prefers that tool's final video to v8. Proposed: make it the
+  template (D8, D4 at 390 px ×2), keep the workflow file, add the missing
+  steps and the saving rule, copy the video out of `.scratch` to
+  `Desktop\Cabio\Explainers`. Parked (Basheer travelling) — not answered.
+
+## 2026-12-07 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-07_1213.dump`,
+  1,132,273 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-23_0711.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-07 — Probe sets clickable page, v2 (Plan & Chore)
+
+- The 2 Dec clickable page was missing from Desktop\Cabio; copied back from
+  the 2 Dec scratchpad as `Probe-Set-Sale-Flow.html` (same as the MP4).
+- New `Desktop\Cabio\Probe-Set-Sale-Flow-v2.html` (Basheer's asks): Back/Next
+  on the left, always in view; whole diagram fits the window; arrows leave
+  from box sides; commentary box with a fixed top under the sliders; arrows
+  to steps 7, 8 and 9 from step 6, no C → 1 arrow (as in the paper PDF);
+  buying block (A–C) in its own blue box above a dashed line; more space
+  between steps 4–6; faint coloured box borders; text-encoding line added.
+- Basheer: good enough for now; he will use v2 to show the Cabio leadership
+  team. The original page, MP4, GIF and online copy still have the old
+  arrows (7 → 8, 8 → 9, C → 1); not changed.
+
+## 2026-12-07 — /progress-update: 6 Dec entry; cold reader told the reader is Basheer (Plan & Chore)
+
+- 6 Dec entry written; the cold reader flagged 15 points, the real ones fixed
+  from the archive. Basheer: "the summary is reading a lot like what I would
+  like". Open question from 6 Dec answered (Basheer: yes): the cold reader's
+  task now names Basheer as the reader and lists terms he knows (Cabio,
+  Sales OS, Dev, UAT, Claude, session names, Cabio's people) so they aren't
+  flagged. Skill change uncommitted — next docs batch.
+
+## 2026-12-07 — Handover note trimmed; My Work check dropped (Plan & Chore)
+
+- Basheer: the explainer videos are now worked on by the second Plan & Chore
+  session ("PC" = Plan & Chore; I first misread it as another computer and
+  wrote that into the handover note — corrected after lunch). This session
+  leaves them alone. Docs batch commit: later (Basheer).
+- Dropped (Basheer, 7 Dec): the overdue UAT query naming who switched My Work
+  to another person (7 visits, 26–29 Nov, archive 1 Dec baseline). The weekly
+  usage check still counts those visits.
+- Handover note trimmed: finished UAT backup, rule-matrix and skill lines
+  merged into one docs-batch line; explainer, probe-sets and tidy-up lines
+  shortened (details already in the archive 2–7 Dec).
+
+## 2026-12-07 — Explainer videos: other tool's builder reviewed; D15, D16 (Plan & Chore, second session)
+
+- Reviewed the other tool's uncommitted `scripts/build_explainer_video.py`,
+  `docs/explainer-storyboards/01-my-work-rep/storyboard.json` and
+  `.claude/skills/explainer-video/SKILL.md`. Rebuilt video 1 from the
+  storyboard plus the other tool's 8 screenshots (its own folder, not
+  handed over) in the scratchpad: 137.745 s, 780×1688, same as
+  `.scratch/01-My-Work-Rep-enIN-v3-neerja.mp4`; frames at 11 points
+  identical (mean pixel difference ≤ 0.04).
+- Basheer: demo customer as proposed (plan D15); that video is the
+  template, drafts to `Desktop\Cabio\Explainers\drafts`, screenshots in
+  their own folder, finished video moves up only once he's happy, only
+  `storyboard.json` in the repo, "deals" → "Opportunities" when video 1 is
+  remade (plan D16). Skill to gain: show Dev records first, UAT-only
+  check, D15–D16.
+- Next (after his lunch): builder and skill edits, Dev vs UAT check of the
+  New Customer form, video 4 script. Login changes (D12): Basheer, not
+  done yet.
+- Clash: another Plan & Chore session on this PC trimmed the shared
+  handover note to say the videos belong to another session on his other
+  PC — raised with Basheer, handover note not touched by this session.
+- Later 7 Dec — video 4 "Add a New Customer": two script reviews applied
+  (Basheer approved; Why title "Every visit starts with a customer").
+  Dev vs UAT check: New Customer form, Customers list and help "?"
+  unchanged since UAT `0b36a75`. Basheer did the two login changes (D12).
+- Saved on Dev (Basheer's yes, 7 Dec), as Demo Rep: customer "Demo
+  Hospital, Mangaluru" (Mangalore zone, Payer Behavior Unknown,
+  Multispeciality Hospital). The "Did you mean" screen was shown by typing
+  "Demo Hospital" and then cancelled; nothing else saved.
+- Capture: Basheer found approving each screenshot slow. Fixed with a
+  helper that keeps one Chrome debugging connection open (one "Allow"
+  click) and runs every step as a job — phone size 390×844 at 2×, so
+  780×1688 screenshots. Basheer approved moving it into the project:
+  `scripts/explainer_capture.py` (start / run / stop) and
+  `scripts/explainer_capture_lib.js`; explainer-video skill section 3 and
+  the production workflow Step 3 point to it. First test timed out (gave
+  up after 30 s, before Basheer saw the prompt) → now waits 3 minutes, and
+  the skill says to tell Basheer first and start only once he's ready.
+  Retest passed: one Allow click, phone size 390×844 at 2×, test screenshot
+  saved, stop put the tab back to normal size.
+- Draft built: `Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4`,
+  116.1 s, 8 scenes (builder output). Waiting for Basheer's review.
+- Video review (pasted, 7 Dec), 3 points, Basheer's go: field rings raised
+  so the labels sit inside; + ADD tap was already there but its ring ended
+  just before it — rings now stay on through every tap and taps last 0.9 s;
+  customer page: wider title ring, then + LOG ("log a visit"), then
+  0 OPPORTUNITIES, one at a time. Five scenes rebuilt, same length;
+  frames checked.
+- Second review (pasted, 7 Dec). Basheer: go with "Payer" said as
+  "pay-er" (spoken script only) and the summary points lighting up one
+  at a time as read (new optional `bullet_fracs` in the builder; video 1
+  unchanged); Mangalore/Mangaluru and typing on screen left as they are.
+  "Cabio" pronunciation: three samples made; Basheer chose the plain
+  "Cabio" spelling — the one already in the script. The second "Cabio"
+  (why scene) replaced with "the app" so it can't sound different
+  (Basheer, 7 Dec); rebuilt, 115.3 s.
+- Basheer: "page" unclear in "The new customer's page opens…"; four
+  sample clips made, he chose "The page for the new customer opens
+  straight away…". Scene rebuilt, rings re-timed; video 115.4 s.
+
+## 2026-12-07 — Two sessions of the same kind clashing: analysis and decisions (Plan & Chore)
+
+- Basheer: two Plan & Chore sessions running together step on each other
+  (shared handover note, archive written in parallel). Cause: the setup
+  assumes one session per kind — one handover note, inbox and retro file per
+  kind; `stage_docs.py` picks archive sections by kind name only; due chores
+  shown to every session of a kind; nothing tells a session a twin is
+  running. Today: this session rewrote the shared note's explainer line
+  (misread "PC session" as another computer); both sessions have uncommitted
+  edits in the Explainer plan.
+- Proposed four parts: session numbers (own note, archive name, inbox);
+  a who's-running list shown each message; file claims with an edit guard;
+  due chores in session 1 only. Basheer (7 Dec): full set; numbers given
+  automatically at start-up; its own plan, not part of the parked 29 Nov
+  "Direct Hand-off Between Sessions" plan. Plan to be written next.
+- Plan written: `docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md`.
+  Basheer (7 Dec) answered the 10 open decisions "all as recommended":
+  session 2's own note, "(Plan & Chore 2)" archive headings for session 2
+  only, running until /exit or 4 hours idle, leftover-note pick-up, automatic
+  plan claims with "hand it over", shared append-only files never claimed,
+  due chores in session 1 only, one daily retro counting both, Build
+  messages to session 1, lock covers shell writes too. Plan Approved.
+- 19:12 — Step 1 (who's-running list) built and pushed: `7cbb8f4`
+  (`.claude/hooks/sessions.py`, 11 new tests pass; mailbox tests 10 still
+  pass). Differs from the plan's addendum in place only: in `.claude/hooks/`
+  and its own every-message hook entry, not inside reply-checklist.sh. This
+  session took number 1 first and was renumbered to 2 by hand (cut-over
+  decision).
+- Step 2 (own note per number) built: `/plan-and-chore` now shows the note
+  for the session's number (shown by `sessions.py`, no longer by
+  reply-checklist.sh); after a summary session-start.sh asks
+  `sessions.py note`; leftover-note offer to session 1. 17 tests pass;
+  mailbox and session-clock tests still pass; after-summary path checked
+  live on this session (shows note 2). This thread's line moved to the new
+  `.claude/session-handover-plan-2.md`; the main note keeps a one-line
+  pointer.
+- Step 3 built: `stage_docs.py` kinds `plan` (any "Plan & Chore" not
+  followed by a number) and `plan2` ("Plan & Chore 2"); 11 tests pass (1
+  new). Refusing to stage a whole file the other session owns moved to step
+  4 (needs the claims). Today's entries all say "Plan & Chore" (the
+  explainer one "Plan & Chore, second session", now session 1): today's
+  batch picks them by name. Session 2's note tells it its heading and kind.
+- Step 4 (plan lock) built and switched on: `sessions.py guard` behind
+  `.claude/hooks/plan-lock.sh` on edits and shell commands; first Plan &
+  Chore session to edit a doc under docs/ owns it; shell writes (> >> tee,
+  Set-Content/Add-Content/Out-File) count; staging a claimed file whole
+  refused (stage_docs.py --whole and, added, plain `git add`); "hand it
+  over" = `sessions.py handover <file> <n>`. 24 tests pass (7 new); wrapper
+  checked on throwaway files. Claims start empty: edits before the switch
+  don't count.
+- Step 5 built: on `/plan-and-chore`, session 2 is told to skip the chore
+  check and the missed-retro check (session 1 does them) and is given its
+  mailbox; the mailbox hook gives session 2 only
+  `.claude/inbox/to-plan-and-chore-2.md`, session 1 keeps
+  `to-plan-and-chore.md`. Session tests 25 pass (1 new), mailbox tests 11
+  (1 new), session-clock tests pass.
+- Step 6 written (Basheer approved the wording): plan-and-chore skill gets a
+  "Two Plan & Chore sessions at once" section; session-messages,
+  doc-integrity-sweep and harness-engineering name session 2; CLAUDE.md one
+  line; Process-Rules-History entry. Main note's outdated "owned by the
+  second session" line: Basheer chose to keep its next steps and drop the
+  ownership words — Plan & Chore 1 had already rewritten it as its own NOW
+  line, so no edit was needed.
