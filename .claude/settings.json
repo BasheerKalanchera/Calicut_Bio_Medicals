@@ -44,6 +44,20 @@
           {
             "type": "command",
             "command": "python -I -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/inbox.py\""
+          },
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/sessions.py\" hook"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"$CLAUDE_PROJECT_DIR/.claude/hooks/sessions.py\" hook"
           }
         ]
       }
