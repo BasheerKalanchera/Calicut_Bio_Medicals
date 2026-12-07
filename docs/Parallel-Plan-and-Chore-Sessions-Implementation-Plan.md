@@ -1,6 +1,6 @@
 # Two Plan & Chore Sessions at Once — Implementation Plan
 
-**Status:** Approved, 2026-12-07 (Basheer: the 10 open decisions as recommended).
+**Status:** Built, 2026-12-07 — steps 1–6: `7cbb8f4`, `f53b007`, `0264443`, `65c8775`, `919ee71`, `878c902` (approved the same day: the 10 decisions as recommended).
 **Traceability rows:** none (how Claude works, not an app feature).
 **Design / discussion:** chat 2026-12-07 (Plan & Chore); Progress-Archive
 7 Dec, "Two sessions of the same kind clashing".
