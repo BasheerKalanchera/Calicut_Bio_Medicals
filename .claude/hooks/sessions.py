@@ -11,11 +11,21 @@ running until it ends (SessionEnd removes its file) or until its transcript has
 had no new entry for 4 hours (a closed window or a crash); stale files are
 removed whenever the list is read.
 
+Step 2: each number has its own handover note — 1 keeps
+`.claude/session-handover-plan.md`, 2 and up use `session-handover-plan-<n>.md`.
+When /plan-and-chore is typed, this hook shows the note for the session's
+number (reply-checklist.sh no longer does, so the number is known first); after
+a context summary, session-start.sh asks `sessions.py note` for the path. A
+session that starts as number 1 while no number 2 runs is told if note 2 still
+has open lines, to ask Basheer whether to merge them (Basheer, 2026-12-07).
+
 Hook use (reads the hook JSON on stdin; never blocks; fails silent):
   sessions.py hook   UserPromptSubmit: register this session on its first
-                     message, then, while another Plan & Chore session is
-                     live, tell Claude its own number and "Also running: ...".
+                     message; on /plan-and-chore show its note; while another
+                     Plan & Chore session is live, tell Claude its own number
+                     and "Also running: ...".
                      SessionEnd: remove this session's file.
+  sessions.py note   print the path of this session's note (hook JSON on stdin)
 Command use (Claude, in its own session):
   sessions.py topic <slot> <text>   set the topic shown to the other session
   sessions.py slot <old> <new>      renumber a live session by hand (cut-over)
@@ -30,10 +40,39 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inbox import find_session, main_folder  # noqa: E402
+from inbox import find_session, main_folder, session_of  # noqa: E402
 
 KIND = "plan-and-chore"
 IDLE = timedelta(hours=4)  # Basheer, 2026-12-07 (decision: longer than a lunch break, shorter than a day)
+NOTE_BYTES = 9000  # same as reply-checklist.sh: hook output above ~10,000 characters is cut to a preview
+
+
+def note_path(root: Path, slot) -> Path:
+    name = "session-handover-plan.md" if slot in (None, 1) else f"session-handover-plan-{slot}.md"
+    return root / ".claude" / name
+
+
+def open_lines(path: Path) -> int:
+    """Bullet lines in a note (its open items); 0 if there is no note."""
+    try:
+        return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.lstrip().startswith("- "))
+    except OSError:
+        return 0
+
+
+def show_note(path: Path) -> str:
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return (f"Handover note for this session: {path} does not exist yet. Create it now, with the "
+                "same heading and opening lines as .claude/session-handover-plan.md, and keep this "
+                "session's items there.")
+    text = raw.decode("utf-8", errors="replace")
+    head = f"Handover note for this session ({path}):\n\n"
+    if len(raw) > NOTE_BYTES:
+        head = (f"NOTE TOO BIG FOR HOOK OUTPUT: {path} is {len(raw)} characters — read it in full now "
+                "with the Read tool.\n\n") + head
+    return head + text
 
 
 def folder(root: Path) -> Path:
@@ -102,7 +141,7 @@ def on_prompt(data: dict, root: Path):
     session_id = str(data.get("session_id") or "")
     transcript = str(data.get("transcript_path") or "")
     if not session_id or not transcript:
-        return None
+        return show_note(note_path(root, 1)) if session_of(str(data.get("prompt") or "").strip()) == KIND else None
     entries = read_all(root)
     mine = next((e for e in entries if e["id"] == session_id), None)
     first = mine is None
@@ -115,16 +154,33 @@ def on_prompt(data: dict, root: Path):
         write(root, session_id, mine)
         mine["id"] = session_id
     others = [e for e in entries if e["id"] != session_id]
-    if not others:
-        return None
-    lines = [f"Sessions (who's running): you are {label(mine['slot'])}."]
-    lines += [f"Also running: {describe(e)}." for e in others]
-    if not mine.get("topic"):
-        lines.append(f"Your topic is not set: once the work is clear, run "
-                     f"`python -I -X utf8 .claude/hooks/sessions.py topic {mine['slot']} \"<a few words>\"`.")
-    if first:
-        lines.append("Tell Basheer in one line which number this session is and what else is running.")
-    return " ".join(lines)
+    parts = []
+    if others:
+        lines = [f"Sessions (who's running): you are {label(mine['slot'])}."]
+        lines += [f"Also running: {describe(e)}." for e in others]
+        if not mine.get("topic"):
+            lines.append(f"Your topic is not set: once the work is clear, run "
+                         f"`python -I -X utf8 .claude/hooks/sessions.py topic {mine['slot']} \"<a few words>\"`.")
+        if first:
+            lines.append("Tell Basheer in one line which number this session is and what else is running.")
+        parts.append(" ".join(lines))
+    if first and mine["slot"] == 1 and not any(e.get("slot") == 2 for e in others):
+        left = open_lines(note_path(root, 2))
+        if left:
+            parts.append(f"Leftover note: {note_path(root, 2)} has {left} open line(s) and no Plan & Chore 2 "
+                         "is running. In this reply, tell Basheer and ask whether to merge them into "
+                         ".claude/session-handover-plan.md (then empty note 2) or leave them for the next "
+                         "Plan & Chore 2.")
+    if session_of(str(data.get("prompt") or "").strip()) == KIND:
+        parts.append(show_note(note_path(root, mine["slot"])))
+    return "\n\n".join(parts) or None
+
+
+def note_for(data: dict, root: Path) -> Path:
+    """This session's note: by its number if it is registered, else session 1's."""
+    session_id = str(data.get("session_id") or "")
+    mine = next((e for e in read_all(root) if e["id"] == session_id), None)
+    return note_path(root, mine.get("slot") if mine else 1)
 
 
 def on_end(data: dict, root: Path) -> None:
@@ -137,6 +193,7 @@ def on_end(data: dict, root: Path) -> None:
 
 
 def hook() -> None:
+    data, root = {}, None
     try:
         data = json.load(sys.stdin)
         root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or "."))
@@ -150,7 +207,12 @@ def hook() -> None:
             return
         message = on_prompt(data, root)
     except (OSError, ValueError, TypeError, AttributeError, KeyError):
-        return
+        # The note must still show on /plan-and-chore if the list breaks: fall back to session 1's.
+        try:
+            message = (show_note(note_path(root, 1))
+                       if root is not None and session_of(str(data.get("prompt") or "").strip()) == KIND else None)
+        except (OSError, TypeError, AttributeError):
+            return
     if message:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": message}}))
 
@@ -194,8 +256,22 @@ def command(args) -> int:
     return 2
 
 
+def note() -> None:
+    """Print this session's note path (for session-start.sh); session 1's if anything fails."""
+    root = main_folder(Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()))
+    if root is None:
+        return
+    try:
+        path = note_for(json.load(sys.stdin), root)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        path = note_path(root, 1)
+    print(path.as_posix())
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["hook"]:
         hook()
+    elif sys.argv[1:2] == ["note"]:
+        note()
     else:
         sys.exit(command(sys.argv[1:]))

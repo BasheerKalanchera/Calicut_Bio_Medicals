@@ -124,6 +124,56 @@ class Sessions(unittest.TestCase):
         self.hook("a", self.transcript("a"))
         self.assertIn("Plan & Chore 1", self.cmd("list").stdout)
 
+    def note(self, slot, text):
+        name = "session-handover-plan.md" if slot == 1 else f"session-handover-plan-{slot}.md"
+        path = self.root / ".claude" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def note_cmd(self, session_id):
+        return subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT, "note"],
+                              input=json.dumps({"session_id": session_id}), capture_output=True,
+                              text=True, encoding="utf-8", env=self.env, check=True).stdout.strip()
+
+    def test_start_command_shows_the_note_for_its_number(self):
+        self.note(1, "# Handover\n- main item\n")
+        self.note(2, "# Handover 2\n- second item\n")
+        self.assertIn("- main item", self.hook("a", self.transcript("a"), prompt="/plan-and-chore"))
+        b = self.hook("b", self.transcript("b"), prompt="/plan-and-chore")
+        self.assertIn("- second item", b)
+        self.assertNotIn("- main item", b)
+        self.assertNotIn("- second item", self.hook("b", self.transcript("b"), prompt="carry on"))
+
+    def test_missing_note_2_is_to_be_created(self):
+        self.hook("a", self.transcript("a"))
+        self.assertIn("does not exist yet", self.hook("b", self.transcript("b"), prompt="/plan-and-chore"))
+
+    def test_big_note_says_read_it(self):
+        self.note(1, "# Handover\n" + "- x\n" * 3000)
+        self.assertIn("NOTE TOO BIG", self.hook("a", self.transcript("a"), prompt="/plan-and-chore"))
+
+    def test_leftover_note_2_offered_to_session_1(self):
+        self.note(2, "# Handover 2\n- open item\n- another\n")
+        a = self.hook("a", self.transcript("a"), prompt="/plan-and-chore")
+        self.assertIn("Leftover note", a)
+        self.assertIn("2 open line(s)", a)
+        self.assertNotIn("Leftover note", self.hook("a", self.transcript("a")))  # first message only
+
+    def test_no_leftover_when_note_2_empty_or_session_2_running(self):
+        self.note(2, "# Handover 2\n_nothing open_\n")
+        self.assertNotIn("Leftover note", self.hook("a", self.transcript("a"), prompt="/plan-and-chore"))
+        self.note(2, "# Handover 2\n- open item\n")
+        self.hook("b", self.transcript("b"))  # b is 2
+        self.hook("a", self.transcript("a"), event="SessionEnd")
+        self.assertNotIn("Leftover note", self.hook("c", self.transcript("c"), prompt="/plan-and-chore"))
+
+    def test_note_command_after_summary(self):
+        self.hook("a", self.transcript("a"))
+        self.hook("b", self.transcript("b"))
+        self.assertTrue(self.note_cmd("a").endswith(".claude/session-handover-plan.md"))
+        self.assertTrue(self.note_cmd("b").endswith(".claude/session-handover-plan-2.md"))
+        self.assertTrue(self.note_cmd("unknown").endswith(".claude/session-handover-plan.md"))
+
     def test_bad_input_is_silent(self):
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT, "hook"], input="not json",
                            capture_output=True, text=True, env=self.env)
