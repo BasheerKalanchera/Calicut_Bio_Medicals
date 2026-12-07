@@ -41,7 +41,7 @@ and log it as partial.
 3. **Backlog items still marked open whose work has shipped:** search the
    Backlog for the feature names in check 2's commits.
 4. **Handover notes against git:** every commit hash or "uncommitted" claim
-   in `.claude/session-handover-plan.md`, `-build.md` and
+   in `.claude/session-handover-plan.md`, `-plan-2.md`, `-build.md` and
    `-build-parallel.md` is true right now.
 5. **Rotating slice:** 3 living docs not reviewed recently (use the log to
    see which were covered). For each statement of current status, check it

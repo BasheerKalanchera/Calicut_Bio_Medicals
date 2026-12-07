@@ -121,6 +121,8 @@ code or changing structure. On any conflict, the document wins over this file.
 - When an agreement between sessions changes (e.g. commit order), write it the
   same turn where the other session looks — its plan's progress table or its
   handover section. *(2026-10-06)*
+- Two Plan & Chore sessions can run at once: numbers, notes, plan lock and
+  chores are in the `plan-and-chore` skill. *(2026-12-07)*
 
 ## Commit approval
 - **Every commit needs its own explicit approval, shown first.** Before running

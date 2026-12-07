@@ -9,7 +9,9 @@ Replaces "Paste this into …" (Harness review item 4, Basheer 2026-11-27). A
 copy-and-paste gap gave the 23 Nov double E2E plan.
 
 Mailboxes: `<main folder>/.claude/inbox/to-plan-and-chore.md`,
-`to-build-and-test.md`, `to-build.md` — git-ignored; `/build`'s worktree
+`to-build-and-test.md`, `to-build.md`, and `to-plan-and-chore-2.md` for a
+second Plan & Chore session (a message to plain "Plan & Chore" goes to
+session 1; 2026-12-07) — git-ignored; `/build`'s worktree
 uses the main folder's. The `inbox.py` hook shows a session its own mailbox
 on each of Basheer's messages while it holds anything.
 
