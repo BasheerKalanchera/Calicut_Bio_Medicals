@@ -1093,6 +1093,88 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   second session" line: Basheer chose to keep its next steps and drop the
   ownership words — Plan & Chore 1 had already rewritten it as its own NOW
   line, so no edit was needed.
+
+## 2026-12-08 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-08_0633.dump`,
+  1,140,020 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-24_0621.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-08 — Probe sets page shown to leadership (Plan & Chore)
+
+- Basheer (8 Dec): he showed `Desktop\Cabio\Probe-Set-Sale-Flow-v2.html`
+  to the Cabio leadership team on the evening of 7 Dec. Now waiting for
+  the paper's 8 answers (Backlog "Machine-and-probe sets in Phase 2").
+- Q1–Q3 answered and recorded (Backlog entry); option B (machine plus
+  probe accessories) rejected by Basheer — the set's lowest price must
+  show when a rep adds it — so fixed sets stay for Phase 1 (BR-CAT-08).
+- USG list review: Cabio's "USG List as per sales history" checked by
+  script (80 rows); Dev and UAT catalogues read (read-only, Basheer's yes
+  for UAT). Basheer: "Portable USG Machine B/W" is its own category.
+  UAT has an empty brand "L741". Message to the leadership team (5
+  questions, 3 fixes we make, the new category) sent by Basheer 8 Dec;
+  text in `Desktop\Cabio\usg-list-review-leadership-msg-plain.txt`.
+  Waiting for their replies. Basheer sends from WhatsApp Desktop, where
+  the stars did not turn into bold, so the sent version has no stars.
+- Message from Plan & Chore 2 (8 Dec 15:48): the weekly usage check is
+  due today. Basheer: take it up now, step by step.
+
+## 2026-12-08 — Plan & Chore 2's leftover note cleared (Plan & Chore)
+
+- Start-up leftover-note check fired as built: note 2 still held the
+  finished parallel-sessions line. Nothing to merge (training lines were
+  already in the main note); both stale lines cleared (Basheer's yes).
+  Cause: session 2 didn't follow the existing handover-note rule
+  (finished work moves out) — a slip, not a missing rule; for today's retro.
+- Basheer (8 Dec): no harness change now; watch a couple more runs of two
+  Plan & Chore sessions, then adjust.
+- Pending-planning list: I listed the Sales Loss Report plan as waiting on
+  19 Nov answers; Basheer: it's already on UAT (moved 29 Nov, UAT move
+  plan D2). Stale handover line, not checked before listing. Note line cut
+  to the one still-open question (activity privacy rule).
+
+## 2026-12-08 — 11 Dec team training planned (Plan & Chore)
+
+Plan drafted: `docs/Team-Training-December-Implementation-Plan.md`.
+Basheer decided (D1–D6): cover everything moved to UAT since the
+extended team's 29 Aug walkthrough (moves of 8 Sep, 11 Sep, 27 Sep,
+25 Oct, 10 Nov, 29 Nov — not only since 25 Oct); Part A everyday selling
+on the 12 explainer workflows, in a rep's day-to-day order (add customer,
+first visit, Opportunity, activities, next actions, stages, split, lead,
+My Work last); Part B targets and plans; Part C reviewing the team;
+managers get B+C in one session, reps B; best practices with each
+workflow. Overdue paper Q5: due today is not overdue, but the app (My
+Work, Overdue tab, Hand Over Work count it, 0 days overdue) is changed
+only if Haroon's team asks. D7–D13 put to him (leadership-only items,
+Haroon checks best practices, live in-app delivery, UAT with own data,
+two sittings, reps' B after managers', usage measure).
+
+Later 8 Dec: all 13 decisions answered by Basheer. D8 yes (Haroon checks
+the best-practice lines). D9: Haroon in Bangalore and Kochi, Basheer in
+Kozhikode, Mangalore team joins the Bangalore sitting; videos sent as each
+is finished. Explained best practice 4 (a visit logged without its
+Opportunity leaves it on "Not visited" and the Stagnant report,
+`reporting/repository.py:100`) and how My Work helps plan the day and week
+("My customers this quarter" empty until a rep has an approved plan). Full
+plan shown for review. He agreed the best-practice note and two trainer
+guides as next steps.
+
+Mistakes Basheer had to point out or I corrected: said 27 Sep was the
+first UAT move after the walkthrough (8 Sep and 11 Sep moves missed);
+listed the data-quality check as counting overdue without reading it
+(it doesn't; corrected before he relied on it); listed "rate your
+hospitals" as a rep step in Part B, but only Admin or GM rate hospitals
+(BR-ACC-04) — Basheer pointed it out; fixed. He also pointed out the Daily
+Activity Report was missing from Part C (built 6–7 Aug, so outside D1's
+"since 29 Aug" scope); proposed adding it — Basheer agreed. Added as
+Part C item 1, D1 widened to "plus older screens in a manager's routine";
+plan marked Approved; Backlog "Adoption first" now points at the plan for
+training mode, content and the usage measure. Basheer: Audit Log, and
+everything in the menu's Administration section, is Admin/GM only — out
+of team training (matches `DemoApp.tsx:104-119`; plan section 4).
+
 ## 2026-12-08 — Onboarding research paper for expert review (Plan & Chore 2)
 
 Basheer asked how to edit the draft "Add a New Customer" explainer script
@@ -1176,3 +1258,48 @@ plan D13 instead of new thresholds, the one-week log note, and a
 leadership decisions table (section 15). The two documents now link to
 each other: strategy for approval, paper as its research basis.
 
+## 2026-12-08 — Weekly usage check vs the 1 Dec baseline (Plan & Chore)
+
+Step by step, each with Basheer's yes. Sources: UAT server log 1 Dec 10:17
+UTC – 8 Dec 11:11 UTC (Render, temporary key `uat-log-pull-2026-12-08`,
+47,461 lines; starts where the 1 Dec pull stopped); UAT database count
+(read-only, 8 Dec 17:21, Admin view, rolled back; new period 2–8 Dec, today
+to 17:21). Scripts and outputs (they name people) stay in the session
+scratchpad. Names left out of this entry.
+
+**Database, per week (10–28 Nov baseline → 2–8 Dec).** Activities 171 →
+239; next actions closed 151 → 249 (highest of any period counted);
+Opportunities created 8.5 → 16; customers added 23 → 33; contacts added 7
+→ 11; close several at once 12 → 19; bell notifications read 1 → 6.
+Still nothing: target plans started or sent for approval, quarter targets
+set, contacts linked to Opportunities, Manager Notes. Open next actions
+1,119 → 1,105; piles 87 → 68 (179 next actions in them); 14 open on Won or
+Lost Opportunities (19).
+
+**Server log, 7 days (24 Nov–1 Dec in brackets).** Real requests 28,808
+(18,226). 162 visits from 127 addresses, typically 5 minutes (117, 93, 3
+minutes); 196 separate app opens (131). Old app copies in 5 visits (89).
+Saves: 42 activities logged directly (31), 183 next actions closed or
+changed (88); 34 customers added, 25 refused as duplicates (21, 14); 18
+new Opportunities refused as invalid (0 — the log does not say why);
+Opportunity edits refused 4 (18); server errors 0 (6). Bell list opened
+in 15 visits (1); Daily Activity Report for another person in 8 (2); My
+Work for another person 2 (7); Pipeline filtered 4 (7); Sales Loss Report
+1 (5).
+
+**Against D13 (training plan).** Opportunities 16 a week against "about
+19" — close, one week only. Overdue halved: overdue now 721 (UAT, 8 Dec
+17:32, read-only; due today, 24, not counted — D6); on 1 Dec 19:45 an
+estimated 724 (rebuilt from today's rows — next actions keep no history;
+the rebuild's open count, 1,119, matches the 1 Dec count). So overdue has
+not moved; "halved" means about 362. Monday Overdue review by every Area
+Manager: the log has no names, so not measurable from it.
+
+**The 18 refused new Opportunities (log, local check).** 5 bursts on 4–8
+Dec, each from one address within a minute or two (9, 2, 2, 2, 3 refusals),
+and every burst ended in a successful save seconds later — people fixed
+something and saved; nobody gave up. The log does not record which rule
+refused them; the create rules on UAT (`origin/uat`, opportunity
+service.py `create_opportunity`, validators.py) include the stage gates,
+BR-OP-17 (not as Won), BR-OP-19 (50 % or more needs a closure date) and
+the first-activity fields.

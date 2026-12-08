@@ -148,3 +148,10 @@ managers see their own and their team's.
 **Q1–Q5 (Basheer, 2026-12-02):** no answers from the Cabio leadership team
 yet; their focus is adoption. Clearing overdue next actions is taken up
 with the training from 11 Dec (Backlog "Adoption first").
+
+**Q5 (Basheer, 2026-12-08):** a next action due today is not overdue; it
+must be done that day, or it becomes overdue tomorrow. The app today
+still counts due-today as overdue (checked 8 Dec: My Work, the Overdue
+tab and Hand Over Work all use "due on or before the end of today"); not
+changed unless Haroon's team asks (Basheer, 2026-12-08), Backlog "Due
+today is not overdue".

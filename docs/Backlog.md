@@ -20,12 +20,28 @@ busy until 10 Dec, Haroon); the UAT-move gate is in
 now on (Basheer, 2026-12-01): the same usage check (7-day server log,
 database count, open next-action piles per person), compared in the
 Progress-Archive with the 1 Dec baseline; next run about 8 Dec (needs a
-new temporary Render key). Still open: training mode (Haroon suggests in
-person, during his area visits) and content per role; how much usage
-counts as "gone up". Training content includes clearing each person's
+new temporary Render key). Training mode, content per role and how much
+usage counts as "gone up": decided 8 Dec, in
+`docs/Team-Training-December-Implementation-Plan.md` (D2, D3, D9, D13;
+Approved). Training content includes clearing each person's
 overdue next actions (Basheer, 2026-12-02): the overdue paper's Q1–Q5
 (`docs/Discussion-Overdue-Next-Actions-2026-11.md`) are taken up with the
 training, not ahead of it; the leadership team's focus is adoption.
+
+## Due today is not overdue (Basheer, 2026-12-08)
+
+Decided (Basheer, 2026-12-08, overdue paper Q5): a next action due today
+is not overdue; it must be done that day, or it becomes overdue the next
+day. The app today counts it as overdue (due on or before the end of
+today, India time): My Work's "Overdue next actions", the Insights
+Overdue tab and Hand Over Work's count (checked 8 Dec; the UAT
+data-quality check doesn't count overdue) (`backend/app/domains/reporting/service.py:480`,
+`backend/app/domains/organization/service.py:36`); My Work shows such an
+item as 0 days overdue (Basheer, 2026-12-08). Not changed for now:
+minor; build it only if Haroon's team asks (Basheer, 2026-12-08). If
+built: count from the next day, and add a Business-Rules rule for what
+"overdue" means. Meanwhile the training says "0 days overdue" means due
+today.
 
 ## Waiting on people
 
@@ -92,8 +108,44 @@ Basheer). The lowest-price levels are already on UAT (29 Nov,
 - **First step when built (Basheer, 2 Dec — wait until then):** a parts
   list per set (machine and each probe, with its share of the cost). Not in
   Phase 1 (BR-CAT-08).
-- **Waits on:** the paper's 8 answers (split rule, tax consultant, Tally
-  stock entry, GST codes, set names — Haroon, shared item list). Archive
+- **Answers (Cabio leadership team, 7 Dec, via Basheer 8 Dec):**
+  Q1 yes — SonoScape's one total is split across the machine console and
+  each probe in proportion to their one-off prices, so every item goes
+  into stock at the same share of its separate price (paper's made-up
+  example: 81%; machine ~₹17.7 lakh, each probe ~₹1.2 lakh).
+  Q2 yes — Musheer confirmed the purchase may be entered in Tally split
+  across the machine console and each probe. Their one request: the
+  invoice picks the items by the machine's serial number entered
+  (Basheer, 8 Dec). Whether Tally can do this: not confirmed — Tally's
+  help shows batch tracking (one batch per serial number is a common
+  workaround), no clear built-in serial-number option (web search 8 Dec);
+  to be asked of Cabio's Tally person with Q3.
+  Q3 not answered: Cabio hasn't tried it; they need to be shown how to set
+  it up from now on (Basheer, 8 Dec) — a parts list per set in Tally, the
+  stock entry that turns machine + chosen probes into one set before the
+  invoice (by hand until Phase 2), picking the machine by serial number,
+  and whether Tally can take the parts out from the invoice line itself.
+  Fact (Basheer, 8 Dec): today Cabio enters a SonoScape purchase in Tally
+  with the whole price on the machine and ₹0 on each probe, because
+  SonoScape won't split it; the split (Q1) changes that going forward.
+  Phase 1 catalogue: fixed sets stay (BR-CAT-08, confirmed 8 Dec — the
+  set's lowest price must show when a rep adds it). Cabio's "USG List as
+  per sales history" (Desktop, reviewed 8 Dec): 80 rows, 73 different
+  sets, 17 machines; fixes needed before loading — probe count not
+  matching the codes (4 rows), a repeated probe (1 row), code spellings
+  (3PA/3P-A, 2P-1/2P1, C1-6/C1-6A?), three category names, spacing.
+  "Portable USG Machine B/W" becomes its own category, with E1 moved
+  into it (Basheer, 8 Dec); Dev and UAT today have only "USG Machine"
+  and "Portable USG Machine", E1 under the latter (read-only check
+  8 Dec). Machine names differ between the sheet and the app (P11 ELITE
+  / P11elite, S11 PLUS / S11plus, S70i / S70); E1V, P10, P12 ELITE, S60
+  and plain P40 are not in the app. UAT has an empty Imaging brand
+  "L741" (a probe code; nothing under it; no Audit Log entry) — the app
+  has no way to remove a brand, so removal is a one-off database change,
+  shown to Basheer first. Message with 5 questions (count mismatches,
+  repeated 3C-A, C1-6 vs C1-6A, P40 vs P40 ELITE, L741) sent to the
+  leadership team 8 Dec; waiting for replies.
+- **Waits on:** the paper's other answers (Tally stock entry, GST codes, set names — Haroon, shared item list). Archive
   2 Dec.
 
 ### People changes SOP — what Admin, GM and Area Managers do in the app when someone leaves, joins or moves (Basheer, 2026-12-01)
