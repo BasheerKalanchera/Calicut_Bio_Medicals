@@ -1093,3 +1093,86 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   second session" line: Basheer chose to keep its next steps and drop the
   ownership words — Plan & Chore 1 had already rewritten it as its own NOW
   line, so no edit was needed.
+## 2026-12-08 — Onboarding research paper for expert review (Plan & Chore 2)
+
+Basheer asked how to edit the draft "Add a New Customer" explainer script
+(edit `docs/explainer-storyboards/04-add-customer/storyboard.json`, rebuild
+with `--only <scene ids>`; only changed scenes are re-recorded), then for
+current practice on SaaS rollout, onboarding and day-to-day help. Web
+search done; findings written up as a Claude Doc for outside experts to
+review: https://claude.ai/artifact/Kj3tk8yvUNpuq4kEdXfYaH. Covers rollout
+as change management (managers first, champions, 30/60/90 check-ins),
+in-app guidance (empty screens that teach, first-steps checklist,
+first-time hints, "?" help), checking ease of use (watch five users per
+role during the 11 Dec training visits, plus a 10-question ease-of-use
+form), six ease-of-use changes, and a two-phase AI helper (Phase 1
+how-to answers from the User Manual only; Phase 2 read-only questions on
+the user's own data under existing SBU rules; not to be built until usage
+rises). Checked against the code first: "?" help on 7 screens, empty
+screens say only "No … yet", no checklist, hints, analytics or AI code.
+Sources are mostly vendors; headline percentages left out as unverifiable.
+Nothing decided yet — waiting on the experts' review.
+
+Mistake corrected before he relied on it: a made-up example used a button
+label "Log Visit"; the real label is "Log Activity".
+
+Later the same day: Basheer said the paper was not organised properly.
+Reorganised, with his OK, into
+`docs/Discussion-Onboarding-Adoption-AI-Helper-2026-12.md`: numbered
+sections, one merged list of reviewer questions, recommendations moved into
+the summary, Cabio's starting point in one section, sections 4–8 in the
+same three parts, a suggested order of work, technical notes in an appendix.
+Corrected while moving: the first draft said "four explainer videos drafted
+or planned"; the explainer plan lists 12, and 2 exist (video 1 trial,
+video 4 draft). A formal PDF follows the review.
+
+Expert review of the paper came back the same day (Basheer pasted it).
+Checked against our records: the 1 Dec check had no rep with a quarter
+target and no plans sent, so the reviewer's "targets and plans missing"
+point stands; the training plan (D12) already has managers set targets
+before reps plan, so it is shown as a training result, not a condition
+before 11 Dec. Basheer chose the 2-question pulse over the 10-question
+form, no message to Plan & Chore 1 (training plan already covers targets
+and plans), and all seven paper changes; now in the paper, with a new
+section 11 "Review outcome". Video links in "?" help: videos stay in the
+shared Google Drive folder (Explainer plan D2); the link opens Drive in a
+new tab, folder shared "anyone with the link".
+
+Second review pass (pasted by Basheer): four clean-ups made with his yes —
+section order (Review outcome now 10, Sources 11), a test task needing a
+target swapped for "find one of their open Opportunities", the summary's
+checklist mention qualified, a note that weekly figures outlive Render's
+one-week log via this archive. Videos stay on Drive for now (Explainer D2
+updated, Basheer). The weekly usage check due today was not yet run; sent
+to Plan & Chore 1's mailbox on Basheer's yes.
+
+Revised edition (Basheer's own rewrite, pasted 8 Dec): three adoption
+stages, operating rhythm, roles, adoption scorecard, leadership decisions.
+Checked against our records first; Basheer chose to replace the paper with
+it, keeping the reviewer questions (now 1.4), the review record (now
+section 13) and the AI build gate (usage up per the training plan, same
+questions recurring). Corrected: "deal" → Opportunity (twice); "primarily
+in Kerala" → Kerala and Karnataka (Bangalore, Mangalore zones); coverage
+plan and target treated as one plan (BR-PL-07, screen "Target & Coverage
+Planning"); roles → General Manager and Admin, SBU and Area Managers;
+salespeople no longer "maintain targets"; video examples now from the
+Explainer plan's list of 12; "original paper/research" wording removed.
+Not restored (not asked): per-claim source links, thumbs-up/down, help
+text shipping with each screen change. "Anyone with the link" sharing (and
+WhatsApp with it) added back to 5.3 on Basheer's ask.
+
+Basheer then wrote `docs/Onboarding-and-Adoption-Strategy-2026-12.md`,
+a strategy for leadership built on the paper. Reviewed, and with his yes:
+same fixes as the paper ("deals"; target and coverage plan as one plan,
+with the real flow — General Manager sets brand targets and approves each
+manager's committed figure, reps' plans approved by their manager, per
+`docs/Target-Plan-Training-Implementation-Plan.md`; roles named as in the
+app: General Manager, SBU and Area Managers, Sales Staff, Admin); added
+"Where We Are Today" (1 Dec findings, 11 Dec visits, Jan–Mar aim), roles,
+the usability test method (5.6), weekly review tied to existing screens
+(Overdue tab, Stagnant Opportunities, Pipeline Report, Customer with No
+Activity, Daily Activity Report), "usage has gone up" pointed to training
+plan D13 instead of new thresholds, the one-week log note, and a
+leadership decisions table (section 15). The two documents now link to
+each other: strategy for approval, paper as its research basis.
+

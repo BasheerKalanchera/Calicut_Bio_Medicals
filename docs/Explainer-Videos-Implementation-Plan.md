@@ -24,7 +24,11 @@
   (plays on any phone, no app login); the clickable pages later from the
   app's own address, next to in-app help (Google Drive shows an HTML page
   as text, not as a page), so until then the clickable pages are used in
-  training sessions only — Basheer, 2026-12-03
+  training sessions only — Basheer, 2026-12-03. The "?" help panels link
+  to the Drive copies (folder shared "anyone with the link can view") while
+  the videos are still being made; the finished set moves to the app's own
+  address on Render at the first UAT move after the adoption hold lifts,
+  and the links switch then — Basheer, 2026-12-08
 - D3. One made-up demo customer followed through all 12 videos, set up on
   Dev under a test Rep login: a made-up hospital (e.g. "Demo Hospital,
   Kozhikode") with SonoScape Opportunities. Activities can't be deleted, so
