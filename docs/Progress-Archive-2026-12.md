@@ -1420,6 +1420,37 @@ under its size limit; still open):**
 - From 19 Nov: activity privacy rule — his call or Haroon's? (Backlog "Activity
   log privacy hole"); good-example case studies (Backlog "Opportunity data habits").
 
+## 2026-12-09 — In-app guidance: a small Dev experiment first (Plan & Chore 2)
+
+- Checked what exists: "?" help on 8 screens (`helpContent.tsx`, counted;
+  the research paper's "seven" is off by one); 11 of 32 help pages agreed
+  (help catch-up plan section 7, counted), none since 26 Oct; help editor
+  approved 22 Oct, not built. Conflict found: Explainer D2 (8 Dec) links
+  the "?" panels to the Drive videos, but the help editor plan rules out
+  links in help.
+- Basheer's answers: video link as one "Watch the video" line with its own
+  editor box (Claude's recommendation) — written up as help editor plan
+  D12 but not saved (edit refused by the permission check; shown to
+  Basheer); empty screens: the lighter option, list to be planned; next-step
+  nudges: explore for the most-used workflows; leaning to upgrade the help
+  catch-up plan into an in-app help plan.
+- Then Basheer asked to try it small on Dev first, before planning the
+  whole thing ("don't boil the ocean"). He tries it himself. Claude's note:
+  Dev shows whether a change makes the next step obvious, not adoption
+  (the team works on UAT; the 11 Dec training would mix up any usage
+  numbers).
+- Four changes chosen (wording Claude's draft, Basheer OK): Customer 360
+  Activities empty box with Log Activity; Customer 360 Opportunities empty
+  box with New Opportunity; Opportunity page Stakeholders empty box with
+  Link stakeholder; "Watch the video" in the Account Management help.
+  Dropped: "set the next follow-up after a visit" — Log Activity already
+  has a required Next Action tab for those types (BR-ACT-04, checked in
+  `LogActivityModal.tsx`).
+- Built by Build & Test, uncommitted in the main folder (option B, Basheer:
+  "I am the only developer"); keep or drop after he tries it. Message sent
+  to Build & Test, 9 Dec 12:20. On hold until the result: help editor D12,
+  the plan upgrade (Q1), the empty-screen list, the nudge design.
+
 ## 2026-12-09 — Guidance experiment message taken up (Build & Test)
 - Plan & Chore 2 message (9 Dec 12:20): four empty-screen guidance changes on Dev (Customer 360 Activities and Opportunities, Opportunity page Stakeholders, Account Management help video line), uncommitted in the main folder. Basheer: "Lets do it"; he will upload explainer video 4 to his Google Drive and give the link for the help line.
 - Built all four on Dev; checked at desktop width and 390 px, nothing saved (tsc, lint clean). Basheer's changes after seeing it: the video opens in its own phone-sized pop-up (new `HelpVideoLink.tsx`, Drive preview player) instead of a Drive tab; the tab's own "+ Add" / "+ Link" / "+ Log" buttons hide while the list is empty (app-header buttons untouched). Basheer checked it on his phone ("looks very nice"). Google's player shows an "Allow cookies" prompt inside the pop-up; it is Google's, not our code, and was left unclicked.
@@ -1427,3 +1458,13 @@ under its size limit; still open):**
 - Video 4 file: `C:\Users\Basheer\Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4` (7 Dec 21:10, only copy on this PC); script `docs/explainer-storyboards/04-add-customer/storyboard.json`.
 - **Bug found by Plan & Chore 2 while capturing video 5:** Customer 360, Activity tab header kept "ACTIVITY (0)" after logging an activity, even after Refresh. Cause: the count is read from the customer's account record (`activity_count`), but Log Activity only reloaded the activity list. Fix: `LogActivityModal.tsx` also reloads `["account", id]` and `["account-counts", id]` (4 lines). Refresh still reloads only the list, so an activity logged by someone else shows after reopening (it would need `ActivityTimeline.tsx`, a stashed file; left for after the experiment decision). Basheer checked it on Dev ("working"); committed and pushed as `77fa45a` (tsc, lint 0 errors; no front-end test suite).
 
+## 2026-12-09 — UAT backup; explainer videos 4 and 5 (Plan & Chore 2)
+- UAT backup: `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-09_1237.dump` (537 entries), 25 Nov dump pruned; Basheer copied it to Drive.
+- Video 4 "Add a New Customer": rebuilt from Basheer's reworded storyboard, then highlight timings and closing-screen text fixed ("Fix video 4 now"). Draft 120.6 s in `Desktop\Cabio\Explainers\drafts\04-add-customer\`. Waiting on Basheer to listen to the audio.
+- Video 5 "Log an Activity at a Customer": script approved by Basheer; captured on Dev with the guidance experiment set aside by Build & Test (`git stash`, "guidance experiment") so the screens match UAT. Log Activity form checked Dev vs UAT (commits 4f8d17e, 4109f11): same labels, same type names and icons, Call picked first. One permanent Dev record created as approved: a Visit at Demo Hospital, Mangaluru by Demo Rep, customer-level, next action "Send the SonoScape brochure" due 12 Dec. Draft 97.2 s in `Desktop\Cabio\Explainers\drafts\05-log-activity-customer\`; storyboard `docs/explainer-storyboards/05-log-activity-customer/storyboard.json`.
+- Script wording changed from what was approved, to match the screen: scene 1 "Tap Log Activity" → "Tap plus Log, next to Refresh" (the Activity tab's button is "+ Log"); scene 2 "Logged For stays on Me" → "stays on your own name" (it shows the rep's name); scene 5 "your Next Actions list" → "under Next Actions" (checked: the next action shows on the customer's Next Actions tab).
+- Found while capturing: the customer page's "ACTIVITY (n)" count stays at the old number after logging, even after Refresh, until the page is reopened (`Customer360Screen.tsx` passes the page's own count, which isn't reloaded). Same code on UAT. Fixed by Build & Test the same evening (`77fa45a`, see its entry above); no Backlog entry needed.
+- ffmpeg's final join failed twice because the draft was open in the player (second time this session) — a builder fix (write to a new file name when the old one is locked) to be offered.
+- Video 5 second pass: Basheer reworded scenes 1, 2, 4 and the closing screen (now three points); field rings widened to take in their labels and re-timed to his wording; rebuilt, 92.2 s, frames checked.
+- Video 5 third pass: Basheer reworded the intro, the idea scene and the closing voiceover ("on the same day"); rebuilt, frames checked.
+- Video 5 fourth pass: Basheer reworded the Next Action scene and dropped the third closing point; rings re-timed; rebuilt, frames checked.

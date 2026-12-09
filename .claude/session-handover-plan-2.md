@@ -8,26 +8,31 @@ batch stages with `stage_docs.py plan2`. When it ends with lines still open, the
 them up, or session 1 is offered to merge them._
 
 ## In progress
-- Onboarding research paper
-  `docs/Discussion-Onboarding-Adoption-AI-Helper-2026-12.md` (uncommitted):
-  now Basheer's revised edition with fact fixes (8 Dec); review history in
-  section 13. Open: was the shift to a leadership proposal intended (status
-  line kept as his)? Next: more reviewers' comments, then a formal PDF.
-  Videos: Drive for now, app's address later (Explainer D2).
-- Strategy for leadership `docs/Onboarding-and-Adoption-Strategy-2026-12.md`
-  (Basheer's, uncommitted): reviewed and fixed 8 Dec; links to the paper as
-  its research basis. Goes in the same docs batch.
-- Offered, not yet answered: a Backlog entry for in-app guidance (empty-screen
-  buttons, remaining "?" help, video links). Show to Basheer first.
-- 8 Dec retro written by this session (23 corrections, both sessions);
-  session 1 adds an addendum if it finds more. Docs batch proposed at
-  wind-up 8 Dec: the paper, the strategy, Explainer D2, the retro, this
-  note and archive entry "Onboarding research paper … (Plan & Chore 2)"
-  only. Session 1's "Plan & Chore 2's leftover note cleared (Plan &
-  Chore)" names both sessions, so `stage_docs.py plan2` picks it up:
-  unstage it by hand before committing.
-- Weekly usage check (due 8 Dec) sent to Plan & Chore 1's mailbox, 8 Dec,
-  Basheer's yes. Nothing more here.
-- Video 4 script edits: if Basheer sends any, rebuild the changed scenes
-  (`python scripts/build_explainer_video.py docs/explainer-storyboards/04-add-customer --only <ids>`)
-  and check the result before handing over.
+- **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
+  Activities and Opportunities empty boxes with buttons; Opportunity page
+  Stakeholders empty box; "Watch the video" in Account Management help).
+  Message sent to Build & Test 9 Dec 12:20; it builds them uncommitted in
+  the main folder (option B) and asks Basheer for video 4's Drive link.
+  Next: Basheer tries it on Dev, then decides keep/drop and whether to plan
+  the full version. On hold until then: help editor D12 (video-link box;
+  the edit was refused by the permission check — wording in the 9 Dec
+  archive entry), upgrading the help catch-up plan into an in-app help
+  plan, the empty-screen list, next-step nudges for most-used workflows.
+  Detail: Progress-Archive 9 Dec (Plan & Chore 2). The earlier offered
+  Backlog entry for in-app guidance is folded into this — don't add it.
+- Onboarding research paper and leadership strategy: committed `4283ac3`.
+  Open: was the paper's shift to a leadership proposal intended? Next: more
+  reviewers' comments, then a formal PDF.
+- Archive staging note: session 1's heading "Plan & Chore 2's leftover note
+  cleared (Plan & Chore)" names both sessions, so `stage_docs.py plan2`
+  picks it up — take it out by hand.
+- Videos 4 and 5 built (drafts in `Desktop\Cabio\Explainers\drafts\`);
+  video 5 through Basheer's three script rounds (93.8 s). Basheer to
+  listen to both, then move them up to `Desktop\Cabio\Explainers` (D16).
+  Next video: 6 (plan D10 order).
+- **Experiment still stashed** at wind-up (`stash@{0}` "guidance
+  experiment", checked 21:20): Build & Test to `git stash pop` — Basheer
+  to tell it. Until then Dev shows the committed screens.
+- Offered, unanswered: builder fix for a draft locked by the player (the
+  stale "ACTIVITY (n)" count: fixed by Build & Test, `77fa45a`).
+  Detail: archive 9 Dec "explainer videos 4 and 5".

@@ -1,0 +1,309 @@
+{
+  "id": "05-log-activity-customer",
+  "title": "Log an Activity at a Customer",
+  "footer_label": "Log an Activity at a Customer",
+  "output_filename": "05-Log-Activity-Customer-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Log an Activity at a Customer",
+      "body": "For Reps and Managers ",
+      "voiceover": "Let's look at how to log a customer level activity.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Every visit gets logged",
+      "bullets": [
+        "Say what happened and what's next",
+        "Your manager and colleagues read it",
+        "The next person starts from your notes"
+      ],
+      "voiceover": "Every visit, call, email or meeting with a customer, should be logged on the same day. Your manager and colleagues read these records, and whoever deals with the customer next starts from your notes.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_activity_tab",
+      "kind": "app",
+      "kicker": "1 · OPEN THE CUSTOMER",
+      "title": "Activity tab, then + Log",
+      "screenshot": "01_activity_tab.png",
+      "voiceover": "Open the customer's page and go to the Activity tab. Tap plus Log button on the tab. The plus Log button on the top bar does the same",
+      "timed_boxes": [
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              240,
+              484,
+              449,
+              560
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.34,
+          "end_frac": 0.59,
+          "boxes": [
+            [
+              620,
+              600,
+              748,
+              666
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.59,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              323,
+              28,
+              451,
+              100
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          480,
+          1000
+        ],
+        "end_pt": [
+          684,
+          633
+        ],
+        "duration_sec": 0.9
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_details",
+      "kind": "app",
+      "kicker": "2 · DETAILS",
+      "title": "Type, date, who and which Opportunity",
+      "screenshot": "02_details.png",
+      "voiceover": "The Log Activity form opens for this customer. Pick the Type, here in this case it is a Visit, and check the date and time. Logged For stays on your own name, unless you're recording it for a colleague's work. Since this visit wasn't about an Opportunity, leave Opportunity as None.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.14,
+          "end_frac": 0.37,
+          "boxes": [
+            [
+              36,
+              230,
+              744,
+              344
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.37,
+          "end_frac": 0.47,
+          "boxes": [
+            [
+              36,
+              342,
+              744,
+              456
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.47,
+          "end_frac": 0.76,
+          "boxes": [
+            [
+              36,
+              454,
+              744,
+              568
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.76,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              566,
+              744,
+              680
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_notes",
+      "kind": "app",
+      "kicker": "3 · NOTES",
+      "title": "Write what happened",
+      "screenshot": "03_notes.png",
+      "voiceover": "In Notes, write what happened. Here, the radiology head asked about a SonoScape ultrasound for the new wing.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              678,
+              744,
+              884
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_next_action",
+      "kind": "app",
+      "kicker": "4 · NEXT ACTION",
+      "title": "What you'll do next, and by when",
+      "screenshot": "04_next_action.png",
+      "voiceover": "Now open the Next Action tab. For a visit, call, email, meeting or note, a next action is required. Write what you'll do next to follow up here and pick a due date. To hand it to a colleague, pick their name under Assign Next Action To, otherwise leave it as is. Then tap Log.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.33,
+          "boxes": [
+            [
+              236,
+              152,
+              500,
+              224
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.33,
+          "end_frac": 0.51,
+          "boxes": [
+            [
+              36,
+              230,
+              744,
+              344
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.51,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              36,
+              342,
+              744,
+              456
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.58,
+          "end_frac": 0.93,
+          "boxes": [
+            [
+              36,
+              454,
+              744,
+              568
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.93,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              604,
+              1583,
+              732,
+              1656
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          400,
+          1300
+        ],
+        "end_pt": [
+          668,
+          1620
+        ],
+        "duration_sec": 0.9
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "06_logged",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "The visit is on the customer's record",
+      "screenshot": "05_logged.png",
+      "voiceover": "The visit now shows on the customer's Activity tab, and the next action waits under Next Actions until you close it.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.46,
+          "boxes": [
+            [
+              32,
+              698,
+              748,
+              1007
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.46,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              466,
+              484,
+              702,
+              560
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "07_outcome",
+      "kind": "outcome",
+      "kicker": "YOUR DAILY HABIT",
+      "title": "Following things to remember",
+      "bullets": [
+        "Log every visit, call or meeting.",
+        "Always set a next action with a due date."
+      ],
+      "bullet_fracs": [
+        0.29,
+        0.7
+      ],
+      "voiceover": "The following important things to remember regarding logging an activity. Log every visit, call or meeting with a customer on the same day. Always set a next action with a due date. ",
+      "pad_after": 0.55
+    }
+  ]
+}
