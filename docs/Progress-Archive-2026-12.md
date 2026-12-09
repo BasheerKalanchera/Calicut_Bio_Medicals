@@ -1303,3 +1303,120 @@ refused them; the create rules on UAT (`origin/uat`, opportunity
 service.py `create_opportunity`, validators.py) include the stage gates,
 BR-OP-17 (not as Won), BR-OP-19 (50 % or more needs a closure date) and
 the first-activity fields.
+
+## 2026-12-09 — Adoption measures and the Opportunity quality checks (Plan & Chore)
+
+Replacing training plan D13 ("usage has gone up"). Agreed with Basheer so far:
+judge adoption by whether planning, follow-up, keeping Opportunities current
+and manager reviews happen in the app; measures per rep, not team totals; each
+Area Manager judged by their team's progress. Basheer, 9 Dec: the manager's
+**weekly review per rep** and **Manager Notes on Opportunities not kept honest**
+are the key manager measures. The weekly review needs a new feature (every
+Manager Note needs a hospital); place proposed: a fifth My Work tab, beside the
+Showing box (`MyWorkScreen.tsx:41-46, 207-224`).
+
+**Opportunity mark (Basheer's idea, 9 Dec):** each Opportunity shows "needs
+attention" with the reason, so the rep fixes it before the manager has to; the
+manager writes a Manager Note on those still marked at the Monday review. Rep
+measure proposed: number of their Opportunities failing the checks each week
+(not the Manager Note count, which also falls if the manager stops writing).
+Basheer asked for the checks to come from "what does a good Opportunity look
+like" — 15 checks drafted (Business-Rules stage rules, 19 Nov scan, 8 Dec
+best-practice note): 1 duplicate, 2 no products/value, 3 no contact past Lead,
+4 too long in stage (BR-OP-06 limits), 5 skipped a stage, 6 closing date passed,
+7 closing date moved later twice+, 8 50 %+ with no closing date, 9 chance far
+from stage default, 10 50 %+ no visit in 30 days, 11 no open next action,
+12 next action overdue, 13 no visit in 30 days, 14 On Hold past restart date,
+15 open next action on a Won/Lost Opportunity. Note for Haroon drafted (5
+questions), not sent.
+
+**Log Activity label (Basheer, 9 Dec):** show what the activity is linked to —
+"Linked to <Opportunity>, <Customer>" on Opportunity 360, "Linked to
+<Customer>" on Customer 360 / My Work customer rows (today Customer 360 shows
+nothing; `LogActivityModal.tsx:419-429`). Message to Build & Test drafted, not
+sent; Project screen's label not checked.
+
+**UAT timing run (read-only, Basheer's yes, 9 Dec; Admin RLS context verified,
+rolled back; counts only).** Script and output in the session scratchpad
+(`C:\Users\Basheer\AppData\Local\Temp\claude\s\594603785853\scratchpad\opp_quality_timing.py`,
+`opp_quality_uat.txt`); Dev trial first (59 open, 0.11 s). UAT: 203 open
+Opportunities (184 Active), 92 Won/Lost. All 14 open checks in one query
+0.51 s; 15 one by one 2.0 s (slowest: no open next action 0.37 s). Failing:
+4 too long in stage 153 · 12 overdue next action 135 · 3 no contact 83 ·
+13 no visit 78 · 9 chance off 61 · 2 no products 60 · 8 50 %+ no date 50 ·
+10 50 %+ no visit 34 · 6 date passed 32 · 11 no next action 23 · 5 skipped 17 ·
+15 open on Won/Lost 14 · 1 duplicate 10 · 14 On Hold overdue 5 · 7 pushed 0.
+**All 203 open Opportunities fail at least one.** Trial settings: check 1 same
+customer + same product; 3 from Qualified; 9 30 points+. Not trusted yet: UAT's
+change history has only 294 Opportunity update rows (guess: recording started
+late on UAT — not checked), so check 7 (0) and check 4 (falls back to the
+created date) are unreliable until that's checked. Conclusion: speed is no
+problem; switching all checks on would mark every Opportunity — start small.
+Script kept as `scripts/opportunity_quality_check.py` (Basheer, 9 Dec: refine
+it to start with a few checks, then add more from the 15).
+
+**Check 4 and the history (Basheer, 9 Dec):** check 4 is BR-OP-06, switched
+off in the app since 11 Oct; the 153 was the script's own sum, not anything
+reps see. Basheer: the change history started about a month after UAT went
+live. **Second UAT run (read-only, Basheer's yes, 9 Dec; Admin RLS verified at
+start and end, rolled back; counts only; first attempt stopped on a script typo
+before part B):** change history starts 8 Sep 2026 (Opportunity rows from 8 Sep
+09:08); first Opportunity created 3 Aug (62 in Aug). Of 203 open Opportunities,
+60 were created before the history started and only 28 have a recorded stage
+move — check 4 stays out until it's switched on with its own history. Starting
+set 2, 3, 12, 13: flags 199 of 203 (4 clean); per Opportunity 1 problem 71,
+2 problems 99, 3 problems 29; flagged by only one check: 12 → 32, 3 → 25,
+2 → 11, 13 → 3. Script and output in the scratchpad
+(`C:\Users\Basheer\AppData\Local\Temp\claude\s\362587301874\scratchpad\uat_history_and_starter_set.py`,
+`uat_history_check.txt`).
+
+**Problems per Opportunity, 12 reliable checks (third UAT run, read-only,
+Basheer's yes, 9 Dec; Dev trial first; Admin RLS verified start and end, rolled
+back; counts only):** checks 4 and 7 left out (history), 15 is Won/Lost only.
+Per-check counts same as the morning run. Of 203 open Opportunities: 0 problems
+1 · 1 → 38 · 2 → 54 · 3 → 54 · 4 → 23 · 5 → 11 · 6 → 21 · 7 → 1 · 8 or more 0.
+Script and output in the scratchpad (`uat_problem_count_spread.py`,
+`uat_problem_spread.txt`, same folder as above).
+
+**The one clean Opportunity and per-rep lists (fourth UAT run, read-only,
+Basheer's yes, 9 Dec; Dev trial first; Admin RLS verified start and end, rolled
+back):** output names people and customers, so it stays in the scratchpad
+(`uat_clean_opportunity.py`, `uat_clean_opportunity.txt`, same folder) — not
+here. The one Opportunity passing all 12 is an early Lead (5 % chance), so it
+passes partly because the contact and closing-date checks start later. 13
+owners with open Opportunities, average problems 1.8 to 5.0 each. Basheer: per-rep
+figures go to the trainers for Part A (training plan D14).
+Basheer read the clean one in the app (9 Dec): its activities name the
+hospital's BME contact, but no contact is entered (customer or Opportunity);
+the rep wrote "buying in 2 months", but no closing date and it is still a Lead.
+So the checks catch empty fields, not a mismatch between what the activities say
+and the fields — that needs a manager reading it (Monday review). **Decided
+(Basheer, 9 Dec):** the contact check applies from Lead, every stage (script
+check 3 changed; new count not run yet). Open: closing-date check for every
+open Opportunity from Qualified, not only 50 %+ (asked, not answered); a check
+that reads the activity notes against the fields (asked 9 Dec).
+
+**Notes-vs-fields trial, one rep (9 Dec, Basheer's yes):** read-only UAT pull of
+one rep's 17 open Opportunities with all their activities, read by Claude
+(list in the session scratchpad, names people — not in the project). Found what
+the field checks can't: 1 Opportunity whose notes say PO received and won but
+still at Order (revenue missing); 1 with a "confirmed order" still at Demo;
+1 value that looks like a typo (240 L for 3 basic monitors — a guess, to check);
+5 more where stage or chance doesn't fit the notes; 4 where products or the name
+don't match the notes. Every one names a contact in the notes; none has one on
+the Opportunity. 34 of 159 activities say only "Done"; 94 of 159 are logged on
+the customer, not the Opportunity. Next: Basheer decides whether to do the rest.
+
+**Waiting items moved from the handover note (Plan & Chore, 9 Dec, to keep it
+under its size limit; still open):**
+- From 25–27 Nov: duplicates note for the team and the weekly-check message
+  with its table (status not recorded); architecture picture in the repo root →
+  `docs/`? (asked, not answered); Backlog entry "competitor's machine into
+  installed equipment on a loss" (offered, not answered); sample list waits on
+  Cabio's PO/invoice analysis; Sessions 2a/2b second half of Dec.
+- From 23 Nov: switch off the 13 unsold products once Product Deactivate is on
+  UAT; Backlog "Q1–Q6" → "Q1–Q5" fix (offered, not answered). 21–22 Nov:
+  Basheer to tell Haroon about Manager Note D5.
+- From 19 Nov: activity privacy rule — his call or Haroon's? (Backlog "Activity
+  log privacy hole"); good-example case studies (Backlog "Opportunity data habits").
+

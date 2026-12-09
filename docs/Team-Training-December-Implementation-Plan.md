@@ -53,6 +53,12 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
   Opportunities back to about 19 a week, and every Area Manager doing a
   Monday Overdue review. A starting list; the Cabio leadership team may
   add more — Basheer, 2026-12-08
+- D14. Each rep gets their own Opportunity check figures in the Part A
+  session (e.g. "9 open Opportunities, 6 with an overdue follow-up, 3 with
+  no product"), from a per-rep list made by a read-only UAT run, because
+  the app doesn't mark these yet. The list names people and customers, so
+  it stays out of the project and goes only to the trainers — Basheer,
+  2026-12-09
 
 ## Figures and sources
 
