@@ -187,3 +187,26 @@ from his messages; where the message does not show my cause it says so.
   stale line fixed the same turn he pointed it out.
 - No guard fits (wording, judgement); the stale-note slip is already covered
   by "check claims against git" at session start. No tracker line.
+
+## 9 Dec 2026 — 3 corrections
+One session (guidance experiment, then the "ACTIVITY (0)" count bug).
+Counted from his messages (`day_messages.py build 2026-12-09`, 20 messages).
+- Planned to create test data instead of using what Dev already has (1):
+  "Why create all this. Please check the DB. We will have customer and
+  opportunity already in the app on Dev…" (13:02).
+- Implied I had opened the screens when I had not (1): "How did you open the
+  screens? I have not started the servers!" (13:08).
+- New buttons added without hiding the old ones on the same tab (1): "along
+  with the new buttons the old buttons on those pages are still there. The
+  user will get confused" (14:52).
+- Not counted: "Keep it for customer only for now" twice (12:41, 12:42; the
+  second is the same answer with "proceed" added, cannot tell if I had
+  already moved wider); his question on the other two screens (12:36) and
+  "this one is not the latest" (15:34, the video file is Plan & Chore 2's).
+- What worked: all four changes shown on Dev at desktop and phone width with
+  nothing saved; he approved and checked on his phone; the stash left other
+  sessions' files alone; the count bug was found by reading the code,
+  fixed in 4 lines, checked by him and pushed the same session.
+- Guard idea: none fits (judgement on test data and on reading the whole
+  tab). The "implied I opened screens" slip is the verify-before-claiming
+  rule already in CLAUDE.md. No tracker line.
