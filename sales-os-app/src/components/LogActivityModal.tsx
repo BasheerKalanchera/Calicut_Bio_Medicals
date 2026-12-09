@@ -261,6 +261,10 @@ export default function LogActivityModal({
     const loggedOpportunityId = opportunityId ?? (selectedOpportunityId || undefined);
     if (resolvedAccountId) {
       queryClient.invalidateQueries({ queryKey: ["activities", "account", resolvedAccountId] });
+      // Customer 360's "ACTIVITY (N)" reads activity_count from the account
+      // record, not from the list above, so the record must reload too.
+      queryClient.invalidateQueries({ queryKey: ["account", resolvedAccountId] });
+      queryClient.invalidateQueries({ queryKey: ["account-counts", resolvedAccountId] });
     }
     if (loggedOpportunityId) {
       queryClient.invalidateQueries({ queryKey: ["activities", "opportunity", loggedOpportunityId] });
