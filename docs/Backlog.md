@@ -24,9 +24,10 @@ new temporary Render key). Training mode, content per role and how much
 usage counts as "gone up": decided 8 Dec, in
 `docs/Team-Training-December-Implementation-Plan.md` (D2, D3, D9, D13;
 Approved). Training content includes clearing each person's
-overdue next actions (Basheer, 2026-12-02): the overdue paper's Q1–Q5
-(`docs/Discussion-Overdue-Next-Actions-2026-11.md`) are taken up with the
-training, not ahead of it; the leadership team's focus is adoption.
+overdue next actions (Basheer, 2026-12-02): the overdue paper's questions
+(`docs/Discussion-Overdue-Next-Actions-2026-11.md`) were taken up with the
+training, not ahead of it — Q1–Q3 and Q5 settled 10 Dec (paper section 6),
+Q4 moved to "Visit compliance on My Customers" below.
 
 ## Due today is not overdue (Basheer, 2026-12-08)
 
@@ -61,21 +62,17 @@ about any line older than 14 days (Basheer, 2026-10-16).
   accessories). Then the final sheet's Dev trial, then UAT with Basheer's
   yes (pricing plan D7). Detail: Progress-Archive 28 Nov "Haroon's new
   price sheet".
-- **Cabio leadership team** (sent 2026-11-06) — Q1–Q5 of
-  `docs/Discussion-Overdue-Next-Actions-2026-11.md` (Q6 answered 4 Nov);
-  answers go in its section 6. Checked 2 Dec: no answers yet; taken up
-  with the training from 11 Dec (Basheer; "Adoption first" above).
 - **Haroon / Pranav** (raised 2026-11-10) — the demo qualification
-  checklist items and which are required (Q-H1): Basheer asks Pranav,
-  Cabio's SonoScape vendor contact, 2 Dec — he promised Cabio the
-  checklist its sales staff should use. (Q-H3, Q-H4 dropped 2 Dec.) The
+  checklist items and which are required (Q-H1): Pranav, Cabio's
+  SonoScape vendor contact, promised Cabio the checklist its sales staff
+  should use. The 2 Dec meeting didn't happen; on a call on 3 Dec he said
+  he'd share it; Basheer followed up on WhatsApp on Mon 7 Dec, and he said
+  he'd send it — not received by 10 Dec. Haroon to follow up with him
+  (Basheer, 10 Dec). Not urgent: adoption of what's on UAT comes first
+  (Basheer, 10 Dec). Checked 10 Dec. (Q-H3, Q-H4 dropped 2 Dec.) The
   build doesn't wait for it (plan N19, 5 Dec): placeholders until then,
   replaced on screen before the feature is turned on.
   `docs/Discussion-Demo-Qualification-2026-11.md` section 4.
-- **Cabio leadership team** — the reply to the pricing plan summary
-  (Latheef Bhai's view on the leak concern; sent 2026-11-16). The sheet
-  answers came 23 Nov (4 rows corrected; the 13 blank products aren't sold
-  by Cabio; Progress-Archive 23 Nov).
 - **Haroon** (WhatsApp 2026-11-23) — elite V6 on the ZYRA Koppam
   Opportunity: which model instead? SE-1202E marketing lead: which ECG
   model, or close it?
@@ -83,7 +80,9 @@ about any line older than 14 days (Basheer, 2026-10-16).
 - **Cabio leadership team** (raised 2026-11-13) — review of
   `docs/Payment-Terms-Implementation-Plan.md` before it is built (Basheer).
   Checked 2 Dec: still open; taken up after the training starts (11 Dec) —
-  not urgent under "Adoption first" (Basheer).
+  not urgent under "Adoption first" (Basheer). Checked 10 Dec: the review
+  waits until the adoption training is done; then Payment Terms is one of
+  the first features to build once new features are prioritised (Basheer).
 
 ## Parked initiatives
 
@@ -101,6 +100,22 @@ built, videos 1, 2 and 3 (they show My Work), the User Manual and the
 in-app help change with it (Explainer Videos plan D6). Found while
 planning explainer video 3 (Plan & Chore 2, 10 Dec). Week end: Sunday
 (`backend/app/domains/reporting/service.py:448`).
+
+### Visit compliance on My Customers — with the My Work cockpit, after adoption (Basheer, 2026-12-10)
+
+Each hospital on an approved plan has a planned visit frequency (Weekly,
+Bi-weekly, Monthly, Quarterly, As needed), but no screen compares it with
+the visits logged: My Work's "My hospitals this quarter" shows the last
+visit date the same way whether the hospital was planned weekly or
+quarterly. Visit compliance adds a "behind plan" mark or count there, and
+a team view for managers. Relevant only once hospital-wise planning is
+done properly; low priority under "Adoption first". Build it into the My
+Customers tab together with "My Work as the rep's daily cockpit" above
+(Basheer). Was Q4 of `docs/Discussion-Overdue-Next-Actions-2026-11.md`
+(out of Phase 1 scope, Basheer 28 Sep). Code: `visit_frequency` is on
+`target_plan_account` (`backend/app/domains/planning/models.py:105`) and
+read only by the planning screens; My Work's list comes from
+`weekly_followup_planned_customers` (`reporting/repository.py:637`).
 
 ### Selling to a set margin, with incentives tied to it — Phase 2 (Basheer, 2026-12-02)
 

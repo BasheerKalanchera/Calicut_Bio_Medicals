@@ -155,3 +155,17 @@ still counts due-today as overdue (checked 8 Dec: My Work, the Overdue
 tab and Hand Over Work all use "due on or before the end of today"); not
 changed unless Haroon's team asks (Basheer, 2026-12-08), Backlog "Due
 today is not overdue".
+
+**Q1, Q2, Q3 settled through the training (Basheer, 2026-12-10):** Q1 —
+each rep clears their own overdue list in the Part A training sitting, on
+UAT with their own data (`docs/Team-Training-December-Implementation-Plan.md`
+D10). Q2 — every Area Manager reviews the Overdue tab with the team each
+Monday (training plan D13; Haroon's best-practices note, "Managers"). Q3 —
+a team instruction, no app change: Haroon's best-practices note, line 5,
+tells reps to set the real date ("follow up in 6 months" is dated 6 months
+ahead). Q5 answered above.
+
+**Q4 (Basheer, 2026-12-10):** not in Phase 1 for now — relevant only once
+hospital-wise planning is done properly; built into My Work's My Customers
+tab with the My Work changes, after adoption (Backlog "Visit compliance on
+My Customers"). No question left open for the leadership team.

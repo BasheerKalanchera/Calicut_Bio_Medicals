@@ -158,8 +158,8 @@ No screen changes. Part A is shown on the phone, as reps use it.
    Drafted 8 Dec from section 1's Best practice column plus the managers'
    Monday Overdue review; 11 numbered lines (the stage steps split into
    "Moving stages" and "Closing date"), three questions for Haroon
-   (changes, his own lines, reply by 10 Dec). Text in the 8 Dec session
-   scratchpad (`haroon-best-practices-note.txt`). Not yet sent.
+   (changes, his own lines, reply by 10 Dec). Text in
+   `Desktop\Cabio\haroon-best-practices-note.txt`. Not yet sent.
 2. One-page trainer guide per Part A sitting (steps, what to say, the
    best practice), shown to Basheer before 11 Dec.
 3. Part A sittings from 11 Dec (D9, D11).

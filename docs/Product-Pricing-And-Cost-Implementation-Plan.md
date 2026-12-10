@@ -64,7 +64,9 @@ of it).
 - D11. Time-bound special prices (Latheef Bhai, 14 Sep) not in this plan —
   Basheer, 2026-11-16
 - D12. Latheef Bhai sees the plan before it is approved (his leak concern,
-  pricing paper section 2) — Basheer, 2026-11-16
+  pricing paper section 2) — Basheer, 2026-11-16. Done: Latheef Bhai has
+  reviewed it and is OK with the way it is built and deployed (no price
+  list to browse; on UAT since 29 Nov) — Basheer, 2026-12-10
 - D14. Steps 1–3 start now, in the Build session, without waiting for the
   sheet: the four levels were confirmed twice by Latheef Bhai (pricing
   paper sections 1 and 5), and UAT's catalog has one entry per model with
