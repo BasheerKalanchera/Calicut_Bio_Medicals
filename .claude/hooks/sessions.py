@@ -17,7 +17,9 @@ When /plan-and-chore is typed, this hook shows the note for the session's
 number (reply-checklist.sh no longer does, so the number is known first); after
 a context summary, session-start.sh asks `sessions.py note` for the path. A
 session that starts as number 1 while no number 2 runs is told if note 2 still
-has open lines, to ask Basheer whether to merge them (Basheer, 2026-12-07).
+has open lines: in one line if note 2 changed in the last 3 days, or with the
+question whether to merge them if it has been unchanged for 3 days or more
+(Basheer, 2026-12-07; the 3-day wait added 2026-12-10).
 
 Hook use (reads the hook JSON on stdin; never blocks; fails silent):
   sessions.py hook   UserPromptSubmit: register this session on its first
@@ -47,6 +49,7 @@ from inbox import find_session, main_folder, session_of  # noqa: E402
 
 KIND = "plan-and-chore"
 IDLE = timedelta(hours=4)  # Basheer, 2026-12-07 (decision: longer than a lunch break, shorter than a day)
+STALE = timedelta(days=3)  # Basheer, 2026-12-10: ask to merge note 2 only after 3 days unchanged
 NOTE_BYTES = 9000  # same as reply-checklist.sh: hook output above ~10,000 characters is cut to a preview
 
 
@@ -168,12 +171,19 @@ def on_prompt(data: dict, root: Path):
             lines.append("Tell Basheer in one line which number this session is and what else is running.")
         parts.append(" ".join(lines))
     if first and mine["slot"] == 1 and not any(e.get("slot") == 2 for e in others):
-        left = open_lines(note_path(root, 2))
+        path = note_path(root, 2)
+        left = open_lines(path)
         if left:
-            parts.append(f"Leftover note: {note_path(root, 2)} has {left} open line(s) and no Plan & Chore 2 "
-                         "is running. In this reply, tell Basheer and ask whether to merge them into "
-                         ".claude/session-handover-plan.md (then empty note 2) or leave them for the next "
-                         "Plan & Chore 2.")
+            changed = datetime.fromtimestamp(path.stat().st_mtime)
+            if datetime.now() - changed >= STALE:
+                parts.append(f"Leftover note: {path} has {left} open line(s), unchanged since "
+                             f"{changed:%d %b}, and no Plan & Chore 2 is running. In this reply, tell "
+                             "Basheer and ask whether to merge them into .claude/session-handover-plan.md "
+                             "(then empty note 2) or leave them for the next Plan & Chore 2.")
+            else:
+                parts.append(f"Plan & Chore 2's note: {left} open line(s), last changed {changed:%d %b}. "
+                             "Mention it to Basheer in one line; don't ask to merge (under 3 days old, "
+                             "Basheer 2026-12-10).")
     if session_of(str(data.get("prompt") or "").strip()) == KIND:
         if mine["slot"] != 1:  # step 5: chores run once, in session 1 (Basheer, 2026-12-07)
             parts.append(f"You are {label(mine['slot'])}: skip the plan-and-chore skill's chore check "

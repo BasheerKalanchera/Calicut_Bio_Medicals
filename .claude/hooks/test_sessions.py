@@ -159,8 +159,18 @@ class Sessions(unittest.TestCase):
         self.note(1, "# Handover\n" + "- x\n" * 3000)
         self.assertIn("NOTE TOO BIG", self.hook("a", self.transcript("a"), prompt="/plan-and-chore"))
 
-    def test_leftover_note_2_offered_to_session_1(self):
+    def test_recent_note_2_mentioned_not_offered(self):
         self.note(2, "# Handover 2\n- open item\n- another\n")
+        a = self.hook("a", self.transcript("a"), prompt="/plan-and-chore")
+        self.assertIn("Plan & Chore 2's note: 2 open line(s)", a)
+        self.assertNotIn("Leftover note", a)
+        self.assertNotIn("Plan & Chore 2's note", self.hook("a", self.transcript("a")))  # first message only
+
+    def test_leftover_note_2_offered_after_3_days(self):
+        self.note(2, "# Handover 2\n- open item\n- another\n")
+        old = time.time() - 4 * 86400
+        path = Path(self.root) / ".claude" / "session-handover-plan-2.md"
+        os.utime(path, (old, old))
         a = self.hook("a", self.transcript("a"), prompt="/plan-and-chore")
         self.assertIn("Leftover note", a)
         self.assertIn("2 open line(s)", a)

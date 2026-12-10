@@ -15,7 +15,7 @@
 - Session 1 keeps today's note (`.claude/session-handover-plan.md`); session 2 gets `.claude/session-handover-plan-2.md` — Basheer, 2026-12-07 ("all as recommended")
 - Archive headings carry the number for session 2 only: "(Plan & Chore 2)"; session 1 writes "(Plan & Chore)" as today — Basheer, 2026-12-07 ("all as recommended")
 - A session counts as running until it ends with /exit, or after 4 hours with no message from Basheer (covers a closed window or crash) — Basheer, 2026-12-07 ("all as recommended")
-- Leftover note: if session 2's note still has lines when no session 2 is running, the next session that starts while session 1 runs takes number 2 and picks it up; a session that starts when nobody is running is session 1 and is told session 2's note has open lines, and asks Basheer whether to merge them into the main note — Basheer, 2026-12-07 ("all as recommended")
+- Leftover note: if session 2's note still has lines when no session 2 is running, the next session that starts while session 1 runs takes number 2 and picks it up; a session that starts when nobody is running is session 1 and is told session 2's note has open lines, and asks Basheer whether to merge them into the main note — Basheer, 2026-12-07 ("all as recommended"). Changed 2026-12-10 (Basheer): session 2 is used only on some days and may start mid-day, so session 1 asks to merge only when note 2 has not changed for 3 days or more; under 3 days it says in one line how many items note 2 has and when it last changed, and asks nothing
 - Claims are automatic: the first session to edit a plan or other doc owns it until it ends; the other session is refused and told who owns it. Basheer can say "hand it over" to move a claim — Basheer, 2026-12-07 ("all as recommended")
 - Never claimed (everyone appends, the staging tool keeps them apart): Progress-Archive, Backlog, Process-Improvements, the retro files, and a session's own handover note — Basheer, 2026-12-07 ("all as recommended")
 - Due chores (UAT backup, data-quality check, tidy-up, Harness review) and the missed-retro check run in session 1 only — Basheer, 2026-12-07 ("all as recommended")
@@ -128,7 +128,7 @@ Harness touchpoints, each checked before and after:
 
 ## 6. Technical addendum
 
-- New `.claude/tools/sessions.py` + tests: one JSON file per live session
+- New `.claude/hooks/sessions.py` + tests: one JSON file per live session
   in `.claude/sessions/<session_id>.json` (kind, slot, started, topic,
   claimed files, transcript path) — a file per session avoids two hooks
   writing one file at once. Liveness: entry exists and transcript modified
