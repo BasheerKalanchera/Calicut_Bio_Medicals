@@ -1,0 +1,415 @@
+{
+  "id": "07-log-activity-opportunity",
+  "title": "Log an Activity on an Opportunity",
+  "footer_label": "Log an Activity on an Opportunity",
+  "output_filename": "07-Log-Activity-Opportunity-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Log an Activity on an Opportunity",
+      "body": "For Reps and Managers",
+      "voiceover": "Let's look at how to log an follow up activity, on an Opportunity.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Every visit moves it forward",
+      "bullets": [
+        "Log it on the same day",
+        "Say what happened, and what's next",
+        "One open next action at a time"
+      ],
+      "voiceover": "Every follow up done on an Opportunity should be logged on the same day. Activity timeline shows the progress of the Opportunity for your manager and colleagues to see. Each Opportunity keeps only one open next action at a time, so nothing gets left behind.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_activity_tab",
+      "kind": "app",
+      "kicker": "1 · OPEN THE OPPORTUNITY",
+      "title": "Activity tab, then + Log",
+      "screenshot": "01_activity_tab.png",
+      "voiceover": "Open the Opportunity from the customer's page or from the Opportunity Pipeline. Go to the Activity tab, and tap plus Log.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.57,
+          "end_frac": 0.76,
+          "boxes": [
+            [
+              248,
+              494,
+              500,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.78,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              608,
+              610,
+              760,
+              712
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          820
+        ],
+        "end_pt": [
+          684,
+          667
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_open_next_action",
+      "kind": "app",
+      "kicker": "2 · YOUR OPEN NEXT ACTION",
+      "title": "Close it, don't add a new one",
+      "screenshot": "02_open_next_action.png",
+      "voiceover": "The yellow box shows the next action you already have open here. Book a demo with the radiology head. Instead of logging a new activity, you close this open next action by documenting the follow up against it. Pick the Type, here a Visit, and tap Close next action.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.72,
+          "boxes": [
+            [
+              36,
+              550,
+              744,
+              854
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.75,
+          "end_frac": 0.86,
+          "boxes": [
+            [
+              36,
+              232,
+              744,
+              348
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.87,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              388,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          500,
+          1450
+        ],
+        "end_pt": [
+          566,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04_what_was_done",
+      "kind": "app",
+      "kicker": "3 · WHAT WAS DONE",
+      "title": "Say what happened",
+      "screenshot": "03_what_was_done.png",
+      "voiceover": "The Close Next Action form opens, showing the next action you are closing. Check the Type and the date and time. Under What was done, write what happened. Here, the radiology head agreed to a demo at the new wing on the twelfth.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.28,
+          "boxes": [
+            [
+              36,
+              128,
+              744,
+              276
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.3,
+          "end_frac": 0.45,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.47,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_follow_up",
+      "kind": "app",
+      "kicker": "4 · FOLLOW UP",
+      "title": "Set the next step",
+      "screenshot": "04_follow_up.png",
+      "voiceover": "Now open the Follow up tab. It starts with the old next action, so change it to the real next step. Here, do the SonoScape demo at the new wing. Pick its due date. It goes to you, unless you assign it to someone else. Tap Complete.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.12,
+          "boxes": [
+            [
+              224,
+              272,
+              488,
+              379
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.14,
+          "end_frac": 0.57,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.59,
+          "end_frac": 0.67,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.69,
+          "end_frac": 0.88,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              715
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.9,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              517,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1450
+        ],
+        "end_pt": [
+          630,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_activity_saved",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "The visit is saved",
+      "screenshot": "05_activity_saved.png",
+      "voiceover": "The visit now shows on the Opportunity's Activity timeline in the Activity tab, for your manager and colleagues to read.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.4,
+          "boxes": [
+            [
+              22,
+              710,
+              758,
+              1050
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.42,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              248,
+              494,
+              500,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.6,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              710,
+              758,
+              1050
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_next_action_saved",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "The old one is closed",
+      "screenshot": "06b_completed.png",
+      "voiceover": "And on the Next Actions tab, completed tab, you can see that the old next action is closed.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.27,
+          "boxes": [
+            [
+              224,
+              494,
+              553,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.29,
+          "end_frac": 0.55,
+          "boxes": [
+            [
+              184,
+              612,
+              405,
+              707
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.56,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              752,
+              758,
+              1178
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "07b_pending",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "So is the next step",
+      "screenshot": "06_next_actions_tab.png",
+      "voiceover": "And on the pending tab you can see that the demo is now the one open next action.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 0.35,
+          "boxes": [
+            [
+              22,
+              612,
+              210,
+              707
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.35,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              752,
+              758,
+              1062
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "08_outcome",
+      "kind": "outcome",
+      "kicker": "BEST PRACTICE",
+      "title": "Things to remember",
+      "bullets": [
+        "Log every follow-up on the same day.",
+        "Describe clearly what really happened, not just a one word like - \"visited\".",
+        "Always enter the planned next action step with its due date."
+      ],
+      "bullet_fracs": [
+        0.2,
+        0.45,
+        0.72
+      ],
+      "voiceover": "Things to remember when logging on an Opportunity. Log every follow up on the same day. Describe clearly what really happened, not just a one word like - \"visited\". And always enter the planned next action step with its due date, so that you don't miss it.",
+      "pad_after": 0.55
+    }
+  ]
+}

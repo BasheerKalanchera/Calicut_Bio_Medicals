@@ -104,10 +104,35 @@
   video moves to `Desktop\Cabio\Explainers` only once Basheer is happy
   with it. "Deals" in video 1's script becomes "Opportunities" when it is
   remade (D10) — Basheer, 2026-12-07
+- D17. Exceptions in a workflow (a box that appears only from a later
+  stage, Repeat Order, a referral, Fast-Track, trade-ins and the like):
+  each video shows the common path only; an exception appears in a later
+  video where the story reaches it naturally (e.g. the Indicative Value
+  box at Qualified in video 8); other ways of doing a task get their own
+  short video only when trainers or reps ask for one, linked from the "?"
+  beside the main video; until then the User Manual covers them —
+  Basheer, 2026-12-10
+- D18. Help inside forms: today the "?" is per screen (top bar,
+  `helpContent.tsx`) and pop-up forms such as New Opportunity have none.
+  A "Watch the video" link on the New Opportunity form, and later other
+  forms, joins the in-app guidance list on hold until the guidance trial
+  decision (Progress-Archive 9 Dec, Plan & Chore 2); until then video 6
+  is linked from the Customer 360 and Opportunity Pipeline help (D2) —
+  Basheer, 2026-12-10
+- D19. Videos 3 and 7 both kept; they share the Close Next Action scenes
+  (the yellow box's "Close next action" opens the same form as "Mark to
+  complete"). Video 13 added: the top bar's + Log for every kind of
+  activity (customer, Opportunity, training and events, Relationship
+  Support, Manager Note, logging for a colleague), built later; it does
+  not depend on video 3 (Basheer, 10 Dec, with D20) — Basheer, 2026-12-10
+- D20. Video 3 waits for Haroon's answer on the My Work screen changes
+  (Backlog "My Work as the rep's daily cockpit"), because it closes a next
+  action from My Work and would need redoing if the screen changes. The
+  other videos go ahead in the D10 order — Basheer, 2026-12-10
 
 ## Figures and sources
 
-- 12 videos — counted from the list in section 1
+- 13 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec)
 - 8 workflows — Basheer, 3 Dec 2026
 - 88 next actions closed or changed vs 31 activities logged directly, one
   week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
@@ -152,6 +177,7 @@ real customer appears.
 | 10 | Move an Opportunity: Order → Delivery & Installation → Payment Pending → mark Won | Both |
 | 11 | Give a colleague a split | Owner or their manager |
 | 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
+| 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
 
 **The trial video (My Work, Rep):** what the screen shows when a Rep signs
 in — the summary tiles (my customers this quarter, high priority, closing

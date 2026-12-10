@@ -87,6 +87,21 @@ about any line older than 14 days (Basheer, 2026-10-16).
 
 ## Parked initiatives
 
+### My Work as the rep's daily cockpit — three tabs with drop-downs — parked until Haroon agrees (Basheer, 2026-12-10)
+
+Today My Work's Next Actions tab shows only next actions that are overdue or
+due by Sunday, so a rep can't see later work there; the Opportunities tab
+shows only three lists (High priority or 70 %+, Closing date passed, Not
+visited), never all their Opportunities. Basheer's idea: the main tabs
+become **My Customers**, **My Opportunities** and **My Next Actions**. My
+Opportunities gets a drop-down: All, High Priority, 70 %+, Closing date
+passed, Not visited in 30 days. My Next Actions gets a drop-down: Overdue,
+Due this week, Due later. Needs Haroon's buy-in first; then a plan. When
+built, videos 1, 2 and 3 (they show My Work), the User Manual and the
+in-app help change with it (Explainer Videos plan D6). Found while
+planning explainer video 3 (Plan & Chore 2, 10 Dec). Week end: Sunday
+(`backend/app/domains/reporting/service.py:448`).
+
 ### Selling to a set margin, with incentives tied to it — Phase 2 (Basheer, 2026-12-02)
 
 Not now. Comes once the system is mature, with the incentive and

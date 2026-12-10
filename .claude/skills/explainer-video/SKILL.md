@@ -52,3 +52,14 @@ Watch the generated MP4 end-to-end (frames and audio) and verify:
 - Every `tap` pulse lands on the control that opens the next screen.
 - Zero leftover QA/E2E test text appears anywhere on screen.
 If anything is off, fix `storyboard.json` and re-run with `--only <scene_id>`.
+
+## 6. Lessons learned (Basheer's feedback, videos 4–6, Dec 2026)
+- **Rings clear the field name.** A field's small name sits above its box; grow every ring at least 24 px (screenshot pixels) at the top and 12 px at the sides and bottom, so the ring never cuts through it. *(10 Dec)*
+- **Time highlights from the voice, not by guesswork.** Take each word's start time from the voice service's word timings and set `start_frac`/`end_frac` from them, so a ring appears when its word is spoken. *(10 Dec)*
+- **Pronunciation by spelling.** The voice service takes no pronunciation settings; respell in `voiceover` only (screen text keeps normal spelling): "Lead" stage → "the Leed stage", "lakhs" → "lakh rupees", "follow-ups" → "follow ups". Unsure? Make a short sample with options and let Basheer pick by ear. *(10 Dec)*
+- **Show the search step** when a step picks from a long list (products, customers): one screen with a few letters typed and the matching list open, then the filled screen. *(10 Dec)*
+- **End on everything that was saved**, not only the main record — e.g. after a new Opportunity, show its Opportunities, Activity and Next Actions tabs. *(10 Dec)*
+- **One screen per scene.** When the voice moves to another screen, split the scene at that sentence; keep Basheer's words, only split them. *(10 Dec)*
+- **Titles fit one line** on the phone card (about 28 characters); check the frame. *(10 Dec)*
+- **Capture trap:** with two pop-ups open, a page-wide button search finds the hidden pop-up's button first; look for the button inside the top pop-up. *(10 Dec)*
+- **Wording is Basheer's.** Draft, then let him edit the storyboard; flag a line that doesn't match the app instead of changing it. Cover only the common path (Explainer plan D17). *(10 Dec)*

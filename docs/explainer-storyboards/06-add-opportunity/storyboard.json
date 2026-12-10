@@ -1,0 +1,649 @@
+{
+  "id": "06-add-opportunity",
+  "title": "Add an Opportunity for a Customer",
+  "footer_label": "Add an Opportunity for a Customer",
+  "output_filename": "06-Add-Opportunity-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Add an Opportunity for a Customer",
+      "body": "For Reps and Managers",
+      "voiceover": "Let's look at how to add a new Opportunity for a customer.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Every sale starts as an Opportunity",
+      "bullets": [
+        "Add it as soon as a customer shows interest",
+        "It shows in your pipeline and your manager's",
+        "It starts with the conversation behind it"
+      ],
+      "voiceover": "When a customer shows interest in buying, add it as an Opportunity on the same day. It then shows in your pipeline and your manager's. Every new Opportunity starts with the conversation that led to it, and a next action.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_opportunities_tab",
+      "kind": "app",
+      "kicker": "1 · OPEN THE CUSTOMER",
+      "title": "Opportunities tab, then + Add",
+      "screenshot": "01_opportunities_tab.png",
+      "voiceover": "Open the customer's page and go to the Opportunities tab. Tap plus Add. The plus Leed button on the top bar opens the same form.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.384,
+          "boxes": [
+            [
+              231,
+              460,
+              548,
+              572
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.374,
+          "end_frac": 0.563,
+          "boxes": [
+            [
+              604,
+              576,
+              760,
+              676
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.553,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              175,
+              4,
+              327,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          900
+        ],
+        "end_pt": [
+          682,
+          632
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_name_stage",
+      "kind": "app",
+      "kicker": "2 · NAME, STAGE AND OWNER",
+      "title": "Say what they want to buy",
+      "screenshot": "02_name_stage.png",
+      "voiceover": "If you come from customer 360 screen, the New Opportunity form opens with the customer already filled in. Otherwise, you will have to select the customer name. Give it a name that says what they want, here, SonoScape ultrasound for the new wing. Pick the Stage. A new interest starts at the Leed stage, and Win Probability fills in by itself based on the stage selected. Then pick yourself as the Owner.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.086,
+          "end_frac": 0.365,
+          "boxes": [
+            [
+              36,
+              264,
+              744,
+              372
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.355,
+          "end_frac": 0.567,
+          "boxes": [
+            [
+              36,
+              152,
+              744,
+              268
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.557,
+          "end_frac": 0.721,
+          "boxes": [
+            [
+              36,
+              480,
+              744,
+              596
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.711,
+          "end_frac": 0.874,
+          "boxes": [
+            [
+              36,
+              816,
+              744,
+              932
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.864,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              704,
+              744,
+              820
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          500,
+          1350
+        ],
+        "end_pt": [
+          592,
+          1122
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04a_product_search",
+      "kind": "app",
+      "kicker": "3 · PRODUCTS",
+      "title": "Search for the product",
+      "screenshot": "03a_product_search.png",
+      "voiceover": "If the customer knows the product they want, Scroll down and tap plus Add Products. Pick the product, in this case SonoScape model. You can search for the product by typing first few characters of the product name, in the product search box.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.316,
+          "end_frac": 0.55,
+          "boxes": [
+            [
+              62,
+              402,
+              718,
+              518
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.54,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              62,
+              402,
+              718,
+              838
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1000
+        ],
+        "end_pt": [
+          390,
+          762
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04b_products",
+      "kind": "app",
+      "kicker": "3 · PRODUCTS",
+      "title": "Quantity, price, then Done",
+      "screenshot": "03_products.png",
+      "voiceover": "Then check the quantity, type the price in lakh rupees, and tap plus Add Product button, to add the product. If you have more than one product to add, you can add them one by one here. Once you have added all the products, tap Done.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.084,
+          "boxes": [
+            [
+              62,
+              498,
+              236,
+              614
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.074,
+          "end_frac": 0.215,
+          "boxes": [
+            [
+              228,
+              498,
+              477,
+              614
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.205,
+          "end_frac": 0.438,
+          "boxes": [
+            [
+              62,
+              650,
+              718,
+              758
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.867,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              579,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1400
+        ],
+        "end_pt": [
+          661,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_create",
+      "kind": "app",
+      "kicker": "4 · CHECK AND CREATE",
+      "title": "The value is worked out for you",
+      "screenshot": "04_create.png",
+      "voiceover": "The product now shows on the form, and the Indicative Value is worked out from it. Tap Create.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.29,
+          "boxes": [
+            [
+              36,
+              1182,
+              744,
+              1382
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.28,
+          "end_frac": 0.724,
+          "boxes": [
+            [
+              36,
+              928,
+              744,
+              1044
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.714,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              560,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1400
+        ],
+        "end_pt": [
+          652,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_first_activity",
+      "kind": "app",
+      "kicker": "5 · FIRST ACTIVITY",
+      "title": "What happened",
+      "screenshot": "05_first_activity.png",
+      "voiceover": "The First activity form opens automatically to enter the details regarding the trigger for creating the opportunity. Pick the Type of interaction and check the date and time. Under What happened, write the conversation that led to this Opportunity. Here, a call with the radiology head, who wants one ultrasound for the new wing.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.303,
+          "boxes": [
+            [
+              36,
+              126,
+              744,
+              242
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.293,
+          "end_frac": 0.398,
+          "boxes": [
+            [
+              36,
+              344,
+              744,
+              460
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.388,
+          "end_frac": 0.483,
+          "boxes": [
+            [
+              36,
+              455,
+              744,
+              571
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.473,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              567,
+              744,
+              775
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          420,
+          600
+        ],
+        "end_pt": [
+          356,
+          300
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07_follow_up",
+      "kind": "app",
+      "kicker": "6 · NEXT ACTION",
+      "title": "The next step, then Create",
+      "screenshot": "06_follow_up.png",
+      "voiceover": "Now open the Follow up tab. Write the next step you plan to do and pick a due date, when you plan to do it. Here, book a demo with the radiology head. It goes to the Opportunity's owner by default, unless you want to assign it to someone else to follow up. Tap Create. The Opportunity, its first activity and the next action are saved together.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.086,
+          "boxes": [
+            [
+              224,
+              240,
+              488,
+              347
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.076,
+          "end_frac": 0.191,
+          "boxes": [
+            [
+              36,
+              343,
+              744,
+              459
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.181,
+          "end_frac": 0.306,
+          "boxes": [
+            [
+              36,
+              455,
+              744,
+              571
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.296,
+          "end_frac": 0.439,
+          "boxes": [
+            [
+              36,
+              343,
+              744,
+              459
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.429,
+          "end_frac": 0.697,
+          "boxes": [
+            [
+              36,
+              567,
+              744,
+              683
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.687,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              560,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1400
+        ],
+        "end_pt": [
+          652,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08_done",
+      "kind": "app",
+      "kicker": "7 · DONE",
+      "title": "Now on the customer's page",
+      "screenshot": "07_done.png",
+      "voiceover": "The new Opportunity now shows on the customer's Opportunities tab, at the Leed stage. You can tap it any time to open its details page.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.393,
+          "boxes": [
+            [
+              20,
+              718,
+              760,
+              1022
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.383,
+          "end_frac": 0.572,
+          "boxes": [
+            [
+              346,
+              799,
+              460,
+              885
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.562,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              20,
+              718,
+              760,
+              1022
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.15
+    },
+    {
+      "id": "08b_activity",
+      "kind": "app",
+      "kicker": "7 · DONE",
+      "title": "The activity is saved",
+      "screenshot": "08_activity_tab.png",
+      "voiceover": "You can also see the activity you just entered in the Activity tab",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.552,
+          "boxes": [
+            [
+              20,
+              674,
+              760,
+              1018
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.542,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              228,
+              460,
+              461,
+              572
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.1
+    },
+    {
+      "id": "08c_next_action",
+      "kind": "app",
+      "kicker": "7 · DONE",
+      "title": "So is the next action",
+      "screenshot": "09_next_actions_tab.png",
+      "voiceover": "and the follow up next action you entered under Next actions tab.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.451,
+          "boxes": [
+            [
+              20,
+              1018,
+              760,
+              1363
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.441,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              237,
+              460,
+              539,
+              572
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "09_outcome",
+      "kind": "outcome",
+      "kicker": "BEST PRACTICE",
+      "title": "Following things to remember",
+      "bullets": [
+        "Add an Opportunity on the day the customer shows interest.",
+        "Add its products, so the value is right.",
+        "And add the activity that resulted in the opportunity and its corresponding next action."
+      ],
+      "bullet_fracs": [
+        0.22,
+        0.5,
+        0.75
+      ],
+      "voiceover": "The following important things to remember when adding an Opportunity. Add it on the same day the customer shows interest. Add its products, so its value shows correctly in the pipeline. And add the activity that led to creation of the opportunity, and enter corresponding next action as well.",
+      "pad_after": 0.55
+    }
+  ]
+}
