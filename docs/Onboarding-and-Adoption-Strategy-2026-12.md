@@ -64,7 +64,7 @@ A usage check on 1 December 2026, based on live database counts and one week of 
 
 Without a target and a plan, a salesperson's My Work screen and Target vs Actuals have nothing to show, so the application gives them nothing to aim at and feels like a record kept for the manager.
 
-Personal training visits begin on 11 December 2026. The October–December quarter ends on 31 December 2026, so the realistic aim is targets and plans for January–March 2027. A feature freeze is in place: new capabilities wait until usage rises; small fixes to what already exists continue.
+Personal training visits begin from 14 December 2026, tentatively (moved from 11 December, Basheer, 11 Dec). The October–December quarter ends on 31 December 2026, so the realistic aim is targets and plans for January–March 2027. A feature freeze is in place: new capabilities wait until usage rises; small fixes to what already exists continue.
 
 ## 1.5 Roles in This Document
 

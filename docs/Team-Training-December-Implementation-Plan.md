@@ -59,6 +59,9 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
   the app doesn't mark these yet. The list names people and customers, so
   it stays out of the project and goes only to the trainers — Basheer,
   2026-12-09
+- D15. Part A starts from 14 Dec, tentatively, not 11 Dec: Haroon's team
+  is busy for a few more days — Basheer (after speaking to Haroon),
+  2026-12-11
 
 ## Figures and sources
 
@@ -96,7 +99,7 @@ of what they brought is unused (1 Dec usage check). This training shows
 each person what is new, inside the work they already do, and how to do
 that work well.
 
-### Part A — Everyday selling (everyone, from 11 Dec)
+### Part A — Everyday selling (everyone, from 14 Dec, tentative, D15)
 
 In a rep's day-to-day order. Numbers in brackets are the explainer video
 numbers.
@@ -161,8 +164,9 @@ No screen changes. Part A is shown on the phone, as reps use it.
    (changes, his own lines, reply by 10 Dec). Text in
    `Desktop\Cabio\haroon-best-practices-note.txt`. Not yet sent.
 2. One-page trainer guide per Part A sitting (steps, what to say, the
-   best practice), shown to Basheer before 11 Dec.
-3. Part A sittings from 11 Dec (D9, D11).
+   best practice), shown to Basheer before the first sitting (drafted
+   11 Dec).
+3. Part A sittings from 14 Dec, tentative (D9, D11, D15).
 4. Weekly usage check against the 1 Dec baseline after each week (D13).
 5. Remaining explainer videos in Part A's order, each sent to the team
    as it is finished (D9).

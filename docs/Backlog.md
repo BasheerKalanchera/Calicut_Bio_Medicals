@@ -7,7 +7,7 @@ actively being worked on right now. Items here move out once picked up
 authoritative doc — ADR, Business-Rules, a standards doc — per CLAUDE.md's
 Session Handoff rule).
 
-## Adoption first — training from 11 Dec, new features to UAT only after usage rises (Basheer, 2026-12-01)
+## Adoption first — training from 14 Dec (tentative; was 11 Dec), new features to UAT only after usage rises (Basheer, 2026-12-01)
 
 The Cabio leadership team felt the sales team was not using the features
 already on UAT. The usage check of 1 Dec (UAT database count since 25 Oct
@@ -15,7 +15,9 @@ plus the 24 Nov–1 Dec server log; archive 2026-12-01) confirmed it: the
 app is used daily as a visit diary; planning, manager reviews and the
 reports are used by Haroon or nobody. Decided (Basheer, 2026-12-01):
 building continues until 10 Dec; training runs from 11 Dec (the team is
-busy until 10 Dec, Haroon); the UAT-move gate is in
+busy until 10 Dec, Haroon) — moved to from 14 Dec, tentative, as the team
+is busy a few more days (Basheer after speaking to Haroon, 2026-12-11;
+training plan D15); the UAT-move gate is in
 `docs/Deployment-Topology.md` "UAT moves wait for adoption". Weekly from
 now on (Basheer, 2026-12-01): the same usage check (7-day server log,
 database count, open next-action piles per person), compared in the
@@ -52,6 +54,14 @@ this is the single list to call from. When answered, record the answer in
 its home doc and delete the line. The tidy-up sweep (check 8) asks Basheer
 about any line older than 14 days (Basheer, 2026-10-16).
 
+- **Haroon** (to ask; not sent yet, 2026-12-11) — should the app make
+  Lead Source compulsory when a Lead is first added? Today the "+ Lead"
+  form lets a rep leave it blank, and the app insists only at the move to
+  Qualified (UAT `QuickLeadModal.tsx:560`, `validators.py:77`); Marketing's
+  lead form already requires it. Meanwhile training tells reps to fill it
+  in at Lead (Opportunity journey diagram, Lead card). A yes is an app
+  change — after the adoption training, per "Adoption first" (Basheer,
+  2026-12-11).
 - **Haroon** (sent 2026-11-28, leadership WhatsApp group) — his new price
   sheet with probe sets is not final: how product variations are named
   (especially the SonoScape ultrasound machine variations) and priced is
@@ -85,6 +95,18 @@ about any line older than 14 days (Basheer, 2026-10-16).
   the first features to build once new features are prioritised (Basheer).
 
 ## Parked initiatives
+
+### Monthly planning and review cycle — Phase 2 (Basheer, 2026-12-11)
+
+Pranav told Basheer SonoScape is moving to a monthly planning and
+execution cycle. Phase 1 stays quarterly; the switch to monthly moves to
+Phase 2 (Basheer, 2026-12-11). Not a setting today: plans, rep targets
+and brand targets accept only a quarter label (`^\d{4}-Q[1-4]$`,
+`docs/Physical-Schema.sql:597, 913, 1097`), the seasonal pattern has four
+quarter boxes (line 1033) and a brand's year can start only in Jan, Apr,
+Jul or Oct (line 555). Open: does SonoScape want monthly targets and plans
+(large change), or only a monthly review of Won against target (a
+reporting change)? Ask Pranav, alongside his checklist.
 
 ### My Work as the rep's daily cockpit — three tabs with drop-downs — parked until Haroon agrees (Basheer, 2026-12-10)
 
@@ -622,6 +644,12 @@ steps 1–3. Pick up when prices are in real use.
   Fold into one list per side when a fourth role (an own SBU Manager level,
   plan D3) is added.
 
+### Date format sweep across the app — plan approved, to build (Basheer, 2026-12-11)
+
+- **What:** dates appear in different styles across the app: "2026-12-12" (Opportunity Overview), "11 Dec 2026, 10:51 am" (Activity cards), and "12/11/2026 10:51 AM" for 11 Dec in the "Why this change?" form's Date box — month first, which an Indian reader takes as 12 Nov. Seen on Dev, 11 Dec, video 8 screenshots. Pick one style for dates and one for date-with-time, then apply it everywhere.
+- **Scale (counted 11 Dec, `sales-os-app/src`):** 13 files use `toLocaleDateString` (in at least two styles), 8 use `dayjs`, 8 use a `formatDate` helper, 4 cut dates out of `toISOString()`, 2 use `toLocaleString`; there is a `utils/datePicker.ts`. Not yet checked: the date pickers' display style, reports and exports.
+- **Plan:** `docs/Date-Format-Sweep-Implementation-Plan.md` (approved 11 Dec: "11 Dec 2026, 10:51 AM", build on Dev now). **Next:** Build & Test builds it (Basheer, 11 Dec; message not sent yet); the Build session takes the four Target & Planning fixes.
+
 ### Won/Lost Opportunity: lock Overview and other edits too? — not started, undecided (Basheer, 2026-11-25)
 
 - **Why:** found while deciding the Margin Report's D13 (25 Nov). On a Won
@@ -645,7 +673,7 @@ steps 1–3. Pick up when prices are in real use.
 - **For now (Basheer, 24 Nov):** the rep enters the quoted price on the
   machine's line and records the setup ("quoted with 2 probes") in the
   activity note, at Opportunity level.
-- **Wait (Basheer, 2 Dec):** not before training (from 11 Dec) or while
+- **Wait (Basheer, 2 Dec):** not before training (from 14 Dec, tentative) or while
   usage is low; the note wouldn't fix the margin anyway (the set's cost is
   still used). Phase 2's Quotation module handles one-offs with an exact
   margin (entry "Machine-and-probe sets in Phase 2"). Open: how often
