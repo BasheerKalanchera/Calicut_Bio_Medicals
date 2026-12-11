@@ -583,7 +583,7 @@ earlier stages need is filled in.
 
 | Moving to | Needs |
 |---|---|
-| Qualified and above | Indicative Value |
+| Qualified and above | Lead Source, Indicative Value and at least one product |
 | Demo and above | Demo date — unless Lead Source is REPEAT_ORDER or it is fast-tracked |
 | Negotiation and above | Expected Closure Date — unless REPEAT_ORDER or fast-tracked |
 | Delivery & Installation and above | PO Number and PO Date (not in the future) |

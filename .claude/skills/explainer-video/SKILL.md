@@ -63,3 +63,4 @@ If anything is off, fix `storyboard.json` and re-run with `--only <scene_id>`.
 - **Titles fit one line** on the phone card (about 28 characters); check the frame. *(10 Dec)*
 - **Capture trap:** with two pop-ups open, a page-wide button search finds the hidden pop-up's button first; look for the button inside the top pop-up. *(10 Dec)*
 - **Wording is Basheer's.** Draft, then let him edit the storyboard; flag a line that doesn't match the app instead of changing it. Cover only the common path (Explainer plan D17). *(10 Dec)*
+- **Check what a save needs from the rules, not the manual.** Before planning the Dev records, take each stage's or form's required fields from `docs/Business-Rules.md` and the server's checks (e.g. `backend/app/domains/opportunity/validators.py`); the manual may lag. Video 8's first Save was refused for a missing Lead Source that the manual's table left out. *(11 Dec)*

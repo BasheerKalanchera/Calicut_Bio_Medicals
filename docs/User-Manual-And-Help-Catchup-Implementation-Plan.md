@@ -5,8 +5,9 @@ manual waiting for Basheer's PDF review. Step 3 (in-app help) follows that
 review and also covers the Annual Target Planning Part 1 screens. It
 reaches UAT a day or two after the full UAT move, not with it (D15,
 Basheer, 2026-10-24; was "with the single full UAT move", 2026-10-21).
-**From 2026-12-06 the manual (with the explainer videos) is updated as
-the last step of every UAT move and describes UAT only (D18–D21).** (Plan vs Actuals Tracking's screens, which step 3 waited for,
+**From 2026-12-06 the manual is updated as the last step of every UAT
+move and describes UAT only (D18–D21).** (The explainer videos were
+taken out of this on 2026-12-11: Explainer Videos plan D21.) (Plan vs Actuals Tracking's screens, which step 3 waited for,
 passed E2E 2026-10-13.) **Reshaped 2026-10-22 (Basheer):** help text
 moves from the app's code into a database table with an Admin/GM editor
 (D1 changed, D7a replaced, D9–D13). Help wording is written screen by
@@ -116,7 +117,9 @@ user manual and in-app `?` help up to date").
   together with it. Replaces D15's "a day or two after" for the manual,
   and D7(b)'s "in the same feature commit" for the manual (with D20, the
   manual can't describe a Dev-only change). Rule recorded in
-  `docs/Deployment-Topology.md` — Basheer, 2026-12-06
+  `docs/Deployment-Topology.md` — Basheer, 2026-12-06. **Changed
+  2026-12-11:** the explainer videos are no longer part of this step;
+  only the manual is (Explainer Videos plan D21) — Basheer, 2026-12-11
 
 ## 1. In plain terms
 

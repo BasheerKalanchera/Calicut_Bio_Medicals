@@ -1,0 +1,683 @@
+{
+  "id": "08-move-lead-to-demo",
+  "title": "Move an Opportunity to Demo",
+  "footer_label": "Move an Opportunity: Lead to Demo",
+  "output_filename": "08-Move-Lead-To-Demo-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Move an Opportunity to Demo",
+      "body": "For Reps and Managers",
+      "voiceover": "Let's look at how to move an Opportunity forward, from the Leed stage to Qualified, and then to Demo.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "The stage shows how close it is",
+      "bullets": [
+        "Move it when the customer moves",
+        "Each stage asks for what it needs",
+        "Every move says why"
+      ],
+      "voiceover": "The stage tells your manager how close an Opportunity is to an order. Move it forward as soon as the discussion with the customer moves. The app checks that each stage has what it needs, and every move asks you to say why you are moving the stage, and what comes next.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_overview_edit",
+      "kind": "app",
+      "kicker": "1 · OPEN THE OPPORTUNITY",
+      "title": "Overview tab, then Edit",
+      "screenshot": "01_overview.png",
+      "voiceover": "To change the stage, Open the Opportunity from the customer page's opportunity tab or from the Opportunity Pipeline. As you can see, this opportunity is at the Leed stage. On the Overview tab, tap Edit button.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.62,
+          "end_frac": 0.75,
+          "boxes": [
+            [
+              124,
+              254,
+              316,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.76,
+          "end_frac": 0.85,
+          "boxes": [
+            [
+              20,
+              506,
+              292,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.86,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              664,
+              718,
+              752
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          532,
+          858
+        ],
+        "end_pt": [
+          642,
+          708
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_edit_qualified",
+      "kind": "app",
+      "kicker": "2 · LEAD TO QUALIFIED",
+      "title": "Change the Stage",
+      "screenshot": "02_edit_qualified.png",
+      "voiceover": "In this case, the customer has confirmed the need and the budget, so change the Stage to Qualified. The Win Probability moves from five to twenty percent on its own. Qualified stage needs an Indicative Value. Here it is filled in from the product already added, twenty five lakh rupees. Qualified stage also needs a Lead Source, here Coverage Plan. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.24,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.25,
+          "end_frac": 0.41,
+          "boxes": [
+            [
+              36,
+              712,
+              744,
+              828
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.42,
+          "end_frac": 0.74,
+          "boxes": [
+            [
+              36,
+              824,
+              744,
+              940
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.75,
+          "end_frac": 0.92,
+          "boxes": [
+            [
+              36,
+              488,
+              744,
+              604
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.93,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04_why_qualified",
+      "kind": "app",
+      "kicker": "3 · WHY THIS CHANGE?",
+      "title": "Say why it moved",
+      "screenshot": "03_why_qualified.png",
+      "voiceover": "The Why this change form opens. Moving the stage closes your open next action, shown at the top. Pick the Type, here a Call, and write why it moved. The radiology head confirmed the budget for the new wing.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.18,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              36,
+              140,
+              744,
+              276
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.49,
+          "end_frac": 0.61,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.62,
+          "end_frac": 0.95,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          460,
+          520
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_follow_up_qualified",
+      "kind": "app",
+      "kicker": "4 · FOLLOW UP",
+      "title": "Keep the next step",
+      "screenshot": "04_follow_up_qualified.png",
+      "voiceover": "On the Follow up tab, the next step starts with your old next action. The demo on the twelfth is still the next step, so keep it, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.13,
+          "boxes": [
+            [
+              224,
+              284,
+              488,
+              379
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.14,
+          "end_frac": 0.46,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.47,
+          "end_frac": 0.71,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.72,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05b_overview_qualified",
+      "kind": "app",
+      "kicker": "5 · NOW QUALIFIED",
+      "title": "Qualified, at 20 %",
+      "screenshot": "04b_overview_qualified.png",
+      "voiceover": "The Opportunity is now at the Qualified stage, with a Win Probability of twenty percent. Once the demo date is fixed, tap Edit again.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.15,
+          "end_frac": 0.29,
+          "boxes": [
+            [
+              124,
+              254,
+              376,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.3,
+          "end_frac": 0.6,
+          "boxes": [
+            [
+              48,
+              348,
+              262,
+              482
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.61,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              664,
+              718,
+              752
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          532,
+          858
+        ],
+        "end_pt": [
+          642,
+          708
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_edit_demo",
+      "kind": "app",
+      "kicker": "6 · QUALIFIED TO DEMO",
+      "title": "Add the demo dates",
+      "screenshot": "05_edit_demo.png",
+      "voiceover": "Change the Stage to Demo. The Win Probability moves to thirty five percent. Demo stage needs its dates, so fill in the Demo Start Date and Demo End Date, here both the twelfth. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.15,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.38,
+          "boxes": [
+            [
+              36,
+              712,
+              744,
+              828
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.39,
+          "end_frac": 0.56,
+          "boxes": [
+            [
+              36,
+              1168,
+              744,
+              1284
+            ],
+            [
+              36,
+              1280,
+              744,
+              1396
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.57,
+          "end_frac": 0.64,
+          "boxes": [
+            [
+              36,
+              1168,
+              744,
+              1284
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.65,
+          "end_frac": 0.87,
+          "boxes": [
+            [
+              36,
+              1280,
+              744,
+              1396
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.88,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07_why_demo",
+      "kind": "app",
+      "kicker": "7 · WHY THIS CHANGE?",
+      "title": "Say why again",
+      "screenshot": "06_why_demo.png",
+      "voiceover": "Again, say why. The demo machine is booked for the new wing on the twelfth.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.3,
+          "end_frac": 0.88,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          460,
+          520
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08_follow_up_demo",
+      "kind": "app",
+      "kicker": "8 · FOLLOW UP",
+      "title": "Keep the demo as next step",
+      "screenshot": "07_follow_up_demo.png",
+      "voiceover": "The demo is still your next step, so keep it on the Follow up tab, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.17,
+          "end_frac": 0.36,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.47,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              224,
+              284,
+              488,
+              379
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.69,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "09_overview_done",
+      "kind": "app",
+      "kicker": "9 · DONE",
+      "title": "Now at Demo",
+      "screenshot": "08_overview_demo.png",
+      "voiceover": "The Opportunity is now at the Demo stage, with the demo dates and the new Win Probability on the Overview tab.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.2,
+          "end_frac": 0.37,
+          "boxes": [
+            [
+              124,
+              254,
+              324,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.38,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              56,
+              750,
+              724,
+              856
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.59,
+          "end_frac": 0.7,
+          "boxes": [
+            [
+              48,
+              348,
+              262,
+              482
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.71,
+          "end_frac": 0.89,
+          "boxes": [
+            [
+              20,
+              506,
+              292,
+              606
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          282,
+          706
+        ],
+        "end_pt": [
+          392,
+          556
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "10_activity_done",
+      "kind": "app",
+      "kicker": "9 · DONE",
+      "title": "Every move is on record",
+      "screenshot": "09_activity.png",
+      "voiceover": "And the Activity tab shows both moves, with your reasons, for your manager and colleagues to read.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.17,
+          "boxes": [
+            [
+              284,
+              506,
+              500,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.23,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              34,
+              734,
+              746,
+              1038
+            ],
+            [
+              34,
+              1066,
+              746,
+              1372
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "11_outcome",
+      "kind": "outcome",
+      "kicker": "BEST PRACTICE",
+      "title": "Things to remember",
+      "bullets": [
+        "Move the stage on the same day the discussion with the customer moves.",
+        "Write the real reason, not just \"qualified\".",
+        "Check the next step before you save."
+      ],
+      "bullet_fracs": [
+        0.2,
+        0.45,
+        0.72
+      ],
+      "voiceover": "Things to remember when moving an Opportunity. Move the stage on the same day the discussion with the customer moves. Write the real reason, not just one word like qualified. And check the next step before you save, so the Opportunity never stalls.",
+      "pad_after": 0.55
+    }
+  ]
+}

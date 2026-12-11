@@ -38,41 +38,41 @@
       "kicker": "1 · OPEN THE CUSTOMER",
       "title": "Opportunities tab, then + Add",
       "screenshot": "01_opportunities_tab.png",
-      "voiceover": "Open the customer's page and go to the Opportunities tab. Tap plus Add. The plus Leed button on the top bar opens the same form.",
+      "voiceover": "Open the customer's page and go to the Opportunities tab. Tap plus Add. The plus Lead button on the top bar opens the same form.",
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.384,
+          "end_frac": 0.35,
           "boxes": [
             [
-              231,
-              460,
-              548,
-              572
+              237,
+              478,
+              542,
+              566
             ]
           ]
         },
         {
-          "start_frac": 0.374,
-          "end_frac": 0.563,
+          "start_frac": 0.35,
+          "end_frac": 0.6,
           "boxes": [
             [
-              604,
-              576,
-              760,
-              676
+              610,
+              594,
+              754,
+              670
             ]
           ]
         },
         {
-          "start_frac": 0.553,
+          "start_frac": 0.6,
           "end_frac": 1.0,
           "boxes": [
             [
-              175,
-              4,
-              327,
-              112
+              181,
+              22,
+              321,
+              106
             ]
           ]
         }
@@ -96,65 +96,65 @@
       "kicker": "2 · NAME, STAGE AND OWNER",
       "title": "Say what they want to buy",
       "screenshot": "02_name_stage.png",
-      "voiceover": "If you come from customer 360 screen, the New Opportunity form opens with the customer already filled in. Otherwise, you will have to select the customer name. Give it a name that says what they want, here, SonoScape ultrasound for the new wing. Pick the Stage. A new interest starts at the Leed stage, and Win Probability fills in by itself based on the stage selected. Then pick yourself as the Owner.",
+      "voiceover": "If you come from customer 360 screen, the New Opportunity form opens with the customer already filled in. Otherwise, you will have to select the customer name. Give it a name that says what they want, here, SonoScape ultrasound for the new wing. Pick the Stage. A new interest starts at Lead, and Win Probability fills in by itself based on the stage selected. Then pick yourself as the Owner.",
       "timed_boxes": [
         {
-          "start_frac": 0.086,
-          "end_frac": 0.365,
+          "start_frac": 0.0,
+          "end_frac": 0.3,
           "boxes": [
             [
-              36,
-              264,
-              744,
-              372
+              42,
+              282,
+              738,
+              366
             ]
           ]
         },
         {
-          "start_frac": 0.355,
-          "end_frac": 0.567,
+          "start_frac": 0.3,
+          "end_frac": 0.5,
           "boxes": [
             [
-              36,
-              152,
-              744,
-              268
+              42,
+              170,
+              738,
+              262
             ]
           ]
         },
         {
-          "start_frac": 0.557,
-          "end_frac": 0.721,
+          "start_frac": 0.5,
+          "end_frac": 0.68,
           "boxes": [
             [
-              36,
-              480,
-              744,
-              596
+              42,
+              498,
+              738,
+              590
             ]
           ]
         },
         {
-          "start_frac": 0.711,
-          "end_frac": 0.874,
+          "start_frac": 0.68,
+          "end_frac": 0.86,
           "boxes": [
             [
-              36,
-              816,
-              744,
-              932
+              42,
+              834,
+              738,
+              926
             ]
           ]
         },
         {
-          "start_frac": 0.864,
+          "start_frac": 0.86,
           "end_frac": 1.0,
           "boxes": [
             [
-              36,
-              704,
-              744,
-              820
+              42,
+              722,
+              738,
+              814
             ]
           ]
         }
@@ -173,104 +173,70 @@
       }
     },
     {
-      "id": "04a_product_search",
+      "id": "04_products",
       "kind": "app",
       "kicker": "3 · PRODUCTS",
-      "title": "Search for the product",
-      "screenshot": "03a_product_search.png",
-      "voiceover": "If the customer knows the product they want, Scroll down and tap plus Add Products. Pick the product, in this case SonoScape model. You can search for the product by typing first few characters of the product name, in the product search box.",
-      "timed_boxes": [
-        {
-          "start_frac": 0.316,
-          "end_frac": 0.55,
-          "boxes": [
-            [
-              62,
-              402,
-              718,
-              518
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.54,
-          "end_frac": 1.0,
-          "boxes": [
-            [
-              62,
-              402,
-              718,
-              838
-            ]
-          ]
-        }
-      ],
-      "pad_after": 0.22,
-      "tap": {
-        "start_pt": [
-          560,
-          1000
-        ],
-        "end_pt": [
-          390,
-          762
-        ],
-        "duration_sec": 0.65
-      }
-    },
-    {
-      "id": "04b_products",
-      "kind": "app",
-      "kicker": "3 · PRODUCTS",
-      "title": "Quantity, price, then Done",
+      "title": "Add what they want",
       "screenshot": "03_products.png",
-      "voiceover": "Then check the quantity, type the price in lakh rupees, and tap plus Add Product button, to add the product. If you have more than one product to add, you can add them one by one here. Once you have added all the products, tap Done.",
+      "voiceover": "If the customer knows the product they want, Scroll down and tap plus Add Products. Pick the product, in this case SonoScape model. You can search for the product by typing first few characters of the product name, in the product search box. Then check the quantity, type the price in Lakhs, and tap plus Add Product button, to add the product. If you have more than one product to add, you can add them one by one here. Once you have added all the products, tap Done.",
       "timed_boxes": [
         {
-          "start_frac": 0.0,
-          "end_frac": 0.084,
+          "start_frac": 0.3,
+          "end_frac": 0.5,
           "boxes": [
             [
-              62,
-              498,
-              236,
-              614
+              68,
+              420,
+              712,
+              512
             ]
           ]
         },
         {
-          "start_frac": 0.074,
-          "end_frac": 0.215,
+          "start_frac": 0.5,
+          "end_frac": 0.6,
           "boxes": [
             [
-              228,
-              498,
-              477,
-              614
+              68,
+              516,
+              230,
+              608
             ]
           ]
         },
         {
-          "start_frac": 0.205,
-          "end_frac": 0.438,
+          "start_frac": 0.6,
+          "end_frac": 0.75,
           "boxes": [
             [
-              62,
-              650,
-              718,
-              758
+              234,
+              516,
+              471,
+              608
             ]
           ]
         },
         {
-          "start_frac": 0.867,
+          "start_frac": 0.75,
+          "end_frac": 0.9,
+          "boxes": [
+            [
+              68,
+              668,
+              712,
+              752
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.9,
           "end_frac": 1.0,
           "boxes": [
             [
-              579,
-              1559,
-              744,
-              1668
+              585,
+              1577,
+              738,
+              1662
             ]
           ]
         }
@@ -298,37 +264,37 @@
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.29,
+          "end_frac": 0.4,
           "boxes": [
             [
-              36,
-              1182,
-              744,
-              1382
+              42,
+              1200,
+              738,
+              1376
             ]
           ]
         },
         {
-          "start_frac": 0.28,
-          "end_frac": 0.724,
+          "start_frac": 0.4,
+          "end_frac": 0.8,
           "boxes": [
             [
-              36,
-              928,
-              744,
-              1044
+              42,
+              946,
+              738,
+              1038
             ]
           ]
         },
         {
-          "start_frac": 0.714,
+          "start_frac": 0.8,
           "end_frac": 1.0,
           "boxes": [
             [
-              560,
-              1559,
-              744,
-              1668
+              566,
+              1577,
+              738,
+              1662
             ]
           ]
         }
@@ -356,49 +322,49 @@
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.303,
+          "end_frac": 0.33,
           "boxes": [
             [
-              36,
-              126,
-              744,
-              242
+              42,
+              144,
+              738,
+              236
             ]
           ]
         },
         {
-          "start_frac": 0.293,
-          "end_frac": 0.398,
+          "start_frac": 0.33,
+          "end_frac": 0.5,
           "boxes": [
             [
-              36,
-              344,
-              744,
-              460
+              42,
+              362,
+              738,
+              454
             ]
           ]
         },
         {
-          "start_frac": 0.388,
-          "end_frac": 0.483,
+          "start_frac": 0.5,
+          "end_frac": 0.6,
           "boxes": [
             [
-              36,
-              455,
-              744,
-              571
+              42,
+              473,
+              738,
+              565
             ]
           ]
         },
         {
-          "start_frac": 0.473,
+          "start_frac": 0.6,
           "end_frac": 1.0,
           "boxes": [
             [
-              36,
-              567,
-              744,
-              775
+              42,
+              585,
+              738,
+              769
             ]
           ]
         }
@@ -426,73 +392,73 @@
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.086,
+          "end_frac": 0.12,
           "boxes": [
             [
-              224,
-              240,
-              488,
-              347
+              230,
+              258,
+              482,
+              341
             ]
           ]
         },
         {
-          "start_frac": 0.076,
-          "end_frac": 0.191,
+          "start_frac": 0.12,
+          "end_frac": 0.27,
           "boxes": [
             [
-              36,
-              343,
-              744,
-              459
+              42,
+              361,
+              738,
+              453
             ]
           ]
         },
         {
-          "start_frac": 0.181,
-          "end_frac": 0.306,
+          "start_frac": 0.27,
+          "end_frac": 0.42,
           "boxes": [
             [
-              36,
-              455,
-              744,
-              571
+              42,
+              473,
+              738,
+              565
             ]
           ]
         },
         {
-          "start_frac": 0.296,
-          "end_frac": 0.439,
+          "start_frac": 0.42,
+          "end_frac": 0.52,
           "boxes": [
             [
-              36,
-              343,
-              744,
-              459
+              42,
+              361,
+              738,
+              453
             ]
           ]
         },
         {
-          "start_frac": 0.429,
-          "end_frac": 0.697,
+          "start_frac": 0.52,
+          "end_frac": 0.72,
           "boxes": [
             [
-              36,
-              567,
-              744,
-              683
+              42,
+              585,
+              738,
+              677
             ]
           ]
         },
         {
-          "start_frac": 0.687,
+          "start_frac": 0.72,
           "end_frac": 1.0,
           "boxes": [
             [
-              560,
-              1559,
-              744,
-              1668
+              566,
+              1577,
+              738,
+              1662
             ]
           ]
         }
@@ -516,111 +482,41 @@
       "kicker": "7 · DONE",
       "title": "Now on the customer's page",
       "screenshot": "07_done.png",
-      "voiceover": "The new Opportunity now shows on the customer's Opportunities tab, at the Leed stage. You can tap it any time to open its details page.",
+      "voiceover": "The new Opportunity now shows on the customer's Opportunities tab, at Lead stage. You can tap it at any time, to open its details page. You can also see the activity you just entered, under the Activity tab and the follow up next action you entered, under the Next actions tab",
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.393,
+          "end_frac": 0.45,
           "boxes": [
             [
-              20,
-              718,
-              760,
-              1022
+              26,
+              736,
+              754,
+              1016
             ]
           ]
         },
         {
-          "start_frac": 0.383,
-          "end_frac": 0.572,
+          "start_frac": 0.45,
+          "end_frac": 0.65,
           "boxes": [
             [
-              346,
-              799,
-              460,
-              885
+              352,
+              817,
+              454,
+              879
             ]
           ]
         },
         {
-          "start_frac": 0.562,
+          "start_frac": 0.65,
           "end_frac": 1.0,
           "boxes": [
             [
-              20,
-              718,
-              760,
-              1022
-            ]
-          ]
-        }
-      ],
-      "pad_after": 0.15
-    },
-    {
-      "id": "08b_activity",
-      "kind": "app",
-      "kicker": "7 · DONE",
-      "title": "The activity is saved",
-      "screenshot": "08_activity_tab.png",
-      "voiceover": "You can also see the activity you just entered in the Activity tab",
-      "timed_boxes": [
-        {
-          "start_frac": 0.0,
-          "end_frac": 0.552,
-          "boxes": [
-            [
-              20,
-              674,
-              760,
-              1018
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.542,
-          "end_frac": 1.0,
-          "boxes": [
-            [
-              228,
-              460,
-              461,
-              572
-            ]
-          ]
-        }
-      ],
-      "pad_after": 0.1
-    },
-    {
-      "id": "08c_next_action",
-      "kind": "app",
-      "kicker": "7 · DONE",
-      "title": "So is the next action",
-      "screenshot": "09_next_actions_tab.png",
-      "voiceover": "and the follow up next action you entered under Next actions tab.",
-      "timed_boxes": [
-        {
-          "start_frac": 0.0,
-          "end_frac": 0.451,
-          "boxes": [
-            [
-              20,
-              1018,
-              760,
-              1363
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.441,
-          "end_frac": 1.0,
-          "boxes": [
-            [
-              237,
-              460,
-              539,
-              572
+              26,
+              736,
+              754,
+              1016
             ]
           ]
         }

@@ -1,0 +1,85 @@
+{
+  "id": "14b-your-quarter-target",
+  "title": "Your target for the quarter",
+  "footer_label": "Quarter cycle: Your target for the quarter",
+  "output_filename": "14b-Your-Quarter-Target-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Managers and reps. Shows only what they see in the app: their own target and, for a manager, their reps' targets. No brands, stretch or SBU target (Annual Target plan D26; Explainer plan D23).",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Your target for the quarter",
+      "body": "For Managers and Reps",
+      "voiceover": "Before a quarter starts, everyone needs a target. Let's see where you find yours, and how a manager passes it on to the reps.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Know your number first",
+      "bullets": [
+        "Your target comes from your manager",
+        "Managers divide theirs among the reps",
+        "Then everyone plans to reach it"
+      ],
+      "voiceover": "Your target for the quarter is set by the person you report to. Each manager divides their own target among the reps who report to them. So everyone knows their number before they make their plan.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_arun_my_targets",
+      "kind": "app",
+      "kicker": "1 · MANAGER · MY TARGETS",
+      "title": "The manager's own target",
+      "screenshot": "01_arun_my_targets.png",
+      "voiceover": "Arun Adarsh opens Target and Coverage Planning, January to March 2027. My Targets shows his target, seventy five lakh rupees, set by the person he reports to.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_arun_team_targets",
+      "kind": "app",
+      "kicker": "2 · MANAGER · TEAM TARGETS",
+      "title": "Divide it among the reps",
+      "screenshot": "02_arun_team_targets.png",
+      "voiceover": "On the Team Targets tab, he taps Set target next to each rep who reports to him, Vivek forty five lakh rupees, and Save. If the figures don't add up to his own target, a warning shows how far short they are. He can still save.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_vivek_my_targets",
+      "kind": "app",
+      "kicker": "3 · REP · MY TARGETS",
+      "title": "The rep's target",
+      "screenshot": "03_vivek_my_targets.png",
+      "voiceover": "Vivek opens Target and Coverage Planning. My Targets shows forty five lakh rupees for January to March 2027, set by the person he reports to. That is the number his plan works towards.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_outcome",
+      "kind": "outcome",
+      "kicker": "BEFORE EACH QUARTER",
+      "title": "Things to remember",
+      "bullets": [
+        "Managers: divide your target early.",
+        "Reps: check My Targets first.",
+        "Then make your plan."
+      ],
+      "bullet_fracs": [
+        0.2,
+        0.45,
+        0.72
+      ],
+      "voiceover": "Things to remember before each quarter. Managers, divide your target among your reps early. Reps, check My Targets first. Then make your plan. The next video shows how the plans come up.",
+      "pad_after": 0.55
+    }
+  ]
+}

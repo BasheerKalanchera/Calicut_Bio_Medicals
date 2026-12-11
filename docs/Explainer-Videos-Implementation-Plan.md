@@ -46,7 +46,7 @@
   same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03.
   **Changed 2026-12-06:** redone as the last step of the UAT move that
   brings the change, together with the manual (User Manual plan D21) —
-  Basheer, 2026-12-06
+  Basheer, 2026-12-06. **Replaced by D21 (2026-12-11).**
 - D7. The trial video uses an existing Dev login and its existing data,
   with no demo setup and no saves; the demo Rep, customer and plan (D3)
   are set up only if the trial is accepted — Basheer, 2026-12-03
@@ -129,10 +129,51 @@
   (Backlog "My Work as the rep's daily cockpit"), because it closes a next
   action from My Work and would need redoing if the screen changes. The
   other videos go ahead in the D10 order — Basheer, 2026-12-10
+- D21. The current set of explainer videos are just trial runs of each
+  workflow. The full set of explainer videos waits until Phase 1 settles.
+  After that, the videos get periodic refreshes, with screenshots captured
+  on Dev. They are no longer redone at every UAT move. Videos 8–13 go
+  ahead as planned, as trial runs to see how each workflow looks from the
+  user's point of view. The User Manual is still updated with every UAT
+  move (User Manual plan D21). Replaces D6 — Basheer, 2026-12-11
+- D22. The current versions of videos 4, 5, 6, 7 and 8 are approved as trial
+  runs (6 on 10 Dec; 4, 5, 7 and 8 on 11 Dec). They will change until
+  Phase 1 settles (D21) — Basheer, 2026-12-11
+- D23. Three quarter-cycle videos (14–16) are made next, to see how
+  user-friendly the Target → Plan → Approval workflow is in the app and
+  to prepare for the managers' Sessions 2a and 2b in the second half of
+  December (Team Training plan D3). The rough spots found while making
+  them are the main result; the videos come second. One video per step of
+  the cycle: 14 "Targets go down", 15 "Plans come up", 16 "Quarter-end
+  review → next quarter's plan". Partly replaces section 4's "newer
+  features later" for target plan approval — Basheer, 2026-12-11.
+  Changed: a step is split into separate videos wherever its audiences may
+  see different things in the app. A video shows each person only what
+  the app shows them; brands' own figures, the stretch and the SBU target
+  appear only in a video for Haroon (Annual Target plan D26), never shared
+  with the team. Step 14 is split into 14 "Set the quarter's targets"
+  (Haroon) and 14b "Your target for the quarter" (managers and reps);
+  15 and 16 get the same check before scripting — Basheer, 2026-12-11
+- D24. Video 16 covers only what feeds the next plan: Target vs Actuals
+  for the quarter just ending, person by person and brand by brand, then
+  next quarter's targets and plans. The manager's Monday check (overdue,
+  visits, stuck Opportunities) moves to video 2, the manager's day-to-day
+  review in My Work — Basheer, 2026-12-11
+- D25. Videos 14–16 (trial runs) are captured on Dev with real logins, as
+  in the Target Plan training dry run of 6 Nov: Critical Care, Haroon →
+  Arun Adarsh → Vivek, so real names show on screen. The figures are
+  made up — Basheer, 2026-12-11
+- D26. Videos 14 and 15 use Jan–Mar 2027, the quarter the managers plan
+  next. Its three old Critical Care test plans (30 Sep) were deleted from
+  Dev first, with their two notifications (Progress-Archive 11 Dec) —
+  Basheer, 2026-12-11. Kept over Apr–Jun 2027 after the Medion split was
+  seen (its April year puts its Jan–Mar 2027 target on the 2026 page of
+  Brand Target Tracking): it is the real next quarter, and video 14 says
+  so in one sentence — Basheer, 2026-12-11
 
 ## Figures and sources
 
-- 13 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec)
+- 17 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day)
 - 8 workflows — Basheer, 3 Dec 2026
 - 88 next actions closed or changed vs 31 activities logged directly, one
   week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
@@ -166,7 +207,7 @@ real customer appears.
 | # | Video | For |
 |---|---|---|
 | 1 | Using the My Work screen (**trial**) | Rep |
-| 2 | Using My Work as a Manager | Manager |
+| 2 | Using My Work as a Manager, including the Monday check of the team (D24) | Manager |
 | 3 | Close a next action and set the next one | Both |
 | 4 | Add a new customer | Both |
 | 5 | Log an activity at a customer | Both |
@@ -178,6 +219,10 @@ real customer appears.
 | 11 | Give a colleague a split | Owner or their manager |
 | 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
 | 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
+| 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team) | Haroon |
+| 14b | Your target for the quarter: the manager's My Targets and Team Targets, the rep's My Targets (D23) | Managers, Reps |
+| 15 | Plans come up: the rep builds and submits the plan, the manager approves or rejects it, the reply in the bell (D23) | Managers, Reps |
+| 16 | Quarter-end review → next quarter's plan (D23, D24) | Managers, Reps |
 
 **The trial video (My Work, Rep):** what the screen shows when a Rep signs
 in — the summary tiles (my customers this quarter, high priority, closing
@@ -222,8 +267,9 @@ records on Dev in step 1, shown first.
 
 ## 4. Not in this plan (with reasons)
 
-- Newer features (target plan approval, bell, comments, Sales Loss
-  Report): Basheer chose the basics first (3 Dec).
+- Newer features (bell, comments, Sales Loss Report): Basheer chose the
+  basics first (3 Dec). Target plan approval is now in, as videos 14–16
+  (D23, 11 Dec).
 - Voice-overs in Malayalam or Kannada: later, on the same videos
   (Basheer, 3 Dec); needs someone at Cabio to record them.
 - Showing the videos inside the app: needs app code (in-app help);

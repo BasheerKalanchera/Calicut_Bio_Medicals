@@ -1330,6 +1330,17 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 
 ## Deferred / undecided items
 
+- **Bell notification when a target is set (Basheer, 11 Dec 2026; not
+  started, no design yet).** Today nobody is told when their quarterly
+  target is set: the bell rings only for a plan submitted, approved or
+  rejected. A rep or manager finds their target only by opening My Targets
+  on Target & Coverage Planning. Found while drafting explainer videos 14
+  and 14b (Explainer plan D23). Put in the Backlog, not added to the four
+  target-plan fixes before Sessions 2a and 2b (Basheer, 11 Dec); until it
+  is built, managers tell their reps to check My Targets. Open: does a
+  changed target also ring the bell (suggested: yes, with old and new
+  figure)?
+
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
   design yet).** On the Customer 360 and Opportunity Activity tabs a Manager
   Note shows only the manager who wrote it, never the rep it is about; the
