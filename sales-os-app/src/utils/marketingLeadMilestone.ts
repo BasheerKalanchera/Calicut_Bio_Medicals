@@ -30,10 +30,6 @@ export function marketingLeadRef(id: string) {
   return `#${id.slice(0, 6).toUpperCase()}`;
 }
 
-export function formatMarketingLeadDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
-}
-
 // "Converted by <name>" / "Discarded by <name>" -- so the Marketing User and the
 // managers can see who acted, which can differ from the assigned rep (Basheer,
 // 2026-11-14). Nothing while the lead is still NEW, or if the name is missing.

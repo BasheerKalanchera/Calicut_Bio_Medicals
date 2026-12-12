@@ -1,19 +1,16 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Box, Button, MenuItem, TextField } from "@mui/material";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 import { listActivityReport } from "../services/activities";
 import { listRepUsers } from "../services/masterData";
 import { getActivityTypeStyle } from "../utils/activityTypes";
 import { shadows } from "../theme/shadows";
 import type { ActivityReportRow } from "../types/api-aliases";
+import { formatTime } from "../utils/dates";
+import { DateBox } from "../components/DateBox";
 
 interface UserOption { id: string; display_name: string }
-
-function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
-}
 
 function ReportRow({
   row,
@@ -152,11 +149,12 @@ export default function DailyActivityReportScreen({
   return (
     <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column", bgcolor: "background.default" }}>
       <Box sx={{ px: 2, pt: 2, pb: 1, bgcolor: "background.default", flexShrink: 0, display: "flex", gap: 1 }}>
-        <DatePicker
+        <DateBox
           label="Date"
-          value={reportDate}
-          onChange={(newValue) => newValue && setReportDate(newValue)}
-          slotProps={{ textField: { size: "small" } }}
+          value={dateKey}
+          onChange={(v) => v && setReportDate(dayjs(v))}
+          // The report is always for one day, so there is no Clear.
+          clearable={false}
           sx={{ flex: 1 }}
         />
         <TextField

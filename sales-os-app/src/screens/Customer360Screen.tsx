@@ -59,6 +59,8 @@ import ActivityTimeline from "../components/ActivityTimeline";
 import NextActionsPanel from "../components/NextActionsPanel";
 import LogActivityModal from "../components/LogActivityModal";
 import QuickLeadModal from "../components/QuickLeadModal";
+import { formatDate } from "../utils/dates";
+import { DateBox } from "../components/DateBox";
 
 interface Props {
   accountId: string;
@@ -456,7 +458,7 @@ function ProjectsTab({ projects, onAdd, onEdit, onSelectProject }: { projects: a
             </Box>
             <Box sx={{ typography: "caption", display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 2, rowGap: 0.5, color: "gray.500" }}>
               <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Owner: </Box><Box component="span" sx={{ fontWeight: 700 }}>{p.owner.display_name}</Box></Box>
-              {p.bid_submission_date && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Bid Date: </Box><Box component="span" sx={{ fontWeight: 700 }}>{p.bid_submission_date}</Box></Box>}
+              {p.bid_submission_date && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Bid Date: </Box><Box component="span" sx={{ fontWeight: 700 }}>{formatDate(p.bid_submission_date)}</Box></Box>}
             </Box>
           </Box>
         ))
@@ -600,7 +602,7 @@ function InstalledBaseTab({ assets, onAdd, onEdit }: { assets: any[]; onAdd: () 
                 {oemInfo && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>OEM: </Box><Box component="span" sx={{ fontWeight: 700 }}>{oemInfo}</Box></Box>}
                 {modelInfo && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Model: </Box><Box component="span" sx={{ fontWeight: 700 }}>{modelInfo}</Box></Box>}
                 {a.department && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Dept: </Box><Box component="span" sx={{ fontWeight: 700 }}>{a.department}</Box></Box>}
-                {a.installation_date && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Installed: </Box><Box component="span" sx={{ fontWeight: 700 }}>{a.installation_date}</Box></Box>}
+                {a.installation_date && <Box><Box component="span" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em"  }}>Installed: </Box><Box component="span" sx={{ fontWeight: 700 }}>{formatDate(a.installation_date)}</Box></Box>}
               </Box>
             </Box>
           );
@@ -1332,7 +1334,7 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
           <MenuItem value="">Select owner</MenuItem>
           {users.map((u: any) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
         </TextField>
-        <TextField label="Bid Submission Date" type="date" value={newPBidDate} onChange={(e) => setNewPBidDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+        <DateBox label="Bid Submission Date" value={newPBidDate} onChange={setNewPBidDate} fullWidth />
       </FormModal>
 
       {/* Edit Project */}
@@ -1346,7 +1348,7 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
           <MenuItem value="">Select owner</MenuItem>
           {users.map((u: any) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
         </TextField>
-        <TextField label="Bid Submission Date" type="date" value={editPBidDate} onChange={(e) => setEditPBidDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+        <DateBox label="Bid Submission Date" value={editPBidDate} onChange={setEditPBidDate} fullWidth />
       </FormModal>
 
       {/* New Opportunity -- the one create form, this hospital fixed */}
@@ -1376,7 +1378,7 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
           </TextField>
         )}
         <TextField label="Department" value={newADepartment} onChange={(e) => setNewADepartment(e.target.value)} placeholder="e.g. Radiology" fullWidth size="small" />
-        <TextField label="Installation Date" type="date" value={newAInstallDate} onChange={(e) => setNewAInstallDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+        <DateBox label="Installation Date" value={newAInstallDate} onChange={setNewAInstallDate} fullWidth />
       </FormModal>
 
       {/* Edit Asset */}
@@ -1397,7 +1399,7 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
           </TextField>
         )}
         <TextField label="Department" value={editADepartment} onChange={(e) => setEditADepartment(e.target.value)} fullWidth size="small" />
-        <TextField label="Installation Date" type="date" value={editAInstallDate} onChange={(e) => setEditAInstallDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+        <DateBox label="Installation Date" value={editAInstallDate} onChange={setEditAInstallDate} fullWidth />
       </FormModal>
 
       {/* Log Activity */}

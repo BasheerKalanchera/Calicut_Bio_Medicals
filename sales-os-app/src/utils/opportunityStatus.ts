@@ -2,12 +2,14 @@
 // has passed, it must be flagged "Reactivation Overdue" in all insights views.
 // Shared across Customer360Screen.tsx, OpportunityDetailScreen.tsx, and
 // OpportunityPipelineScreen.tsx rather than tripling this check.
+import { getTodayIso } from "./formatter";
+
 export function isReactivationOverdue(
   statusCode: string | null | undefined,
   reactivationDate: string | null | undefined,
 ): boolean {
   if (statusCode !== "ON_HOLD" || !reactivationDate) return false;
-  return reactivationDate <= new Date().toISOString().slice(0, 10);
+  return reactivationDate <= getTodayIso();
 }
 
 // BR-OP-19 (docs/Business-Rules.md): before Negotiation, an Active Opportunity

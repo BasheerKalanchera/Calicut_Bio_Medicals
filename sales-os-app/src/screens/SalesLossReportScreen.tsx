@@ -12,6 +12,7 @@ import useIsPhone from "../hooks/useIsPhone";
 import { listLossReasons, listRepUsers, listSbus, type ZoneSearchResult } from "../services/masterData";
 import { getSalesLossReport } from "../services/reporting";
 import type { SalesLossRow } from "../types/api-aliases";
+import { formatDate } from "../utils/dates";
 import {
   formatLakhsExact,
   REPORT_PERIOD_OPTIONS,
@@ -40,13 +41,6 @@ const TABS: { id: ReportTab; label: string }[] = [
 type RowPick =
 | { by: "reason"; key: string | null; label: string }
   | { by: "competitor"; key: string; label: string };
-
-// "2026-11-18" -> "18 Nov 2026". Built from the parts so the day can't shift
-// with the browser's time zone.
-function formatDay(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-}
 
 function money(value: string | null) {
   return value === null ? "—" : formatLakhsExact(value);
@@ -166,7 +160,7 @@ function LossList({
       {rows.map((row) => {
         const open = onOpen ? () => onOpen({ id: row.opportunity_id, name: row.opportunity_name }) : undefined;
         const reason = row.loss_reason ?? NO_REASON;
-        const closed = row.closed_date ? formatDay(row.closed_date) : null;
+        const closed = row.closed_date ? formatDate(row.closed_date) : null;
         return (
           <TocRow key={row.opportunity_id} onClick={open}>
             <TocCell title>{row.opportunity_name}</TocCell>

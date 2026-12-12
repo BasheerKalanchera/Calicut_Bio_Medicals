@@ -5,7 +5,8 @@ import MarketingLeadCommentThread from "../components/MarketingLeadCommentThread
 import MarketingLeadCreateModal from "../components/MarketingLeadCreateModal";
 import { REASONS as DISCARD_REASONS } from "../components/MarketingLeadDiscardModal";
 import { listMarketingLeads } from "../services/marketingLeads";
-import { MARKETING_LEAD_MILESTONE_STYLES, formatMarketingLeadDate, marketingLeadMilestone, marketingLeadRef, marketingLeadReviewedByText } from "../utils/marketingLeadMilestone";
+import { MARKETING_LEAD_MILESTONE_STYLES, marketingLeadMilestone, marketingLeadRef, marketingLeadReviewedByText } from "../utils/marketingLeadMilestone";
+import { formatDateTime } from "../utils/dates";
 
 export default function MarketingLeadEntryScreen({ active }: { active: boolean }) {
   const queryClient = useQueryClient();
@@ -83,7 +84,7 @@ export default function MarketingLeadEntryScreen({ active }: { active: boolean }
                       <Typography sx={{ fontWeight: 700, color: "gray.800" }}>{lead.account_name ?? "Unknown account"}</Typography>
                     </Box>
                     <Typography variant="caption2" sx={{ px: 1.25, py: 0.25, borderRadius: "9999px", fontWeight: 900, letterSpacing: "0.05em", bgcolor: pillStyle.bg, color: pillStyle.color, whiteSpace: "nowrap" }}>
-                      {pill} {formatMarketingLeadDate(date)}
+                      {pill} {formatDateTime(date)}
                     </Typography>
                   </Box>
                   <Typography variant="body3" sx={{ color: "gray.500" }}>

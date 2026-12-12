@@ -11,17 +11,11 @@ import { getNoActivityCustomers, searchNoActivityZones } from "../services/repor
 import { statusColors } from "../theme/statusColors";
 import { useAuth } from "../contexts/AuthContext";
 import type { NoActivityCustomersResponse } from "../types/api-aliases";
+import { formatDate } from "../utils/dates";
 
 // Customer with No Activity (docs/Exception-Report-Implementation-Plan.md).
 // The server decides who counts as quiet (90 days or more, D6), who sees which
 // hospitals (D3-D5) and the order (D8); this screen only shows the list.
-
-// "2026-07-21" -> "21 Jul 2026". Built from the parts so the day can't shift
-// with the browser's time zone.
-function formatDay(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-}
 
 // ["Visit", "Call", "Email"], "or" -> "Visit, Call or Email".
 function joinNames(names: string[], lastWord: "and" | "or"): string {
@@ -245,7 +239,7 @@ export default function NoActivityCustomersReportScreen({
                   )}
                 </TocCell>
                 <TocCell label="Zone">{row.zone_name}</TocCell>
-                <TocCell label="Last activity">{row.last_contact_date ? formatDay(row.last_contact_date) : "Never contacted"}</TocCell>
+                <TocCell label="Last activity">{row.last_contact_date ? formatDate(row.last_contact_date) : "Never contacted"}</TocCell>
                 <TocCell label="Logged by">{row.last_contact_by ?? "—"}</TocCell>
                 <TocCell label="Days silent" align="right">
                   {row.days_silent == null ? (

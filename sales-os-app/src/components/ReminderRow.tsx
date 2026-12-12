@@ -2,19 +2,7 @@ import { Box, Button } from "@mui/material";
 import { getActivityTypeStyle } from "../utils/activityTypes";
 import { shadows } from "../theme/shadows";
 import type { ReminderResponse } from "../types/api-aliases";
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", hour12: true,
-  });
-}
-
-function formatDateOnly(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric", month: "short", year: "numeric",
-  });
-}
+import { formatDate, formatDateTime } from "../utils/dates";
 
 // Matches the backend's own due-vs-overdue boundary (auth.py's end_of_today
 // for due_or_overdue_reminder_count): a reminder due earlier *today* is still
@@ -58,7 +46,7 @@ export default function ReminderRow({
     ? { bg: "emerald.50", color: "emerald.700", label: "Done" }
     : overdue
     ? { bg: "red.50", color: "red.600", label: "Overdue" }
-    : { bg: "blue.50", color: "blue.700", label: "Due " + formatDateOnly(reminder.due_date) };
+    : { bg: "blue.50", color: "blue.700", label: "Due " + formatDate(reminder.due_date) };
 
   return (
     <Box sx={{ bgcolor: "common.white", borderRadius: "1rem", boxShadow: shadows.sm, border: "1px solid", borderColor: "gray.100", p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
@@ -139,7 +127,7 @@ export default function ReminderRow({
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, typography: "tiny", color: "gray.400", fontWeight: 500 }}>
-        <Box component="span">Due: {formatDateOnly(reminder.due_date)}</Box>
+        <Box component="span">Due: {formatDate(reminder.due_date)}</Box>
         <Box component="span" sx={{ color: "gray.200" }}>•</Box>
         <Box component="span">Owner: {reminder.assigned_to_user.display_name}</Box>
         <Box component="span" sx={{ color: "gray.200" }}>•</Box>
@@ -152,7 +140,7 @@ export default function ReminderRow({
       {reminder.closing_activity && (
         <Box sx={{ borderTop: "1px solid", borderColor: "gray.100", pt: 1, typography: "caption", lineHeight: "inherit", letterSpacing: "normal", color: "gray.600" }}>
           <Box sx={{ typography: "tiny", fontWeight: 900, color: "emerald.600", textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.25 }}>
-            {getActivityTypeStyle(reminder.closing_activity.activity_type).icon} Closed via {reminder.closing_activity.activity_type_label.toLowerCase()} on {formatDate(reminder.closing_activity.activity_date)}
+            {getActivityTypeStyle(reminder.closing_activity.activity_type).icon} Closed via {reminder.closing_activity.activity_type_label.toLowerCase()} on {formatDateTime(reminder.closing_activity.activity_date)}
           </Box>
           <Box sx={{ whiteSpace: "pre-wrap" }}>{reminder.closing_activity.notes}</Box>
         </Box>

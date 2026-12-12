@@ -7,7 +7,8 @@ import MarketingLeadDiscardModal, { REASONS as DISCARD_REASONS } from "../compon
 import MarketingLeadReassignModal from "../components/MarketingLeadReassignModal";
 import { listMarketingLeads, markMarketingLeadConverted, type MarketingLead } from "../services/marketingLeads";
 import { useAuth } from "../contexts/AuthContext";
-import { MARKETING_LEAD_MILESTONE_STYLES, formatMarketingLeadDate, marketingLeadMilestone, marketingLeadRef, marketingLeadReviewedByText } from "../utils/marketingLeadMilestone";
+import { MARKETING_LEAD_MILESTONE_STYLES, marketingLeadMilestone, marketingLeadRef, marketingLeadReviewedByText } from "../utils/marketingLeadMilestone";
+import { formatDateTime } from "../utils/dates";
 
 // Matches marketing_lead_update's RLS policy shape (0036_marketing_lead_
 // manager_update_rights.py): Admin/GM (any lead), SBU Manager (own SBU), or
@@ -176,7 +177,7 @@ export default function MarketingLeadReviewQueueScreen({ active }: { active: boo
                         <Typography sx={{ fontWeight: 700, color: "gray.800" }}>{lead.account_name ?? "Unknown account"}</Typography>
                       </Box>
                       <Typography variant="caption2" sx={{ px: 1.25, py: 0.25, borderRadius: "9999px", fontWeight: 900, letterSpacing: "0.05em", bgcolor: pillStyle.bg, color: pillStyle.color, whiteSpace: "nowrap" }}>
-                        {pill} {formatMarketingLeadDate(date)}
+                        {pill} {formatDateTime(date)}
                       </Typography>
                     </Box>
                     <Typography variant="body3" sx={{ color: "gray.500" }}>

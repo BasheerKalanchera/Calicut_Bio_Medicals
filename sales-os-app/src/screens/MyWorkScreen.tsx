@@ -13,6 +13,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { getWeeklyFollowup } from "../services/reporting";
 import { listRepUsers } from "../services/masterData";
 import { formatLakhs, formatPlanningPeriod } from "../utils/formatter";
+import { formatDate, formatNextActionDue } from "../utils/dates";
 import { statusColors } from "../theme/statusColors";
 import { shadows } from "../theme/shadows";
 import type { MyWorkRequest } from "../types/reporting";
@@ -636,10 +637,10 @@ function CustomerSection({
                   <NameLink onClick={() => onSelectAccount({ id: r.account_id, name: r.account_name })}>{r.account_name}</NameLink>
                 </TocCell>
                 <TocCell label="Last visit" align="right">
-                  {daysAgo === null ? "Never" : `${dayjs(r.last_visit_date).format("D MMM")} · ${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago`}
+                  {daysAgo === null ? "Never" : `${formatDate(r.last_visit_date)} · ${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago`}
                 </TocCell>
                 <TocCell label="Next action due" align="right">
-                  {daysLate === null ? "—" : daysLate > 0 ? <DaysBadge days={daysLate} overdue unit={daysLate === 1 ? "day overdue" : "days overdue"} /> : dayjs(r.next_action_due).format(daysLate === 0 ? "[Today] h:mm A" : "ddd D MMM")}
+                  {daysLate === null ? "—" : daysLate > 0 ? <DaysBadge days={daysLate} overdue unit={daysLate === 1 ? "day overdue" : "days overdue"} /> : formatNextActionDue(r.next_action_due, daysLate)}
                 </TocCell>
                 {canAct && (
                   <TocCell action align="right">
@@ -705,7 +706,7 @@ function NextActionSection({
                 <TocCell label={dueLabel} align="right">
                   {overdueList || daysLate > 0
                     ? <DaysBadge days={Math.max(daysLate, 0)} overdue />
-                    : dayjs(r.due_date).format(daysLate === 0 ? "[Today] h:mm A" : "ddd D MMM")}
+                    : formatNextActionDue(r.due_date, daysLate)}
                 </TocCell>
                 {canAct && (
                   <TocCell action align="right">
