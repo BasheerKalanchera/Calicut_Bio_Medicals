@@ -1559,3 +1559,46 @@ under its size limit; still open):**
 - Message to Build & Test sent 12 Dec 12:50 (Basheer yes): run the Target Plan Fixes E2E after the Date Format Sweep build and E2E, once Build's steps 1–5 are merged and on Dev; section J before videos 14/14b; no UAT; clean-up dry run shown to Basheer first.
 - Two Build & Test sessions at once, and an early merge of the fixes (after the date sweep's steps 4–5 are committed, before its E2E), discussed 12 Dec. Basheer first said yes to the early merge, then kept the current order: date sweep E2E, then the merge, then the fixes' E2E. No rule or message changed.
 
+## 2026-12-12 — Build & Test handover note pruned (79 lines, limit 75)
+- **Guidance experiment parked (12 Dec):** video 5's capture finished; Basheer isn't sure the hints help, so no `git stash pop`. The five files are on the local branch `guidance-experiment` (`836df07`, never pushed). `stash@{0}` still holds them; never drop it until Basheer says delete. Restore and revisit rule: Backlog "In-app guidance hints".
+- **Message to Plan & Chore 1** about the date-fix E2E plan's missing visual date step: sent 12 Dec 11:03, answered 11:09.
+- **Waiting on Basheer:** (1) process fix P120 (dependency-based review trigger, "Reviewed up to" line): show the plan first, then his go; (2) Google Meet agent: what he wants it to do in a meeting; a Backlog entry was offered.
+- **Still to do, from earlier builds:** Date Format Sweep plan D11 wording (Plan & Chore's batch); Annual Target E2E plan wording at 9b and step 21.
+- **Parked:** Annual Target E2E section L (11 steps, three widths), to be re-read against the new screens; the Tabs plan covers its L1–L3 (D11). Detail: entries 28–30 Oct. Dev test data left as found (Maquet ₹100 L; Medion ₹100 L).
+- **Message from Plan & Chore 1 (12 Dec 11:09):** the date-fix E2E plan now has the visual date checks (11 steps re-tagged, new steps 3a, 12a, 16a; no build change; do not commit that plan). Basheer: take it up at the E2E.
+
+## 2026-12-12 — Date Format Sweep, steps 1–3 (part-way commit `1c8c794`, pushed)
+- Shipped: one date style from `utils/dates.ts`; all 24 date boxes use the two
+  shared boxes in `components/DateBox.tsx`; 41 typed colours/sizes replaced in
+  the two comment threads and the On Hold report; `npm test` added.
+- Checks before commit: tests 25/25, type check clean, lint 0 errors, build OK.
+  Not yet looked at in the browser.
+- Found while building: the date box pads the day ("05") unless told to keep the
+  format's zeros; the Indian-English setting defaults to a 24-hour clock; feeding
+  the saved text back into the box on every key press would garble a half-typed
+  year, so the box keeps its own copy.
+- Beyond the plan: no Clear on the Daily Activity Report box; a calendar pick in
+  a pop-up clears the red error message.
+- Still to do: step 4, step 5, pre-E2E review, manual E2E, then the post-commit
+  checklist.
+- Mailbox, Plan & Chore 2, 12 Dec 12:50: run the Target Plan Fixes E2E once the Date Format Sweep is built and tested and Build has merged fixes steps 1–5 to main; section J clean-up as a dry run first, no UAT. Basheer: after the date work.
+- Code review of `1c8c794`, fixes built (Basheer: "Go ahead"), not committed:
+  - The new boxes let Save go through while half filled, blanking a stored date
+    without a message. `FormModal` now refuses, and Edit Opportunity keeps a
+    stored date's box on screen. The first fix (red boxes only) failed its own
+    test: the box turns red only after the person leaves it.
+  - Red message now goes on Clear or typing; Reactivation checks use India's
+    date (was UTC, older bug); "Dates and times" added to the frontend standards.
+  - Tests 32/32, type check clean, lint 0 errors, build OK.
+- Pre-E2E review of `146a091..d08e39b`: Audit Log change cards still show
+  stored dates raw (field name is only known at run time, so the lint rule
+  can't see it; not in the plan's list of 9); the refusal message says "or
+  clear it" for a required date; a date box shown only because it holds a
+  value vanishes when a part is deleted (narrow, nothing stored is lost); the
+  reported year-jump to the 1900s did not reproduce. Basheer approved the
+  first two fixes and the stale test comment; built, tests 67/67,
+  committed and pushed `804bf07`.
+- Step 4 built (committed with the review fixes, `d08e39b`, pushed): two lint rules (`scripts/eslint-date-rules.js`),
+  run over every screen rather than changed files only. Run over the code before
+  the sweep (`146a091`) they refuse 54 places, all 9 raw dates among them; none
+  today. Tests 63/63, type check clean, lint 0 errors, build OK.
