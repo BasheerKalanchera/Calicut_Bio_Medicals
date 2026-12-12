@@ -5,45 +5,29 @@ items go to Progress-Archive; unstarted work goes to Backlog. Build & Test
 keeps its own note: `.claude/session-handover-build.md`. Only the Plan & Chore
 session edits this note._
 
-- **4 Dec (wound up 21:15):** chores fix pushed `4647a29` (archive 4 Dec); 4 Dec retro written (13 corrections). **Open:** Backlog line 1773 wording fix (asked, not answered); `.scratch` trial videos (3 Dec) deletable, `.scratch/c_drive_advisor.py` (26 Nov) owner unknown — ask.
-- **NOW — Explainer videos (3 Dec):** `docs/Explainer-Videos-Implementation-Plan.md` **Approved 3 Dec** (archive 3 Dec has every version). Videos in `Desktop\Cabio\Explainers`, build files in its `source` folder. **v8 accepted** (Neerja Expressive voice via edge-tts; script `source\build_video1_v8.py`); plan D8 (template) and D9 (voice) written, steps 2–3 done (pushed `b66af81`). Other tool's video: archive 3 Dec. **Next — 4 questions asked, not answered:** (1) length 1–2 min vs D5's 30–60 s; (2) demo customer on Dev now (D3) and remake video 1 with it; (3) story order 4,5,6,7,3,8,9,10,11,12,2,1; (4) D4 390 px → 500 px. Then video 4 (Add a new customer): read its screen code, show screens and script first.
-- **/progress-update skill (archive 3 Dec):** **waiting for his yes:** "Gather" also reads Build's worktree (commits, archive copy, handover note) — 2 Dec entry missed Build's work.
-- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). **Next (overdue since 2 Dec, not run):** the UAT query naming who viewed others' My Work (7 visits; Basheer: "run this query tomorrow" — still say what it runs and get his go on the day); training mode (Haroon: in person) and content; log check ~8 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
-- **Probe sets paper (2 Dec, archive 2 Dec; pushed `704ef75`):** paper PDF, GIF and MP4 on Desktop\Cabio, plus clickable page https://claude.ai/artifact/BfduHF5HYK4vLLDdudFAkH (private, not shared); Basheer picks which to send, not sent yet; after sending, one archive line and wait for the 8 answers (Backlog "Machine-and-probe sets in Phase 2"). Both Sales OS changes: wait (decided).
-- **Build & Test's 4 open questions (checked 3 Dec):** 1, 3, 4 settled (3 and 4 in Build & Test's uncommitted edits); **2 (when code reviews happen on multi-step builds) — no answer found; asked Basheer what he decided.**
-- **Pranav meeting:** checklist questions are placeholders until he answers (question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP — Basheer types answers; then file them into the Demo Qualification plan and E2E plan).- **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him with recommendations (all "yes"); waits until he picks it up again.
+- 11 Dec: UAT backup done, Drive copy done (archive). Last pushed commit `0a041ee` (10 Dec docs batch).
+- **DONE (11 Dec) — trainer guides, Opportunity journey and quarter-cycle pages** (archive 11 Dec: links, files, Basheer's approvals; quarter-cycle file `C:\Users\Basheer\AppData\Local\Temp\claude\s\297851268295\scratchpad\sales-cycle\index.html`, live `1796981545-556d`). Guide PDFs in `Desktop\Cabio\`. **Next:** per-rep figures (UAT run, ask first) — on hold until Plan & Chore 2 has recorded the quarter-cycle trial videos with Basheer (Basheer, 11 Dec). Haroon best-practice note (`Desktop\Cabio\haroon-best-practices-note.txt`) sent? not known — asked.
+- **NOW (11 Dec) — Date format sweep plan:** `docs/Date-Format-Sweep-Implementation-Plan.md` drafted (archive 11 Dec). Decided: D1, D2, D4, D5 (B, all 24 boxes), D6, D8; D3 changed after the browser walkthrough (My Work shows the year; only Next Actions due within 7 days keep "Today"/weekday). **Approved 11 Dec** ("AM" in capitals; D7 build on Dev now); Backlog entry updated. Plan & Chore 2 is on 4 Target & Planning fixes (Basheer); both must land before the quarter-cycle videos. **Who builds (Basheer, 11 Dec):** Build & Test builds the date sweep; Build builds the 4 Target & Planning fixes (Plan & Chore 2 is writing that plan). **Next:** messages held (Basheer: "no need to send yet") — drafts were: to Build & Test (build the plan after current work; ask Basheer keep/drop the stashed guidance experiment first, as it touches the same screens; no UAT) and to Plan & Chore 2 (fixes go to Build; leave date styles as today; tidy the old worktree: unmerged `649072a`, two unsaved notes). Send when Basheer says. Video-dates note to Plan & Chore 2 dropped.
+- **NOW — doc tidy-up 10 Dec, paused at question e** (archive 10 Dec PC section: fixes, a–d answers). **Next:** (e) Haroon on elite V6 / SE-1202E — still open? (f) add waiting line: leadership USG list review, 5 answers (sent 8 Dec); (g) add waiting line: Haroon switching off the 11 unused unpriced products (13 unpriced = 11 + 2 in use). Sweep-log line written 10 Dec as PARTIAL; record e–g in the archive when done.
+- **NOW (9 Dec) — start small to improve adoption and data** (archive 9 Dec "Adoption measures…": all runs and findings). Done 9 Dec: four read-only UAT runs; training plan D14 (per-rep lists for trainers); check 3 now from Lead (Basheer; new count not run); notes-vs-fields trial on Vivek's 17 found a won order still at Order. Scratchpad (names people; lost on reboot) `C:\Users\Basheer\AppData\Local\Temp\claude\s\362587301874\scratchpad\`: `uat_vivek_timeline_review.txt`, `uat_clean_opportunity.txt`, `leadership-opportunity-health-whatsapp.txt`. **Asked, not answered:** do the other reps' notes (UAT pull each); closing date required from Qualified on every open Opportunity; Part A opens with the 13 checks then the figures (Q1); week-1 checks (Q3); per-trainer lists — which reps in which sitting. **Then:** D13 → measure set; strategy 8.1 (line 491) pointer, shown first; UAT figures into the Haroon note; WhatsApp note reordered, "1 clean" → "none passes once a manager reads it" (not sent). `scripts/opportunity_quality_check.py` committed `f480723` (pushed).
+  **Open decisions:** weekly review per rep (5th My Work tab) after 11 Dec; coverage per rep/zone; rep measure = failing count; check 4 clears only with a Manager Note; 80% rule. **Not sent:** Log Activity "Linked to" message to Build & Test; 8 Dec journal 19/week line removal.
+
+- **NOW — weekly usage check 8 Dec: steps 1–4 done** (archive 8 Dec "Weekly usage check"). Scripts and outputs: `C:\Users\Basheer\AppData\Local\Temp\claude\s\355491724447\scratchpad\usage\`. **Offered, not answered:** read the 5 Opportunities saved after each burst (UAT read-only) to guess the rule; Backlog: server logs the refusal message.
+- **PARKED (Basheer travelling, 6 Dec) — mistakes not going down / software factory** (archive 6 Dec): per-session rate flat ~3 since 10 Nov. Proposed next: no new written rules; target top 3 mistake kinds with machine checks, starting with a fresh checker on replies, one-week trial, weekly per-session count. Factory paper only after the rate drops. **Open:** keep transcripts beyond 30 days (`cleanupPeriodDays`; oldest left 6 Nov) — asked, not answered.
+- **4 Dec open:** Backlog line 1773 wording fix (asked, not answered); `.scratch` trial videos (3 Dec) deletable, `.scratch/c_drive_advisor.py` (26 Nov) owner unknown — ask.
+- **NOW (Plan & Chore 1) — Explainer video 4 "Add a New Customer"** (archive 7 Dec, "Plan & Chore, second session" entry): draft at `Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4` (115.4 s); Basheer: "This is good" (7 Dec) — moving it out of drafts not yet asked. **Next (Basheer, 8 Dec):** more polish to look professional before it moves out of drafts — his changes to come. Don't delete the `.scratch` videos.
+- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). Training mode and content decided 8 Dec (training plan); first weekly check done 8 Dec; next check ~15 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **Probe sets paper (archive 2, 7, 8 Dec):** v2 page shown to Cabio leadership 7 Dec evening (Basheer); older page, MP4, GIF and online copy keep the old arrows. Q1–Q3 answered 8 Dec (Backlog entry); fixed sets stay (BR-CAT-08). USG list review message sent to leadership 8 Dec — waiting for 5 answers. **Next:** Q4–Q8 one by one (Q6 answered by the list? asked); B/W category + L741 removal = UAT/Dev catalogue change, show first. Both Sales OS changes: wait (decided).
+- **Pranav checklist:** not sent yet; Haroon to follow up (Backlog waiting line, 10 Dec). Question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP; answers → Demo Qualification plan and E2E plan.
 - **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
-- **Parked to 30 Nov (Basheer):** My Work timing — F12 on laptop + read-only UAT timing for Basheer, Haroon, Fahad (his yes); slow for Admin/GM, fast for Fahad (archive 29 Nov).
-- **Open from 25–27 Nov** (archive those days): duplicates note for the team and the weekly-check message with its table (status not recorded); architecture picture in the repo root → `docs/`? (asked, not answered); Backlog entry "competitor's machine into installed equipment on a loss" (offered, not answered); sample list waits on Cabio's PO/invoice analysis; Sessions 2a/2b second half of Dec.
-- **23 Nov** (archive 23 Nov): switch off the 13 unsold products once Product Deactivate is on UAT; Backlog "Q1–Q6" → "Q1–Q5" fix (offered, not answered). **21–22 Nov:** Basheer to tell Haroon about Manager Note D5.
-- **19 Nov:** Basheer's three answers (top 5 without Customer Wording; activity privacy rule — his call or Haroon's?; Activity Type table to /build next), then the Sales Loss Report plan. Case studies: good-example case studies (Backlog "Opportunity data habits").
-- **17–18 Nov** (archive), open with Basheer: Traceability row 3 "hospital account" → customer wording?; the two wrong UAT product descriptions (OxyMag, Servo i) to the Backlog? Still untracked: Forecast plan; `Operational-and-Financial-Levers.md`; `target-vs-actuals-mockup.html`.
-- **Training sessions for Haroon's team** (plan `docs/Target-Plan-Training-Implementation-Plan.md`, Draft; archive 5–10 Nov). Open: Naeem and Gopika pv not on Dev; Irfan leaving? (Basheer asking Haroon); Session 3 question; instalments; 9 tidy-up fixes (archive 6 Nov); Haroon's questions 12, 13, 15, 17–21 and screen suggestions, then the four fixes' own plan.
-- **Waiting on Basheer:** price fields on products (5 questions); NPS hide/delete and Neutral/Passive; Traceability beyond-contract row 3 wording; demo qualification paper to send, P1 filter yes/no, Requested-list client diff; Backlog B5's three answers, then B6, B7 and the three yes/no plans (archive 13 Nov); Marketing User sweep plan and season-percentages carry-over (yes/no each); Chrome tab refresh to confirm SQL "Untitled query" is gone.
+- **Waiting items** (Target-Plan training opens; "Waiting on Basheer" list) moved to the archive (10 Dec PC section, "Moved from the handover note").
 - **Also urgent:** doc set for running 2–3 sessions in parallel, including the archive split (three decisions open).
-- **Payment terms plan APPROVED 12 Nov;** build waits for Basheer's review with the Cabio leadership team; E2E plan after that. UAT fill-in list (7 Opportunities) with Haroon; Ambalpadi: EMIs to Cabio (Fahad, 2 Dec) → Advance + instalments; 5 bank-loan customers not yet checked. Open on UAT: IQRAA value/lender, Gulf 5L line, SABA S50 Elite (archive 12–13 Nov).
-- Forecast plan (written by Antigravity; committed `8490bc9`): who reviews and finishes it? Open. At review, line 110 → BR-FIN-09. Parked to 5 Nov (Basheer): `docs/Marketing-Lead-To-Project-Implementation-Plan.md`, Draft; **next:** discuss D1–D9.
 - Backlog: remove Audit Trail Redesign and Milestone 2, move the Target vs Actuals Marketing User bullet into the sweep entry (check `git diff docs/Backlog.md` first). Annual SBU card: ignore quarters before 2026-Q3? (Basheer).
-
-- Salesperson Performance paper section 10 (`d5b6a96`): product-cost question — Basheer checking with Haroon (overdue paper settled 2 Dec: Q1–Q5 → training).
-
-## Builds
-
-- Build & Test: Hand Over Work E2E 22 of 22 Pass, fix + docs uncommitted (its note). Build: Demo Qualification not built, waits on a replan note to us.
 
 ## Rollout: when planning counts — to plan (Basheer, 30 Oct)
 
-- Backlog "Rollout: when planning starts to count" holds Q1–Q3 (decided).
-  App counts from Oct–Dec today (`FIRST_SAVED_PERIOD`, service.py:649).
-  Still to add Q2 to Simpler Table plan Decisions, its E2E plan,
-  Business-Rules. **Next:** Q4 (exit criteria); then ADR.
-
-- After the 25 Oct UAT move (archive): Duplicate hospitals step 19 on UAT; Audit Trail plan step 5 cautions.
-
-## User Manual and help catch-up
-
-- Moves a day or two after the app (User Manual plan D15). **Next:** Basheer
-  reviews draft PDF `Desktop\cabio\Cabio-Sales-OS-User-Manual.pdf`.
+- Backlog "Rollout: when planning starts to count" holds Q1–Q3 (decided). App counts from Oct–Dec today (`FIRST_SAVED_PERIOD`, service.py:649).
+  Still to add Q2 to Simpler Table plan Decisions, its E2E plan, Business-Rules. **Next:** Q4 (exit criteria); then ADR.
 
 ## In-app help (help plan step 3a) — in progress 2026-10-22
 
@@ -56,15 +40,10 @@ session edits this note._
 
 ## Harness Engineering
 
-- Code and UI checks trial (Basheer, 28 Oct): Backlog "Code and UI checks
-  — minimal-effort trial". Cap one day; show scope first.
+- Code and UI checks trial (Basheer, 28 Oct): Backlog "Code and UI checks — minimal-effort trial". Cap one day; show scope first.
 
 ## Chores
 
-- **Tidy-up 2 Dec done** (archive 2 Dec; committed `5db43f3`). **Next:** the 6
-  Waiting-on-people lines older than 14 days, one by one with Basheer
-  (overdue Q1–Q5 done → with training; set margin done → Phase 2; Haroon Q-H3/4 dropped, Q-H1 → Pranav; Fahad Ambalpadi done → EMIs to Cabio; payment
-  terms review → checked, after training; **next: leak-concern reply**); still open → "checked 2 Dec".
 - UAT User Manual says "SBU Target & Plans" (now three cards, D75): on hold until Part 2 E2E passes.
 - Delete Dev test data from Duplicate hospitals Part A (five "zz Test
   duplicate guard…" hospitals, "zz Test contact") and "kims" (Rudrappa,

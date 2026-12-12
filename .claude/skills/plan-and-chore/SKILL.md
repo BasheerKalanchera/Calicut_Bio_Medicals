@@ -20,14 +20,32 @@ of the code; added 2026-10-17). Written 2026-10-16 from his opening messages sin
 - Client scorecard republishes, docs-batch commits, its daily retro at
   wind-up (`docs/Session-Retro-Plan-and-Chore.md`) and the Harness
   Engineering review when due.
-- Keeps its own handover note, `.claude/session-handover-plan.md`,
-  current. Never edits the Build & Test or Build note; anything for those
+- Keeps its own handover note, `.claude/session-handover-plan.md`
+  (session 2: `-plan-2.md`), current. Never edits the Build & Test or Build note; anything for those
   sessions goes as a message (`session-messages` skill), shown to Basheer first.
 
 ## It leaves alone
 - App code, tests, migrations and `feat:`/`fix:` commits — Build & Test.
 - Another session's uncommitted lines in shared files (handover,
   Progress-Archive, Process-Improvements): stage only this session's.
+
+## Two Plan & Chore sessions at once *(2026-12-07)*
+Basheer may run two at once (`docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md`).
+The every-message hook says which number this session is and what the other is doing.
+- **Session 2** keeps `.claude/session-handover-plan-2.md`, ends its
+  Progress-Archive headings "(Plan & Chore 2)", and stages with
+  `stage_docs.py plan2`. It skips First reply steps 2 and 4 (the chores
+  and the missed-retro check belong to session 1). Its mailbox is
+  `.claude/inbox/to-plan-and-chore-2.md`.
+- **Topic:** once the work is known, set it with
+  `python .claude/hooks/sessions.py topic <n> "<few words>"`, so the other
+  session sees it.
+- **Plan lock:** the first session to edit a file under `docs/` owns it
+  until it ends. If an edit is refused, tell Basheer which session owns the
+  file and leave it alone. Never locked: Progress-Archive, Backlog,
+  Process-Improvements, the retro files and the session's own note.
+- **Daily retro:** whichever session winds up first writes it, counting
+  both sessions' messages. The other adds a short addendum.
 
 ## First reply
 1. If the arguments say "restarted", do "Recovery" below first.
@@ -58,7 +76,11 @@ Moved here word for word from CLAUDE.md "Session handoff" on 2026-11-29
 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M1 and M2); the same text
 is in all three session-start skills.
 - **Starting a session:** Basheer types `/plan-and-chore`, `/build-and-test`
-  or `/build` (add `restarted` after a crash or restart). Each skill
+  or `/build`; add `restarted` only after a crash or a session that
+  stopped without saving its note. A planned refresh (/exit at 2 hours
+  or 25 messages) uses the plain command: the note is fresh, and
+  `restarted` would read 30 old messages back in (Basheer, 2026-12-11).
+  When recommending a refresh, say exactly that. Each skill
   says what that session does and leaves to the others. `/build` builds a
   plan in its own copy of the code (a git worktree) while Build & Test is
   testing, and merges once at the end. Each session has its own

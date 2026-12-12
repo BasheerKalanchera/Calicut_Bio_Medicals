@@ -51,6 +51,7 @@ corrections`. Older retros (before 29 Nov 2026) stay in Progress-Archive.
 - **A missed day:** each session's first reply runs
   `day_messages.py <type> --missing`; a day it lists is written first
   (from that day's messages), before other work. *(2026-11-29)*
+  (Plan & Chore 2 skips this; session 1 does it. *(2026-12-07)*)
 Show it in chat first only when Basheer asked for the retro.
 
 ## Harness Engineering review (weekly)

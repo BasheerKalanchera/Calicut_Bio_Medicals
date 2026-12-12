@@ -2,7 +2,9 @@
 # Demo Qualification — Manual E2E Test Plan
 
 **Covers:** `docs/Demo-Qualification-Implementation-Plan.md`, build steps
-1–5 (N1–N12, D1–D8 of the paper). Written 2026-11-30, ahead of the build.
+1–5 (N1–N22, D1–D8 of the paper). Written 2026-11-30, ahead of the build;
+steps 2, 6, 14, 15, 26, 38 and 53–56 reworded 2026-12-05 for the replan
+(N17 "On from" date, N21, N22).
 **Built:** not yet built.
 **Where:** Dev.
 
@@ -128,11 +130,11 @@ owner Fahad, lead source Referral unless the step says otherwise.
 ## A — Setup, as Haroon Sidheeq (General Manager), switch off
 
 1. [Simple] Open the Administration menu. **Expected:** a "Configuration" item. —
-2. [Simple] Open Configuration. **Expected:** one feature, "Demo qualification", with a line on what it does, switched off. It offers one company-wide switch, no per-SBU choice (N11). —
+2. [Simple] Open Configuration. **Expected:** one feature, "Demo qualification", with a line on what it does, its "On from" date empty (off). It offers one company-wide date, no per-SBU choice (N11, N17). —
 3. [Complex: multi-step] Open the checklist question editor for Imaging. Add: (1) "Is the budget approved?", yes/no, required; (2) "Who signs off the purchase?", text, required; (3) "When do they expect to order?", choice: This quarter / Next quarter / Later, not required. Use the arrows to move (3) to the top, then back. Save, leave, reopen. **Expected:** the three questions in order 1, 2, 3, as entered. —
 4. [Simple] Product Catalog → Edit Product on "SonoScape S80 USG Machine". Tick "Needs customer qualification before a demo"; save; reopen. **Expected:** ticked. —
 5. [Simple] Product Catalog → Edit Product on "SonoScape E1 EXP Portable USG Machine". **Expected:** the tick box is there and unticked; close without saving. —
-6. [Complex: phone layout] Phone width, Administration → Configuration. **Expected:** one block per feature: name, a line on what it does, the switch, and the turn-on date if set; nothing runs past the card. —
+6. [Complex: phone layout] Phone width, Administration → Configuration. **Expected:** one block per feature: name, a line on what it does, and its "On from" date (blank when off); nothing runs past the card. —
 7. [Complex: phone layout] Phone width, the checklist question editor, every question opened. **Expected:** one block per question: wording, answer type, required, up/down arrows; nothing runs past the card. —
 8. [Complex: phone layout] Phone width, Product Catalog → Add Product and Edit Product pop-ups. **Expected:** the new tick box on its own row; nothing squashed. —
 
@@ -146,8 +148,8 @@ owner Fahad, lead source Referral unless the step says otherwise.
 
 ## C — Switch on, as Haroon Sidheeq
 
-14. [Simple] Configuration → "Demo qualification" on; save. **Expected:** shows on. —
-15. [Simple] Audit Log, newest first. **Expected:** a row for the switch change: Haroon Sidheeq, today, off → on (N9). —
+14. [Simple] Configuration → "Demo qualification": turn it on (fills in today's date); save. **Expected:** shows on, "On from <today>" (N17). —
+15. [Simple] Audit Log, newest first. **Expected:** a row for the change: Haroon Sidheeq, today, off → on from <today> (N9). —
 
 ## D — Switch on, as Fahad
 
@@ -161,7 +163,7 @@ owner Fahad, lead source Referral unless the step says otherwise.
 23. [Complex: multi-step] New Opportunity "zz DQ urgent" (Aster MIMS Calicut), Qualified, SonoScape S80 USG Machine, indicative value 30. Edit: demo start 4 Dec 2026, demo end 4 Dec 2026; save. Then Edit: lead source REPEAT_ORDER; save. **Expected:** the first save works; the second is refused: an Opportunity with a demo date needs an approved checklist before it can be a repeat order (D7). —
 24. [Simple] On "zz DQ urgent" (Aster MIMS Calicut), answer questions 1 and 2, "Send for approval". **Expected:** "Waiting for Fazal". —
 25. [Complex: multi-step] New Opportunity "zz DQ fasttrack" (Aster MIMS Calicut), Qualified, SonoScape S80 USG Machine, indicative value 30; Fast-Track it as today (approved by Fazal, any listed reason), then Edit: stage Negotiation; save. **Expected:** saves with no checklist and no demo outcome; Fast-Track skips the demo (plan section 4). —
-26. [Complex: multi-step] New Opportunity "zz DQ at clinical" (Aster MIMS Calicut), created straight at Clinical Evaluation, SonoScape S80 USG Machine, indicative value 30. Try to save with the checklist empty, then fill questions 1 and 2 and save. **Expected:** the pop-up asks for the checklist; the empty save is refused; the filled one saves with no approval asked for (D6). —
+26. [Complex: multi-step] New Opportunity "zz DQ at clinical" (Aster MIMS Calicut), created straight at Clinical Evaluation, SonoScape S80 USG Machine, indicative value 30. Try to save with the checklist empty, then fill questions 1 and 2 and save. **Expected:** the pop-up asks for the checklist; the empty save is refused; the filled one saves with no approval asked for, and its Demo checklist card shows "Recorded" (D6, N21). —
 27. [Complex: multi-step] New Opportunity "zz DQ at demo" (Aster MIMS Calicut), created straight at Demo, SonoScape S80 USG Machine, indicative value 30, demo start 5 Dec 2026, demo end 5 Dec 2026. Fill questions 1 and 2 in the pop-up; save. Then Edit: stage Clinical Evaluation; save. **Expected:** the pop-up asks for the checklist; the Opportunity saves at Demo with "Waiting for Fazal" (N16); the move to Clinical Evaluation is refused until approved. —
 28. [Complex: cross-screen] Marketing Leads: open a lead assigned to Fahad (picked at P2), start "Convert", choose stage Demo and SonoScape S80 USG Machine. **Expected:** the pop-up asks for the checklist, as in step 27. Cancel without saving; the lead stays unconverted. —
 29. [Complex: phone layout] Phone width, "zz DQ main" (Aster MIMS Calicut) → Demo checklist card, every question opened. **Expected:** one question per row, the answer below it, full width; the status line; "Send for approval" at the bottom; nothing runs past the card. —
@@ -190,7 +192,7 @@ As Fazal:
 
 As Haroon Sidheeq:
 
-38. [Complex: multi-step] Open "zz DQ urgent" (Aster MIMS Calicut) → GM urgent override with no reason; then with reason "Customer's committee meets on 4 Dec". **Expected:** the empty one is refused; the second shows approved, marked urgent, by Haroon Sidheeq (N4). —
+38. [Complex: multi-step] Open "zz DQ urgent" (Aster MIMS Calicut) → GM urgent override with no reason; then with reason "Customer's committee meets on 4 Dec". **Expected:** the empty one is refused; the second shows approved, marked urgent, by Haroon Sidheeq, not Fazal, who was asked (N4, N22). —
 39. [Complex: multi-step] Checklist question editor, Imaging: change question 1 to "Is the budget approved by the purchase committee?"; save. Open "zz DQ main" (Aster MIMS Calicut). **Expected:** its saved answer still shows the old wording "Is the budget approved?" (N1). —
 
 As Fazal:
@@ -217,9 +219,9 @@ As Fazal:
 
 ## H — Turn-on date and leaving it off, as Haroon Sidheeq
 
-53. [Complex: multi-step] Configuration: switch "Demo qualification" off, set the turn-on date to tomorrow; save. **Expected:** shows "Turns on <tomorrow, e.g. 2 Dec>"; Audit Log has the change (N12). —
+53. [Complex: multi-step] Configuration: clear "Demo qualification"'s "On from" date; save. Then try yesterday's date; then tomorrow's; save. **Expected:** off after the first save; yesterday is refused; then it shows "Turns on <tomorrow, e.g. 6 Dec>"; Audit Log has the changes (N12, N17). —
 54. [Simple] As whoever is logged in: Edit "zz DQ off" (Aster MIMS Calicut): stage Clinical Evaluation; save, then set it back to Demo. **Expected:** both save (feature off until tomorrow). —
-55. [Simple] Configuration: set the turn-on date to today; save. **Expected:** "Demo qualification" now shows on. —
-56. [Simple] Configuration: clear the date, switch off; save. **Expected:** off, no date. Dev is left with the feature off (N10). —
+55. [Simple] Configuration: set the "On from" date to today; save. **Expected:** "Demo qualification" now shows on. —
+56. [Simple] Configuration: clear the "On from" date; save. **Expected:** off, no date. Dev is left with the feature off (N10). —
 
 After the run: the nine "zz DQ …" Opportunities and the S80 tick are a Dev clean-up chore (how to remove them decided then).

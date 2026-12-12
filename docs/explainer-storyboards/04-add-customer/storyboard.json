@@ -1,0 +1,359 @@
+{
+  "id": "04-add-customer",
+  "title": "Add a New Customer",
+  "footer_label": "Add a New Customer",
+  "output_filename": "04-Add-Customer-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Add a New Customer",
+      "body": "For Reps and Managers · about 2 minutes",
+      "voiceover": "Lets look at how to add a new customer.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Every visit starts with a customer",
+      "bullets": [
+        "Visits and Opportunities are logged against it",
+        "One record per customer, never two copies",
+        "Saved in your zone, so your manager sees it"
+      ],
+      "voiceover": "Every activity, stakeholder, and opportunity we have in the app belongs to a customer. So, before you log your first activity under a new hospital, it needs to be added in the app.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_search_add",
+      "kind": "app",
+      "kicker": "1 · SEARCH FIRST",
+      "title": "Check it isn't already there",
+      "body": "Account Management, Customers tab. Search the name first; if it isn't listed, tap + Add.",
+      "screenshot": "01_customers.png",
+      "voiceover": "Go to the Menu and Open Account Management. On Account management screen, click on Customers tab. Before pressing the plus add button, search for the customer name. The customer may already be there. If it isn't, then only press the Plus Add button.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              32,
+              260,
+              254,
+              332
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.48,
+          "end_frac": 0.76,
+          "boxes": [
+            [
+              66,
+              416,
+              714,
+              496
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.76,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              600,
+              260,
+              748,
+              332
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          480,
+          900
+        ],
+        "end_pt": [
+          674,
+          296
+        ],
+        "duration_sec": 0.9
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_name_zone",
+      "kind": "app",
+      "kicker": "2 · NAME AND ZONE",
+      "title": "Only these two are required",
+      "body": "Your own zone is filled in. To pick another, type its first 2 letters.",
+      "screenshot": "02_new_customer.png",
+      "voiceover": "The New Customer form will open. Only two fields are mandatory to add a new customer: Name and Zone. Your own zone will be already filled in. To pick another zone, type its first two letters. You'll only see zones in your territory.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.18,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              42,
+              130,
+              738,
+              236
+            ],
+            [
+              42,
+              242,
+              738,
+              348
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.42,
+          "end_frac": 0.98,
+          "boxes": [
+            [
+              42,
+              242,
+              738,
+              348
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_details_create",
+      "kind": "app",
+      "kicker": "3 · THE DETAILS",
+      "title": "Add what you know, then Create",
+      "body": "Parent Customer, Payer Behavior and Customer Type are optional.",
+      "screenshot": "03_filled.png",
+      "voiceover": "Type the full name. Here, Demo Hospital, Mangaluru. The rest of the fields are optional: Parent Customer if it's a branch of a group, Pay-er Behavior for how reliably they pay, and Customer Type. Then tap Create.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.41,
+          "boxes": [
+            [
+              42,
+              130,
+              738,
+              236
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.41,
+          "end_frac": 0.63,
+          "boxes": [
+            [
+              42,
+              354,
+              738,
+              460
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.63,
+          "end_frac": 0.82,
+          "boxes": [
+            [
+              42,
+              466,
+              738,
+              572
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.82,
+          "end_frac": 0.91,
+          "boxes": [
+            [
+              42,
+              578,
+              738,
+              684
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.91,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              572,
+              1583,
+              732,
+              1656
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          1100
+        ],
+        "end_pt": [
+          652,
+          1620
+        ],
+        "duration_sec": 0.9
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_customer_page",
+      "kind": "app",
+      "kicker": "4 · READY TO WORK",
+      "title": "The customer's page opens",
+      "body": "Log a visit or add an Opportunity straight away.",
+      "screenshot": "04_customer_page.png",
+      "voiceover": "The details page for the new customer will open straight away, ready for you to log a visit or add an Opportunity.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 0.62,
+          "boxes": [
+            [
+              114,
+              152,
+              668,
+              284
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.62,
+          "end_frac": 0.81,
+          "boxes": [
+            [
+              316,
+              22,
+              456,
+              106
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.81,
+          "end_frac": 0.98,
+          "boxes": [
+            [
+              496,
+              330,
+              720,
+              432
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06_did_you_mean",
+      "kind": "app",
+      "kicker": "TIP · AVOID DUPLICATES",
+      "title": "Did you mean …?",
+      "body": "Use this one instead is nearly always right. Create Anyway only for a genuinely different customer.",
+      "screenshot": "05_did_you_mean.png",
+      "voiceover": "One thing to watch for when adding a new customer: if a similar name is already listed, the form stops and asks, Did you mean? Tap Use this one instead to use the existing customer. Use Create Anyway only when it really is a different customer, like another branch in another town. Keep in mind that the app will not allow exact same name to be added twice.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.06,
+          "end_frac": 0.32,
+          "boxes": [
+            [
+              48,
+              152,
+              732,
+              366
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.32,
+          "end_frac": 0.5,
+          "boxes": [
+            [
+              148,
+              276,
+              469,
+              338
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.5,
+          "end_frac": 0.76,
+          "boxes": [
+            [
+              34,
+              386,
+              746,
+              484
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.76,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              42,
+              480,
+              738,
+              586
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          900
+        ],
+        "end_pt": [
+          308,
+          307
+        ],
+        "duration_sec": 0.9
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "07_outcome",
+      "kind": "outcome",
+      "kicker": "EVERY NEW CUSTOMER",
+      "title": "Four things to remember",
+      "bullets": [
+        "Search Customers first so there's no second copy.",
+        "Only Name and Zone are required.",
+        "\"Did you mean…?\": Use this one instead, or Create Anyway if it's a different customer.",
+        "Log your first visit or add an Opportunity on its page."
+      ],
+      "bullet_fracs": [
+        0.19,
+        0.32,
+        0.43,
+        0.76
+      ],
+      "voiceover": "So to add a new customer you need to remember Four things. Search Customers first, so there's no second copy. Only Name and Zone are mandatory fields. If the form asks Did you mean, tap Use this one instead, if the name already exists, otherwise tap Create Anyway. Then you can log your first visit or add an Opportunity on its details page.",
+      "pad_after": 0.55
+    }
+  ]
+}

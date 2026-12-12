@@ -7,7 +7,7 @@ actively being worked on right now. Items here move out once picked up
 authoritative doc — ADR, Business-Rules, a standards doc — per CLAUDE.md's
 Session Handoff rule).
 
-## Adoption first — training from 11 Dec, new features to UAT only after usage rises (Basheer, 2026-12-01)
+## Adoption first — training from 14 Dec (tentative; was 11 Dec), new features to UAT only after usage rises (Basheer, 2026-12-01)
 
 The Cabio leadership team felt the sales team was not using the features
 already on UAT. The usage check of 1 Dec (UAT database count since 25 Oct
@@ -15,17 +15,36 @@ plus the 24 Nov–1 Dec server log; archive 2026-12-01) confirmed it: the
 app is used daily as a visit diary; planning, manager reviews and the
 reports are used by Haroon or nobody. Decided (Basheer, 2026-12-01):
 building continues until 10 Dec; training runs from 11 Dec (the team is
-busy until 10 Dec, Haroon); the UAT-move gate is in
+busy until 10 Dec, Haroon) — moved to from 14 Dec, tentative, as the team
+is busy a few more days (Basheer after speaking to Haroon, 2026-12-11;
+training plan D15); the UAT-move gate is in
 `docs/Deployment-Topology.md` "UAT moves wait for adoption". Weekly from
 now on (Basheer, 2026-12-01): the same usage check (7-day server log,
 database count, open next-action piles per person), compared in the
 Progress-Archive with the 1 Dec baseline; next run about 8 Dec (needs a
-new temporary Render key). Still open: training mode (Haroon suggests in
-person, during his area visits) and content per role; how much usage
-counts as "gone up". Training content includes clearing each person's
-overdue next actions (Basheer, 2026-12-02): the overdue paper's Q1–Q5
-(`docs/Discussion-Overdue-Next-Actions-2026-11.md`) are taken up with the
-training, not ahead of it; the leadership team's focus is adoption.
+new temporary Render key). Training mode, content per role and how much
+usage counts as "gone up": decided 8 Dec, in
+`docs/Team-Training-December-Implementation-Plan.md` (D2, D3, D9, D13;
+Approved). Training content includes clearing each person's
+overdue next actions (Basheer, 2026-12-02): the overdue paper's questions
+(`docs/Discussion-Overdue-Next-Actions-2026-11.md`) were taken up with the
+training, not ahead of it — Q1–Q3 and Q5 settled 10 Dec (paper section 6),
+Q4 moved to "Visit compliance on My Customers" below.
+
+## Due today is not overdue (Basheer, 2026-12-08)
+
+Decided (Basheer, 2026-12-08, overdue paper Q5): a next action due today
+is not overdue; it must be done that day, or it becomes overdue the next
+day. The app today counts it as overdue (due on or before the end of
+today, India time): My Work's "Overdue next actions", the Insights
+Overdue tab and Hand Over Work's count (checked 8 Dec; the UAT
+data-quality check doesn't count overdue) (`backend/app/domains/reporting/service.py:480`,
+`backend/app/domains/organization/service.py:36`); My Work shows such an
+item as 0 days overdue (Basheer, 2026-12-08). Not changed for now:
+minor; build it only if Haroon's team asks (Basheer, 2026-12-08). If
+built: count from the next day, and add a Business-Rules rule for what
+"overdue" means. Meanwhile the training says "0 days overdue" means due
+today.
 
 ## Waiting on people
 
@@ -35,6 +54,14 @@ this is the single list to call from. When answered, record the answer in
 its home doc and delete the line. The tidy-up sweep (check 8) asks Basheer
 about any line older than 14 days (Basheer, 2026-10-16).
 
+- **Haroon** (to ask; not sent yet, 2026-12-11) — should the app make
+  Lead Source compulsory when a Lead is first added? Today the "+ Lead"
+  form lets a rep leave it blank, and the app insists only at the move to
+  Qualified (UAT `QuickLeadModal.tsx:560`, `validators.py:77`); Marketing's
+  lead form already requires it. Meanwhile training tells reps to fill it
+  in at Lead (Opportunity journey diagram, Lead card). A yes is an app
+  change — after the adoption training, per "Adoption first" (Basheer,
+  2026-12-11).
 - **Haroon** (sent 2026-11-28, leadership WhatsApp group) — his new price
   sheet with probe sets is not final: how product variations are named
   (especially the SonoScape ultrasound machine variations) and priced is
@@ -45,19 +72,17 @@ about any line older than 14 days (Basheer, 2026-10-16).
   accessories). Then the final sheet's Dev trial, then UAT with Basheer's
   yes (pricing plan D7). Detail: Progress-Archive 28 Nov "Haroon's new
   price sheet".
-- **Cabio leadership team** (sent 2026-11-06) — Q1–Q5 of
-  `docs/Discussion-Overdue-Next-Actions-2026-11.md` (Q6 answered 4 Nov);
-  answers go in its section 6. Checked 2 Dec: no answers yet; taken up
-  with the training from 11 Dec (Basheer; "Adoption first" above).
 - **Haroon / Pranav** (raised 2026-11-10) — the demo qualification
-  checklist items and which are required (Q-H1): Basheer asks Pranav,
-  Cabio's SonoScape vendor contact, 2 Dec — he promised Cabio the
-  checklist its sales staff should use. (Q-H3, Q-H4 dropped 2 Dec.)
+  checklist items and which are required (Q-H1): Pranav, Cabio's
+  SonoScape vendor contact, promised Cabio the checklist its sales staff
+  should use. The 2 Dec meeting didn't happen; on a call on 3 Dec he said
+  he'd share it; Basheer followed up on WhatsApp on Mon 7 Dec, and he said
+  he'd send it — not received by 10 Dec. Haroon to follow up with him
+  (Basheer, 10 Dec). Not urgent: adoption of what's on UAT comes first
+  (Basheer, 10 Dec). Checked 10 Dec. (Q-H3, Q-H4 dropped 2 Dec.) The
+  build doesn't wait for it (plan N19, 5 Dec): placeholders until then,
+  replaced on screen before the feature is turned on.
   `docs/Discussion-Demo-Qualification-2026-11.md` section 4.
-- **Cabio leadership team** — the reply to the pricing plan summary
-  (Latheef Bhai's view on the leak concern; sent 2026-11-16). The sheet
-  answers came 23 Nov (4 rows corrected; the 13 blank products aren't sold
-  by Cabio; Progress-Archive 23 Nov).
 - **Haroon** (WhatsApp 2026-11-23) — elite V6 on the ZYRA Koppam
   Opportunity: which model instead? SE-1202E marketing lead: which ECG
   model, or close it?
@@ -65,9 +90,54 @@ about any line older than 14 days (Basheer, 2026-10-16).
 - **Cabio leadership team** (raised 2026-11-13) — review of
   `docs/Payment-Terms-Implementation-Plan.md` before it is built (Basheer).
   Checked 2 Dec: still open; taken up after the training starts (11 Dec) —
-  not urgent under "Adoption first" (Basheer).
+  not urgent under "Adoption first" (Basheer). Checked 10 Dec: the review
+  waits until the adoption training is done; then Payment Terms is one of
+  the first features to build once new features are prioritised (Basheer).
 
 ## Parked initiatives
+
+### Monthly planning and review cycle — Phase 2 (Basheer, 2026-12-11)
+
+Pranav told Basheer SonoScape is moving to a monthly planning and
+execution cycle. Phase 1 stays quarterly; the switch to monthly moves to
+Phase 2 (Basheer, 2026-12-11). Not a setting today: plans, rep targets
+and brand targets accept only a quarter label (`^\d{4}-Q[1-4]$`,
+`docs/Physical-Schema.sql:597, 913, 1097`), the seasonal pattern has four
+quarter boxes (line 1033) and a brand's year can start only in Jan, Apr,
+Jul or Oct (line 555). Open: does SonoScape want monthly targets and plans
+(large change), or only a monthly review of Won against target (a
+reporting change)? Ask Pranav, alongside his checklist.
+
+### My Work as the rep's daily cockpit — three tabs with drop-downs — parked until Haroon agrees (Basheer, 2026-12-10)
+
+Today My Work's Next Actions tab shows only next actions that are overdue or
+due by Sunday, so a rep can't see later work there; the Opportunities tab
+shows only three lists (High priority or 70 %+, Closing date passed, Not
+visited), never all their Opportunities. Basheer's idea: the main tabs
+become **My Customers**, **My Opportunities** and **My Next Actions**. My
+Opportunities gets a drop-down: All, High Priority, 70 %+, Closing date
+passed, Not visited in 30 days. My Next Actions gets a drop-down: Overdue,
+Due this week, Due later. Needs Haroon's buy-in first; then a plan. When
+built, videos 1, 2 and 3 (they show My Work), the User Manual and the
+in-app help change with it (Explainer Videos plan D6). Found while
+planning explainer video 3 (Plan & Chore 2, 10 Dec). Week end: Sunday
+(`backend/app/domains/reporting/service.py:448`).
+
+### Visit compliance on My Customers — with the My Work cockpit, after adoption (Basheer, 2026-12-10)
+
+Each hospital on an approved plan has a planned visit frequency (Weekly,
+Bi-weekly, Monthly, Quarterly, As needed), but no screen compares it with
+the visits logged: My Work's "My hospitals this quarter" shows the last
+visit date the same way whether the hospital was planned weekly or
+quarterly. Visit compliance adds a "behind plan" mark or count there, and
+a team view for managers. Relevant only once hospital-wise planning is
+done properly; low priority under "Adoption first". Build it into the My
+Customers tab together with "My Work as the rep's daily cockpit" above
+(Basheer). Was Q4 of `docs/Discussion-Overdue-Next-Actions-2026-11.md`
+(out of Phase 1 scope, Basheer 28 Sep). Code: `visit_frequency` is on
+`target_plan_account` (`backend/app/domains/planning/models.py:105`) and
+read only by the planning screens; My Work's list comes from
+`weekly_followup_planned_customers` (`reporting/repository.py:637`).
 
 ### Selling to a set margin, with incentives tied to it — Phase 2 (Basheer, 2026-12-02)
 
@@ -90,8 +160,44 @@ Basheer). The lowest-price levels are already on UAT (29 Nov,
 - **First step when built (Basheer, 2 Dec — wait until then):** a parts
   list per set (machine and each probe, with its share of the cost). Not in
   Phase 1 (BR-CAT-08).
-- **Waits on:** the paper's 8 answers (split rule, tax consultant, Tally
-  stock entry, GST codes, set names — Haroon, shared item list). Archive
+- **Answers (Cabio leadership team, 7 Dec, via Basheer 8 Dec):**
+  Q1 yes — SonoScape's one total is split across the machine console and
+  each probe in proportion to their one-off prices, so every item goes
+  into stock at the same share of its separate price (paper's made-up
+  example: 81%; machine ~₹17.7 lakh, each probe ~₹1.2 lakh).
+  Q2 yes — Musheer confirmed the purchase may be entered in Tally split
+  across the machine console and each probe. Their one request: the
+  invoice picks the items by the machine's serial number entered
+  (Basheer, 8 Dec). Whether Tally can do this: not confirmed — Tally's
+  help shows batch tracking (one batch per serial number is a common
+  workaround), no clear built-in serial-number option (web search 8 Dec);
+  to be asked of Cabio's Tally person with Q3.
+  Q3 not answered: Cabio hasn't tried it; they need to be shown how to set
+  it up from now on (Basheer, 8 Dec) — a parts list per set in Tally, the
+  stock entry that turns machine + chosen probes into one set before the
+  invoice (by hand until Phase 2), picking the machine by serial number,
+  and whether Tally can take the parts out from the invoice line itself.
+  Fact (Basheer, 8 Dec): today Cabio enters a SonoScape purchase in Tally
+  with the whole price on the machine and ₹0 on each probe, because
+  SonoScape won't split it; the split (Q1) changes that going forward.
+  Phase 1 catalogue: fixed sets stay (BR-CAT-08, confirmed 8 Dec — the
+  set's lowest price must show when a rep adds it). Cabio's "USG List as
+  per sales history" (Desktop, reviewed 8 Dec): 80 rows, 73 different
+  sets, 17 machines; fixes needed before loading — probe count not
+  matching the codes (4 rows), a repeated probe (1 row), code spellings
+  (3PA/3P-A, 2P-1/2P1, C1-6/C1-6A?), three category names, spacing.
+  "Portable USG Machine B/W" becomes its own category, with E1 moved
+  into it (Basheer, 8 Dec); Dev and UAT today have only "USG Machine"
+  and "Portable USG Machine", E1 under the latter (read-only check
+  8 Dec). Machine names differ between the sheet and the app (P11 ELITE
+  / P11elite, S11 PLUS / S11plus, S70i / S70); E1V, P10, P12 ELITE, S60
+  and plain P40 are not in the app. UAT has an empty Imaging brand
+  "L741" (a probe code; nothing under it; no Audit Log entry) — the app
+  has no way to remove a brand, so removal is a one-off database change,
+  shown to Basheer first. Message with 5 questions (count mismatches,
+  repeated 3C-A, C1-6 vs C1-6A, P40 vs P40 ELITE, L741) sent to the
+  leadership team 8 Dec; waiting for replies.
+- **Waits on:** the paper's other answers (Tally stock entry, GST codes, set names — Haroon, shared item list). Archive
   2 Dec.
 
 ### People changes SOP — what Admin, GM and Area Managers do in the app when someone leaves, joins or moves (Basheer, 2026-12-01)
@@ -288,28 +394,6 @@ date (Basheer, 2026-10-14).
 - **Not searched yet:** server messages and role names ("Account Manager" appears only in the prototype so far).
 - **Leave alone:** query keys, web addresses (`/accounts`), prop names and comments are code names; they wait for the code-names step of the wording plan.
 - **Then:** a short plan or a plan step, with the exact lines shown first; E2E re-checks the changed labels.
-
-### Business rule matrix: review that it still shows where every rule is enforced — for Plan & Chore, not started (Basheer, 2026-12-05)
-
-- **Ask (Basheer, 5 Dec):** Plan & Chore reviews whether
-  `docs/Business-Rule-Implementation-Matrix.md` is correct for every change
-  made to `docs/Business-Rules.md` since the matrix was last checked against
-  the code (header says 2026-10-08).
-- **Why now:** found while committing the Hand Over Work docs batch (5 Dec).
-  BR-ORG-04 gained the D19 rule, and the commit hook refused it until the
-  matrix changed too. The BR-ORG-04 row already holds status text ("Built 3
-  Dec… E2E pending", now stale), although the matrix header says it holds
-  where each rule is enforced "nothing else"; status belongs in the plan and
-  Traceability. Other rows may have the same fault.
-- **What to check, per rule:** (1) every rule in Business-Rules has exactly
-  one row; (2) the "Where it's enforced" cell names the code that really
-  enforces it today, read from the code and not from the rule's wording
-  (helper names, tests, screens); (3) Notes carry no build status, hashes or
-  E2E results; (4) each rule changed since 8 Oct (from `git log` on
-  Business-Rules.md) has its row updated.
-- **Output:** a list of rows that are wrong or stale, then one fix batch for
-  Basheer's approval. A reply on how long it will take comes first, as it is
-  a broad check across all rules ("Expensive jobs" in CLAUDE.md).
 
 ### Business rules vs code — 6 gaps awaiting decision (2026-10-08)
 
@@ -560,6 +644,12 @@ steps 1–3. Pick up when prices are in real use.
   Fold into one list per side when a fourth role (an own SBU Manager level,
   plan D3) is added.
 
+### Date format sweep across the app — plan approved, to build (Basheer, 2026-12-11)
+
+- **What:** dates appear in different styles across the app: "2026-12-12" (Opportunity Overview), "11 Dec 2026, 10:51 am" (Activity cards), and "12/11/2026 10:51 AM" for 11 Dec in the "Why this change?" form's Date box — month first, which an Indian reader takes as 12 Nov. Seen on Dev, 11 Dec, video 8 screenshots. Pick one style for dates and one for date-with-time, then apply it everywhere.
+- **Scale (counted 11 Dec, `sales-os-app/src`):** 13 files use `toLocaleDateString` (in at least two styles), 8 use `dayjs`, 8 use a `formatDate` helper, 4 cut dates out of `toISOString()`, 2 use `toLocaleString`; there is a `utils/datePicker.ts`. Not yet checked: the date pickers' display style, reports and exports.
+- **Plan:** `docs/Date-Format-Sweep-Implementation-Plan.md` (approved 11 Dec: "11 Dec 2026, 10:51 AM", build on Dev now). **Next:** Build & Test builds it (Basheer, 11 Dec; message not sent yet); the Build session takes the four Target & Planning fixes.
+
 ### Won/Lost Opportunity: lock Overview and other edits too? — not started, undecided (Basheer, 2026-11-25)
 
 - **Why:** found while deciding the Margin Report's D13 (25 Nov). On a Won
@@ -583,7 +673,7 @@ steps 1–3. Pick up when prices are in real use.
 - **For now (Basheer, 24 Nov):** the rep enters the quoted price on the
   machine's line and records the setup ("quoted with 2 probes") in the
   activity note, at Opportunity level.
-- **Wait (Basheer, 2 Dec):** not before training (from 11 Dec) or while
+- **Wait (Basheer, 2 Dec):** not before training (from 14 Dec, tentative) or while
   usage is low; the note wouldn't fix the margin anyway (the set's cost is
   still used). Phase 2's Quotation module handles one-offs with an exact
   margin (entry "Machine-and-probe sets in Phase 2"). Open: how often
@@ -931,18 +1021,6 @@ Left for the sweep (read 6 Nov, all 17 places that fetch the user list):
   screen filtering. Target vs Actuals people list (entry above, 25 Oct).
 - Marketing Lead pop-ups already leave them out (`NON_REP_ROLES`).
 
-### Build session can't empty or write the mailbox file (2 Dec 2026)
-
-The parallel Build session works inside its own folder and Claude Code
-refuses writes outside it, so it can't write or empty
-`.claude/inbox/to-build.md` in the main folder. Messages already read keep
-showing, and Basheer emptied the file by hand on 2 Dec. He said go to a
-narrow permission rule for that one file, but none is in the worktree's
-settings files, so it is not confirmed to be in place. Open: add the rule
-(or move the mailbox somewhere the worktree may write) so the Build session
-can empty it and send messages itself. Also blocks the unsent Payment Terms
-message to Build & Test. Process item; no product impact.
-
 ### Team Targets: let the GM (and Admin) see reps' targets, view only — waits for the leadership demo (Basheer, 4 Nov 2026)
 
 Found in the Tabs E2E (section C2, 4 Nov). On Team Targets the GM and Admin
@@ -1251,6 +1329,17 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   anywhere in the app yet.
 
 ## Deferred / undecided items
+
+- **Bell notification when a target is set (Basheer, 11 Dec 2026; not
+  started, no design yet).** Today nobody is told when their quarterly
+  target is set: the bell rings only for a plan submitted, approved or
+  rejected. A rep or manager finds their target only by opening My Targets
+  on Target & Coverage Planning. Found while drafting explainer videos 14
+  and 14b (Explainer plan D23). Put in the Backlog, not added to the four
+  target-plan fixes before Sessions 2a and 2b (Basheer, 11 Dec); until it
+  is built, managers tell their reps to check My Targets. Open: does a
+  changed target also ring the bell (suggested: yes, with old and new
+  figure)?
 
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
   design yet).** On the Customer 360 and Opportunity Activity tabs a Manager

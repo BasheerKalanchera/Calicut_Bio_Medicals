@@ -305,3 +305,6 @@ The backstory below is copied verbatim from each memory note's **Why:**.
 
 - **Rule:** Due today chores are Plan & Chore's only — the chore checks (UAT backup, UAT data-quality check, documentation tidy-up, Harness Engineering review) run from `.claude/tools/due_today.sh` in the `plan-and-chore` first reply, not from the start-up hook; Build & Test and Build never see them. *(2026-12-04)*
   **Why:** 2026-12-04 — the 29 Nov trim moved the Due today rule to `plan-and-chore` but left the start-up hook telling every session to list the chores, and the build skills' "overrides" clause was dropped in the move; Build & Test listed them (P120). Basheer approved the before-and-after of every change, 4 Dec.
+
+- **Rule:** Two Plan & Chore sessions at once. Each is numbered, has its own note, archive tag and mailbox. The first to edit a `docs/` file owns it. Chores and the missed-retro check are session 1's only (`plan-and-chore` skill, CLAUDE.md "Parallel sessions"). *(2026-12-07)*
+  **Why:** 2026-12-07: two Plan & Chore sessions ran together, one on explainer videos and one on planning. The only guard was a handwritten "owned by the second session" line, and both shared one note and one archive tag. Plan `docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md`, all ten decisions Basheer's, 7 Dec.

@@ -28,8 +28,10 @@ show_note() {
   [ "$c" -gt 9000 ] && echo "NOTE TOO BIG FOR HOOK OUTPUT: $1 is $c characters — read it in full now with the Read tool." && echo
   cat "$1"
 }
+# /plan-and-chore's note is shown by sessions.py (2026-12-07): two Plan & Chore
+# sessions can run at once and each number has its own note, so the number
+# must be known first (docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md).
 case "$IN" in
-  *'"prompt":"/plan-and-chore'*) echo; show_note "$D/session-handover-plan.md" ;;
   *'"prompt":"/build-and-test'*) echo; show_note "$D/session-handover-build.md" ;;
   *'"prompt":"/build"'*|*'"prompt":"/build '*) echo; show_note "$N" ;;
 esac

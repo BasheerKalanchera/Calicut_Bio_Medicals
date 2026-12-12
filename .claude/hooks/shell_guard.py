@@ -41,6 +41,14 @@ Two repeat mistakes, each now refused instead of written up again
    deserves one (CLAUDE.md "Batch docs-only commits", 2026-10-31). Whether
    a fix deserves a review is Claude's judgement, not the tool's.
 
+6. Code review on multi-step builds (P102, 2026-12-05 weekly review).
+   Later plan steps were built on unreviewed code (28 Oct, 31 Oct, 2 Dec).
+   On a `git commit` with any staged file under backend/ or sales-os-app/,
+   adds a reminder for Claude -- never a block: if a later step builds on
+   this commit, propose /code-review before that step and record "Reviewed
+   up to <commit>" in the plan's progress table. In practice only Build and
+   Build & Test commit app code, so only they see it.
+
 Reads the hook JSON on stdin; prints a "deny" decision, an "updatedInput"
 rewrite and/or "additionalContext" reminder, or nothing. Fails open: the sh wrapper lets the command through if
 this script errors.
@@ -131,18 +139,33 @@ DOCS_BATCH_NOTE = (
     "pause, say so to Basheer before committing.")
 
 
-def docs_only_commit(cmd: str, cwd: str) -> bool:
+CODE_COMMIT_NOTE = (
+    "P102 reminder: this commit includes app code. If a later step of the plan will build on it, "
+    "propose /code-review on the commits since the last review before starting that next step, and "
+    "write \"Reviewed up to <commit>\" in the plan's progress table. A single fix whose pre-E2E "
+    "review is already due needs nothing extra.")
+
+
+def staged_files(cmd: str, cwd: str) -> list:
+    """Files staged for this `git commit`; empty if not a commit or git fails."""
     if not COMMIT_RE.search(cmd):
-        return False
+        return []
     m = GIT_C_RE.search(cmd)
     where = m.group(1).strip("\"'") if m else cwd
     try:
         out = subprocess.run(["git", "-C", where, "diff", "--cached", "--name-only"],
                              capture_output=True, text=True, timeout=5, check=True).stdout
     except (OSError, subprocess.SubprocessError):
-        return False
-    staged = [f.strip() for f in out.splitlines() if f.strip()]
+        return []
+    return [f.strip() for f in out.splitlines() if f.strip()]
+
+
+def docs_only_commit(staged: list) -> bool:
     return bool(staged) and all(f.startswith(("docs/", ".claude/")) for f in staged)
+
+
+def code_commit(staged: list) -> bool:
+    return any(f.startswith(("backend/", "sales-os-app/")) for f in staged)
 
 
 def add_utf8(cmd: str) -> str:
@@ -186,8 +209,11 @@ def main() -> None:
     fixed = add_utf8(cmd)
     if fixed != cmd:
         out["updatedInput"] = {**tool_input, "command": fixed}
-    if docs_only_commit(cmd, data.get("cwd") or "."):
+    staged = staged_files(cmd, data.get("cwd") or ".")
+    if docs_only_commit(staged):
         out["additionalContext"] = DOCS_BATCH_NOTE
+    elif code_commit(staged):
+        out["additionalContext"] = CODE_COMMIT_NOTE
     if len(out) > 1:
         print(json.dumps({"hookSpecificOutput": out}))
 

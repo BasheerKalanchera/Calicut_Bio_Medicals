@@ -726,6 +726,12 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   plan); `/code-review` of the code that landed after the 3 Dec review; the
   `fix:` commit(s); the docs batch. Session refresh at 2 h 4 min.
 
+## 2026-12-05 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-05_0807.dump`,
+  1,119,778 bytes, 537 entries on read-back; oldest dump (21 Nov) pruned,
+  14 kept (22 Nov–5 Dec). Basheer copied it to Google Drive.
+
 ## 2026-12-05 — Hand Over Work: retest, review, commits (Build & Test)
 
 - Dev backend confirmed running the D19 code (started 08:01 on 5 Dec; the D19
@@ -746,7 +752,7 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   then run it (caught before the commit). `generate_scorecard.py --check` OK
   (42 Done, 6 Partial, 1 Not started).
 
-## 2026-12-05 — Build: branch brought up to `main`; two messages to Plan & Chore (Build)
+## 2026-12-05 — Build: branch brought up to `main`; messages to Plan & Chore (Build)
 
 - Worktree `build` brought up to `main` (9e23779, fast-forward; branch not
   pushed). Its old uncommitted handover note (pre-merge text) was saved to
@@ -762,3 +768,789 @@ Nishad K V 70.00, Shruthi 181.10 lakhs); none of the 8 reps has one.
   Qualification message — parked, open gaps listed, next migration 0072.
   The mailbox showed only the last one afterwards; the first two were
   probably already taken up and cleared (not confirmed).
+
+## 2026-12-05 — Weekly Harness Engineering review, parked mid-way (Plan & Chore)
+
+- Corrections counted from the three `docs/Session-Retro-*.md` files and
+  the 27–29 Nov retros in Progress-Archive-2026-11: 190 in 8 days, 27 Nov–4
+  Dec (27, 28, 10, 15, 36, 26, 23, 25 a day; 23.8 a day) vs 121 in 9 days,
+  18–26 Nov (13.4 a day). Not caused by the 29 Nov switch to counting from
+  his messages: 27–28 Nov, before it, already had 27 and 28. Biggest kinds
+  (read from the retros, estimate, not counted): explanations he had to ask
+  about again, then claims made without checking.
+- Repeats a tool check could stop: (1) due chores raised in the wrong
+  session (Build 3 Dec, Build & Test 3 and 4 Dec), already fixed by
+  `4647a29` (P120); (2) code review skipped on multi-step builds (P102: 28
+  Oct, 31 Oct, 2 Dec); (3) Build session's mailbox (1 and 2 Dec, Backlog
+  "Build session can't empty or write the mailbox file"); (4) acting before
+  his yes (P114, P118, P119), left as is (his 29 Nov decision against
+  forced "Allow?" prompts); (5) half-moved rules with stale pointers (29 Nov,
+  4 Dec), recommended to leave. Watch list empty, nothing to delete.
+- Basheer: (b) first, then (a). (b): the Build worktree's own
+  `settings.local.json` already lists `.claude/inbox` (added 2 Dec 19:39;
+  `to-build.md` emptied 19:41, by whom not known); not yet proven, as
+  Build's note still says the write is refused and the Payment Terms message
+  to Build & Test is unsent since 30 Nov. Next: Basheer asks Build to send
+  it; if it works, close the Backlog entry. (a): a reminder on every code
+  commit (`shell_guard.py` check 6: "do later steps build on this one? then
+  propose `/code-review` before the next step and write 'Reviewed up to
+  <hash>' in the plan's progress table") plus one line in
+  `cabio-e2e-testing` §1; shown, waiting for his yes.
+- Parked by Basheer (travelling; later today). Not yet written: P102 Seen
+  3 and the tracker's Reviews line (the chore check keeps showing the
+  review as due until then). Documentation tidy-up also due today, not run.
+- Review resumed (afternoon). (b) proven: Basheer asked Build to send a
+  message to Plan & Chore; two arrived in `to-plan-and-chore.md`, so the
+  worktree can now write the mailbox. Backlog entry "Build session can't
+  empty or write the mailbox file" to be closed in the docs batch.
+- Message from Build (5 Dec): test message, nothing to do. Basheer: seen.
+- Message from Build (5 Dec): take up Payment Terms (Activity Type table and
+  Marketing User Access done) — ask whether the leadership review has
+  happened, re-check the plan's 12–13 Nov code references against `main` and
+  BR-ORG-04/05, say which session builds it and when; no decision changes.
+  Basheer: after the code-review reminder (a).
+- (a) built (Basheer: "Go ahead with the reminder"): `shell_guard.py` check
+  6 adds a reminder (never a block) on any commit with staged files under
+  `backend/` or `sales-os-app/`; one line in `cabio-e2e-testing` §1.
+  Pipe-tested in throwaway repos, 6/6 (code+docs, frontend, `git -C` → new
+  note; docs-only → old P102 note; `scripts/` only and non-commit → none).
+  Build's worktree gets it when its branch next takes `main`. P102 Seen 3;
+  Reviews line written; Backlog mailbox entry closed. Review done.
+- Message from Build (5 Dec): Demo Qualification stays parked until Plan &
+  Chore sends back a replanned, approved plan (four plan gaps, Q-H1 reply,
+  "Adoption first" build-or-wait; next migration 0072). Basheer: after the
+  reminder.
+- Documentation tidy-up made weekly (Basheer, 5 Dec; was every alternate
+  day): `due_today.sh` `SWEEP_EVERY_DAYS` 2 → 7, `doc-integrity-sweep` skill
+  (title, description, Frequency; old step-down proposals removed), sweep
+  log's weekly-check line. Next due 9 Dec (last sweep 2 Dec); the chore check
+  now prints nothing today.
+
+## 2026-12-05 — Demo Qualification replanned (Plan & Chore)
+
+- From Build's 5 Dec message: four step-1 gaps (Build, 1 Dec), Q-H1, and
+  "Adoption first" build-or-wait. Put to Basheer one by one with examples;
+  he took every recommendation (3 and 4 after a simpler re-ask): N17 one
+  "On from" date per feature (replaces switch + turn-on date; ADR-038 Impact
+  reworded); N18 latest switch-on date counts after off/on; N19 build with
+  the paper's draft questions as placeholders; N20 build on Dev now, to UAT
+  only after the adoption gate (N10 revised); N21 created at Clinical
+  Evaluation or later: "Recorded", not a qualified demo; N22 who actually
+  decided is stored, each answer linked to its question. E2E plan steps 2,
+  6, 14, 15, 26, 38, 53–56 reworded; Backlog Q-H1 line updated. N18 has no
+  manual E2E step (needs a demo ending while switched off); left to the
+  build's automated tests. Next: message to Build (shown first).
+
+- 16:32 — Docs batch pushed: `1ab9574` (P102 reminder, weekly tidy-up) and `569d110` (Demo Qualification replan, Harness review, archive). The two Backlog changes (Build mailbox entry closed, Q-H1 line) did not get into `569d110` though `stage_docs.py --backlog` listed them as staged; they go in the wind-up docs batch. Cause not found; if it happens again, look at how the tool stages Backlog. Wind-up 16:36: 4 corrections (retro file).
+
+## 2026-12-06 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-06_0648.dump`,
+  1,126,866 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-22_1646.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-06 — /progress-update skill: read before writing, cold reader (Plan & Chore)
+
+- 5 Dec entry run: one line ("a table of who can do what") was written from
+  `9e23779`'s commit title, not the Backlog entry it pointed to (business
+  rule matrix check); other lines failed a six-months-later read ("two
+  builds", "corrections", "asked Plan & Chore"). The skill's check step
+  covered style and numbers only. Basheer: make the changes (6 Dec).
+- Skill changed: read before writing (every line from the archive entry or
+  the document itself, never a commit title); "Six months from now" rule in
+  "How it reads"; cold reader before showing (fresh agent sees only the
+  draft and flags unclear lines; fixes come from the sources); per-line
+  sources only on request. Not committed; goes in the docs batch.
+- 5 Dec entry redone under the new rules: the cold reader flagged 14 points,
+  about half real (fixed from the sources), the rest terms Basheer knows (Dev,
+  UAT, session names, Pranav). Then laid out as Markdown for Google Docs
+  "Paste from Markdown"; Basheer: "This is better" — made the skill's
+  standard layout. Open: tell the cold reader the reader is Basheer (asked).
+
+## 2026-12-06 — Mistakes not going down; software factory idea — parked (Plan & Chore)
+
+- Basheer: the multi-session setup needs hand-holding on every step; wants a
+  "software factory" (he gives requirements; sessions plan, build and test
+  with little intervention). Proposed shape: three gates for him (product
+  decisions, accept the finished feature, UAT move); builder, reviewer,
+  tester and coordinator roles; machine checks; risk levels; one
+  "waiting for Basheer" list; prerequisite a disposable test database (Dev
+  is live and Activity rows can't be deleted). Would absorb the parked
+  Session Hand-off plan's 8 decisions.
+- Mining past mistakes into role skills: transcripts kept only from 6 Nov
+  (142 files, 571 MB; Claude Code's default 30-day clean-up); older record
+  is the archives (Jul–Dec), Process-Rules-History, Process-Improvements,
+  retros. Asked: raise `cleanupPeriodDays` (not answered).
+- Basheer: harness upgrades haven't reduced mistakes. Counted: 57 in 20
+  sessions 10–17 Nov (2.9 a session), 121 in 40 sessions 18–26 Nov (3.0);
+  190 in 8 days 27 Nov–4 Dec (sessions not counted; counting from his
+  messages since 29 Nov); 5 Dec 10 in 3 sessions. Per-session rate flat;
+  totals up with more sessions. Cause (my reading, not measured): upgrades
+  were mostly more written rules; only machine checks (shell guard, commit
+  hooks) reliably stopped repeats. Proposed: no new written rules, machine
+  checks for the top 3 kinds (unclear explanations → fresh checker on
+  replies; unchecked claims → flag), weekly per-session count with a
+  two-week cut-off, prune rules. Parked by Basheer (travelling).
+
+## 2026-12-06 — Rule matrix checked against the code (Plan & Chore)
+
+- Basheer chose the full check (Backlog "Business rule matrix: review…").
+  77 rules, one matrix row each, none missing or doubled. A scratchpad
+  script looked for every code name in the "Where it's enforced" cells in
+  `backend/`, `sales-os-app/src`, `scripts/` and `Physical-Schema.sql`:
+  two not found, both renamed (`YourTargetLine` → `MyTargetsCard`, `cfa886c`;
+  `stagnant_deals` → `stagnant_opportunities`, `176ec74`). The 31 rules whose
+  wording changed since `c356004` (8 Oct) were read against their code.
+- Wrong row: BR-OP-09 said the Won/Lost product rule is "not built"; it is
+  built (`_product_edit_refusal`, `_replace_closed_items`, `add_item` /
+  `delete_item` refuse on Won/Lost; tests `TestProductsLockOnClosedOpportunity`,
+  `TestClosedProductSaveReasonAndNote`).
+- 22 rows carried build status, hashes or E2E results; proposed copy in the
+  scratchpad drops them (26 lines change). Rules doc itself has stale
+  wording found on the way: BR-FIN-09's "Closing date passed" bullet (the
+  Target vs Actuals late list it describes was removed; `past_closing_by_owner`
+  counts the owner only), BR-OP-16's Enforcement line, BR-ORG-04's heading
+  ("manual E2E pending"; passed 5 Dec) and Reference (D1–D16; plan has D19).
+  Basheer: both (matrix and the rules lines). Applied: matrix (26 lines),
+  Business-Rules BR-OP-16 (also its "Where shown" Build-branch wording),
+  BR-FIN-09, BR-ORG-04; Backlog entry removed (done).
+
+## 2026-12-06 — Explainer videos and User Manual: decisions; plan review (Plan & Chore)
+
+- Basheer's answers (written into the Explainer plan): about 2 min a video
+  (D5), demo customer now (D11), story order 4,5,6,7,3,8,9,10,11,12,2,1
+  (D10), phone layout 500 px (D4). Demo logins (D12): "Test - Sales Rep"
+  → "Demo Rep", "Test - Area Manager" → "Demo Manager" (Imaging,
+  Mangalore), Fahad the colleague, "Demo Hospital, Mangaluru"; Basheer makes
+  the login changes on the Users screen and signs in for each capture.
+  Read-only Dev check first (Basheer's yes): neither test login owns an
+  Opportunity; Test - Area Manager has 2 open next actions due 7 and 15 Aug.
+- User Manual (plan D18–D21, Basheer): Part A is the SOP, no separate
+  document; Why/Outcome per task; manual describes UAT only; manual and
+  videos are the last step of every UAT move (also in
+  Deployment-Topology). Video scripts built from the Part A task (Explainer
+  plan D14).
+- Another tool added Explainer plan D13 (reusable script + `explainer-video`
+  skill, build step 4) and `docs/Explainer-Video-Production-Workflow.md`.
+  My review: the workflow file follows that tool's video
+  (`.scratch/01-My-Work-Rep-enIN-v3-neerja.mp4`), not v8; it lacks the
+  agreed steps (script from the manual, screens and script shown first,
+  Basheer signs in, wording check) and a rule for saving during capture.
+  Basheer: he prefers that tool's final video to v8. Proposed: make it the
+  template (D8, D4 at 390 px ×2), keep the workflow file, add the missing
+  steps and the saving rule, copy the video out of `.scratch` to
+  `Desktop\Cabio\Explainers`. Parked (Basheer travelling) — not answered.
+
+## 2026-12-07 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-07_1213.dump`,
+  1,132,273 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-23_0711.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-07 — Probe sets clickable page, v2 (Plan & Chore)
+
+- The 2 Dec clickable page was missing from Desktop\Cabio; copied back from
+  the 2 Dec scratchpad as `Probe-Set-Sale-Flow.html` (same as the MP4).
+- New `Desktop\Cabio\Probe-Set-Sale-Flow-v2.html` (Basheer's asks): Back/Next
+  on the left, always in view; whole diagram fits the window; arrows leave
+  from box sides; commentary box with a fixed top under the sliders; arrows
+  to steps 7, 8 and 9 from step 6, no C → 1 arrow (as in the paper PDF);
+  buying block (A–C) in its own blue box above a dashed line; more space
+  between steps 4–6; faint coloured box borders; text-encoding line added.
+- Basheer: good enough for now; he will use v2 to show the Cabio leadership
+  team. The original page, MP4, GIF and online copy still have the old
+  arrows (7 → 8, 8 → 9, C → 1); not changed.
+
+## 2026-12-07 — /progress-update: 6 Dec entry; cold reader told the reader is Basheer (Plan & Chore)
+
+- 6 Dec entry written; the cold reader flagged 15 points, the real ones fixed
+  from the archive. Basheer: "the summary is reading a lot like what I would
+  like". Open question from 6 Dec answered (Basheer: yes): the cold reader's
+  task now names Basheer as the reader and lists terms he knows (Cabio,
+  Sales OS, Dev, UAT, Claude, session names, Cabio's people) so they aren't
+  flagged. Skill change uncommitted — next docs batch.
+
+## 2026-12-07 — Handover note trimmed; My Work check dropped (Plan & Chore)
+
+- Basheer: the explainer videos are now worked on by the second Plan & Chore
+  session ("PC" = Plan & Chore; I first misread it as another computer and
+  wrote that into the handover note — corrected after lunch). This session
+  leaves them alone. Docs batch commit: later (Basheer).
+- Dropped (Basheer, 7 Dec): the overdue UAT query naming who switched My Work
+  to another person (7 visits, 26–29 Nov, archive 1 Dec baseline). The weekly
+  usage check still counts those visits.
+- Handover note trimmed: finished UAT backup, rule-matrix and skill lines
+  merged into one docs-batch line; explainer, probe-sets and tidy-up lines
+  shortened (details already in the archive 2–7 Dec).
+
+## 2026-12-07 — Explainer videos: other tool's builder reviewed; D15, D16 (Plan & Chore, second session)
+
+- Reviewed the other tool's uncommitted `scripts/build_explainer_video.py`,
+  `docs/explainer-storyboards/01-my-work-rep/storyboard.json` and
+  `.claude/skills/explainer-video/SKILL.md`. Rebuilt video 1 from the
+  storyboard plus the other tool's 8 screenshots (its own folder, not
+  handed over) in the scratchpad: 137.745 s, 780×1688, same as
+  `.scratch/01-My-Work-Rep-enIN-v3-neerja.mp4`; frames at 11 points
+  identical (mean pixel difference ≤ 0.04).
+- Basheer: demo customer as proposed (plan D15); that video is the
+  template, drafts to `Desktop\Cabio\Explainers\drafts`, screenshots in
+  their own folder, finished video moves up only once he's happy, only
+  `storyboard.json` in the repo, "deals" → "Opportunities" when video 1 is
+  remade (plan D16). Skill to gain: show Dev records first, UAT-only
+  check, D15–D16.
+- Next (after his lunch): builder and skill edits, Dev vs UAT check of the
+  New Customer form, video 4 script. Login changes (D12): Basheer, not
+  done yet.
+- Clash: another Plan & Chore session on this PC trimmed the shared
+  handover note to say the videos belong to another session on his other
+  PC — raised with Basheer, handover note not touched by this session.
+- Later 7 Dec — video 4 "Add a New Customer": two script reviews applied
+  (Basheer approved; Why title "Every visit starts with a customer").
+  Dev vs UAT check: New Customer form, Customers list and help "?"
+  unchanged since UAT `0b36a75`. Basheer did the two login changes (D12).
+- Saved on Dev (Basheer's yes, 7 Dec), as Demo Rep: customer "Demo
+  Hospital, Mangaluru" (Mangalore zone, Payer Behavior Unknown,
+  Multispeciality Hospital). The "Did you mean" screen was shown by typing
+  "Demo Hospital" and then cancelled; nothing else saved.
+- Capture: Basheer found approving each screenshot slow. Fixed with a
+  helper that keeps one Chrome debugging connection open (one "Allow"
+  click) and runs every step as a job — phone size 390×844 at 2×, so
+  780×1688 screenshots. Basheer approved moving it into the project:
+  `scripts/explainer_capture.py` (start / run / stop) and
+  `scripts/explainer_capture_lib.js`; explainer-video skill section 3 and
+  the production workflow Step 3 point to it. First test timed out (gave
+  up after 30 s, before Basheer saw the prompt) → now waits 3 minutes, and
+  the skill says to tell Basheer first and start only once he's ready.
+  Retest passed: one Allow click, phone size 390×844 at 2×, test screenshot
+  saved, stop put the tab back to normal size.
+- Draft built: `Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4`,
+  116.1 s, 8 scenes (builder output). Waiting for Basheer's review.
+- Video review (pasted, 7 Dec), 3 points, Basheer's go: field rings raised
+  so the labels sit inside; + ADD tap was already there but its ring ended
+  just before it — rings now stay on through every tap and taps last 0.9 s;
+  customer page: wider title ring, then + LOG ("log a visit"), then
+  0 OPPORTUNITIES, one at a time. Five scenes rebuilt, same length;
+  frames checked.
+- Second review (pasted, 7 Dec). Basheer: go with "Payer" said as
+  "pay-er" (spoken script only) and the summary points lighting up one
+  at a time as read (new optional `bullet_fracs` in the builder; video 1
+  unchanged); Mangalore/Mangaluru and typing on screen left as they are.
+  "Cabio" pronunciation: three samples made; Basheer chose the plain
+  "Cabio" spelling — the one already in the script. The second "Cabio"
+  (why scene) replaced with "the app" so it can't sound different
+  (Basheer, 7 Dec); rebuilt, 115.3 s.
+- Basheer: "page" unclear in "The new customer's page opens…"; four
+  sample clips made, he chose "The page for the new customer opens
+  straight away…". Scene rebuilt, rings re-timed; video 115.4 s.
+
+## 2026-12-07 — Two sessions of the same kind clashing: analysis and decisions (Plan & Chore)
+
+- Basheer: two Plan & Chore sessions running together step on each other
+  (shared handover note, archive written in parallel). Cause: the setup
+  assumes one session per kind — one handover note, inbox and retro file per
+  kind; `stage_docs.py` picks archive sections by kind name only; due chores
+  shown to every session of a kind; nothing tells a session a twin is
+  running. Today: this session rewrote the shared note's explainer line
+  (misread "PC session" as another computer); both sessions have uncommitted
+  edits in the Explainer plan.
+- Proposed four parts: session numbers (own note, archive name, inbox);
+  a who's-running list shown each message; file claims with an edit guard;
+  due chores in session 1 only. Basheer (7 Dec): full set; numbers given
+  automatically at start-up; its own plan, not part of the parked 29 Nov
+  "Direct Hand-off Between Sessions" plan. Plan to be written next.
+- Plan written: `docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md`.
+  Basheer (7 Dec) answered the 10 open decisions "all as recommended":
+  session 2's own note, "(Plan & Chore 2)" archive headings for session 2
+  only, running until /exit or 4 hours idle, leftover-note pick-up, automatic
+  plan claims with "hand it over", shared append-only files never claimed,
+  due chores in session 1 only, one daily retro counting both, Build
+  messages to session 1, lock covers shell writes too. Plan Approved.
+- 19:12 — Step 1 (who's-running list) built and pushed: `7cbb8f4`
+  (`.claude/hooks/sessions.py`, 11 new tests pass; mailbox tests 10 still
+  pass). Differs from the plan's addendum in place only: in `.claude/hooks/`
+  and its own every-message hook entry, not inside reply-checklist.sh. This
+  session took number 1 first and was renumbered to 2 by hand (cut-over
+  decision).
+- Step 2 (own note per number) built: `/plan-and-chore` now shows the note
+  for the session's number (shown by `sessions.py`, no longer by
+  reply-checklist.sh); after a summary session-start.sh asks
+  `sessions.py note`; leftover-note offer to session 1. 17 tests pass;
+  mailbox and session-clock tests still pass; after-summary path checked
+  live on this session (shows note 2). This thread's line moved to the new
+  `.claude/session-handover-plan-2.md`; the main note keeps a one-line
+  pointer.
+- Step 3 built: `stage_docs.py` kinds `plan` (any "Plan & Chore" not
+  followed by a number) and `plan2` ("Plan & Chore 2"); 11 tests pass (1
+  new). Refusing to stage a whole file the other session owns moved to step
+  4 (needs the claims). Today's entries all say "Plan & Chore" (the
+  explainer one "Plan & Chore, second session", now session 1): today's
+  batch picks them by name. Session 2's note tells it its heading and kind.
+- Step 4 (plan lock) built and switched on: `sessions.py guard` behind
+  `.claude/hooks/plan-lock.sh` on edits and shell commands; first Plan &
+  Chore session to edit a doc under docs/ owns it; shell writes (> >> tee,
+  Set-Content/Add-Content/Out-File) count; staging a claimed file whole
+  refused (stage_docs.py --whole and, added, plain `git add`); "hand it
+  over" = `sessions.py handover <file> <n>`. 24 tests pass (7 new); wrapper
+  checked on throwaway files. Claims start empty: edits before the switch
+  don't count.
+- Step 5 built: on `/plan-and-chore`, session 2 is told to skip the chore
+  check and the missed-retro check (session 1 does them) and is given its
+  mailbox; the mailbox hook gives session 2 only
+  `.claude/inbox/to-plan-and-chore-2.md`, session 1 keeps
+  `to-plan-and-chore.md`. Session tests 25 pass (1 new), mailbox tests 11
+  (1 new), session-clock tests pass.
+- Step 6 written (Basheer approved the wording): plan-and-chore skill gets a
+  "Two Plan & Chore sessions at once" section; session-messages,
+  doc-integrity-sweep and harness-engineering name session 2; CLAUDE.md one
+  line; Process-Rules-History entry. Main note's outdated "owned by the
+  second session" line: Basheer chose to keep its next steps and drop the
+  ownership words — Plan & Chore 1 had already rewritten it as its own NOW
+  line, so no edit was needed.
+
+## 2026-12-08 — UAT backup (Plan & Chore)
+
+- UAT backup run (Basheer's yes): `cabio_uat_2026-12-08_0633.dump`,
+  1,140,020 bytes, check passed (537 entries); pruned
+  `cabio_uat_2026-11-24_0621.dump` (14 kept). Docker Desktop needed a
+  forced close after 30 s (script handled it). Basheer copied it to
+  Google Drive.
+
+## 2026-12-08 — Probe sets page shown to leadership (Plan & Chore)
+
+- Basheer (8 Dec): he showed `Desktop\Cabio\Probe-Set-Sale-Flow-v2.html`
+  to the Cabio leadership team on the evening of 7 Dec. Now waiting for
+  the paper's 8 answers (Backlog "Machine-and-probe sets in Phase 2").
+- Q1–Q3 answered and recorded (Backlog entry); option B (machine plus
+  probe accessories) rejected by Basheer — the set's lowest price must
+  show when a rep adds it — so fixed sets stay for Phase 1 (BR-CAT-08).
+- USG list review: Cabio's "USG List as per sales history" checked by
+  script (80 rows); Dev and UAT catalogues read (read-only, Basheer's yes
+  for UAT). Basheer: "Portable USG Machine B/W" is its own category.
+  UAT has an empty brand "L741". Message to the leadership team (5
+  questions, 3 fixes we make, the new category) sent by Basheer 8 Dec;
+  text in `Desktop\Cabio\usg-list-review-leadership-msg-plain.txt`.
+  Waiting for their replies. Basheer sends from WhatsApp Desktop, where
+  the stars did not turn into bold, so the sent version has no stars.
+- Message from Plan & Chore 2 (8 Dec 15:48): the weekly usage check is
+  due today. Basheer: take it up now, step by step.
+
+## 2026-12-08 — Plan & Chore 2's leftover note cleared (Plan & Chore)
+
+- Start-up leftover-note check fired as built: note 2 still held the
+  finished parallel-sessions line. Nothing to merge (training lines were
+  already in the main note); both stale lines cleared (Basheer's yes).
+  Cause: session 2 didn't follow the existing handover-note rule
+  (finished work moves out) — a slip, not a missing rule; for today's retro.
+- Basheer (8 Dec): no harness change now; watch a couple more runs of two
+  Plan & Chore sessions, then adjust.
+- Pending-planning list: I listed the Sales Loss Report plan as waiting on
+  19 Nov answers; Basheer: it's already on UAT (moved 29 Nov, UAT move
+  plan D2). Stale handover line, not checked before listing. Note line cut
+  to the one still-open question (activity privacy rule).
+
+## 2026-12-08 — 11 Dec team training planned (Plan & Chore)
+
+Plan drafted: `docs/Team-Training-December-Implementation-Plan.md`.
+Basheer decided (D1–D6): cover everything moved to UAT since the
+extended team's 29 Aug walkthrough (moves of 8 Sep, 11 Sep, 27 Sep,
+25 Oct, 10 Nov, 29 Nov — not only since 25 Oct); Part A everyday selling
+on the 12 explainer workflows, in a rep's day-to-day order (add customer,
+first visit, Opportunity, activities, next actions, stages, split, lead,
+My Work last); Part B targets and plans; Part C reviewing the team;
+managers get B+C in one session, reps B; best practices with each
+workflow. Overdue paper Q5: due today is not overdue, but the app (My
+Work, Overdue tab, Hand Over Work count it, 0 days overdue) is changed
+only if Haroon's team asks. D7–D13 put to him (leadership-only items,
+Haroon checks best practices, live in-app delivery, UAT with own data,
+two sittings, reps' B after managers', usage measure).
+
+Later 8 Dec: all 13 decisions answered by Basheer. D8 yes (Haroon checks
+the best-practice lines). D9: Haroon in Bangalore and Kochi, Basheer in
+Kozhikode, Mangalore team joins the Bangalore sitting; videos sent as each
+is finished. Explained best practice 4 (a visit logged without its
+Opportunity leaves it on "Not visited" and the Stagnant report,
+`reporting/repository.py:100`) and how My Work helps plan the day and week
+("My customers this quarter" empty until a rep has an approved plan). Full
+plan shown for review. He agreed the best-practice note and two trainer
+guides as next steps.
+
+Mistakes Basheer had to point out or I corrected: said 27 Sep was the
+first UAT move after the walkthrough (8 Sep and 11 Sep moves missed);
+listed the data-quality check as counting overdue without reading it
+(it doesn't; corrected before he relied on it); listed "rate your
+hospitals" as a rep step in Part B, but only Admin or GM rate hospitals
+(BR-ACC-04) — Basheer pointed it out; fixed. He also pointed out the Daily
+Activity Report was missing from Part C (built 6–7 Aug, so outside D1's
+"since 29 Aug" scope); proposed adding it — Basheer agreed. Added as
+Part C item 1, D1 widened to "plus older screens in a manager's routine";
+plan marked Approved; Backlog "Adoption first" now points at the plan for
+training mode, content and the usage measure. Basheer: Audit Log, and
+everything in the menu's Administration section, is Admin/GM only — out
+of team training (matches `DemoApp.tsx:104-119`; plan section 4).
+
+## 2026-12-08 — Onboarding research paper for expert review (Plan & Chore 2)
+
+Basheer asked how to edit the draft "Add a New Customer" explainer script
+(edit `docs/explainer-storyboards/04-add-customer/storyboard.json`, rebuild
+with `--only <scene ids>`; only changed scenes are re-recorded), then for
+current practice on SaaS rollout, onboarding and day-to-day help. Web
+search done; findings written up as a Claude Doc for outside experts to
+review: https://claude.ai/artifact/Kj3tk8yvUNpuq4kEdXfYaH. Covers rollout
+as change management (managers first, champions, 30/60/90 check-ins),
+in-app guidance (empty screens that teach, first-steps checklist,
+first-time hints, "?" help), checking ease of use (watch five users per
+role during the 11 Dec training visits, plus a 10-question ease-of-use
+form), six ease-of-use changes, and a two-phase AI helper (Phase 1
+how-to answers from the User Manual only; Phase 2 read-only questions on
+the user's own data under existing SBU rules; not to be built until usage
+rises). Checked against the code first: "?" help on 7 screens, empty
+screens say only "No … yet", no checklist, hints, analytics or AI code.
+Sources are mostly vendors; headline percentages left out as unverifiable.
+Nothing decided yet — waiting on the experts' review.
+
+Mistake corrected before he relied on it: a made-up example used a button
+label "Log Visit"; the real label is "Log Activity".
+
+Later the same day: Basheer said the paper was not organised properly.
+Reorganised, with his OK, into
+`docs/Discussion-Onboarding-Adoption-AI-Helper-2026-12.md`: numbered
+sections, one merged list of reviewer questions, recommendations moved into
+the summary, Cabio's starting point in one section, sections 4–8 in the
+same three parts, a suggested order of work, technical notes in an appendix.
+Corrected while moving: the first draft said "four explainer videos drafted
+or planned"; the explainer plan lists 12, and 2 exist (video 1 trial,
+video 4 draft). A formal PDF follows the review.
+
+Expert review of the paper came back the same day (Basheer pasted it).
+Checked against our records: the 1 Dec check had no rep with a quarter
+target and no plans sent, so the reviewer's "targets and plans missing"
+point stands; the training plan (D12) already has managers set targets
+before reps plan, so it is shown as a training result, not a condition
+before 11 Dec. Basheer chose the 2-question pulse over the 10-question
+form, no message to Plan & Chore 1 (training plan already covers targets
+and plans), and all seven paper changes; now in the paper, with a new
+section 11 "Review outcome". Video links in "?" help: videos stay in the
+shared Google Drive folder (Explainer plan D2); the link opens Drive in a
+new tab, folder shared "anyone with the link".
+
+Second review pass (pasted by Basheer): four clean-ups made with his yes —
+section order (Review outcome now 10, Sources 11), a test task needing a
+target swapped for "find one of their open Opportunities", the summary's
+checklist mention qualified, a note that weekly figures outlive Render's
+one-week log via this archive. Videos stay on Drive for now (Explainer D2
+updated, Basheer). The weekly usage check due today was not yet run; sent
+to Plan & Chore 1's mailbox on Basheer's yes.
+
+Revised edition (Basheer's own rewrite, pasted 8 Dec): three adoption
+stages, operating rhythm, roles, adoption scorecard, leadership decisions.
+Checked against our records first; Basheer chose to replace the paper with
+it, keeping the reviewer questions (now 1.4), the review record (now
+section 13) and the AI build gate (usage up per the training plan, same
+questions recurring). Corrected: "deal" → Opportunity (twice); "primarily
+in Kerala" → Kerala and Karnataka (Bangalore, Mangalore zones); coverage
+plan and target treated as one plan (BR-PL-07, screen "Target & Coverage
+Planning"); roles → General Manager and Admin, SBU and Area Managers;
+salespeople no longer "maintain targets"; video examples now from the
+Explainer plan's list of 12; "original paper/research" wording removed.
+Not restored (not asked): per-claim source links, thumbs-up/down, help
+text shipping with each screen change. "Anyone with the link" sharing (and
+WhatsApp with it) added back to 5.3 on Basheer's ask.
+
+Basheer then wrote `docs/Onboarding-and-Adoption-Strategy-2026-12.md`,
+a strategy for leadership built on the paper. Reviewed, and with his yes:
+same fixes as the paper ("deals"; target and coverage plan as one plan,
+with the real flow — General Manager sets brand targets and approves each
+manager's committed figure, reps' plans approved by their manager, per
+`docs/Target-Plan-Training-Implementation-Plan.md`; roles named as in the
+app: General Manager, SBU and Area Managers, Sales Staff, Admin); added
+"Where We Are Today" (1 Dec findings, 11 Dec visits, Jan–Mar aim), roles,
+the usability test method (5.6), weekly review tied to existing screens
+(Overdue tab, Stagnant Opportunities, Pipeline Report, Customer with No
+Activity, Daily Activity Report), "usage has gone up" pointed to training
+plan D13 instead of new thresholds, the one-week log note, and a
+leadership decisions table (section 15). The two documents now link to
+each other: strategy for approval, paper as its research basis.
+
+## 2026-12-08 — Weekly usage check vs the 1 Dec baseline (Plan & Chore)
+
+Step by step, each with Basheer's yes. Sources: UAT server log 1 Dec 10:17
+UTC – 8 Dec 11:11 UTC (Render, temporary key `uat-log-pull-2026-12-08`,
+47,461 lines; starts where the 1 Dec pull stopped); UAT database count
+(read-only, 8 Dec 17:21, Admin view, rolled back; new period 2–8 Dec, today
+to 17:21). Scripts and outputs (they name people) stay in the session
+scratchpad. Names left out of this entry.
+
+**Database, per week (10–28 Nov baseline → 2–8 Dec).** Activities 171 →
+239; next actions closed 151 → 249 (highest of any period counted);
+Opportunities created 8.5 → 16; customers added 23 → 33; contacts added 7
+→ 11; close several at once 12 → 19; bell notifications read 1 → 6.
+Still nothing: target plans started or sent for approval, quarter targets
+set, contacts linked to Opportunities, Manager Notes. Open next actions
+1,119 → 1,105; piles 87 → 68 (179 next actions in them); 14 open on Won or
+Lost Opportunities (19).
+
+**Server log, 7 days (24 Nov–1 Dec in brackets).** Real requests 28,808
+(18,226). 162 visits from 127 addresses, typically 5 minutes (117, 93, 3
+minutes); 196 separate app opens (131). Old app copies in 5 visits (89).
+Saves: 42 activities logged directly (31), 183 next actions closed or
+changed (88); 34 customers added, 25 refused as duplicates (21, 14); 18
+new Opportunities refused as invalid (0 — the log does not say why);
+Opportunity edits refused 4 (18); server errors 0 (6). Bell list opened
+in 15 visits (1); Daily Activity Report for another person in 8 (2); My
+Work for another person 2 (7); Pipeline filtered 4 (7); Sales Loss Report
+1 (5).
+
+**Against D13 (training plan).** Opportunities 16 a week against "about
+19" — close, one week only. Overdue halved: overdue now 721 (UAT, 8 Dec
+17:32, read-only; due today, 24, not counted — D6); on 1 Dec 19:45 an
+estimated 724 (rebuilt from today's rows — next actions keep no history;
+the rebuild's open count, 1,119, matches the 1 Dec count). So overdue has
+not moved; "halved" means about 362. Monday Overdue review by every Area
+Manager: the log has no names, so not measurable from it.
+
+**The 18 refused new Opportunities (log, local check).** 5 bursts on 4–8
+Dec, each from one address within a minute or two (9, 2, 2, 2, 3 refusals),
+and every burst ended in a successful save seconds later — people fixed
+something and saved; nobody gave up. The log does not record which rule
+refused them; the create rules on UAT (`origin/uat`, opportunity
+service.py `create_opportunity`, validators.py) include the stage gates,
+BR-OP-17 (not as Won), BR-OP-19 (50 % or more needs a closure date) and
+the first-activity fields.
+
+## 2026-12-09 — Adoption measures and the Opportunity quality checks (Plan & Chore)
+
+Replacing training plan D13 ("usage has gone up"). Agreed with Basheer so far:
+judge adoption by whether planning, follow-up, keeping Opportunities current
+and manager reviews happen in the app; measures per rep, not team totals; each
+Area Manager judged by their team's progress. Basheer, 9 Dec: the manager's
+**weekly review per rep** and **Manager Notes on Opportunities not kept honest**
+are the key manager measures. The weekly review needs a new feature (every
+Manager Note needs a hospital); place proposed: a fifth My Work tab, beside the
+Showing box (`MyWorkScreen.tsx:41-46, 207-224`).
+
+**Opportunity mark (Basheer's idea, 9 Dec):** each Opportunity shows "needs
+attention" with the reason, so the rep fixes it before the manager has to; the
+manager writes a Manager Note on those still marked at the Monday review. Rep
+measure proposed: number of their Opportunities failing the checks each week
+(not the Manager Note count, which also falls if the manager stops writing).
+Basheer asked for the checks to come from "what does a good Opportunity look
+like" — 15 checks drafted (Business-Rules stage rules, 19 Nov scan, 8 Dec
+best-practice note): 1 duplicate, 2 no products/value, 3 no contact past Lead,
+4 too long in stage (BR-OP-06 limits), 5 skipped a stage, 6 closing date passed,
+7 closing date moved later twice+, 8 50 %+ with no closing date, 9 chance far
+from stage default, 10 50 %+ no visit in 30 days, 11 no open next action,
+12 next action overdue, 13 no visit in 30 days, 14 On Hold past restart date,
+15 open next action on a Won/Lost Opportunity. Note for Haroon drafted (5
+questions), not sent.
+
+**Log Activity label (Basheer, 9 Dec):** show what the activity is linked to —
+"Linked to <Opportunity>, <Customer>" on Opportunity 360, "Linked to
+<Customer>" on Customer 360 / My Work customer rows (today Customer 360 shows
+nothing; `LogActivityModal.tsx:419-429`). Message to Build & Test drafted, not
+sent; Project screen's label not checked.
+
+**UAT timing run (read-only, Basheer's yes, 9 Dec; Admin RLS context verified,
+rolled back; counts only).** Script and output in the session scratchpad
+(`C:\Users\Basheer\AppData\Local\Temp\claude\s\594603785853\scratchpad\opp_quality_timing.py`,
+`opp_quality_uat.txt`); Dev trial first (59 open, 0.11 s). UAT: 203 open
+Opportunities (184 Active), 92 Won/Lost. All 14 open checks in one query
+0.51 s; 15 one by one 2.0 s (slowest: no open next action 0.37 s). Failing:
+4 too long in stage 153 · 12 overdue next action 135 · 3 no contact 83 ·
+13 no visit 78 · 9 chance off 61 · 2 no products 60 · 8 50 %+ no date 50 ·
+10 50 %+ no visit 34 · 6 date passed 32 · 11 no next action 23 · 5 skipped 17 ·
+15 open on Won/Lost 14 · 1 duplicate 10 · 14 On Hold overdue 5 · 7 pushed 0.
+**All 203 open Opportunities fail at least one.** Trial settings: check 1 same
+customer + same product; 3 from Qualified; 9 30 points+. Not trusted yet: UAT's
+change history has only 294 Opportunity update rows (guess: recording started
+late on UAT — not checked), so check 7 (0) and check 4 (falls back to the
+created date) are unreliable until that's checked. Conclusion: speed is no
+problem; switching all checks on would mark every Opportunity — start small.
+Script kept as `scripts/opportunity_quality_check.py` (Basheer, 9 Dec: refine
+it to start with a few checks, then add more from the 15).
+
+**Check 4 and the history (Basheer, 9 Dec):** check 4 is BR-OP-06, switched
+off in the app since 11 Oct; the 153 was the script's own sum, not anything
+reps see. Basheer: the change history started about a month after UAT went
+live. **Second UAT run (read-only, Basheer's yes, 9 Dec; Admin RLS verified at
+start and end, rolled back; counts only; first attempt stopped on a script typo
+before part B):** change history starts 8 Sep 2026 (Opportunity rows from 8 Sep
+09:08); first Opportunity created 3 Aug (62 in Aug). Of 203 open Opportunities,
+60 were created before the history started and only 28 have a recorded stage
+move — check 4 stays out until it's switched on with its own history. Starting
+set 2, 3, 12, 13: flags 199 of 203 (4 clean); per Opportunity 1 problem 71,
+2 problems 99, 3 problems 29; flagged by only one check: 12 → 32, 3 → 25,
+2 → 11, 13 → 3. Script and output in the scratchpad
+(`C:\Users\Basheer\AppData\Local\Temp\claude\s\362587301874\scratchpad\uat_history_and_starter_set.py`,
+`uat_history_check.txt`).
+
+**Problems per Opportunity, 12 reliable checks (third UAT run, read-only,
+Basheer's yes, 9 Dec; Dev trial first; Admin RLS verified start and end, rolled
+back; counts only):** checks 4 and 7 left out (history), 15 is Won/Lost only.
+Per-check counts same as the morning run. Of 203 open Opportunities: 0 problems
+1 · 1 → 38 · 2 → 54 · 3 → 54 · 4 → 23 · 5 → 11 · 6 → 21 · 7 → 1 · 8 or more 0.
+Script and output in the scratchpad (`uat_problem_count_spread.py`,
+`uat_problem_spread.txt`, same folder as above).
+
+**The one clean Opportunity and per-rep lists (fourth UAT run, read-only,
+Basheer's yes, 9 Dec; Dev trial first; Admin RLS verified start and end, rolled
+back):** output names people and customers, so it stays in the scratchpad
+(`uat_clean_opportunity.py`, `uat_clean_opportunity.txt`, same folder) — not
+here. The one Opportunity passing all 12 is an early Lead (5 % chance), so it
+passes partly because the contact and closing-date checks start later. 13
+owners with open Opportunities, average problems 1.8 to 5.0 each. Basheer: per-rep
+figures go to the trainers for Part A (training plan D14).
+Basheer read the clean one in the app (9 Dec): its activities name the
+hospital's BME contact, but no contact is entered (customer or Opportunity);
+the rep wrote "buying in 2 months", but no closing date and it is still a Lead.
+So the checks catch empty fields, not a mismatch between what the activities say
+and the fields — that needs a manager reading it (Monday review). **Decided
+(Basheer, 9 Dec):** the contact check applies from Lead, every stage (script
+check 3 changed; new count not run yet). Open: closing-date check for every
+open Opportunity from Qualified, not only 50 %+ (asked, not answered); a check
+that reads the activity notes against the fields (asked 9 Dec).
+
+**Notes-vs-fields trial, one rep (9 Dec, Basheer's yes):** read-only UAT pull of
+one rep's 17 open Opportunities with all their activities, read by Claude
+(list in the session scratchpad, names people — not in the project). Found what
+the field checks can't: 1 Opportunity whose notes say PO received and won but
+still at Order (revenue missing); 1 with a "confirmed order" still at Demo;
+1 value that looks like a typo (240 L for 3 basic monitors — a guess, to check);
+5 more where stage or chance doesn't fit the notes; 4 where products or the name
+don't match the notes. Every one names a contact in the notes; none has one on
+the Opportunity. 34 of 159 activities say only "Done"; 94 of 159 are logged on
+the customer, not the Opportunity. Next: Basheer decides whether to do the rest.
+
+**Waiting items moved from the handover note (Plan & Chore, 9 Dec, to keep it
+under its size limit; still open):**
+- From 25–27 Nov: duplicates note for the team and the weekly-check message
+  with its table (status not recorded); architecture picture in the repo root →
+  `docs/`? (asked, not answered); Backlog entry "competitor's machine into
+  installed equipment on a loss" (offered, not answered); sample list waits on
+  Cabio's PO/invoice analysis; Sessions 2a/2b second half of Dec.
+- From 23 Nov: switch off the 13 unsold products once Product Deactivate is on
+  UAT; Backlog "Q1–Q6" → "Q1–Q5" fix (offered, not answered). 21–22 Nov:
+  Basheer to tell Haroon about Manager Note D5.
+- From 19 Nov: activity privacy rule — his call or Haroon's? (Backlog "Activity
+  log privacy hole"); good-example case studies (Backlog "Opportunity data habits").
+
+## 2026-12-09 — In-app guidance: a small Dev experiment first (Plan & Chore 2)
+
+- Checked what exists: "?" help on 8 screens (`helpContent.tsx`, counted;
+  the research paper's "seven" is off by one); 11 of 32 help pages agreed
+  (help catch-up plan section 7, counted), none since 26 Oct; help editor
+  approved 22 Oct, not built. Conflict found: Explainer D2 (8 Dec) links
+  the "?" panels to the Drive videos, but the help editor plan rules out
+  links in help.
+- Basheer's answers: video link as one "Watch the video" line with its own
+  editor box (Claude's recommendation) — written up as help editor plan
+  D12 but not saved (edit refused by the permission check; shown to
+  Basheer); empty screens: the lighter option, list to be planned; next-step
+  nudges: explore for the most-used workflows; leaning to upgrade the help
+  catch-up plan into an in-app help plan.
+- Then Basheer asked to try it small on Dev first, before planning the
+  whole thing ("don't boil the ocean"). He tries it himself. Claude's note:
+  Dev shows whether a change makes the next step obvious, not adoption
+  (the team works on UAT; the 11 Dec training would mix up any usage
+  numbers).
+- Four changes chosen (wording Claude's draft, Basheer OK): Customer 360
+  Activities empty box with Log Activity; Customer 360 Opportunities empty
+  box with New Opportunity; Opportunity page Stakeholders empty box with
+  Link stakeholder; "Watch the video" in the Account Management help.
+  Dropped: "set the next follow-up after a visit" — Log Activity already
+  has a required Next Action tab for those types (BR-ACT-04, checked in
+  `LogActivityModal.tsx`).
+- Built by Build & Test, uncommitted in the main folder (option B, Basheer:
+  "I am the only developer"); keep or drop after he tries it. Message sent
+  to Build & Test, 9 Dec 12:20. On hold until the result: help editor D12,
+  the plan upgrade (Q1), the empty-screen list, the nudge design.
+
+## 2026-12-09 — Guidance experiment message taken up (Build & Test)
+- Plan & Chore 2 message (9 Dec 12:20): four empty-screen guidance changes on Dev (Customer 360 Activities and Opportunities, Opportunity page Stakeholders, Account Management help video line), uncommitted in the main folder. Basheer: "Lets do it"; he will upload explainer video 4 to his Google Drive and give the link for the help line.
+- Built all four on Dev; checked at desktop width and 390 px, nothing saved (tsc, lint clean). Basheer's changes after seeing it: the video opens in its own phone-sized pop-up (new `HelpVideoLink.tsx`, Drive preview player) instead of a Drive tab; the tab's own "+ Add" / "+ Link" / "+ Log" buttons hide while the list is empty (app-header buttons untouched). Basheer checked it on his phone ("looks very nice"). Google's player shows an "Allow cookies" prompt inside the pop-up; it is Google's, not our code, and was left unclicked.
+- Plan & Chore 2's message (after Basheer's check): the five experiment files went into `stash@{0}` "guidance experiment" (pathspec, so other sessions' files stayed) so video 5 is captured against the committed screens. `git stash pop` once Plan & Chore 2 says the capture is done; Basheer then decides keep or drop.
+- Video 4 file: `C:\Users\Basheer\Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4` (7 Dec 21:10, only copy on this PC); script `docs/explainer-storyboards/04-add-customer/storyboard.json`.
+- **Bug found by Plan & Chore 2 while capturing video 5:** Customer 360, Activity tab header kept "ACTIVITY (0)" after logging an activity, even after Refresh. Cause: the count is read from the customer's account record (`activity_count`), but Log Activity only reloaded the activity list. Fix: `LogActivityModal.tsx` also reloads `["account", id]` and `["account-counts", id]` (4 lines). Refresh still reloads only the list, so an activity logged by someone else shows after reopening (it would need `ActivityTimeline.tsx`, a stashed file; left for after the experiment decision). Basheer checked it on Dev ("working"); committed and pushed as `77fa45a` (tsc, lint 0 errors; no front-end test suite).
+
+## 2026-12-09 — UAT backup; explainer videos 4 and 5 (Plan & Chore 2)
+- UAT backup: `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-09_1237.dump` (537 entries), 25 Nov dump pruned; Basheer copied it to Drive.
+- Video 4 "Add a New Customer": rebuilt from Basheer's reworded storyboard, then highlight timings and closing-screen text fixed ("Fix video 4 now"). Draft 120.6 s in `Desktop\Cabio\Explainers\drafts\04-add-customer\`. Waiting on Basheer to listen to the audio.
+- Video 5 "Log an Activity at a Customer": script approved by Basheer; captured on Dev with the guidance experiment set aside by Build & Test (`git stash`, "guidance experiment") so the screens match UAT. Log Activity form checked Dev vs UAT (commits 4f8d17e, 4109f11): same labels, same type names and icons, Call picked first. One permanent Dev record created as approved: a Visit at Demo Hospital, Mangaluru by Demo Rep, customer-level, next action "Send the SonoScape brochure" due 12 Dec. Draft 97.2 s in `Desktop\Cabio\Explainers\drafts\05-log-activity-customer\`; storyboard `docs/explainer-storyboards/05-log-activity-customer/storyboard.json`.
+- Script wording changed from what was approved, to match the screen: scene 1 "Tap Log Activity" → "Tap plus Log, next to Refresh" (the Activity tab's button is "+ Log"); scene 2 "Logged For stays on Me" → "stays on your own name" (it shows the rep's name); scene 5 "your Next Actions list" → "under Next Actions" (checked: the next action shows on the customer's Next Actions tab).
+- Found while capturing: the customer page's "ACTIVITY (n)" count stays at the old number after logging, even after Refresh, until the page is reopened (`Customer360Screen.tsx` passes the page's own count, which isn't reloaded). Same code on UAT. Fixed by Build & Test the same evening (`77fa45a`, see its entry above); no Backlog entry needed.
+- ffmpeg's final join failed twice because the draft was open in the player (second time this session) — a builder fix (write to a new file name when the old one is locked) to be offered.
+- Video 5 second pass: Basheer reworded scenes 1, 2, 4 and the closing screen (now three points); field rings widened to take in their labels and re-timed to his wording; rebuilt, 92.2 s, frames checked.
+- Video 5 third pass: Basheer reworded the intro, the idea scene and the closing voiceover ("on the same day"); rebuilt, frames checked.
+- Video 5 fourth pass: Basheer reworded the Next Action scene and dropped the third closing point; rings re-timed; rebuilt, frames checked.
+
+## 2026-12-10 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-10_0621.dump` (1,155,576 bytes, 537 entries), 26 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+- Leftover-note check changed (Basheer): this morning session 1 was asked to merge note 2 two minutes before Plan & Chore 2 started. Wind-up never merges note 2 by design (plan decision, 7 Dec). Basheer uses session 2 only on some days and may start it mid-day, so session 1 now mentions note 2 in one line while it changed in the last 3 days, and asks to merge only after 3 days unchanged (`.claude/hooks/sessions.py`, `STALE`); plan decision updated; hook tests 26 of 26 pass.
+- Doc tidy-up (weekly; started 10 Dec, paused at question e for a refresh). Fixed with Basheer's yes: Activity Type table plan Status → Built; parallel-sessions plan pointer → `.claude/hooks/sessions.py`; training plan Haroon-note path; handover note `f480723` marked pushed. Broken links 33 (3 new: 2 are the session-2 mailbox, made on first use; 1 fixed). Code notes all point to an open Backlog entry; plan-decisions guard clean; handover hashes valid. Slice: Team-Training-December, Target-Plan-Training and Session-Handoff plans. The four target-plan fixes are not built (no commit), which matters for the 11 Dec training. Waiting-on-people questions, one at a time: (a) overdue next-actions paper: Q1–Q3 settled through the training (Q3 = real dates, a line added to the Haroon note); Q4 visit compliance moved to Backlog "Visit compliance on My Customers", to be built with the My Work cockpit after adoption; Q5 settled; the leadership waiting line removed. (b) Pranav's demo checklist: still open; the 2 Dec meeting didn't happen, he promised it on a call 3 Dec and on WhatsApp 7 Dec, not sent; Haroon to follow up; not urgent (Basheer). (c) Payment Terms leadership review: after the adoption training; then one of the first features to build (Basheer; plan Status and Backlog updated). (d) Latheef Bhai's leak concern: closed, he reviewed the pricing feature and is OK with how it was built and deployed (Basheer; plan D12; waiting line removed). **Next:** (e) Haroon on elite V6 and SE-1202E; (f) a waiting line for the leadership USG list review (5 answers, sent 8 Dec); (g) a waiting line for Haroon switching off the 11 unused unpriced products. 13 have no price: 11 to switch off, 2 in use, waiting on (e). Then the sweep-log line.
+- District access, Imaging (UAT read-only check, Basheer's go-ahead, 10 Dec; one transaction as Admin, context checked, rolled back; script and output in the scratchpad `C:\Users\Basheer\AppData\Local\Temp\claude\s\102918114574\scratchpad\uat_zone_access*`). Before the change: Kodagu = Fazal and Fahad; Chikkamagaluru = Shruthi; no customers in either. Shruthi and Fazal (both Area Managers under Haroon) shared no district. Fahad has Dakshina Kannada and Uttara Kannada, which Fazal doesn't (told Basheer, no decision). Explained the visibility rule: an Area Manager sees every Imaging Opportunity on customers in their districts, plus their reports' Opportunities. So two Area Managers sharing a district see each other's Opportunities there, and removing it from one side only hides one way. Basheer then added Kodagu to Shruthi and Chikkamagaluru to Fahad in the User Directory (not re-checked on UAT). WhatsApp note to Haroon drafted (scratchpad `haroon-district-access-2026-12-10.txt`), not sent. Open: add a line on Shruthi's split edits and Manager Notes for those districts?
+- Moved from the handover note (10 Dec, note over 9,000 characters), word for word: **Training sessions for Haroon's team** (plan `docs/Target-Plan-Training-Implementation-Plan.md`, Draft; archive 5–10 Nov). Open: Naeem and Gopika pv not on Dev; Irfan leaving? (Basheer asking Haroon); Session 3 question; instalments; 9 tidy-up fixes (archive 6 Nov); Haroon's questions 12, 13, 15, 17–21 and screen suggestions, then the four fixes' own plan. **Waiting on Basheer:** price fields on products (5 questions); NPS hide/delete and Neutral/Passive; Traceability beyond-contract row 3 wording; demo qualification paper to send, P1 filter yes/no, Requested-list client diff; Backlog B5's three answers, then B6, B7 and the three yes/no plans (archive 13 Nov); Marketing User sweep plan and season-percentages carry-over (yes/no each); Chrome tab refresh to confirm SQL "Untitled query" is gone. Forecast plan (written by Antigravity; committed `8490bc9`): who reviews and finishes it? Open. At review, line 110 → BR-FIN-09. Parked to 5 Nov (Basheer): `docs/Marketing-Lead-To-Project-Implementation-Plan.md`, Draft; next: discuss D1–D9. Build & Test's question 2 (code reviews on multi-step builds): answered by the 5 Dec reminder? (drop if Basheer agrees).
+
+## 2026-12-10 — Explainer video 6 storyboard; exceptions and help-in-forms decisions (Plan & Chore 2)
+- Video 6 "Add an Opportunity for a Customer": storyboard drafted from User Manual "Create an Opportunity" and the form's code (`QuickLeadModal.tsx`, `CloseReminderModal.tsx` first-activity mode, `OpportunityItemAddRow.tsx`, Customer 360 Opportunities tab "+ Add"); Basheer reworded it. Since the 29 Nov UAT move the form's files changed only in 4f8d17e, 4109f11 (checked for video 5) and 77fa45a — nothing this video shows. Dev records approved (Basheer, 10 Dec): one Opportunity at Lead at Demo Hospital, Mangaluru (Demo Rep, one SonoScape ultrasound, made-up price), its first call, next action "Book a demo with the radiology head" due 15 Dec.
+- Found: at Lead the Indicative Value box shows only once a product is added (from Qualified otherwise); Basheer's scene 4 line about typing a value without a product was removed. 11 exceptions listed from the form's code; 5 fall into videos 4, 8, 9, 10, 12.
+- Decided (Basheer, 10 Dec): Explainer D17 (common path only; other-way videos only on request, linked from the "?") and D18 (no "?" inside pop-up forms today; a form video link joins the in-app guidance list on hold; video 6 linked from the Customer 360 and Opportunity Pipeline help meanwhile).
+- Captured on Dev 10 Dec as Demo Rep (7 screenshots, `Desktop\Cabio\Explainers\screenshots\06-add-opportunity\`). Saved on Dev, as approved: Opportunity "SonoScape ultrasound for the new wing" at Demo Hospital, Mangaluru (Lead, 5 %, owner Demo Rep, one SonoScape P25 elite USG Machine at a made-up ₹25 L, inside the app's ₹21–27 L price band), its first Call "Radiology head wants one SonoScape ultrasound for the new wing", and next action "Book a demo with the radiology head" due 15 Dec to Demo Rep. Draft built: 148.98 s (build log), frames checked; scene 8 title shortened to "Now on the customer's page" (it ran off the edge). Capture note: with two pop-ups open, the first "Create" button found is the hidden New Opportunity one; pick the button inside the top pop-up.
+- Video 6 corrections (Basheer, 10 Dec): end now shows the Customer 360 Activity and Next Actions tabs too (scene split in three, his words); a search scene added before quantity and price ("P25" typed in the product box); voice-only spellings "the Leed stage", "plus Leed button" and "lakh rupees" (picked from a sample clip, option 3); every ring widened (24 px above, 12 px elsewhere) and timed from the voice's own word timings. 3 extra screenshots taken; both pop-ups cancelled, nothing saved. Rebuilt: 176.40 s, 13 scenes (build log); Basheer: "Looks good". Lessons added to the explainer-video skill (section 6).
+- Video list (Basheer, 10 Dec): video 7 kept alongside video 3, sharing the Close Next Action scenes (the yellow box's "Close next action" opens the same form as "Mark to complete", checked in `LogActivityModal.tsx`); video 13 added — the top bar's + Log for every kind of activity, built later (Explainer D19).
+- Found while planning video 3: My Work's Next Actions tab shows only overdue and due-by-Sunday next actions (`backend/app/domains/reporting/service.py:448`), and the Opportunities tab never shows all Opportunities. Basheer's idea (three tabs, each with a drop-down) parked in Backlog until Haroon agrees.
+- Keeping videos current, discussed, not decided: redoing a scene is cheaper than a new video but still needs a capture, ring re-measuring, Basheer's wording and review rounds; growing demo data makes a retaken screenshot differ from its neighbours. Basheer's options: make videos on Dev before the UAT move; refresh manual and videos every few UAT moves instead of every one; or wait for Phase 1 to settle. Proposed, not answered: add in-app help to the UAT-move rule, and a "Screens shown" column in the video list. Back to Basheer next session.
+- Video 7 "Log an Activity on an Opportunity": storyboard drafted (`docs/explainer-storyboards/07-log-activity-opportunity/storyboard.json`, 9 scenes, 292 voice words counted) from User Manual "Log what you did" and "Finish a next action" and the code (`LogActivityModal.tsx`: with an open next action the form shows it in a yellow box, hides Date & Time and Notes, and the button reads "Close next action"; `CloseReminderModal.tsx`: "Closing this next action (due …)", Details and Follow-up tabs, follow-up starts with the old text, button Complete). Common path only (D17): the plain Log form with no open next action isn't shown. UAT check: since the 28 Nov `uat` branch these files changed in 4f8d17e, 39872d0, 4109f11, f9b7329 and 77fa45a; 39872d0 (close form's fallback type) and f9b7329 (Edit Opportunity owner) change nothing this video shows. Proposed Dev records (not yet approved): close "Book a demo with the radiology head" as a Visit ("Radiology head agreed to a demo at the new wing on 12 Dec"), follow-up "Do the SonoScape demo at the new wing" due 12 Dec to Demo Rep.
+- Video 3 and Haroon: the record parks only the My Work three-tab redesign until Haroon agrees (Backlog, 10 Dec); video 3 itself is not written as parked (D19 keeps it). Asked Basheer whether video 3 should wait for Haroon's answer.
+- Video 7 storyboard reworded by Basheer (10 Dec; 316 voice words counted, a little over the 250–300 target). Still to come: his yes to the Dev records, then capture.
+- Keeping videos current, Basheer's thinking (10 Dec, not decided): the four-step scene redo is what was done for video 6's added Activity and Next Actions tab scenes. Growing demo data makes a screenshot inserted between old ones hard to match, unless screens are edited to match (my view: retake the neighbouring scenes in the same sitting instead; a hand-edited screenshot can show something the app never showed). For the UAT-move rule, his options: (a) build or redo the videos on Dev before the UAT move, as now; (b) refresh the User Manual and videos once every few UAT moves, not every move; (c) wait for Phase 1 to settle before making more videos, then update videos, in-app help and manual periodically for small production fixes. Either way it stays heavy manual work. No choice made; the rule in `docs/Deployment-Topology.md` is unchanged.
+- Decided (Basheer, 10 Dec): video 3 waits for Haroon's answer on the My Work screen changes (Explainer plan D20; the planned changes are in Backlog "My Work as the rep's daily cockpit"). Video 7's Dev records approved with the follow-up due 12 Dec; capture next.
+- Decided (Basheer, 10 Dec): video 13 doesn't depend on video 3 (Explainer plan D19 edited).
+- Video 7 captured on Dev (10 Dec, Demo Rep, one Allow click): six screenshots, plus a spare of the Next Actions "Completed" list (`06b_completed.png`). The approved records were saved: "Book a demo with the radiology head" was closed as a Visit at 6:49 pm with "Radiology head agreed to a demo at the new wing on 12 Dec.", and the follow-up "Do the SonoScape demo at the new wing" is due 12 Dec, owned by Demo Rep (seen on the Activity tab, which now shows "ACTIVITY (2)", and on the Next Actions tab, with 1 pending and 1 completed). Rings are timed from the voice's word timings, with the 24/12 px margins. Built: 116.07 s, 9 scenes, `Desktop\Cabio\Explainers\drafts\07-log-activity-opportunity\`. I checked eight frames: the rings clear the field names, and outcome bullet 2 fits on two lines. Waiting on Basheer to listen.
+- Video 7, last app scene reworded by Basheer (10 Dec) to cover both lists. Split at his sentence into the Completed list (`06b_completed.png`; title "The old one is closed" is mine) and the Pending list ("So is the next step"). Rebuilt: 119.74 s, 10 scenes. Frames checked.
+
+## 2026-12-11 — UAT backup; trainer guides, Opportunity journey and quarter cycle pages; date format plan approved (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-11_0618.dump` (1,159,917 bytes, 537 entries), 27 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+- **Training prep (11 Dec).** Trainer guides for Part A sittings 1 (steps 1–5) and 2 (steps 6–11) drafted in chat; every button and screen name checked against the `origin/uat` code (tip `0b36a75`, 28 Nov). Two corrections found reading UAT's stage rules (`backend/app/domains/opportunity/validators.py`): Qualified needs Lead Source, Indicative Value and at least one product (the User Manual lists only the value); PO Number and PO Date are needed for Delivery & Installation, not at Order. Basheer's talking points added to steps 6–8: Demo is the first key milestone; Demo → Order is the business end, where a star closer's skill shows; collecting payment is part of the sales job, cash is king. The four target-plan fixes are not built anywhere: no commit on main, the UAT branch or the Build worktree; "short of" warning still in `TeamTargetsPanel.tsx:91`; Team committed still counts Rejected plans (`planning/repository.py:208` excludes only Draft). Training start moved to from 14 Dec, tentative, as Haroon's team is busy a few more days (Basheer after speaking to Haroon): training plan D15, Backlog "Adoption first", strategy paper line 67; the dated discussion papers left as they were. Opportunity-stage diagram: v1 https://claude.ai/artifact/K7mJYK3M8RdcST23X8ki1G (Basheer: conveys the essence but too plain; kept), v2 "Opportunity journey" https://claude.ai/artifact/22oDXAjQAv6vksLesyATkz (Basheer: good; changes to come so he can walk the team through it step by step). Both private. Win percentages from the User Manual; only Payment Pending's 98% checked in code (migration 0057).
+- Moved from the handover note (11 Dec, note over 9,000 characters), word for word: **/progress-update skill (archive 3 Dec):** **waiting for his yes:** "Gather" also reads Build's worktree (commits, archive copy, handover note) — 2 Dec entry missed Build's work. **Parked (Basheer, 29 Nov):** Session Hand-off plan (`docs/Session-Handoff-Implementation-Plan.md`, Draft, committed in `8dbafc4`) — 8 decisions put to him; waits until he picks it up again. Salesperson Performance paper section 10 (`d5b6a96`): product-cost question — Basheer checking with Haroon. **Payment terms plan APPROVED 12 Nov;** leadership review after the adoption training, then one of the first builds (Basheer, 10 Dec); E2E plan after that. UAT fill-in list (7 Opportunities) with Haroon; Ambalpadi: EMIs to Cabio (Fahad, 2 Dec) → Advance + instalments; 5 bank-loan customers not yet checked. Open on UAT: IQRAA value/lender, Gulf 5L line, SABA S50 Elite (archive 12–13 Nov).
+- **Lead Source at Lead (11 Dec).** Basheer asked whether Lead Source belongs at Lead: on UAT the "+ Lead" form leaves it optional and the app insists only at Qualified (`QuickLeadModal.tsx:560`, `validators.py:77`). Diagram Lead card's Habit now says fill it in at Lead (republished); question to Haroon whether to make it compulsory added to Backlog "Waiting on people" (not sent). Read-only UAT count (Basheer's yes; counts only, Admin RLS checked at start and end; script and output in the session scratchpad `uat_lead_source_missing*.`): 204 open Opportunities (Active or On Hold), 9 with no Lead Source, all 9 at Lead (9 of 114 Leads; Imaging 6, Critical Care 3); none at Qualified or later.
+- **Quarter cycle page (11 Dec).** Built and published (private) "The quarter cycle": Target → Coverage → Achieve → Revenue → Review on a ring, click a step for Who / Where in the app / What happens / Say; Achieve links to the Opportunity journey. https://claude.ai/artifact/5YkvLjdpPY3h7oLshsmydW, file `C:\Users\Basheer\AppData\Local\Temp\claude\s\135356297582\scratchpad\sales-cycle\index.html`. Screen names checked on `origin/uat`; plan rules from `docs/Target-Plan-Training-Implementation-Plan.md`; "only Won counts" from `planning/repository.py:619`. "Say" lines are drafts. Basheer: "This is good"; asked that Review carry on to the next quarter — done (Next becomes "Next quarter", loops; republished `1796967175-f20a`), "very good". Proposed a Year end card after Jan–Mar Review (running total from April resets; Year view settles the year; brand figures arrive when each brand sends them; from Annual Target plan D1, D25, D29, D31, D40, D42) and a quarter name in the ring's centre — **waiting:** go-ahead, and whether the card mentions the incentive settled at year end or only "the year's Won is final". Monthly cycle (Pranav: SonoScape moving to monthly): Phase 1 stays quarterly, monthly to Phase 2 (Basheer) — Backlog "Monthly planning and review cycle — Phase 2".
+- **Refresh command wording (11 Dec).** Basheer: after a planned refresh, start with plain `/plan-and-chore`, not `restarted` (which reads the last 30 messages back in and defeats the refresh). The three start skills (plan-and-chore, build-and-test, build) said "add `restarted` after a crash or restart"; now `restarted` only after a crash or a note-less stop, and a refresh recommendation names the plain command. Cutting the catch-up from 30 to 10 messages offered; Basheer: change the wording only.
+- **District access note sent (11 Dec).** Basheer: the 10 Dec WhatsApp note on district access (Kodagu → Shruthi, Chikkamagaluru → Fahad) is sent to Haroon; done. The open question on adding Shruthi's split-edit / Manager Note side effects is closed with it. Removed from the Plan & Chore 1 note.
+- **Year end card (11 Dec).** Basheer asked whether the card's three points show in the app; checked on `origin/uat` `0b36a75`: running total from April and the year's final figure — Target vs Actuals › Year view (`TargetVsActualsYear.tsx`; this year counts from Oct–Dec 2026, when targets started, and the screen says so); brand figures as each brand sends them — Brand Target Tracking ("Year starts in", D40, D42). Decided (Basheer): the card says only "the year's Won is final", no incentive line, because the app shows no incentive amounts (Annual Target plan D29) — the trainer can say it aloud if Haroon wants; no quarter name in the ring's centre ("Every quarter" already says it). Card added: reached from the Review step ("After Jan–Mar: the year end ›"), Next then starts the new year; the start panel mentions it. Republished `1796980460-fb01`; the page file moved to this session's scratchpad `C:\Users\Basheer\AppData\Local\Temp\claude\s\297851268295\scratchpad\sales-cycle\index.html` (the old scratchpad could not be published from).
+- **Quarter cycle page tweaks (11 Dec, Basheer).** Arrows between steps now one colour (light teal), no longer shading from one step's colour to the next. The Year end button became a two-way toggle, "Quarter review | Year end (after Jan–Mar)", shown on both the Review and Year end cards, so going back no longer needs Previous. Republished `1796981545-556d`.
+- **Trainer guide PDFs (11 Dec, Basheer's yes).** The two guides existed only in the morning chat; wording recovered from that session's transcript (revised steps 6–8 with Basheer's talking points) and rules re-checked against `origin/uat` `validators.py` (Qualified: Lead Source, Indicative Value, a product; Demo: Demo Start Date; Negotiation: closing date; Delivery & Installation: PO Number and PO Date). One change from the draft: step 3's habit adds "the Lead Source", matching the Opportunity journey page's Lead card. One page each, scratchpad `C:\Users\Basheer\AppData\Local\Temp\claude\s\297851268295\scratchpad\trainer-guides\Trainer-Guide-Sitting-1.pdf` and `-2.pdf` (built by `build.py` there). Waiting on Basheer to review.
+- Trainer guide PDFs approved (Basheer: "looks good", 11 Dec) and copied to `Desktop\Cabio\Trainer-Guide-Sitting-1.pdf` and `-2.pdf`.
+- Date format sweep — check done and plan drafted (11 Dec, Basheer: "plan the Date Format sweep"). Code search of `sales-os-app/src`: 6 date styles in use; root cause of "12/11/2026" is that the date boxes were never told the app is Indian English (`main.tsx:50`, no `adapterLocale`), so they fall back to US month-first. 9 typing boxes, 15 plain date boxes (follow the device setting), 8 places showing the raw stored date, 18 locale calls in 14 files; no server or export formatting. Plan `docs/Date-Format-Sweep-Implementation-Plan.md` (Draft, D1–D7 proposed).
+- Date format sweep decisions (Basheer, 11 Dec): D1, D2, D4, D6 as recommended. D3 reworded to name the three My Work lists it covers (asked which screen); D5 explained again; D7 not yet answered.
+- Date format sweep decisions (Basheer, 11 Dec, cont.): D3 as recommended; D5 option B (all 24 boxes through two shared boxes, after the impact analysis: main risk a date saved a day early from the India time offset, handled by one shared box and automatic checks; Clear button needed; video 8 Demo Start scene affected); D8 new, automatic checks on the shared boxes (the screens had 0 automatic tests, counted 11 Dec). D7 waits on the time estimate (about 1–1½ Build & Test days, estimate not counted). Basheer asked whether "AM" was agreed — plan says "am" (D2, D3); asked to confirm.
+- 11 Dec (Plan & Chore 1) — Date format sweep: browser walkthrough on Dev (as Haroon) of the six date styles: Opportunity Overview raw "2026-12-12"; Activity tab "11 Dec 2026, 10:51 am"; bell "10 Sept, 07:56 pm" (browser writes "Sept"); On Hold / Audit Log two-digit day "04 Dec 2026"; My Work "29 Oct · 43 days ago" (shown with Vivek in "Showing"); Log Activity box "12/11/2026 06:50 PM". Nothing saved (Log Activity closed with Cancel). D3 changed after the walkthrough (Basheer: "It should also show year as well right?"): My Work shows the year everywhere; only a Next Action due within 7 days keeps "Today 10:51 am" / "Fri 11 Dec". Code read: `MyWorkScreen.tsx:642` showed the weekday label for any future date, not just this week — now limited to 7 days. Plan updated (D3, scope, checks, addendum, lint no longer needs a My Work exception). Still open: "am" vs "AM"; D7.
+- 11 Dec (Plan & Chore 1, evening) — Date format sweep plan **approved** (Basheer): times in capitals, "11 Dec 2026, 10:51 AM"; D7 build on Dev now (after the 1–1½ day estimate). Plan status, D2/D3/D4, sections 1 and 3 and the test note updated; Backlog entry "Date format sweep across the app" now points to the plan. Who builds (Basheer): Build & Test builds the date sweep; Build builds the 4 Target & Planning fixes (Plan & Chore 2 writing that plan). Messages to Build & Test and Plan & Chore 2 drafted, held (Basheer: "no need to send yet"; drafts in the handover note). Points to pass on when sent: the Build & Test stash "guidance experiment" touches the same screens as the date sweep (keep/drop is Basheer's call); the old Build worktree holds the unmerged 5 Dec docs commit `649072a` and two unsaved notes.
+- 11 Dec (Plan & Chore 1) — doc tidy-up question e explained to Basheer: elite V6 on the ZYRA Koppam Opportunity and SE-1202E on one new marketing lead are the 2 of 13 unpriced products held back from switching off; asked of Haroon 23 and 29 Nov. Answer not given; tidy-up still paused at e.
+
+## 2026-12-11 — Explainer videos become trial runs; docs batch at end of day (Plan & Chore 2)
+- 10 Dec journal entry written for Basheer (`/progress-update`). His corrections: the district access WhatsApp note was sent to the Cabio leadership team (not drafted for Haroon; Plan & Chore 1's note still says not sent); the video question was decided.
+- Decided (Basheer, 11 Dec): Explainer plan D21 — the current videos are trial runs of each workflow; the full set waits until Phase 1 settles, then periodic refreshes with screenshots captured on Dev; no longer redone at every UAT move. Videos 8–13 go ahead as planned, as trial runs to see each workflow from the user's side. The User Manual is still updated with every UAT move. D6 marked replaced; `docs/Deployment-Topology.md` UAT-move rule and the User Manual plan (top note, D21) no longer include the videos. Answers the 10 Dec "keeping videos current" question.
+- Decided (Basheer, 11 Dec): docs-only changes are committed once, at the end of the day — not at a task's end, a break or a session restart (CLAUDE.md "Batch docs-only commits"). Closes the 10 Dec retro's open point.
+- Approved (Basheer, 11 Dec): the current versions of videos 4 (Add a Customer), 5 (Log an Activity at a Customer) and 7 (Log an Activity on an Opportunity), as trial runs that will change until Phase 1 settles. Explainer plan D22 (video 6 approved 10 Dec). The four MP4s copied (not moved, so the drafts stay for fixes) from `drafts\` up to `Desktop\Cabio\Explainers` (D16, Basheer's yes).
+- Video 8 "Move an Opportunity: Lead → Qualified → Demo": storyboard drafted (`docs/explainer-storyboards/08-move-lead-to-demo/storyboard.json`, 12 scenes, 358 voice words counted, over the 250–300 target) from User Manual "Move an Opportunity forward", "Say why a stage or status changed" and Part C "Stages, in order", and the code (`OpportunityDetailScreen.tsx` Edit Opportunity form: a Win Probability still at the old stage's usual figure follows the new stage's; Indicative Value shows from Qualified and is "(auto)" once products exist; Demo Start/End Date show from Demo unless REPEAT_ORDER or Fast-Track; `CloseReminderModal.tsx` stage-change mode: title "Why this change?", "Closing your next action (due …)", "Why the change? *", Follow-up starts with the old text, button Save). Usual figures from `docs/Seed-Data.sql`: Lead 5 %, Qualified 20 %, Demo 35 %. UAT check: since `origin/uat` these two files changed only in 4f8d17e, 39872d0, 4109f11 and f9b7329, all checked for videos 6–7; nothing this video shows. Proposed Dev records, not yet approved. Wider check at Basheer's request (all 15 app commits on `main` since `origin/uat` 0b36a75, 28 Nov: Activity Type table, Marketing User access, Hand Over Work, 77fa45a): none changes stage moves, Win Probability, Indicative Value, demo dates or the stage gates. Differences seen in this flow: the "Why this change?" Type list is read from the activity type table (list not opened in the video; Call is on both); Activity tab cards use named theme colours and text sizes in place of fixed ones (same colours; the same Dev cards were already in videos 5 and 7). Owner list shows reps only (Demo Rep is one).
+- Video 8 capture on Dev (11 Dec, as Demo Rep, Basheer's go-ahead): the first Save was refused, "Lead Source is required to advance to Qualified stage." Nothing saved. Cause: I took the stage needs from User Manual Part C "Stages, in order", whose Qualified row lists only Indicative Value; the server (`backend/app/domains/opportunity/validators.py` Lead → Qualified gate) also needs a Lead Source and at least one product, as `docs/Business-Rules.md` BR-OP-01 says. Plan & Chore 1 got this right for its "Opportunity Journey" deck. Basheer chose Coverage Plan; scene 3 gets one line about it. Then saved: Lead → Qualified (20 %, Lead Source COVERAGE_PLAN; Call "Radiology head confirmed the budget for the new wing."; follow-up "Do the SonoScape demo at the new wing" due 12 Dec 10:43) and Qualified → Demo (35 %, Demo Start and End 2026-12-12; Call "Demo machine booked for the new wing on 12 Dec."; same follow-up due 12 Dec 10:51). Activity tab shows ACTIVITY (4). 10 screenshots in `Desktop\Cabio\Explainers\screenshots\08-move-lead-to-demo\`. Seen: the Lead Source list and the Overview show codes (COVERAGE_PLAN) not names, and Dev's list has INDIAMART, CONFERENCE and META AD beyond the seed-data ten; the Overview shows demo dates as 2026-12-12.
+- Follow-ups (Basheer's yes, 11 Dec): User Manual Part C Qualified row now "Lead Source, Indicative Value and at least one product" (checked against `validators.py`); explainer-video skill lesson "check what a save needs from the rules, not the manual"; three Backlog entries — Lead Source shows codes, Overview demo dates, and a date format sweep across the app (Basheer's idea; the Why form's Date box shows 11 Dec as "12/11/2026", month first). Basheer asked whether a date fix means re-capturing the videos: yes for any video showing a date (most, not counted per video); offered to note in the sweep entry that it should land before the full explainer set (D21). Unanswered.
+- Video 8 built (11 Dec): rings and taps timed from the voice's word timings (scratchpad `word_times.py` saves the clips under the builder's own names and signatures, so the build reuses them); 155 s, 411 words; frames at 9 ring moments checked, the Overview demo-dates ring raised to clear its field names and that scene rebuilt. Waiting on Basheer to listen.
+
+## 2026-12-11 — Quarter-cycle videos 14–16 planned; Dev check of Jan–Mar and Apr–Jun 2027 (Plan & Chore 2)
+- **Video 8 approved** as a trial run (Basheer); D22 now covers 4–8; MP4 copied up to the Explainers folder.
+- **Quarter-cycle videos (Basheer, after reviewing session 1's quarter cycle page):** purpose is to see how user-friendly Target → Plan → Approval is, and to prepare Sessions 2a and 2b. Decided: D23 (three videos, one per cycle step: 14 Targets go down, 15 Plans come up, 16 Quarter-end review → next quarter's plan), D24 (video 16 only what feeds the next plan; Monday check moves to video 2), D25 (real logins Haroon → Arun Adarsh → Vivek). Not needed for the trial (Basheer asked, Claude agreed): a fixes estimate from Build & Test, a message to Plan & Chore 1.
+- **Gaps seen so far (code read, 11 Dec):** the plan form (`TargetPlanDialog.tsx`) shows only the quarter's target and the hospitals added (Visits, Amount, Objective) — no last-quarter result, no open Opportunities per hospital; no planned-vs-actual visits view anywhere (Backlog "Visit compliance on My Customers").
+- **Why 2028 in the 6 Nov dry run:** the archive gives only "no Dev data and no test uses it" (training plan decision, 6 Nov); no recorded problem with Jan–Mar 2027 itself.
+- **Dev read-only check (Basheer yes, 11 Dec; one read-only transaction as Haroon Sidheeq, GM, settings checked at start and end, rolled back; sanity counts non-zero):** Critical Care holds old test plans in both quarters. Jan–Mar 2027 (2026-Q4): Arun Adarsh ₹30 L Pending Approval, Nishad K V ₹12 L Approved, Vivek ₹45 L Rejected (created 30 Sep); Medion brand quarter target ₹10 L set by hand (22 Oct). Apr–Jun 2027 (2027-Q1): Arun Adarsh ₹30 L and Nishad K V ₹10 L Pending Approval, Vivek ₹45 L Rejected (13 Oct). No people's quarter targets in either; no 2027 seasonal pattern; brand years 2026 only (EDAN, Maquet, Medion). 2 notifications on these plans. Script and output: session scratchpad `dev_2027_quarter_check.py` / `.txt`.
+- **Clean-up of the 3 old Critical Care Jan–Mar 2027 test plans (Basheer yes, 11 Dec):** section L of the Annual Target E2E (parked 30 Oct) is look-only, no saves, no data needed, so the plans aren't needed (Claude's earlier "it reads these figures" was wrong, not read). First rehearsal with the app login (`DATABASE_URL`, cabio_app) stopped safely: plans deletable, notifications not (no DELETE rule on `notification`). The 7 Nov archive entry doesn't name its login; its script and transcript are gone; the 7 Nov schema had the same rules, so its 5 notification deletes must have used `ADMIN_DATABASE_URL` (as the July Opportunity deletes did). Rehearsal with `ADMIN_DATABASE_URL` (postgres, bypasses row rules; Basheer yes), rolled back: 3 plans (Arun Adarsh ₹30 L Pending, Nishad K V ₹12 L Approved, Vivek ₹45 L Rejected, all created 30 Sep), 6 plan accounts and 3 brand splits by cascade, 2 notifications (1 submitted, 1 approved); after: none left, all Dev plans 17 → 14. Script and outputs: session scratchpad `dev_remove_jan_mar_2027_test_plans.py`, `dev_remove_rehearsal*.txt`.
+- **Applied on Dev (Basheer yes, 11 Dec), `ADMIN_DATABASE_URL`:** same counts as the rehearsal — 3 plans, 6 plan accounts and 3 brand splits by cascade, 2 notifications; committed. Re-check in a separate read-only connection as Haroon (GM, settings checked): Critical Care Jan–Mar 2027 now has no plans and no people's targets; Medion's ₹10 L brand quarter target stays; the three Apr–Jun 2027 test plans stay; all plans 14, notifications 38 → 36. Explainer plan D26: videos 14 and 15 use Jan–Mar 2027.
+- **Video 14 storyboard drafted (11 Dec):** `docs/explainer-storyboards/14-targets-go-down/storyboard.json`, 10 scenes, from the code of Brand Target Tracking, Target & Coverage Planning (My Targets, Team Targets tabs), `MyTargetsCard.tsx`, `TeamTargetsPanel.tsx`, `SbuTargetBox.tsx`; none changed since UAT (`origin/uat` 28 Nov). Made-up figures reuse the 6 Nov dry run's: pattern 15/20/30/35; EDAN ₹400 L + 25% = ₹500 L (Jan–Mar ₹75 L); Maquet ₹200 L + 50% = ₹300 L (Jan–Mar ₹45 L); with Medion's existing ₹10 L the SBU target is ₹130 L; Arun Adarsh ₹75 L, Nishad K V ₹55 L; Vivek ₹45 L. Rough spots seen in the code: no bell when a target is set (only plan submitted/approved/rejected notify); the manual's Part A still describes the pre-tabs layout ("My Plan shows Your target for", "SBU Target & Plans → Team targets"); on year 2027 Brand Target Tracking shows Medion (April year) as Not set, its Jan–Mar 2027 figure sits under 2026.
+- **Quarter kept (Basheer, 11 Dec):** Jan–Mar 2027 stays over Apr–Jun 2027 despite the Medion split; video 14 scene 4 adds "Medion's year starts in April, so its January to March target is on the 2026 page." Plan D26 updated.
+- **Video 14 split (Basheer, 11 Dec):** the draft showed brands' own figures, the stretch and the SBU target to managers and reps, against Annual Target plan D26 (only Admin, GM and SBU Manager see the SBU target, stretched figures only; Brand Target Tracking opens only for Admin and GM). Split into `14-set-quarter-targets` (Haroon only, 7 scenes, 310 words) and `14b-your-quarter-target` (managers and reps, 6 scenes, 198 words); the earlier `14-targets-go-down` draft removed (never committed). D23 changed: split a step wherever its audiences see different things; 15 and 16 get the same check. Open: whether session 1's quarter cycle page shows the stretch (not checked).
+- **Dev query (Basheer yes, 11 Dec), as Haroon (GM), settings checked, rolled back** (`dev_cc_reporting_check.py`): 17 people visible; Critical Care: Arun Adarsh and Nishad K V (Area Managers) report to Haroon; Vivek (Sales Staff) reports to Arun; nobody reports to Nishad. So in 14b Vivek is Arun's only rep: ₹45 L shows the warning "₹30 L short of your own target (₹75 L)". Backlog entry added: bell when a target is set (Basheer, 11 Dec: Backlog, not a fifth fix). Manual rewrite of the target sections drafted for Basheer's review.
+- **Four target-plan fixes (11 Dec):** each quarter-cycle video runs into one (14b fix 1; 15 fixes 2 and 4; 16 fix 3). No build plan yet, none built; Sessions 2a/2b were to follow them. Recommended to Basheer: (c) write the fixes' build plan and ask Build & Test to size it, then choose fixes-first or train-on-today's-app; 14/14b go ahead, 15/16 wait. Basheer refreshed the session before answering.
+- **Target Plan Fixes plan drafted (11 Dec, Plan & Chore 2):** Basheer chose (c). `docs/Target-Plan-Fixes-Implementation-Plan.md`, Draft, from the training plan's 6–7 Nov decisions and a code read (Team Targets warning, plan form, roster counting, Target vs Actuals, brand rollups, approval). Decided by Basheer: D1 (Team Targets wording "the other ₹20 L is your own share"), D5 (only Haroon's managers' plans plus his own count), D8 (manager's row: team Won, own Won beside it), D11 (My Work sentence). Explained, still open: D2 (no "My team" for Haroon: it would count his team twice), D3 (Nishad not selling was Claude's wrong claim, no source; not in the plan), D4 (two brand splits vs one), D6 (uncommitted manager counts ₹0), D7 (new counting from Jan–Mar 2027), D9 (reps check lines), D10 (code re-read: only the last approved total is kept, not hospitals or brand split; `service.py:376-397`). Plan & Chore 1's retro says Build takes the four fixes; so the sizing message to Build & Test may not be needed — check with Basheer.

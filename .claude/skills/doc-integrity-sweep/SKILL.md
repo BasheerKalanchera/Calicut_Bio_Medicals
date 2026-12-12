@@ -1,9 +1,9 @@
 ---
 name: doc-integrity-sweep
-description: Cabio documentation tidy-up (every alternate day). Load when Plan & Chore's chore check says a doc-integrity sweep is due, or when Basheer asks for a documentation tidy-up, consistency sweep, or doc-sync check. Compares what the docs claim with what git shows, fixes gaps with one batch approval, and logs the result.
+description: Cabio documentation tidy-up (weekly). Load when Plan & Chore's chore check says a doc-integrity sweep is due, or when Basheer asks for a documentation tidy-up, consistency sweep, or doc-sync check. Compares what the docs claim with what git shows, fixes gaps with one batch approval, and logs the result.
 ---
 
-# Documentation tidy-up (every alternate day)
+# Documentation tidy-up (weekly)
 
 Why this exists: on 2026-09-24 one review turned up stale status claims,
 unrecorded test results, a month-old wrong memory note, and ~40 broken "see
@@ -41,7 +41,7 @@ and log it as partial.
 3. **Backlog items still marked open whose work has shipped:** search the
    Backlog for the feature names in check 2's commits.
 4. **Handover notes against git:** every commit hash or "uncommitted" claim
-   in `.claude/session-handover-plan.md`, `-build.md` and
+   in `.claude/session-handover-plan.md`, `-plan-2.md`, `-build.md` and
    `-build-parallel.md` is true right now.
 5. **Rotating slice:** 3 living docs not reviewed recently (use the log to
    see which were covered). For each statement of current status, check it
@@ -101,15 +101,14 @@ next sweep is due. A skipped log line means the reminder keeps firing.
 
 Moved here word for word from CLAUDE.md on 2026-11-29
 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M3):
-- **Documentation tidy-up, every alternate day:** counted from the last
+- **Documentation tidy-up, weekly:** counted from the last
   tidy-up, not tied to any other task. When Plan & Chore's chore check says
   it's due, load the `doc-integrity-sweep` skill and offer to run it.
-  *(2026-09-24, 2026-10-07, 2026-10-15)*
+  *(2026-09-24, 2026-10-07, 2026-10-15, 2026-12-05)*
 
-Every alternate day (Basheer, 2026-10-07; was daily), counted from the
-last sweep on its own (Basheer, 2026-10-15; was tied to the UAT
-data-quality check, which is now paused). Set in
+Weekly (Basheer, 2026-12-05; every alternate day from 2026-10-07, daily
+before), counted from the last sweep on its own (Basheer, 2026-10-15; was
+tied to the UAT data-quality check, which is now paused). Set in
 `.claude/tools/due_today.sh` (the tidy-up block): due when `SWEEP_EVERY_DAYS`
-(2) have passed since the last sweep-log line. Further cuts proposed, and **Basheer decides each change**:
-- after 14 days, if the last 5 sweeps each found ≤1 real issue → every 3 days
-- after 2 more quiet weeks → weekly
+(7) have passed since the last sweep-log line. Any further change is
+Basheer's to decide.

@@ -1,0 +1,95 @@
+{
+  "id": "14-set-quarter-targets",
+  "title": "Set the quarter's targets",
+  "footer_label": "Quarter cycle: Set the quarter's targets",
+  "output_filename": "14-Set-Quarter-Targets-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Haroon only (Admin and GM). Shows brands' own figures, stretch and the SBU target, which managers and reps must not see (Annual Target plan D26; Explainer plan D23). Never shared with the team.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Set the quarter's targets",
+      "body": "For the General Manager",
+      "voiceover": "Before a quarter starts, the managers need their targets. Let's see how you set the brand targets for the year, and divide the SBU's target among your managers.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Brands make the SBU target",
+      "bullets": [
+        "Each brand's figure, with your stretch",
+        "Spread across the quarters",
+        "Divided among your managers"
+      ],
+      "voiceover": "The SBU's target for a quarter is the total of its brand targets. You enter each brand's own figure with your stretch, the app spreads it across the quarters, and you divide the quarter's total among your managers. They see only their own figure, never the brands or the stretch.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_seasonal_pattern",
+      "kind": "app",
+      "kicker": "1 · BRAND TARGET TRACKING",
+      "title": "Seasonal pattern for 2027",
+      "screenshot": "01_seasonal_pattern.png",
+      "voiceover": "Open Brand Target Tracking, pick the year 2027 and the Critical Care SBU. First, the seasonal pattern: how the year is shared across the four quarters. Here, fifteen percent in January to March, twenty, thirty and thirty five. The total must be one hundred. Tap Save pattern.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_set_brand_target",
+      "kind": "app",
+      "kicker": "2 · BRAND TARGET",
+      "title": "Set target for a brand",
+      "screenshot": "02_set_target_edan.png",
+      "voiceover": "Next to a brand, tap Set target. EDAN's year starts in January. Enter the brand's own yearly figure, four hundred lakh rupees, and a stretch of twenty five percent. The stretched target, five hundred lakh rupees, shows below. Tap Save.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_brand_quarters",
+      "kind": "app",
+      "kicker": "3 · BRAND TARGET",
+      "title": "Each brand's quarters",
+      "screenshot": "03_brand_quarters.png",
+      "voiceover": "Do the same for Maquet. Open a brand to see its quarters. The stretched target is spread by the seasonal pattern, so EDAN's January to March target is seventy five lakh rupees. Medion's year starts in April, so its January to March target is on the 2026 page.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_team_targets",
+      "kind": "app",
+      "kicker": "4 · TEAM TARGETS",
+      "title": "Divide the SBU target",
+      "screenshot": "04_haroon_team_targets.png",
+      "voiceover": "Now open Target and Coverage Planning, January to March 2027, Critical Care, and the Team Targets tab. The SBU target is the brands' total, one hundred and thirty lakh rupees. Tap Set target next to each manager: Arun Adarsh seventy five, Nishad K V fifty five. They add up to the SBU target, so there is no warning.",
+      "timed_boxes": [],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06_outcome",
+      "kind": "outcome",
+      "kicker": "BEFORE EACH QUARTER",
+      "title": "Things to remember",
+      "bullets": [
+        "Seasonal pattern first, then brand targets.",
+        "Divide the SBU target among the managers.",
+        "Do it before the managers plan."
+      ],
+      "bullet_fracs": [
+        0.2,
+        0.45,
+        0.72
+      ],
+      "voiceover": "Things to remember before each quarter. Set the seasonal pattern first, then the brand targets. Divide the SBU target among your managers. And do it early, so the managers can pass their targets on before the team starts planning.",
+      "pad_after": 0.55
+    }
+  ]
+}

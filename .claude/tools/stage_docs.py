@@ -14,7 +14,10 @@ git's index only this session's sections; the working files are not changed.
 It can't see who wrote a line inside a section: lines another session added
 under this session's heading go in with it. Check `git diff --cached` after.
 
-Usage: stage_docs.py plan|build|parallel [--whole FILE ...] [--backlog TITLE ...]
+Kinds: plan (Plan & Chore 1), plan2 (Plan & Chore 2), build (Build & Test),
+parallel (Build).
+
+Usage: stage_docs.py plan|plan2|build|parallel [--whole FILE ...] [--backlog TITLE ...]
                      [--archive HEADING ...] [--dry-run] [--repo DIR]
 """
 import argparse
@@ -22,8 +25,12 @@ import re
 import subprocess
 import sys
 
+# Two Plan & Chore sessions can run at once (2026-12-07,
+# docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md): session 2 heads its
+# entries "(Plan & Chore 2)"; "plan" is session 1, any "Plan & Chore" not followed by a number.
 SESSION_RE = {
-    "plan": re.compile(r"Plan\s*(?:&|and)\s*Chore", re.I),
+    "plan": re.compile(r"Plan\s*(?:&|and)\s*Chore(?!\s*\d)", re.I),
+    "plan2": re.compile(r"Plan\s*(?:&|and)\s*Chore\s*2\b", re.I),
     "build": re.compile(r"Build\s*(?:&|and)\s*Test", re.I),
     "parallel": re.compile(r"\bBuild\b(?!\s*(?:&|and)\s*Test)", re.I),
 }

@@ -121,6 +121,8 @@ code or changing structure. On any conflict, the document wins over this file.
 - When an agreement between sessions changes (e.g. commit order), write it the
   same turn where the other session looks — its plan's progress table or its
   handover section. *(2026-10-06)*
+- Two Plan & Chore sessions can run at once: numbers, notes, plan lock and
+  chores are in the `plan-and-chore` skill. *(2026-12-07)*
 
 ## Commit approval
 - **Every commit needs its own explicit approval, shown first.** Before running
@@ -130,9 +132,9 @@ code or changing structure. On any conflict, the document wins over this file.
 - Applies to every commit: feature, fix, docs-only follow-ups, checklist commits,
   checkpoint commits. No size exemption. *(2026-09-23)*
 - **Batch docs-only commits:** docs-only changes (handover, Backlog,
-  Progress-Archive, plan tweaks) accumulate and are committed together at a
-  natural pause — end of a task, before a break, or before a session
-  restart — not one commit per edit. Feature/fix commits stay separate and
+  Progress-Archive, plan tweaks) accumulate and are committed together once,
+  at the end of the day — not at a task's end, a break or a session
+  restart, and not one commit per edit *(2026-12-11)*. Feature/fix commits stay separate and
   first; the post-commit checklist may ride in the next docs batch. Each
   batch still needs its own explicit approval. *(2026-10-03)* For a build
   that has a pre-E2E review, the docs go in one batch after the review and

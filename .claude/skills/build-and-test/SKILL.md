@@ -46,7 +46,11 @@ Moved here word for word from CLAUDE.md "Session handoff" on 2026-11-29
 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M1 and M2); the same text
 is in all three session-start skills.
 - **Starting a session:** Basheer types `/plan-and-chore`, `/build-and-test`
-  or `/build` (add `restarted` after a crash or restart). Each skill
+  or `/build`; add `restarted` only after a crash or a session that
+  stopped without saving its note. A planned refresh (/exit at 2 hours
+  or 25 messages) uses the plain command: the note is fresh, and
+  `restarted` would read 30 old messages back in (Basheer, 2026-12-11).
+  When recommending a refresh, say exactly that. Each skill
   says what that session does and leaves to the others. `/build` builds a
   plan in its own copy of the code (a git worktree) while Build & Test is
   testing, and merges once at the end. Each session has its own

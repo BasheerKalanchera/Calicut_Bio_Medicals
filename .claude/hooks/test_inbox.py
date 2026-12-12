@@ -51,10 +51,12 @@ class Hook(unittest.TestCase):
         self.box.mkdir(parents=True)
         self.transcript = self.root / "t.jsonl"
 
-    def run_hook(self, first=None, prompt="next message", cwd=None):
+    def run_hook(self, first=None, prompt="next message", cwd=None, session_id=None):
         if first is not None:
             self.transcript.write_text(json.dumps(typed(first)) + "\n" + json.dumps(typed("later")), encoding="utf-8")
         payload = {"transcript_path": str(self.transcript), "prompt": prompt, "cwd": str(cwd or self.root)}
+        if session_id:
+            payload["session_id"] = session_id
         env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
         out = subprocess.run(
             [sys.executable, "-I", "-X", "utf8", SCRIPT], input=json.dumps(payload),
@@ -96,6 +98,22 @@ class Hook(unittest.TestCase):
         self.assertEqual(main_folder(wt).resolve(), self.root.resolve())
         (self.box / "to-build.md").write_text("From Plan & Chore", encoding="utf-8")
         self.assertIn("From Plan & Chore", self.run_hook(first="/build", cwd=wt))
+
+    def test_plan_and_chore_2_reads_only_its_own_mailbox(self):
+        (self.box / "to-plan-and-chore.md").write_text("For session 1", encoding="utf-8")
+        (self.box / "to-plan-and-chore-2.md").write_text("For session 2", encoding="utf-8")
+        sessions = self.root / ".claude" / "sessions"
+        sessions.mkdir(parents=True)
+        self.transcript.write_text(json.dumps(typed("/plan-and-chore")) + "\n", encoding="utf-8")
+        (sessions / "s2.json").write_text(json.dumps({"kind": "plan-and-chore", "slot": 2, "started": "2026-01-05T09:00:00",
+                                                      "transcript": str(self.transcript)}), encoding="utf-8")
+        shown = self.run_hook(session_id="s2")
+        self.assertIn("Mailbox for Plan & Chore 2", shown)
+        self.assertIn("For session 2", shown)
+        self.assertNotIn("For session 1", shown)
+        shown = self.run_hook(session_id="s1")  # not on the list: session 1's mailbox
+        self.assertIn("For session 1", shown)
+        self.assertNotIn("For session 2", shown)
 
     def test_bad_input_is_silent(self):
         out = subprocess.run([sys.executable, "-I", SCRIPT], input="not json",

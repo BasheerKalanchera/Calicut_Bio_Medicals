@@ -1,6 +1,6 @@
 # Demo Qualification — Implementation Plan
 
-**Status:** Approved 2026-11-30 (Basheer; N1–N12, with D1–D16 from the paper).
+**Status:** Approved 2026-11-30 (Basheer; N1–N12, with D1–D16 from the paper); replanned 2026-12-05 (N17–N22, Build's four step-1 gaps, Q-H1 and Adoption first; Basheer). Next migration number 0072.
 **Traceability rows:** 6.1 "Demo outcome tracking + demo-to-sale
 conversion" (Partial; signed, the outcome half). The demo-to-sale
 conversion report (6.1, Not started) is its own plan (N8). The checklist, the manager's
@@ -30,13 +30,21 @@ New for this plan:
 - N7. Switch-on day (D3, D8): Opportunities at Qualified need the checklist and approval before moving to Demo; those already at Demo whose demo hasn't ended can't move past Demo until their checklist is approved; those whose demo has already ended are left as they are and never count as qualified demos — Basheer, 2026-11-30
 - N8. The demo-to-sale report is its own plan, after this one (Backlog "Demo-to-sale conversion report"). This plan records what it will need: the demo outcome and end date, and which demos were approved — Basheer, 2026-11-30
 - N9. The Configuration screen (Administration menu, Admin and GM) is where anything in Cabio Sales OS is made configurable, not only demos: features are built switched off and turned on when the sales team is ready, and the screen sets how and when each is turned on. The general direction is ADR-038. This plan builds the screen with its first feature, "Demo qualification"; the Stage-Limit Alerts plan adds the next. Each change is recorded (who, when, what) in the Audit Log — Basheer, 2026-11-30
-- N10. Built and tested on Dev with the feature off; reaches UAT with the next normal move, still off; Admin or GM turns it on when Haroon's team is ready — Basheer, 2026-11-30
+- N10. Built and tested on Dev with the feature off; reaches UAT, still off, only once the adoption gate opens (N20); Admin or GM turns it on when Haroon's team is ready — Basheer, 2026-11-30, revised 2026-12-05
 - N11. How a feature is turned on (N9's "how"): each feature on the screen says whether it applies to the whole company or to chosen business units, and the screen offers only that. Demo qualification: the whole company, because N5's tick box already picks the machines. Stage-limit alerts: chosen business units (D15) — Basheer, 2026-11-30
-- N12. When a feature is turned on (N9's "when"): besides on and off, Admin or GM can set a date it turns on by itself, for example from 1 January, shown on the screen as "Turns on 1 Jan". Lighter alternative, not chosen: on and off only, switched by hand on the day — Basheer, 2026-11-30
+- N12. When a feature is turned on (N9's "when"): besides on and off, Admin or GM can set a date it turns on by itself, for example from 1 January, shown on the screen as "Turns on 1 Jan". Lighter alternative, not chosen: on and off only, switched by hand on the day — Basheer, 2026-11-30. **Shape changed by N17:** one "On from" date in place of a switch plus a date
 - N13. Switch-on day, an Opportunity at Demo with no demo end date counts as "not ended" (N7): checklist and approval before it moves past Demo. Found writing the E2E plan (Q1): 6 of 8 open at Demo on Dev have no end date — Basheer, 2026-11-30
 - N14. A demo that ended before switch-on is left as it is (N7): no checklist, and no demo outcome needed to move past Demo (E2E plan Q2) — Basheer, 2026-11-30
 - N15. The demo outcome (N6) is needed only when the Opportunity has a ticked product. A customer who hasn't chosen a machine still has one listed (a product is required to reach Qualified today), so the rep lists the machines to be shown. A ticked product added to an Opportunity already at Demo blocks it from moving past Demo until its checklist is approved, as on switch-on day, so swapping products can't skip the check (E2E plan Q3) — Basheer, 2026-11-30
 - N16. An Opportunity created straight at Demo for a ticked product (New Opportunity pop-up, or converting a marketing lead) saves: the checklist is filled in the pop-up and sent for approval on save; it can't move past Demo until the manager approves or the GM uses the urgent override (N4), and it doesn't count as a qualified demo until then. Not chosen: refusing it with "create it at Qualified first" (more steps for the same result) (E2E plan Q4) — Basheer, 2026-11-30
+
+Replan, from Build's step-1 gaps (1 Dec) and its 5 Dec note:
+- N17. One "On from [date]" per feature replaces the on/off switch and the turn-on date (Build's gap 1). Blank means off; turning it on today fills in today; a future date shows "Turns on 1 Jan"; past dates are refused on screen. That date is the switch-on day N7, N13 and N14 count from, so the plan and the record can't disagree. Not chosen: keep the switch and the date and store the switch-on day separately — Basheer, 2026-12-05
+- N18. Turned off and on again: the latest "On from" date counts as the switch-on day (Build's gap 2). Example (made up): on 1 Jan, off 10 Jan, on 1 Feb; Fahad's demo that ended 20 Jan, while it was off, is left as it is. Not chosen: the first date counts — Basheer, 2026-12-05
+- N19. The build doesn't wait for the final checklist questions (Q-H1, Pranav): built with the paper's seven draft questions as placeholders (section 5), replaced on screen (N1) before the feature is turned on — Basheer, 2026-12-05
+- N20. Built on Dev now, switched off; it goes to UAT only once the adoption gate opens (`docs/Deployment-Topology.md` "UAT moves wait for adoption"; Backlog "Adoption first"). Not chosen: park the build until training shows results — Basheer, 2026-12-05
+- N21. An Opportunity created at Clinical Evaluation or later (D6) fills in the checklist with no approval; its card shows "Recorded" and it does **not** count as a qualified demo, so entering an Opportunity late can't skip approval (Build's gap 3) — Basheer, 2026-12-05
+- N22. The record shows who actually approved or rejected, apart from who was asked: Fazal away, Haroon approves, the card and record say Haroon (Build's gap 4). Each saved answer also links to its question, besides keeping the wording of the day (build detail, nothing on screen) — Basheer, 2026-12-05
 
 ## Figures and sources
 
@@ -94,8 +102,8 @@ still off, until Admin or GM turns it on.
 - My Work, "Demos to approve": one block per Opportunity: name (hospital),
   rep, demo date, "Open".
 - Configuration: one block per feature: its name, a line on what it
-  does, the on/off switch (or one per business unit, N11) and the
-  turn-on date if set (N12).
+  does, and its "On from" date, blank when off (or one per business
+  unit, N11; N17).
 - Checklist question editor: one block per question (wording, answer
   type, required, up/down arrows).
 - Product Catalog, Add and Edit Product: the new tick box on its own row.
@@ -152,15 +160,17 @@ still off, until Admin or GM turns it on.
 
 - New tables (names checked against `docs/Physical-Schema.sql` at the
   build): `feature_switch` (feature_code, scope COMPANY / SBU, sbu_id empty
-  for a company-wide switch, is_on, turns_on_date for N12, audit
-  columns; ADR-038); `product.needs_demo_qualification`
+  for a company-wide switch, on_from date, empty = off, for N12/N17;
+  the feature is on when on_from ≤ today; audit columns; ADR-038); `product.needs_demo_qualification`
   (boolean, default false; Add/Edit Product pop-ups in
   `ProductCatalogScreen.tsx`, `:703`, `:926`);
   `demo_checklist_question` (sbu_id, wording, answer_type, choices,
   is_required, display_order, is_active); `demo_checklist` (opportunity_id,
-  status DRAFT / PENDING_APPROVAL / APPROVED / REJECTED, approver_id,
+  status DRAFT / PENDING_APPROVAL / APPROVED / REJECTED / RECORDED (N21),
+  approver_id (who was asked), decided_by_id (who decided, N22),
   decided_at, reject_reason, is_urgent_override, override_reason);
-  `demo_checklist_answer` (checklist_id, question_wording, answer).
+  `demo_checklist_answer` (checklist_id, question_id, question_wording,
+  answer; N22). Qualified demos count APPROVED only.
 - Opportunity: `demo_outcome` (POSITIVE / FOLLOW_UP / NEGATIVE),
   `demo_outcome_note`.
 - Gate: `validators.py` Qualified → Demo and Demo → Clinical Evaluation

@@ -25,9 +25,24 @@ For Basheer's personal journal, to see the project's day-by-day progress.
 Before writing, check that every archive entry for the day is covered,
 including chores (backup, checks, tidy-up, retros). Commits alone miss them.
 
+Read before writing (Basheer, 6 Dec): every line comes from the archive
+entry, or the document an item points to (Backlog entry, plan, rule),
+read in full. Never write a line from a commit title alone. If what an
+item means or why it matters isn't clear, open its source before writing
+it. (5 Dec entry: a Backlog entry described from a commit title as "a
+table of who can do what"; it was really a check of where each business
+rule is enforced.)
+
 ## The entry
-Plain text in one box, ready to paste. No technical names, file names or
-commit codes. Start with the date and a one-line summary of the day.
+Markdown in one box, ready for Google Docs "Paste from Markdown" (Basheer,
+6 Dec): `## <date>` heading, then the one-sentence summary, `###` per
+session, bold group headings (`**Plans and decisions**`), `- ` bullets.
+A long item may be a short main point with indented sub-bullets (four
+spaces) for its details; still one topic per bullet. Below the box, the
+first time in a session, remind him: Tools → Preferences → "Enable
+Markdown", then Edit → Paste from Markdown. No technical names, file
+names or commit codes. Start with the date and a one-line summary of
+the day.
 
 Group by session (Plan & Chore, Build & Test, Build), dropping a session
 that did nothing that day. Under each, one line per item. When a session
@@ -58,12 +73,30 @@ separate skill, not built yet (Backlog "What is pending skill").
   shorthand ("Phase 2 first"). The app's names for things ("Opportunity")
   stay.
 - At most one semicolon per line; more means two points: merge or cut.
+- Six months from now (Basheer, 6 Dec): each line must make sense on its
+  own to someone who doesn't remember the day. It says what was done and
+  why it matters, and names what it refers to ("the Activity Type table
+  and Marketing User Access", not "two builds"; "mistakes Basheer had to
+  point out", not "corrections"). No session hand-offs or internal
+  process words ("asked Plan & Chore", "mailbox", "retro" is fine).
 
 ## Check before showing
 Re-read the draft against every rule in "How it reads" and "Truthfulness",
 line by line, and fix what fails. Then check that every number is in the
 sources and every archive entry for the day is covered. Show only the
 checked version; no list of what was fixed unless Basheer asks.
+
+Cold reader (Basheer, 6 Dec): then give the draft, and nothing else (no
+sources, no conversation), to a fresh agent (Agent tool, general-purpose)
+with this task: "This is one day's entry in a project owner's journal,
+to be read six months from now by its owner, Basheer, who won't remember
+the day. He knows these terms, so don't flag them: Cabio, Sales OS, Dev,
+UAT, Claude, the session names (Plan & Chore, Build & Test, Build), and
+the names of Cabio's people (e.g. Haroon, Pranav). List every line that doesn't make sense on its own, uses an unexplained
+term, or doesn't say why it matters. Reply with the lines and the reason
+only." Fix each line it flags from the sources (never by guessing), then
+show the entry. If it flags nothing, show the entry as is. (Reader named
+as Basheer, with his known terms: Basheer, 7 Dec.)
 
 ## Truthfulness
 - Keep "built", "tested", "approved" and "planned" distinct.
@@ -76,10 +109,14 @@ checked version; no list of what was fixed unless Basheer asks.
   ones can be left out.
 
 ## After showing it
-Below the box, name the sources in one line. Make any changes Basheer asks
-for. Nothing else to record.
+Below the box, name the sources in one line. Say where a particular line
+came from only when Basheer asks (Basheer, 6 Dec: a per-line source list
+clutters the reply). Make any changes Basheer asks for. Nothing else to
+record.
 
 ## The standard to match (2 Dec entry, approved by Basheer 3 Dec; three lines fixed to the rules the same day)
+Match its wording; its plain-text layout is superseded by the Markdown
+layout in "The entry" (6 Dec).
 ```
 2 Dec 2026 — The Activity Type table passed testing on Dev, the Hand Over Work plan was approved, and part of Rudrappa's work moved to Abijith P.
 

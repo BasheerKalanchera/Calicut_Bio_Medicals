@@ -14,3 +14,6 @@ __pycache__/
 
 # Session mailboxes (session-messages skill): short-lived, recorded in Progress-Archive
 .claude/inbox/
+
+# Live Plan & Chore sessions (who's running; docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md)
+.claude/sessions/

@@ -24,18 +24,29 @@
   (plays on any phone, no app login); the clickable pages later from the
   app's own address, next to in-app help (Google Drive shows an HTML page
   as text, not as a page), so until then the clickable pages are used in
-  training sessions only — Basheer, 2026-12-03
+  training sessions only — Basheer, 2026-12-03. The "?" help panels link
+  to the Drive copies (folder shared "anyone with the link can view") while
+  the videos are still being made; the finished set moves to the app's own
+  address on Render at the first UAT move after the adoption hold lifts,
+  and the links switch then — Basheer, 2026-12-08
 - D3. One made-up demo customer followed through all 12 videos, set up on
   Dev under a test Rep login: a made-up hospital (e.g. "Demo Hospital,
   Kozhikode") with SonoScape Opportunities. Activities can't be deleted, so
   these rows stay on Dev; the exact list of records is shown to Basheer
   before anything is saved — Basheer, 2026-12-03
-- D4. Screens captured at phone width (390 px): reps mostly use the app on
-  a phone — Basheer, 2026-12-03
+- D4. Screens captured in the app's phone layout: reps mostly use the app
+  on a phone — Basheer, 2026-12-03. Width 500 px, Chrome's narrowest
+  window, which still shows the phone layout (was 390 px) — Basheer,
+  2026-12-06
 - D5. Each video: 5–8 screens, a one-line caption each, the button to
-  press highlighted, about 30–60 seconds (estimate) — Basheer, 2026-12-03
+  press highlighted — Basheer, 2026-12-03. About 2 minutes each (was
+  30–60 s; the accepted trial ran 3 min 22 s with the voice-over) —
+  Basheer, 2026-12-06
 - D6. When a screen changes, the videos that show it are redone in the
-  same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03
+  same catch-up as the User Manual (User Manual plan D15) — Basheer, 2026-12-03.
+  **Changed 2026-12-06:** redone as the last step of the UAT move that
+  brings the change, together with the manual (User Manual plan D21) —
+  Basheer, 2026-12-06. **Replaced by D21 (2026-12-11).**
 - D7. The trial video uses an existing Dev login and its existing data,
   with no demo setup and no saves; the demo Rep, customer and plan (D3)
   are set up only if the trial is accepted — Basheer, 2026-12-03
@@ -54,10 +65,115 @@
   versions 3–7), and commercial terms are unclear (move to Microsoft's
   paid Azure speech service if the videos go outside Cabio) — Basheer,
   2026-12-03
+- D10. Videos made in the customer's story order: 4, 5, 6, 7, 3, 8, 9, 10,
+  11, 12, 2, then 1 remade (My Work needs the demo customer's activity
+  and Opportunities to show anything) — Basheer, 2026-12-06
+- D11. The demo customer (D3) is set up on Dev now, before video 4, and
+  video 1 is remade with it at the end (D10) — Basheer, 2026-12-06
+- D12. Demo logins: the switched-off "Test - Sales Rep" (Imaging,
+  Mangalore) switched on and renamed "Demo Rep"; "Test - Area Manager"
+  switched on, moved to Imaging and Mangalore, renamed "Demo Manager" and
+  made Demo Rep's manager; Fahad is the colleague given the split in
+  video 11. The demo customer is "Demo Hospital, Mangaluru" (made-up; in
+  the Rep's zone), not Kozhikode. Basheer makes the login changes on the
+  Users screen and signs in himself for each capture — Basheer, 2026-12-06
+- D13. Reusable production tooling (script + skill): extract the rendering
+  mechanics into a generic, JSON-driven script
+  (`scripts/build_explainer_video.py` taking a per-video `storyboard.json`
+  and screenshots folder, running `edge-tts`, `Pillow`, `OpenCV`, and
+  `ffmpeg` with `--only` partial rebuilds), and wrap the creative,
+  browser-capture, and QA steps (`docs/Explainer-Video-Production-Workflow.md`)
+  into a reusable `explainer-video` skill instead of keeping hardcoded
+  one-off scripts in a session scratchpad — Basheer, 2026-12-06
+- D14. Each video's script is built from its task section in Part A of
+  the User Manual (same steps, same order, reworded for speaking, plus
+  the Why and Outcome cards); the manual section is the source (User
+  Manual plan D18, D19) — Basheer, 2026-12-06
+- D15. The demo customer saved in video 4: "Demo Hospital, Mangaluru",
+  zone Mangalore, Customer Type Multispeciality Hospital, Payer Behavior
+  Unknown, no Parent Customer (made-up). The "Did you mean …?" screen is
+  shown by starting a second, similar name and cancelling — nothing else
+  saved — Basheer, 2026-12-07
+- D16. The other tool's 3 Dec video is the template (replaces D8's v8
+  layout; same parts), built with its `scripts/build_explainer_video.py`
+  — reviewed 7 Dec: rebuilding video 1 from its storyboard matched the
+  3 Dec video. Phone screenshots 390 px wide at 2× (replaces D4's 500 px).
+  Only each video's `storyboard.json` goes in the repo; drafts (voice
+  clips, working files, draft MP4) go to `Desktop\Cabio\Explainers\drafts`,
+  screenshots to their own folder under `Desktop\Cabio\Explainers`, and a
+  video moves to `Desktop\Cabio\Explainers` only once Basheer is happy
+  with it. "Deals" in video 1's script becomes "Opportunities" when it is
+  remade (D10) — Basheer, 2026-12-07
+- D17. Exceptions in a workflow (a box that appears only from a later
+  stage, Repeat Order, a referral, Fast-Track, trade-ins and the like):
+  each video shows the common path only; an exception appears in a later
+  video where the story reaches it naturally (e.g. the Indicative Value
+  box at Qualified in video 8); other ways of doing a task get their own
+  short video only when trainers or reps ask for one, linked from the "?"
+  beside the main video; until then the User Manual covers them —
+  Basheer, 2026-12-10
+- D18. Help inside forms: today the "?" is per screen (top bar,
+  `helpContent.tsx`) and pop-up forms such as New Opportunity have none.
+  A "Watch the video" link on the New Opportunity form, and later other
+  forms, joins the in-app guidance list on hold until the guidance trial
+  decision (Progress-Archive 9 Dec, Plan & Chore 2); until then video 6
+  is linked from the Customer 360 and Opportunity Pipeline help (D2) —
+  Basheer, 2026-12-10
+- D19. Videos 3 and 7 both kept; they share the Close Next Action scenes
+  (the yellow box's "Close next action" opens the same form as "Mark to
+  complete"). Video 13 added: the top bar's + Log for every kind of
+  activity (customer, Opportunity, training and events, Relationship
+  Support, Manager Note, logging for a colleague), built later; it does
+  not depend on video 3 (Basheer, 10 Dec, with D20) — Basheer, 2026-12-10
+- D20. Video 3 waits for Haroon's answer on the My Work screen changes
+  (Backlog "My Work as the rep's daily cockpit"), because it closes a next
+  action from My Work and would need redoing if the screen changes. The
+  other videos go ahead in the D10 order — Basheer, 2026-12-10
+- D21. The current set of explainer videos are just trial runs of each
+  workflow. The full set of explainer videos waits until Phase 1 settles.
+  After that, the videos get periodic refreshes, with screenshots captured
+  on Dev. They are no longer redone at every UAT move. Videos 8–13 go
+  ahead as planned, as trial runs to see how each workflow looks from the
+  user's point of view. The User Manual is still updated with every UAT
+  move (User Manual plan D21). Replaces D6 — Basheer, 2026-12-11
+- D22. The current versions of videos 4, 5, 6, 7 and 8 are approved as trial
+  runs (6 on 10 Dec; 4, 5, 7 and 8 on 11 Dec). They will change until
+  Phase 1 settles (D21) — Basheer, 2026-12-11
+- D23. Three quarter-cycle videos (14–16) are made next, to see how
+  user-friendly the Target → Plan → Approval workflow is in the app and
+  to prepare for the managers' Sessions 2a and 2b in the second half of
+  December (Team Training plan D3). The rough spots found while making
+  them are the main result; the videos come second. One video per step of
+  the cycle: 14 "Targets go down", 15 "Plans come up", 16 "Quarter-end
+  review → next quarter's plan". Partly replaces section 4's "newer
+  features later" for target plan approval — Basheer, 2026-12-11.
+  Changed: a step is split into separate videos wherever its audiences may
+  see different things in the app. A video shows each person only what
+  the app shows them; brands' own figures, the stretch and the SBU target
+  appear only in a video for Haroon (Annual Target plan D26), never shared
+  with the team. Step 14 is split into 14 "Set the quarter's targets"
+  (Haroon) and 14b "Your target for the quarter" (managers and reps);
+  15 and 16 get the same check before scripting — Basheer, 2026-12-11
+- D24. Video 16 covers only what feeds the next plan: Target vs Actuals
+  for the quarter just ending, person by person and brand by brand, then
+  next quarter's targets and plans. The manager's Monday check (overdue,
+  visits, stuck Opportunities) moves to video 2, the manager's day-to-day
+  review in My Work — Basheer, 2026-12-11
+- D25. Videos 14–16 (trial runs) are captured on Dev with real logins, as
+  in the Target Plan training dry run of 6 Nov: Critical Care, Haroon →
+  Arun Adarsh → Vivek, so real names show on screen. The figures are
+  made up — Basheer, 2026-12-11
+- D26. Videos 14 and 15 use Jan–Mar 2027, the quarter the managers plan
+  next. Its three old Critical Care test plans (30 Sep) were deleted from
+  Dev first, with their two notifications (Progress-Archive 11 Dec) —
+  Basheer, 2026-12-11. Kept over Apr–Jun 2027 after the Medion split was
+  seen (its April year puts its Jan–Mar 2027 target on the 2026 page of
+  Brand Target Tracking): it is the real next quarter, and video 14 says
+  so in one sentence — Basheer, 2026-12-11
 
 ## Figures and sources
 
-- 12 videos — counted from the list in section 1
+- 17 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day)
 - 8 workflows — Basheer, 3 Dec 2026
 - 88 next actions closed or changed vs 31 activities logged directly, one
   week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
@@ -91,7 +207,7 @@ real customer appears.
 | # | Video | For |
 |---|---|---|
 | 1 | Using the My Work screen (**trial**) | Rep |
-| 2 | Using My Work as a Manager | Manager |
+| 2 | Using My Work as a Manager, including the Monday check of the team (D24) | Manager |
 | 3 | Close a next action and set the next one | Both |
 | 4 | Add a new customer | Both |
 | 5 | Log an activity at a customer | Both |
@@ -102,6 +218,11 @@ real customer appears.
 | 10 | Move an Opportunity: Order → Delivery & Installation → Payment Pending → mark Won | Both |
 | 11 | Give a colleague a split | Owner or their manager |
 | 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
+| 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
+| 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team) | Haroon |
+| 14b | Your target for the quarter: the manager's My Targets and Team Targets, the rep's My Targets (D23) | Managers, Reps |
+| 15 | Plans come up: the rep builds and submits the plan, the manager approves or rejects it, the reply in the bell (D23) | Managers, Reps |
+| 16 | Quarter-end review → next quarter's plan (D23, D24) | Managers, Reps |
 
 **The trial video (My Work, Rep):** what the screen shows when a Rep signs
 in — the summary tiles (my customers this quarter, high priority, closing
@@ -127,21 +248,28 @@ No screen changes in the app. The videos are captured at phone width (D4), so th
    `Desktop\Cabio\Explainers`, build script `source\build_video1_v8.py`.
 3. **Adjust the method** from his review; record what changed in the
    Decisions. Done 3 Dec: D8 (template) and D9 (voice).
-4. **Videos 2–12**, in batches Basheer picks, each reviewed before the
-   next batch; the Drive folder set up (D2) once the first batch is
+4. **Standardize tooling (D13):** Extract the trial renderer into
+   `scripts/build_explainer_video.py` (driven by `storyboard.json`) and
+   convert `docs/Explainer-Video-Production-Workflow.md` into the
+   `explainer-video` skill so videos 2–12 reuse one shared pipeline.
+5. **Videos 2–12 and video 1 remade**, in the order of D10, each
+   reviewed before the next; the Drive folder set up (D2) once the first batch is
    accepted.
 
 Nothing in the app changes, so nothing stops working on Dev at any step.
 
 ## 3. What could be affected
 
-None — no app code, data fetching or saving changes. The only writes are
-the demo records on Dev in step 1, shown first.
+None in the app — no app code, data fetching or saving changes. Tooling
+additions (`scripts/build_explainer_video.py` and the `explainer-video`
+skill) sit outside the application runtime; the only writes are the demo
+records on Dev in step 1, shown first.
 
 ## 4. Not in this plan (with reasons)
 
-- Newer features (target plan approval, bell, comments, Sales Loss
-  Report): Basheer chose the basics first (3 Dec).
+- Newer features (bell, comments, Sales Loss Report): Basheer chose the
+  basics first (3 Dec). Target plan approval is now in, as videos 14–16
+  (D23, 11 Dec).
 - Voice-overs in Malayalam or Kannada: later, on the same videos
   (Basheer, 3 Dec); needs someone at Cabio to record them.
 - Showing the videos inside the app: needs app code (in-app help);
@@ -155,9 +283,14 @@ the demo records on Dev in step 1, shown first.
 ## 6. Technical addendum
 
 - Capture: Claude in Chrome on Dev (`localhost` frontend, Dev backend),
-  signed in as the demo test Rep; screenshots at 390 px wide (D4).
-- MP4: Python (Pillow for captions and highlight boxes, ffmpeg to join),
-  scripts in the session scratchpad; finished files in `Desktop\Cabio\Explainers`.
+  signed in as the demo test Rep; screenshots at 500 px wide (D4).
+- MP4: `scripts/build_explainer_video.py` (JSON-driven `storyboard.json`
+  + screenshots → `edge-tts` `en-IN-NeerjaExpressiveNeural` at
+  `+12%`, `Pillow` + `OpenCV` for slides/highlights/tap animations, `ffmpeg`
+  to mux and concatenate with `--only` partial rebuild support),
+  orchestrated via the `explainer-video` skill per
+  `docs/Explainer-Video-Production-Workflow.md`; finished files in
+  `Desktop\Cabio\Explainers`.
 - Clickable page: one self-contained HTML file per video (images
   embedded, Next/Back), like the 2 Dec probe-sets page.
 - Demo data: entered through the app's own screens (so every rule
