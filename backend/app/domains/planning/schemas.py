@@ -283,8 +283,11 @@ class TargetVsActualPerson(BaseModel):
     # Opportunities whose PO date falls in the quarter, whatever their status
     # now (Lost excluded); counted separately from Won.
     po_received_lakhs: Decimal
-    # BR-OP-17: Won is reached only at full payment.
+    # BR-OP-17: Won is reached only at full payment. A manager's is their
+    # team's -- their reps' plus their own (Target Plan Fixes D8).
     won_lakhs: Decimal
+    # A manager's own part of won_lakhs; None for someone with no reps.
+    own_won_lakhs: Decimal | None = None
     # None for a past quarter (nothing left to expect).
     expected_lakhs: Decimal | None
     likely_finish_lakhs: Decimal
@@ -355,7 +358,9 @@ class TargetVsActualYearPerson(BaseModel):
     target_lakhs: Decimal | None
     # PO received so far (Simpler Table D4): added up over the same quarters.
     po_received_lakhs: Decimal
+    # A manager's is their team's so far (D8); own_won_lakhs is their own part.
     won_lakhs: Decimal
+    own_won_lakhs: Decimal | None = None
     percent_of_target: Decimal | None
 
 
@@ -394,6 +399,16 @@ class TargetRosterPerson(BaseModel):
     # approved, else 0 (a rejected plan counts nothing, D10; its last
     # approved total is `previous_approved_total_lakhs`, shown as text only).
     counted_lakhs: Decimal
+    # D5: False for a rep under a manager -- the plan is shown but the
+    # manager's figure is what counts, so counted_lakhs is 0.
+    counts: bool = True
+    # The person's own quarterly target (D49); None if not set or not visible.
+    target_lakhs: Decimal | None = None
+    # D6: a manager with reps and no plan that counts.
+    figure_not_sent: bool = False
+    # D9: their reps' plans (waiting or approved) added up, for a manager
+    # whose plan has a "My team" figure to compare it with; else None.
+    reps_total_lakhs: Decimal | None = None
     previous_approved_total_lakhs: Decimal | None
     # None when there is no plan, or it is someone else's draft (status only).
     plan: TargetPlanResponse | None
@@ -407,6 +422,8 @@ class TargetRosterResponse(BaseModel):
     total_lakhs: Decimal
     roster_count: int
     not_submitted_count: int
+    # D6: how many managers have reps but no plan that counts.
+    not_sent_manager_count: int = 0
     people: list[TargetRosterPerson]
 
 

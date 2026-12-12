@@ -6487,6 +6487,20 @@ export interface components {
             plan_status: components["schemas"]["RosterStatus"];
             /** Counted Lakhs */
             counted_lakhs: string;
+            /**
+             * Counts
+             * @default true
+             */
+            counts: boolean;
+            /** Target Lakhs */
+            target_lakhs?: string | null;
+            /**
+             * Figure Not Sent
+             * @default false
+             */
+            figure_not_sent: boolean;
+            /** Reps Total Lakhs */
+            reps_total_lakhs?: string | null;
             /** Previous Approved Total Lakhs */
             previous_approved_total_lakhs: string | null;
             plan: components["schemas"]["TargetPlanResponse"] | null;
@@ -6506,6 +6520,11 @@ export interface components {
             roster_count: number;
             /** Not Submitted Count */
             not_submitted_count: number;
+            /**
+             * Not Sent Manager Count
+             * @default 0
+             */
+            not_sent_manager_count: number;
             /** People */
             people: components["schemas"]["TargetRosterPerson"][];
         };
@@ -6566,6 +6585,8 @@ export interface components {
             po_received_lakhs: string;
             /** Won Lakhs */
             won_lakhs: string;
+            /** Own Won Lakhs */
+            own_won_lakhs?: string | null;
             /** Expected Lakhs */
             expected_lakhs: string | null;
             /** Likely Finish Lakhs */
@@ -6670,6 +6691,8 @@ export interface components {
             po_received_lakhs: string;
             /** Won Lakhs */
             won_lakhs: string;
+            /** Own Won Lakhs */
+            own_won_lakhs?: string | null;
             /** Percent Of Target */
             percent_of_target: string | null;
         };

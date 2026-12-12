@@ -71,9 +71,11 @@ def _user_with_role(role_name: str, sbu_id: uuid.UUID | None = SBU_ID) -> MagicM
     return user
 
 
-def _plan(user_id, name, accounts, brand_splits=(), status="APPROVED", total=None, previous=None):
+def _plan(user_id, name, accounts, brand_splits=(), status="APPROVED", total=None, previous=None, team=None):
     plan = MagicMock()
     plan.user_id = user_id
+    # The "My team" part of the total; none unless a test gives one.
+    plan.team_amount_lakhs = Decimal(team) if team is not None else None
     plan.user.display_name = name
     plan.status = status
     plan.previous_approved_total_lakhs = Decimal(previous) if previous is not None else None
@@ -106,6 +108,8 @@ def _repo(**overrides) -> MagicMock:
     repo.active_sbu_targets.return_value = {}
     repo.person_targets.return_value = {}
     repo.managers_of.return_value = {}
+    # D5: by default everyone's plan counts; a test sets this to name who does.
+    repo.counting_owner_ids.side_effect = lambda ids: set(ids)
     repo.summary_totals.return_value = (Decimal(0), Decimal(0), Decimal(0))
     for k, v in overrides.items():
         if k == "roster":
@@ -357,6 +361,77 @@ def test_area_manager_gets_their_team_against_their_own_target(monkeypatch):
     assert row.percent_of_target == Decimal("20.00")
     assert resp.sbu_row is None and resp.company_row is None
     repo.summary_totals.assert_not_called()
+
+
+def test_a_reps_plan_does_not_count_under_a_manager_whose_figure_counts(monkeypatch):
+    # Target Plan Fixes D5, D8: Fazal's figure (100 hospitals + 40 "My team")
+    # is what counts; his rep's own 100 is shown but not added. Fazal's Won is
+    # his team's: his own 10 plus the rep's 30.
+    fazal, rep, h_fazal, h_rep = (uuid.uuid4() for _ in range(4))
+    repo = _repo(
+        roster=[(fazal, "Fazal"), (rep, "Fahad")],
+        list_plans=[
+            _plan(fazal, "Fazal", [(h_fazal, "Hospital A", "100")], total="140", team="40"),
+            _plan(rep, "Fahad", [(h_rep, "Hospital B", "100")]),
+        ],
+        won_by_person_account=[
+            (fazal, "Fazal", h_fazal, None, None, Decimal("10.00")),
+            (rep, "Fahad", h_rep, None, None, Decimal("30.00")),
+        ],
+        managers_of={fazal: None, rep: fazal},
+    )
+    repo.counting_owner_ids.side_effect = lambda ids: {fazal} & set(ids)
+    resp = _run(repo, IN_QUARTER, monkeypatch)
+    assert resp.planned_lakhs == Decimal("140")
+    by_name = {p.display_name: p for p in resp.people}
+    boss, fahad = by_name["Fazal"], by_name["Fahad"]
+    assert (boss.planned_lakhs, boss.won_lakhs, boss.own_won_lakhs) == (Decimal("140"), Decimal("40.00"), Decimal("10.00"))
+    assert boss.percent_of_target == Decimal("28.57")
+    # The By customer table adds up to the manager's figure and team Won.
+    lines = {c.account_name: (c.planned_lakhs, c.won_lakhs) for c in boss.customers}
+    assert lines == {"Hospital A": (Decimal("100"), Decimal("10.00")), "My team": (Decimal("40"), Decimal("30.00"))}
+    # The rep's own row still shows their own plan and Won.
+    assert (fahad.planned_lakhs, fahad.won_lakhs, fahad.own_won_lakhs) == (Decimal("100"), Decimal("30.00"), None)
+
+
+def test_roster_marks_a_manager_with_no_figure_and_does_not_count_the_reps(monkeypatch):
+    # D6: Fazal hasn't sent a figure, so his rep's plan doesn't count either.
+    fazal, rep = uuid.uuid4(), uuid.uuid4()
+    repo = _repo(
+        roster=[(fazal, "Fazal"), (rep, "Fahad")],
+        list_plans=[_plan(rep, "Fahad", [(uuid.uuid4(), "H1", "100")])],
+        managers_of={fazal: None, rep: fazal},
+        person_targets={fazal: Decimal("120")},
+    )
+    repo.counting_owner_ids.side_effect = lambda ids: {fazal} & set(ids)
+    resp = _roster(repo, monkeypatch)
+    by_name = {p.display_name: p for p in resp.people}
+    assert by_name["Fazal"].figure_not_sent and not by_name["Fahad"].figure_not_sent
+    assert by_name["Fazal"].target_lakhs == Decimal("120") and by_name["Fahad"].target_lakhs is None
+    assert (by_name["Fahad"].counts, by_name["Fahad"].counted_lakhs) == (False, Decimal(0))
+    assert (resp.total_lakhs, resp.not_sent_manager_count) == (Decimal(0), 1)
+
+
+def test_roster_adds_up_the_reps_plans_against_the_managers_team_figure(monkeypatch):
+    # D9: only plans waiting or approved are added; a draft is left out.
+    fazal, r1, r2, r3 = (uuid.uuid4() for _ in range(4))
+    repo = _repo(
+        roster=[(fazal, "Fazal"), (r1, "Fahad"), (r2, "Gopika"), (r3, "Hari")],
+        list_plans=[
+            _plan(fazal, "Fazal", [(uuid.uuid4(), "H0", "100")], total="140", team="40"),
+            _plan(r1, "Fahad", [(uuid.uuid4(), "H1", "100")]),
+            _plan(r2, "Gopika", [(uuid.uuid4(), "H2", "30")], status="PENDING_APPROVAL"),
+            _plan(r3, "Hari", [(uuid.uuid4(), "H3", "50")], status="DRAFT"),
+        ],
+        managers_of={fazal: None, r1: fazal, r2: fazal, r3: fazal},
+    )
+    repo.counting_owner_ids.side_effect = lambda ids: {fazal} & set(ids)
+    resp = _roster(repo, monkeypatch)
+    by_name = {p.display_name: p for p in resp.people}
+    assert by_name["Fazal"].reps_total_lakhs == Decimal("130")
+    assert not by_name["Fazal"].figure_not_sent
+    assert all(by_name[n].reps_total_lakhs is None for n in ("Fahad", "Gopika", "Hari"))
+    assert resp.total_lakhs == Decimal("140")
 
 
 def test_each_person_carries_who_they_report_to(monkeypatch):
@@ -1120,7 +1195,11 @@ def _summary_sql(sbu_id) -> str:
 
 def test_summary_totals_are_not_narrowed_to_the_callers_team():
     sql = _summary_sql(SBU_ID)
-    assert "user_profile" not in sql  # no owner scope
+    # No owner scope by the caller; only the counting rule (D5), decided by
+    # the reporting line: the GM, no manager, or a manager who is Admin/GM.
+    assert "user_profile.manager_id IS NULL" in sql
+    assert "role_name IN ('General Manager', 'Admin')" in sql
+    assert "user_profile.id = " not in sql
     assert SBU_ID.hex in sql
     # D10: a rejected plan counts nothing, so the SQL no longer mentions it.
     assert "'REJECTED'" not in sql and "previous_approved_total_lakhs" not in sql

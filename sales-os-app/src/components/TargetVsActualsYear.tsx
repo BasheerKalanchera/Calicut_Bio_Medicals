@@ -67,7 +67,11 @@ export default function TargetVsActualsYear({ data, isTeamView, sbuName }: { dat
                 {managerName && <Box sx={{ ...noteSx, fontWeight: 400 }}>reports to {managerName}</Box>}
               </TocCell>
               <TocCell label="Target so far" align="right" sx={numCellSx}>{personTarget(p)}</TocCell>
-              <TocCell label="Won (paid) so far" align="right" sx={numCellSx}>{lakhs(p.won_lakhs)}</TocCell>
+              <TocCell label="Won (paid) so far" align="right" sx={numCellSx}>
+                {lakhs(p.won_lakhs)}
+                {/* A manager's Won is their team's; their own part sits beside it (D8). */}
+                {p.own_won_lakhs !== null && <Box sx={{ ...noteSx, fontWeight: 400 }}>own {lakhs(p.own_won_lakhs)}</Box>}
+              </TocCell>
               <TocCell label="PO received so far" align="right" sx={numCellSx}>{lakhs(p.po_received_lakhs)}</TocCell>
               <TocCell label="Won % of target"><WonBar wonPct={p.percent_of_target} /></TocCell>
             </TocRow>

@@ -47,7 +47,7 @@ import {
   formatLakhs,
   formatPlanningPeriod,
 } from "../utils/formatter";
-import type { RosterStatus, TargetPlan, TargetPlanSbu, TargetPlanStatus } from "../types/targetPlanning";
+import type { RosterStatus, TargetPlan, TargetPlanSbu, TargetPlanStatus, TargetRosterPerson } from "../types/targetPlanning";
 import type { BrandResponse } from "../types/api-aliases";
 import { asTree } from "../utils/reportingTree";
 import TableOrCards, { TocCell, TocMessage, TocRow } from "../components/TableOrCards";
@@ -136,10 +136,44 @@ function PlanAmount({ amount, note }: { amount: string | number; note: string | 
   );
 }
 
-// What one of my own plans adds to my totals -- the same rule as the roster's
-// counted_lakhs (planning service _build_roster), so "My Plan" and the
-// managers' view always agree: only a waiting or approved plan counts; a
-// draft or rejected plan counts nothing (Target Plan Fixes D10).
+// A plan's amount against the person's own target, in neutral words -- not a
+// warning (Target Plan Fixes: Team Plans Target column).
+function targetGapNote(amount: string | number, target: string | null): string | null {
+  if (target === null) return null;
+  const gap = Number(amount) - Number(target);
+  if (Math.abs(gap) < 0.005) return "same as target";
+  return `${formatLakhs(Math.abs(gap))} ${gap > 0 ? "above" : "below"} target`;
+}
+
+// D9: a manager's reps' plans added up against the manager's own team figure.
+// Totals only; "Your" for the manager looking at their own plan.
+function repsCheckText(who: string, repsTotal: string, teamAmount: string | null): string | null {
+  if (teamAmount === null) return null;
+  const gap = Number(repsTotal) - Number(teamAmount);
+  const sum = `${who} reps' plans add up to ${formatLakhs(Number(repsTotal))}`;
+  if (Math.abs(gap) < 0.005) return `${sum}, matching ${who === "Your" ? "your" : "the"} team figure of ${formatLakhs(Number(teamAmount))}`;
+  return `${sum}, ${formatLakhs(Math.abs(gap))} ${gap < 0 ? "below" : "above"} ${who === "Your" ? "your" : "the"} team figure of ${formatLakhs(Number(teamAmount))}`;
+}
+
+// D6: one rep in the list under a manager who hasn't sent a figure --
+// "Fahad ₹100 L approved", "Gopika ₹40 L waiting for Fazal".
+function repLine(rep: TargetRosterPerson, managerName: string): string {
+  const submitted = rep.plan_status === "PENDING_APPROVAL" || rep.plan_status === "APPROVED";
+  const amount = submitted && rep.plan ? ` ${formatLakhs(Number(rep.plan.target_amount_lakhs))}` : "";
+  const state: Record<RosterStatus, string> = {
+    NOT_STARTED: "not started",
+    DRAFT: "draft",
+    PENDING_APPROVAL: `waiting for ${managerName}`,
+    APPROVED: "approved",
+    REJECTED: "rejected",
+  };
+  return `${rep.display_name}${amount} ${state[rep.plan_status]}`;
+}
+
+// What one of my own plans adds to my totals. In My Plans this is the plan's
+// own figure -- a waiting or approved plan; a draft or rejected plan counts
+// nothing (Target Plan Fixes D10). Team Plans may leave a rep's plan out of the
+// totals when their manager's figure counts instead (D5; roster `counts`).
 function countedLakhs(t: TargetPlan): number {
   if (t.status === "PENDING_APPROVAL" || t.status === "APPROVED") return Number(t.target_amount_lakhs);
   return 0;
@@ -360,6 +394,13 @@ export default function TargetPlanningScreen({
         ...roster.people.filter((p) => !p.on_team).map((person) => ({ person, depth: 0, managerName: null })),
       ]
     : [];
+  // D9: when the viewer is the manager, their reps' plans against their own
+  // "My team" figure, as one line above the list.
+  const myRosterRow = roster?.people.find((p) => p.user_id === userProfile?.id && p.reps_total_lakhs !== null);
+  const myRepsCheck =
+    myRosterRow && myRosterRow.reps_total_lakhs !== null
+      ? repsCheckText("Your", myRosterRow.reps_total_lakhs, myRosterRow.plan?.team_amount_lakhs ?? null)
+      : null;
 
   // Annual rollup has no dedicated backend endpoint (Target-Planning-
   // Implementation-Plan.md's decision #3: "computed on read, not stored")
@@ -383,10 +424,13 @@ export default function TargetPlanningScreen({
       enabled: showRollup && isAnnual && !!rollupSbuId,
     })),
   });
-  const countedByUser = new Map<string, number>();
+  // A person's own row shows their own plans (waiting or approved), even a
+  // rep's under a manager; the grand total below is the rosters' and follows
+  // the counting rule (D5). Reps whose plan isn't added are noted on their row.
+  const notAddedUsers = new Set<string>();
   for (const q of annualRosterQueries) {
     for (const p of q.data?.people ?? []) {
-      countedByUser.set(p.user_id, (countedByUser.get(p.user_id) ?? 0) + Number(p.counted_lakhs));
+      if (!p.counts) notAddedUsers.add(p.user_id);
     }
   }
   const teamAnnualByUser = new Map<string, AnnualPerson>();
@@ -401,7 +445,7 @@ export default function TargetPlanningScreen({
           display_name: p.display_name,
           manager_id: p.manager_id,
           on_team: p.on_team,
-          total: countedByUser.get(p.user_id) ?? 0,
+          total: 0,
           byQuarter: {},
         });
       }
@@ -415,11 +459,13 @@ export default function TargetPlanningScreen({
           display_name: t.user.display_name,
           manager_id: null,
           on_team: false,
-          total: countedByUser.get(t.user_id) ?? 0,
+          total: 0,
           byQuarter: {},
         });
       }
-      teamAnnualByUser.get(t.user_id)!.byQuarter[t.planning_period] = t;
+      const person = teamAnnualByUser.get(t.user_id)!;
+      person.byQuarter[t.planning_period] = t;
+      person.total += countedLakhs(t);
     }
   }
   // As the Quarter view: a tree by reporting line, each level by name, and
@@ -841,14 +887,37 @@ export default function TargetPlanningScreen({
                           : `all ${roster.roster_count} submitted`}
                       </Typography>
                     )}
+                    {roster.not_sent_manager_count > 0 && (
+                      <Typography component="span" color="text.secondary">
+                        {" · "}
+                        {roster.not_sent_manager_count === 1
+                          ? "1 manager hasn't sent a figure yet"
+                          : `${roster.not_sent_manager_count} managers haven't sent a figure yet`}
+                      </Typography>
+                    )}
                   </Typography>
                 )}
+                {/* D9: the manager's own check, one line above their reps' cards. */}
+                {myRepsCheck && (
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{myRepsCheck}</Typography>
+                )}
                 {/* On a phone each person's card is pushed in under their manager. */}
-                <TableOrCards columns={[{ toggle: true }, { label: "Rep" }, { label: "Customers", align: "right" }, { label: "Amount" }, { label: "Status" }]}>
+                <TableOrCards columns={[{ toggle: true }, { label: "Rep" }, { label: "Customers", align: "right" }, { label: "Amount" }, { label: "Target", align: "right" }, { label: "Status" }]}>
                   {rosterRows.map(({ person: p, depth, managerName }, i, rows) => {
                     const t = p.plan;
                     const open = t !== null && expanded.has(t.id);
                     const note = t && previousApprovedNote(p.plan_status, p.previous_approved_total_lakhs);
+                    const waitingOrApproved = p.plan_status === "PENDING_APPROVAL" || p.plan_status === "APPROVED";
+                    const gapNote = t && waitingOrApproved ? targetGapNote(t.target_amount_lakhs, p.target_lakhs) : null;
+                    // D5: a rep's plan under a manager whose figure counts is shown, not added.
+                    const notAdded = !!t && waitingOrApproved && !p.counts && managerName;
+                    // D6: the manager's own figure isn't in yet; their reps are listed under them.
+                    const repsUnder = p.figure_not_sent ? roster!.people.filter((r) => r.manager_id === p.user_id && r.on_team) : [];
+                    // D9: shown to someone else looking at the manager (the manager has theirs above).
+                    const repsCheck =
+                      p.reps_total_lakhs !== null && p.user_id !== userProfile?.id
+                        ? repsCheckText(`${p.display_name}'s`, p.reps_total_lakhs, t?.team_amount_lakhs ?? null)
+                        : null;
                     // Former members come last; head their group once.
                     const firstFormer = !p.on_team && (i === 0 || rows[i - 1].person.on_team);
                     return (
@@ -866,15 +935,43 @@ export default function TargetPlanningScreen({
                           </TocCell>
                           <TocCell title>
                             {p.display_name}
+                            {p.figure_not_sent && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                                Figure: not sent yet
+                              </Typography>
+                            )}
                             {managerName && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
                                 reports to {managerName}
+                              </Typography>
+                            )}
+                            {repsUnder.length > 0 && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                                Reps: {repsUnder.map((r) => repLine(r, p.display_name)).join(" · ")}
+                              </Typography>
+                            )}
+                            {repsCheck && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                                {repsCheck}
                               </Typography>
                             )}
                           </TocCell>
                           <TocCell label="Customers" align="right">{t ? customerCount(t) : "—"}</TocCell>
                           <TocCell label="Amount">
                             {t ? <PlanAmount amount={t.target_amount_lakhs} note={note} /> : "—"}
+                            {notAdded && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                                part of {managerName}'s figure — not added to the total
+                              </Typography>
+                            )}
+                          </TocCell>
+                          <TocCell label="Target" align="right">
+                            {p.target_lakhs !== null ? formatLakhs(Number(p.target_lakhs)) : "—"}
+                            {gapNote && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                                {gapNote}
+                              </Typography>
+                            )}
                           </TocCell>
                           <TocCell label="Status">
                             {t ? <StatusWithNote target={t} sbuHasBrands={rollupSbuHasBrands} /> : <RosterStatusOnly status={p.plan_status} />}
@@ -938,7 +1035,14 @@ export default function TargetPlanningScreen({
                           </Typography>
                         )}
                       </TocCell>
-                      <TocCell label="Annual Total">{formatLakhs(p.total)}</TocCell>
+                      <TocCell label="Annual Total">
+                        {formatLakhs(p.total)}
+                        {managerName && notAddedUsers.has(p.user_id) && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                            part of {managerName}'s figure — not added to the total
+                          </Typography>
+                        )}
+                      </TocCell>
                       <TocCell phone={false}>Annual Total</TocCell>
                     </TocRow>
                     </Fragment>

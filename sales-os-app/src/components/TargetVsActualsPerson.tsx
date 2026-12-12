@@ -84,7 +84,7 @@ export default function TargetVsActualsPerson({
       <TileGrid columns={3}>
         <TileCell><StatTile inGrid label="Target" value={personTarget(person)} /></TileCell>
         <TileCell>
-          <StatTile inGrid label="Won (paid)" value={lakhs(person.won_lakhs)} sublabel={`PO received ${lakhs(person.po_received_lakhs)}`} />
+          <StatTile inGrid label="Won (paid)" value={lakhs(person.won_lakhs)} sublabel={`${person.own_won_lakhs !== null ? `own ${lakhs(person.own_won_lakhs)} · ` : ""}PO received ${lakhs(person.po_received_lakhs)}`} />
         </TileCell>
         <TileCell wide>
           <StatTile inGrid label="Won % of target" value={percent(wonPct)}>

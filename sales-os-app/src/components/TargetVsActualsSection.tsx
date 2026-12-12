@@ -221,7 +221,11 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
                     {managerName && <Box sx={{ ...noteSx, fontWeight: 400 }}>reports to {managerName}</Box>}
                   </TocCell>
                   <TocCell label="Target" align="right" sx={numCellSx}>{personTarget(p)}</TocCell>
-                  <TocCell label="Won (paid)" align="right" sx={numCellSx}>{lakhs(p.won_lakhs)}</TocCell>
+                  <TocCell label="Won (paid)" align="right" sx={numCellSx}>
+                    {lakhs(p.won_lakhs)}
+                    {/* A manager's Won is their team's; their own part sits beside it (D8). */}
+                    {p.own_won_lakhs !== null && <Box sx={{ ...noteSx, fontWeight: 400 }}>own {lakhs(p.own_won_lakhs)}</Box>}
+                  </TocCell>
                   <TocCell label="PO received" align="right" sx={numCellSx}>{lakhs(p.po_received_lakhs)}</TocCell>
                   <TocCell label="Won %">
                     {/* No percent = no counted plan: not started, Draft or Rejected. */}

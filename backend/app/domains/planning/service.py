@@ -574,6 +574,13 @@ class _RosterEntry:
     is_general_manager: bool = False
     status: RosterStatus = RosterStatus.NOT_STARTED
     plan: TargetPlan | None = None
+    # The plan's own total while waiting or approved, else 0 -- what the
+    # person's own row shows, whether or not it counts in the totals.
+    own_figure: Decimal = _ZERO
+    # D5: False for a rep under a manager -- the plan stays visible, but the
+    # manager's figure is what counts.
+    counts: bool = True
+    # What adds to the totals: own_figure if the plan counts, else 0.
     counted: Decimal = _ZERO
 
     @property
@@ -605,7 +612,12 @@ def _build_roster(
         # A draft or rejected plan counts nothing until it is sent again
         # (Target Plan Fixes D10); the last approved figure is text only.
         if entry.status in SUBMITTED_PLAN_STATUSES:
-            entry.counted = plan.target_amount_lakhs
+            entry.own_figure = plan.target_amount_lakhs
+    # D5: only a manager's figure counts, not the reps' plans under it.
+    counting = repo.counting_owner_ids(list(entries))
+    for entry in entries.values():
+        entry.counts = entry.user_id in counting
+        entry.counted = entry.own_figure if entry.counts else _ZERO
     return list(entries.values())
 
 
@@ -624,6 +636,14 @@ class _PersonAcc:
         # carry a total (and brand splits) with no hospital lines, so this
         # can exceed the sum of the hospitals; the difference is `unassigned`.
         self.plan_total = _ZERO
+        # The "My team" part of plan_total (a manager's plan); not tied to a
+        # hospital, so it is neither a customer line nor "not assigned".
+        self.team_amount = _ZERO
+        # D5: whether this plan adds to the totals (a manager's does, a rep's
+        # under a manager doesn't).
+        self.counts = False
+        # D8: for a manager, their reps' Won and the reps themselves.
+        self.team: list["_PersonAcc"] = []
         self.customers: dict[uuid.UUID, list] = {}  # account_id -> [name, planned, won]
         self.unplanned_won = _ZERO
         self.brands: dict[uuid.UUID, list] = {}  # brand_id -> [name, planned, won]
@@ -636,16 +656,27 @@ class _PersonAcc:
 
     @property
     def unassigned(self) -> Decimal:
-        """Planned amount not tied to any hospital (legacy plans)."""
-        return max(self.plan_total - self.customer_planned, _ZERO)
+        """Planned amount tied to neither a hospital nor "My team" (legacy plans)."""
+        return max(self.plan_total - self.team_amount - self.customer_planned, _ZERO)
 
     @property
     def planned(self) -> Decimal:
-        return self.customer_planned + self.unassigned
+        return self.customer_planned + self.unassigned + self.team_amount
+
+    @property
+    def counted_planned(self) -> Decimal:
+        """What this plan adds to the totals (D5)."""
+        return self.planned if self.counts else _ZERO
 
     @property
     def won(self) -> Decimal:
+        """Their own Won."""
         return sum((h[2] for h in self.customers.values()), _ZERO) + self.unplanned_won
+
+    @property
+    def team_won(self) -> Decimal:
+        """Their reps' Won (D8); 0 for someone with no reps."""
+        return sum((r.won for r in self.team), _ZERO)
 
 
 class SbuTargetService:
@@ -1031,7 +1062,10 @@ class TargetVsActualService:
             acc = person(entry.user_id, entry.display_name)
             acc.plan_status = entry.status
             acc.is_general_manager = entry.is_general_manager
-            acc.plan_total = entry.counted
+            # The person's own row shows their own plan; whether it also
+            # adds to the totals is `counts` (D5, a rep's under a manager doesn't).
+            acc.plan_total = entry.own_figure
+            acc.counts = entry.counts
             plan = entry.plan
             if plan is None:
                 continue
@@ -1041,6 +1075,7 @@ class TargetVsActualService:
                 # never shown: a manager sees only "Draft" on someone's draft.
                 # A rejected plan's last approved total is text only (D10).
                 continue
+            acc.team_amount = plan.team_amount_lakhs or _ZERO
             for pa in plan.accounts:
                 acc.customers[pa.account_id] = [pa.account.name, pa.planned_amount_lakhs, _ZERO]
             for split in plan.brand_splits:
@@ -1048,14 +1083,18 @@ class TargetVsActualService:
                 acc.brands[split.brand_id] = [split.brand.name, split.split_amount_lakhs, _ZERO]
 
         # Zone planned figures: by the hospital's zone, not the planner's.
-        planned_account_ids = {a for p in people.values() for a in p.customers}
+        # Only plans that count are added (D5): a rep's is part of the
+        # manager's figure.
+        planned_account_ids = {a for p in people.values() if p.counts for a in p.customers}
         zone_of = repo.zone_of_accounts(list(planned_account_ids)) if detail else {}
         zones: dict[tuple[uuid.UUID | None, str | None], list[Decimal]] = {}  # key -> [planned, won]
         for p in people.values():
+            if not p.counts:
+                continue
             for account_id, h in p.customers.items():
                 zones.setdefault(zone_of.get(account_id, (None, None)), [_ZERO, _ZERO])[0] += h[1]
-            if p.unassigned:  # no hospital, so no zone
-                zones.setdefault((None, None), [_ZERO, _ZERO])[0] += p.unassigned
+            if p.unassigned or p.team_amount:  # no hospital, so no zone
+                zones.setdefault((None, None), [_ZERO, _ZERO])[0] += p.unassigned + p.team_amount
 
         # BR-FIN-09: each figure below is the person's share of a shared
         # Opportunity, unrounded until the response so that the zone, brand
@@ -1095,6 +1134,12 @@ class TargetVsActualService:
         ordered = sorted(people.values(), key=lambda p: p.display_name.lower())
         person_targets = repo.person_targets(sbu_id, planning_period)
         managers = repo.managers_of([p.user_id for p in ordered])
+        # D8: a manager's row carries their team's Won. Their reps are the
+        # roster members whose plan doesn't count and who report to them.
+        for p in ordered:
+            boss = people.get(managers.get(p.user_id))
+            if boss is not None and boss.counts and not boss.is_general_manager and not p.counts and p.user_id in roster_ids:
+                boss.team.append(p)
         rows = [
             self._person_response(p, state, person_targets.get(p.user_id), managers.get(p.user_id))
             for p in ordered
@@ -1105,7 +1150,9 @@ class TargetVsActualService:
         # roster. Summed before rounding, so shares add back to full values.
         shown = [r for p, r in zip(ordered, rows, strict=True) if p.user_id in roster_ids]
         not_submitted = _not_submitted(roster)
-        planned = sum((r.planned_lakhs for r in rows), _ZERO)
+        # What counts (D5), not the sum of the rows: a rep's own row shows their
+        # plan, but a manager's figure already covers it.
+        planned = sum((p.counted_planned for p in people.values()), _ZERO)
         po_received = sum((p.po_received for p in people.values()), _ZERO).quantize(_CENT)
         won = sum((p.won for p in people.values()), _ZERO).quantize(_CENT)
         expected = (
@@ -1164,7 +1211,7 @@ class TargetVsActualService:
         for p in people.values():
             for brand_id, (_, b_planned, b_won) in p.brands.items():
                 totals = brand_totals.setdefault(brand_id, [_ZERO, _ZERO])
-                totals[0] += b_planned
+                totals[0] += b_planned if p.counts else _ZERO  # D5
                 totals[1] += b_won
         return TargetVsActualResponse(
             sbu_id=sbu_id,
@@ -1266,6 +1313,8 @@ class TargetVsActualService:
             target_run: Decimal | None = None
             target_gap = False
             won_run = _ZERO
+            own_won_run = _ZERO
+            has_team = False
             po_run = _ZERO
             for p in counted:
                 row = own.get(p)
@@ -1276,6 +1325,10 @@ class TargetVsActualService:
                 else:
                     target_run = (target_run or _ZERO) + row.target_lakhs
                 won_run += row.won_lakhs
+                # D8: a manager's Won is their team's; a quarter without a
+                # team adds their own, which is the same figure.
+                own_won_run += row.won_lakhs if row.own_won_lakhs is None else row.own_won_lakhs
+                has_team = has_team or row.own_won_lakhs is not None
                 po_run += row.po_received_lakhs
             target_so_far = None if target_gap else target_run
             people.append(
@@ -1287,6 +1340,7 @@ class TargetVsActualService:
                     target_lakhs=target_so_far,
                     po_received_lakhs=po_run,
                     won_lakhs=won_run,
+                    own_won_lakhs=own_won_run if has_team else None,
                     percent_of_target=_percent_of_target(won_run, target_so_far),
                 )
             )
@@ -1313,6 +1367,25 @@ class TargetVsActualService:
         still be opened (code review 2026-10-06, Basheer)."""
         roster = _build_roster(self.repository, current_user, sbu_id, planning_period)
         managers = self.repository.managers_of([e.user_id for e in roster])
+        targets = self.repository.person_targets(sbu_id, planning_period)
+        # D6, D9: a manager is someone who counts and has reps on the roster.
+        reps_of: dict[uuid.UUID, list[_RosterEntry]] = {}
+        for e in roster:
+            boss_id = managers.get(e.user_id)
+            if e.on_roster and not e.counts and boss_id is not None:
+                reps_of.setdefault(boss_id, []).append(e)
+
+        def not_sent(e: _RosterEntry) -> bool:
+            """D6: a manager with reps and no plan that counts."""
+            return e.on_roster and e.counts and not e.is_general_manager and e.user_id in reps_of and not e.submitted
+
+        def reps_total(e: _RosterEntry) -> Decimal | None:
+            """D9: the reps' plans waiting or approved, against the manager's
+            "My team" figure; only for a manager whose plan has one."""
+            if not (e.counts and e.submitted and e.plan is not None and e.plan.team_amount_lakhs):
+                return None
+            return sum((r.own_figure for r in reps_of.get(e.user_id, [])), _ZERO)
+
         rows = []
         # Team members first, then former members; each group by name.
         for e in sorted(roster, key=lambda e: (not e.on_roster, e.display_name.lower())):
@@ -1329,6 +1402,10 @@ class TargetVsActualService:
                     on_team=e.on_roster,
                     plan_status=e.status,
                     counted_lakhs=e.counted,
+                    counts=e.counts,
+                    target_lakhs=targets.get(e.user_id),
+                    figure_not_sent=not_sent(e),
+                    reps_total_lakhs=reps_total(e),
                     previous_approved_total_lakhs=e.plan.previous_approved_total_lakhs if visible else None,
                     plan=TargetPlanResponse.model_validate(e.plan) if visible else None,
                 )
@@ -1339,6 +1416,7 @@ class TargetVsActualService:
             total_lakhs=sum((e.counted for e in roster), _ZERO),
             roster_count=sum(1 for e in roster if e.on_roster),
             not_submitted_count=_not_submitted(roster),
+            not_sent_manager_count=sum(1 for e in roster if not_sent(e)),
             people=rows,
         )
 
@@ -1346,7 +1424,11 @@ class TargetVsActualService:
     def _person_response(
         p: _PersonAcc, state: QuarterState, target: Decimal | None, manager_id: uuid.UUID | None
     ) -> TargetVsActualPerson:
-        planned, won = p.planned, p.won.quantize(_CENT)
+        # D8: a manager's Won is their team's -- their reps' plus their own;
+        # their own shows beside it. Their Plan is their one figure.
+        planned, own_won = p.planned, p.won.quantize(_CENT)
+        team_won = p.team_won.quantize(_CENT)
+        won = own_won + team_won
         expected = None if state is QuarterState.PAST else (p.expected or _ZERO).quantize(_CENT)
         customers = [
             TargetVsActualCustomer(
@@ -1354,6 +1436,14 @@ class TargetVsActualService:
             )
             for aid, h in sorted(p.customers.items(), key=lambda kv: kv[1][0].lower())
         ]
+        if p.team_amount or team_won:
+            # "My team" has no hospital; its Won is the reps' (so the table
+            # adds up to the team Won above it).
+            customers.append(
+                TargetVsActualCustomer(
+                    account_id=None, account_name="My team", planned_lakhs=p.team_amount, won_lakhs=team_won
+                )
+            )
         if p.unassigned:
             customers.append(
                 TargetVsActualCustomer(
@@ -1372,6 +1462,12 @@ class TargetVsActualService:
                     won_lakhs=p.unplanned_won.quantize(_CENT),
                 )
             )
+        # The manager's one brand split covers the whole figure; the reps'
+        # Won per brand is added to it (their own splits are not).
+        brands = {bid: list(b) for bid, b in p.brands.items()}
+        for rep in p.team:
+            for bid, b in rep.brands.items():
+                brands.setdefault(bid, [b[0], _ZERO, _ZERO])[2] += b[2]
         return TargetVsActualPerson(
             user_id=p.user_id,
             display_name=p.display_name,
@@ -1383,14 +1479,15 @@ class TargetVsActualService:
             planned_lakhs=planned,
             po_received_lakhs=p.po_received.quantize(_CENT),
             won_lakhs=won,
+            own_won_lakhs=own_won if p.team else None,
             expected_lakhs=expected,
-            likely_finish_lakhs=won + (expected or _ZERO),
+            likely_finish_lakhs=own_won + (expected or _ZERO),
             percent_of_target=_percent_of_target(won, planned),
             undated_opportunity_count=p.undated,
             no_po_date_count=p.no_po_date,
             customers=customers,
             brands=[
                 TargetVsActualBrand(brand_id=bid, brand_name=b[0], planned_lakhs=b[1], won_lakhs=b[2].quantize(_CENT))
-                for bid, b in sorted(p.brands.items(), key=lambda kv: kv[1][0].lower())
+                for bid, b in sorted(brands.items(), key=lambda kv: kv[1][0].lower())
             ],
         )

@@ -174,6 +174,16 @@ export interface TargetRosterPerson {
   // What counts towards the total: a waiting/approved plan's total, else 0
   // (a rejected plan counts nothing, D10; its last approved total is text only).
   counted_lakhs: string;
+  // D5: false for a rep under a manager whose figure counts instead; the plan
+  // is still shown, counted_lakhs is 0.
+  counts: boolean;
+  // Their own quarterly target (D49); null if not set or not visible.
+  target_lakhs: string | null;
+  // D6: a manager with reps and no plan that counts yet.
+  figure_not_sent: boolean;
+  // D9: their reps' plans (waiting or approved) added up, against the manager's
+  // "My team" figure; null unless the manager's plan has one.
+  reps_total_lakhs: string | null;
   previous_approved_total_lakhs: string | null;
   // null: no plan, or someone else's draft (status only).
   plan: TargetPlan | null;
@@ -186,6 +196,8 @@ export interface TargetRosterResponse {
   total_lakhs: string;
   roster_count: number;
   not_submitted_count: number;
+  // D6: managers with reps but no plan that counts.
+  not_sent_manager_count: number;
   people: TargetRosterPerson[];
 }
 
@@ -220,8 +232,11 @@ export interface TargetVsActualPerson {
   planned_lakhs: string;
   // PO date in the quarter, Lost excluded; separate from Won.
   po_received_lakhs: string;
-  // BR-OP-17: Won is reached only at full payment.
+  // BR-OP-17: Won is reached only at full payment. A manager's is their
+  // team's (reps' plus their own, D8).
   won_lakhs: string;
+  // A manager's own part of won_lakhs; null for someone with no reps.
+  own_won_lakhs: string | null;
   // null for a past quarter.
   expected_lakhs: string | null;
   likely_finish_lakhs: string;
@@ -286,7 +301,9 @@ export interface TargetVsActualYearPerson {
   target_lakhs: string | null;
   // PO received so far (Simpler Table D4).
   po_received_lakhs: string;
+  // A manager's is their team's so far (D8); own_won_lakhs is their own part.
   won_lakhs: string;
+  own_won_lakhs: string | null;
   percent_of_target: string | null;
 }
 

@@ -39,6 +39,32 @@ SUBMITTED_PLAN_STATUSES = ("PENDING_APPROVAL", "APPROVED")
 # panel). "Sales Staff" is the rep role's name (migration 0008).
 TARGET_CARRYING_ROLES = ("SBU Manager", "Area Manager", "Sales Staff")
 
+
+def counting_owner_ids_stmt():
+    """Whose plans count in the totals (Target Plan Fixes D5): the General
+    Manager, and everyone who reports to no one or straight to an Admin or
+    GM -- the managers, whose one figure covers their team. A rep under a
+    manager is left out: the plan stays visible but adds nothing. The one
+    definition behind Brand Target Tracking, Team Plans and Target vs
+    Actuals. Decided by the reporting line alone, so a plan owner who has
+    since left the SBU is judged the same way."""
+    manager = aliased(UserProfile)
+    manager_role = aliased(Role)
+    own_role = aliased(Role)
+    return (
+        select(UserProfile.id)
+        .join(own_role, own_role.id == UserProfile.role_id)
+        .outerjoin(manager, manager.id == UserProfile.manager_id)
+        .outerjoin(manager_role, manager_role.id == manager.role_id)
+        .where(
+            or_(
+                own_role.role_name == "General Manager",
+                UserProfile.manager_id.is_(None),
+                manager_role.role_name.in_(UNRESTRICTED_ROLES),
+            )
+        )
+    )
+
 # Net line value (BR-FIN-03: BUYBACK lines net against PRODUCT lines). Same
 # expression as reporting/repository.py's _NET_VALUE.
 _NET_VALUE = case(
@@ -216,13 +242,15 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
         it is sent again -- Target Plan Fixes D10), one GROUP BY for every brand at once instead
         of a query per brand (/code-review 2026-09-23). A brand with no
         splits yet is simply absent from the returned dict -- callers treat
-        a missing key as zero."""
+        a missing key as zero. Only plans that count (counting_owner_ids_stmt:
+        a manager's, not the reps' under them) are added up."""
         stmt = (
             select(TargetPlanBrandSplit.brand_id, func.sum(TargetPlanBrandSplit.split_amount_lakhs))
             .join(TargetPlan, TargetPlan.id == TargetPlanBrandSplit.target_plan_id)
             .where(TargetPlanBrandSplit.brand_id.in_(brand_ids))
             .where(TargetPlan.planning_period == planning_period)
             .where(TargetPlan.status.in_(SUBMITTED_PLAN_STATUSES))
+            .where(TargetPlan.user_id.in_(counting_owner_ids_stmt()))
             .group_by(TargetPlanBrandSplit.brand_id)
         )
         return {brand_id: Decimal(total) for brand_id, total in self.db.execute(stmt).all()}
@@ -808,6 +836,14 @@ class TargetVsActualRepository:
         )
         return dict(self.db.execute(stmt).all())
 
+    def counting_owner_ids(self, user_ids: list[uuid.UUID]) -> set[uuid.UUID]:
+        """Of these people, whose plans count in the totals (D5): see
+        counting_owner_ids_stmt."""
+        if not user_ids:
+            return set()
+        stmt = counting_owner_ids_stmt().where(UserProfile.id.in_(user_ids))
+        return set(self.db.scalars(stmt).all())
+
     def managers_of(self, user_ids: list[uuid.UUID]) -> dict[uuid.UUID, uuid.UUID | None]:
         """Who each person reports to (user_profile.manager_id), so the
         screen can show a manager's team under them (D76)."""
@@ -829,8 +865,9 @@ class TargetVsActualRepository:
         """(planned, po_received, won) for one whole SBU, or every SBU when
         sbu_id is None -- not narrowed to the caller's team, so the SBU row
         reads the same for its SBU Manager as for the GM. Planned = waiting
-        and approved plans' totals; a rejected plan counts nothing (Target
-        Plan Fixes D10). One round trip."""
+        and approved plans' totals that count (counting_owner_ids_stmt: a
+        manager's, not the reps' under them); a rejected plan counts nothing
+        (Target Plan Fixes D10). One round trip."""
         planned = func.coalesce(
             func.sum(
                 case(
@@ -840,7 +877,10 @@ class TargetVsActualRepository:
             ),
             0,
         )
-        plans = select(planned).where(TargetPlan.planning_period == planning_period)
+        plans = select(planned).where(
+            TargetPlan.planning_period == planning_period,
+            TargetPlan.user_id.in_(counting_owner_ids_stmt()),
+        )
         if sbu_id is not None:
             plans = plans.where(TargetPlan.sbu_id == sbu_id)
 
