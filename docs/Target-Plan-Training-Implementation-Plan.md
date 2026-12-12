@@ -129,11 +129,11 @@ Later on 6 Nov Basheer asked for a minimalist slide showing targets set top down
 
 All amounts are made up.
 1. **Target & Coverage Planning, Team Targets:** a manager who passes on less than their target sees a warning that they are ₹20 L short. Show "₹20 L not passed on" instead.
-2. **Target & Coverage Planning, My Plans:** a manager's plan gets one "My team" figure with a brand split, beside any hospitals of their own. **My Work, My hospitals** gets a message for a manager with no hospitals of their own.
-3. **Brand Target Tracking, Target vs Actuals and Team Plans:** Team committed and the plan totals count each manager's figure and leave out their reps' plans, which stay visible. A manager's plan is measured against the team's Won. The manager's screen compares reps' plans with the commitment, brand by brand. Team Plans also gets the Target column.
+2. **Target & Coverage Planning, My Plans:** a manager's plan gets one "My team" figure beside their own hospitals; the whole figure has one brand split, as today. (A My Work message for a manager with no hospitals was dropped: every Area Manager sells, Basheer, 2026-12-12.)
+3. **Brand Target Tracking, Target vs Actuals and Team Plans:** Team committed and the plan totals count each manager's figure and leave out their reps' plans, which stay visible. A manager's plan is measured against the team's Won. The manager's screen compares reps' plans with the commitment, in total (one brand split for the manager's whole figure, Basheer, 2026-12-12). Team Plans also gets the Target column.
 4. **Brand Target Tracking:** Team committed still counts a rejected plan. Count nothing, or the last approved version if there is one. The app keeps only a plan's last approved total, not its last approved brand split (read in the code, 6 Nov), so counting the last approved version by brand needs the old split kept; the fixes' plan decides this.
 
-Fixes 1–3 follow the Option 2 decision above. They are larger than first drafted. Fix 4 stands alone.
+Fixes 1–3 follow the Option 2 decision above. They are larger than first drafted. Fix 4 stands alone. What Sessions 2a and 2b teach is the three role cards in `docs/Target-Plan-Fixes-Implementation-Plan.md`, "What each person learns" (Basheer, 2026-12-12).
 
 ### Questions for Session 1 (Haroon's call)
 
