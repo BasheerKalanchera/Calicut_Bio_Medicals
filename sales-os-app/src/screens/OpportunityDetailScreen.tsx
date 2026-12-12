@@ -1567,7 +1567,7 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
     if (newStatus?.status_code === "ON_HOLD") {
       if (!editHoldReasonId) throw new Error("Hold Reason is required to put an opportunity On-Hold");
       if (!editReactivationDate) throw new Error("Reactivation Date is required to put an opportunity On-Hold");
-      if (editReactivationDate <= new Date().toISOString().slice(0, 10)) throw new Error("Reactivation Date must be a future date");
+      if (editReactivationDate <= getTodayIso()) throw new Error("Reactivation Date must be a future date");
     }
     if (newStatus?.status_code === "LOST") {
       if (!editLossReasonId) throw new Error("Loss Reason is required to mark an opportunity as Lost");
@@ -2066,14 +2066,15 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
           control={<Checkbox color="primary" checked={gateOverrideChecked} onChange={(e) => setGateOverrideChecked(e.target.checked)} />}
           label={<Typography sx={{ typography: "body2", fontWeight: 700, color: "gray.700" }}>Fast-Track this Opportunity</Typography>}
         />
-        {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoStart !== "") && !gateOverrideChecked && (
+        {/* A stored date keeps its box on screen while it is being edited, so FormModal can check it. */}
+        {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoStart !== "" || !!opp.demo_start_date) && !gateOverrideChecked && (
           <DateBox label="Demo Start Date" value={editDemoStart} onChange={setEditDemoStart} fullWidth />
         )}
-        {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoEnd !== "") && !gateOverrideChecked && (
+        {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoEnd !== "" || !!opp.demo_end_date) && !gateOverrideChecked && (
           <DateBox label="Demo End Date" value={editDemoEnd} onChange={setEditDemoEnd} fullWidth />
         )}
         {/* BR-OP-19 (plan D7): also shown before Negotiation once the chance is 50 % or more. */}
-        {((editStageOrder >= STAGE_ORDER_NEGOTIATION && editLeadSourceCode !== "REPEAT_ORDER") || editClosureDate !== "" || needsClosureDateForChance(editStageOrder, editWinProb)) &&
+        {((editStageOrder >= STAGE_ORDER_NEGOTIATION && editLeadSourceCode !== "REPEAT_ORDER") || editClosureDate !== "" || !!opp.expected_closure_date || needsClosureDateForChance(editStageOrder, editWinProb)) &&
           !(gateOverrideChecked && editStageOrder >= STAGE_ORDER_ORDER) && (
           <DateBox label="Expected Closure Date" value={editClosureDate} onChange={setEditClosureDate} fullWidth />
         )}
@@ -2113,7 +2114,7 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
             )}
           </Box>
         )}
-        {(editStageOrder >= STAGE_ORDER_ORDER || editPoNumber.trim() !== "" || editPoDate !== "" || editStatusCode === "WON") && (
+        {(editStageOrder >= STAGE_ORDER_ORDER || editPoNumber.trim() !== "" || editPoDate !== "" || !!opp.po_date || editStatusCode === "WON") && (
           <>
             <TextField label="PO Number" value={editPoNumber} onChange={(e) => setEditPoNumber(e.target.value)} placeholder="e.g. PO-2024-001" fullWidth size="small" />
             <DateBox

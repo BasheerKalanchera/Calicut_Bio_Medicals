@@ -50,7 +50,7 @@ export default defineConfig({
     // India time, so a check catches a date that shifts by a day.
     env: { TZ: 'Asia/Kolkata' },
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.js'],
   },
   server: {
     allowedHosts: true,

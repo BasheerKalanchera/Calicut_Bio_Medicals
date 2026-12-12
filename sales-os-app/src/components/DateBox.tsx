@@ -51,6 +51,7 @@ export function DateBox({ label, value, onChange, min, max, helperText, clearabl
       label={label}
       format={DATE_BOX_FORMAT}
       value={picked}
+      // A half-filled box sends "" too; FormModal refuses Save for it.
       onChange={(next) => { setPicked(next); onChange(toDayText(next)); }}
       minDate={min ? dayjs(min) : undefined}
       maxDate={max ? dayjs(max) : undefined}

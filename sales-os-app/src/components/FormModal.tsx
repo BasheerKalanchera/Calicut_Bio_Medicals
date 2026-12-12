@@ -11,6 +11,21 @@ import {
 import useIsPhone from "../hooks/useIsPhone";
 import { SilentModalError } from "../lib/formErrors";
 
+// A half-filled date box reads as "no date" to its screen, so saving would blank
+// a stored date without a word. It turns red only after the person leaves it,
+// which is too late for Save -- so look at its parts as well. A red box holds a
+// day that isn't allowed.
+function dateBoxProblem(form: HTMLElement | null): string | null {
+  const box = [...(form?.querySelectorAll(".MuiPickersTextField-root") ?? [])].find((field) => {
+    const parts = [...field.querySelectorAll('[role="spinbutton"]')];
+    const empty = parts.filter((part) => part.getAttribute("aria-valuetext") === "Empty").length;
+    return (empty > 0 && empty < parts.length) || field.querySelector(".Mui-error") !== null;
+  });
+  if (!box) return null;
+  const label = box.querySelector("label")?.textContent?.replace(/[\s*]+$/, "") ?? "the date";
+  return `Please check ${label}: complete it, pick an allowed day, or clear it.`;
+}
+
 interface FormModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -66,9 +81,15 @@ export default function FormModal({
   // Blocks a second press that lands before the re-render disabling the
   // buttons (docs/Duplicate-Hospital-Prevention-Implementation-Plan.md, Part A).
   const runningRef = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const runAction = async (action: () => Promise<void>) => {
     if (runningRef.current || busy) return;
+    const problem = dateBoxProblem(formRef.current);
+    if (problem) {
+      setError(problem);
+      return;
+    }
     runningRef.current = true;
     setSubmitting(true);
     setError(null);
@@ -103,19 +124,23 @@ export default function FormModal({
     >
       <Box
         component="form"
+        ref={formRef}
         onSubmit={handleSubmit}
         // A refusal's red box goes away as soon as the person changes anything,
         // so it never describes a form that has since been corrected. Typing and
         // ticking bubble up as change/input events; a drop-down choice is a click
         // on an option (its menu sits in a portal, but React events still bubble
-        // to this form). A day picked from a calendar is the same kind of click.
+        // to this form). The date box sends none of these: it needs its calendar
+        // day, its Clear button and its own typing keys listed here.
         onChange={() => setError(null)}
         onInput={() => setError(null)}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest('[role="option"], [role="gridcell"]')) setError(null);
+          if ((e.target as HTMLElement).closest('[role="option"], [role="gridcell"], button[title="Clear"]')) setError(null);
         }}
         onKeyDown={(e) => {
           const tag = (e.target as HTMLElement).tagName;
+          const inDatePart = (e.target as HTMLElement).getAttribute("role") === "spinbutton";
+          if (inDatePart && /^(\d|[a-z]|Backspace|Delete|Arrow(Up|Down))$/i.test(e.key)) setError(null);
           if (e.key === "Enter" && tag === "INPUT") {
             e.preventDefault();
           }

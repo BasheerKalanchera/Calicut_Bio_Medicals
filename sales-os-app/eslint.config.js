@@ -4,6 +4,7 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import dateRules from './scripts/eslint-date-rules.js'
 
 export default defineConfig([
   // src/App.jsx is the pre-backend UI prototype, mounted only at /prototype on mock
@@ -93,6 +94,16 @@ export default defineConfig([
     files: ['src/types/api-aliases.ts'],
     rules: {
       'no-restricted-imports': 'off',
+    },
+  },
+  {
+    // Dates: one style, one pair of date boxes (Date Format Sweep plan D6, D9).
+    files: ['src/**/*.{ts,tsx,js,jsx}'],
+    ignores: ['src/utils/dates.ts', 'src/components/DateBox.tsx', 'src/**/*.test.{ts,tsx}'],
+    plugins: { dates: dateRules },
+    rules: {
+      'dates/shared-format': 'error',
+      'dates/no-raw-date': 'error',
     },
   },
   {
