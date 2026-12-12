@@ -149,6 +149,21 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
         )
         return self.db.scalars(stmt).first()
 
+    def has_direct_reports(self, manager_id: uuid.UUID, sbu_id: uuid.UUID) -> bool:
+        """Does anyone active in this SBU report to the person? The "My team"
+        amount on a plan is offered only to them (Target Plan Fixes D2). Same
+        reporting line as PersonQuarterTargetRepository.direct_reports."""
+        stmt = (
+            select(UserProfile.id)
+            .where(
+                UserProfile.manager_id == manager_id,
+                UserProfile.sbu_id == sbu_id,
+                UserProfile.is_active.is_not(False),
+            )
+            .limit(1)
+        )
+        return self.db.scalars(stmt).first() is not None
+
     def replace_brand_splits(
         self,
         target_plan: TargetPlan,

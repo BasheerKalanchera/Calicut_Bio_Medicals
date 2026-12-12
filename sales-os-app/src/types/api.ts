@@ -6358,7 +6358,10 @@ export interface components {
         /**
          * TargetPlanCreate
          * @description The target amount isn't sent -- it's the SUM of the hospitals'
-         *     planned amounts, computed server-side (TargetPlanService._apply_accounts).
+         *     planned amounts plus the optional "My team" amount, computed server-side
+         *     (TargetPlanService._validate_accounts). `team_amount_lakhs` is offered
+         *     only to someone with people reporting to them in the SBU, never Admin or
+         *     General Manager (Target Plan Fixes D2; checked in the service).
          *     `submit=False` saves a DRAFT visible only to its owner.
          */
         TargetPlanCreate: {
@@ -6371,6 +6374,8 @@ export interface components {
             planning_period: string;
             /** Accounts */
             accounts: components["schemas"]["PlanAccountEntry"][];
+            /** Team Amount Lakhs */
+            team_amount_lakhs?: number | string | null;
             /** Brand Splits */
             brand_splits?: components["schemas"]["BrandSplitEntry"][] | null;
             /**
@@ -6415,6 +6420,8 @@ export interface components {
             change_note?: string | null;
             /** Previous Approved Total Lakhs */
             previous_approved_total_lakhs?: string | null;
+            /** Team Amount Lakhs */
+            team_amount_lakhs?: string | null;
             /**
              * Brand Splits
              * @default []
@@ -6449,6 +6456,8 @@ export interface components {
         TargetPlanUpdate: {
             /** Accounts */
             accounts: components["schemas"]["PlanAccountEntry"][];
+            /** Team Amount Lakhs */
+            team_amount_lakhs?: number | string | null;
             /** Brand Splits */
             brand_splits?: components["schemas"]["BrandSplitEntry"][] | null;
             /** Change Note */

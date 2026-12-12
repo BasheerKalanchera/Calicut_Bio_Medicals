@@ -92,7 +92,7 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
     const diff = Math.abs(total - compareTo);
     const targetText = isCompanyWide ? `the SBU target of ${formatLakhs(compareTo)}` : `your ${formatLakhs(compareTo)} target`;
     difference = total < compareTo
-      ? `You've passed on ${formatLakhs(total)} of ${targetText}. The other ${formatLakhs(diff)} is your own share.`
+      ? `You've passed on ${formatLakhs(total)} of ${targetText}. ${isCompanyWide ? `The other ${formatLakhs(diff)} isn't passed on yet.` : `The other ${formatLakhs(diff)} is your own share.`}`
       : `You've passed on ${formatLakhs(total)}, ${formatLakhs(diff)} more than ${targetText}.`;
   }
 

@@ -70,6 +70,7 @@ def _make_target_plan(**overrides) -> MagicMock:
         "approved_at": None,
         "decision_note": None,
         "previous_approved_total_lakhs": None,
+        "team_amount_lakhs": None,
         "updated_at": PLAN_UPDATED_AT,
     }
     defaults.update(overrides)
@@ -139,6 +140,119 @@ class TestCreateTargetPlan:
 
         with pytest.raises(ConflictError, match="already have a plan"):
             service.create_target_plan(data, current_user=current_user)
+
+
+class TestTeamAmount:
+    """Target Plan Fixes D2: the manager's "My team" amount."""
+
+    def test_create_adds_the_team_amount_to_the_plan_total(self):
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=True))
+        service = _make_service(repo)
+        manager = _make_user("Area Manager")
+        data = TargetPlanCreate(
+            sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("50"), team_amount_lakhs=Decimal("30")
+        )
+
+        result, _warnings = service.create_target_plan(data, current_user=manager)
+
+        assert result.target_amount_lakhs == Decimal("80")
+        assert result.team_amount_lakhs == Decimal("30")
+        repo.has_direct_reports.assert_called_once_with(manager.id, SBU_ID)
+
+    def test_create_without_the_amount_leaves_it_empty(self):
+        repo = _make_repo()
+        service = _make_service(repo)
+        data = TargetPlanCreate(sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("50"))
+
+        result, _warnings = service.create_target_plan(data, current_user=_make_user("Sales Staff"))
+
+        assert result.target_amount_lakhs == Decimal("50")
+        assert result.team_amount_lakhs is None
+        repo.has_direct_reports.assert_not_called()
+
+    def test_someone_with_no_reports_cannot_set_it(self):
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=False))
+        service = _make_service(repo)
+        data = TargetPlanCreate(
+            sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("50"), team_amount_lakhs=Decimal("10")
+        )
+
+        with pytest.raises(ValidationError, match="people reporting to them"):
+            service.create_target_plan(data, current_user=_make_user("Sales Staff"))
+
+    @pytest.mark.parametrize("role_name", ["Admin", "General Manager"])
+    def test_admin_and_general_manager_cannot_set_it(self, role_name):
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=True))
+        service = _make_service(repo)
+        data = TargetPlanCreate(
+            sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("50"), team_amount_lakhs=Decimal("10")
+        )
+
+        with pytest.raises(ValidationError, match="Admin and General Manager"):
+            service.create_target_plan(data, current_user=_make_user(role_name))
+
+    def test_negative_amount_is_refused_by_the_schema(self):
+        with pytest.raises(ValueError):
+            TargetPlanCreate(
+                sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("50"), team_amount_lakhs=Decimal("-1")
+            )
+
+    def test_submit_judges_the_combined_total(self):
+        """Hospitals at ₹0 plus a team amount is a plan above zero."""
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=True))
+        service = _make_service(repo)
+        data = TargetPlanCreate(
+            sbu_id=SBU_ID, planning_period="2026-Q3", accounts=_entries("0"), team_amount_lakhs=Decimal("25")
+        )
+
+        result, _warnings = service.create_target_plan(data, current_user=_make_user("Area Manager"))
+
+        assert result.target_amount_lakhs == Decimal("25")
+        assert result.status == "PENDING_APPROVAL"
+
+    def test_revision_recomputes_the_total_and_can_clear_the_amount(self):
+        owner = _make_user("Area Manager")
+        target_plan = _make_target_plan(user_id=owner.id, team_amount_lakhs=Decimal("30"))
+        repo = _make_repo(
+            get_by_id=MagicMock(return_value=target_plan), has_direct_reports=MagicMock(return_value=True)
+        )
+        service = _make_service(repo)
+
+        result, _warnings = service.update_target_plan(
+            target_plan.id,
+            TargetPlanUpdate(accounts=_entries("60"), team_amount_lakhs=Decimal("20"), change_note="More team"),
+            current_user=owner,
+        )
+        assert result.target_amount_lakhs == Decimal("80")
+        assert result.team_amount_lakhs == Decimal("20")
+
+        result, _warnings = service.update_target_plan(
+            target_plan.id,
+            TargetPlanUpdate(accounts=_entries("60"), change_note="Dropped"),
+            current_user=owner,
+        )
+        assert result.target_amount_lakhs == Decimal("60")
+        assert result.team_amount_lakhs is None
+
+    def test_brand_split_must_cover_hospitals_plus_team_amount(self):
+        brand_id = uuid.uuid4()
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=True))
+        service = _make_service(repo, has_brands=True)
+        manager = _make_user("Area Manager")
+
+        def make(split):
+            return TargetPlanCreate(
+                sbu_id=SBU_ID,
+                planning_period="2026-Q3",
+                accounts=_entries("50"),
+                team_amount_lakhs=Decimal("30"),
+                brand_splits=[BrandSplitEntry(brand_id=brand_id, split_amount_lakhs=Decimal(split))],
+            )
+
+        with pytest.raises(ValidationError):
+            service.create_target_plan(make("50"), current_user=manager)
+        result, _warnings = service.create_target_plan(make("80"), current_user=manager)
+        assert result.target_amount_lakhs == Decimal("80")
 
 
 class TestUpdateTargetPlan:

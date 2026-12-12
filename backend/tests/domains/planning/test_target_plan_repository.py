@@ -207,6 +207,28 @@ class TestGetBrandRollups:
         assert totals == {}
 
 
+class TestHasDirectReports:
+    def test_asks_for_one_active_report_in_the_sbu(self):
+        manager_id = uuid.uuid4()
+        sbu_id = uuid.uuid4()
+        repo = TargetPlanRepository(db=MagicMock())
+        repo.db.scalars.return_value.first.return_value = uuid.uuid4()
+
+        assert repo.has_direct_reports(manager_id, sbu_id) is True
+
+        sql = _compiled(repo.db.scalars.call_args[0][0])
+        assert f"user_profile.manager_id = '{_uuid_literal(manager_id)}'" in sql
+        assert f"user_profile.sbu_id = '{_uuid_literal(sbu_id)}'" in sql
+        assert "user_profile.is_active IS NOT false" in sql
+        assert "LIMIT 1" in sql.upper()
+
+    def test_nobody_reporting_gives_false(self):
+        repo = TargetPlanRepository(db=MagicMock())
+        repo.db.scalars.return_value.first.return_value = None
+
+        assert repo.has_direct_reports(uuid.uuid4(), uuid.uuid4()) is False
+
+
 class TestBrandVendorTargetRepository:
     def test_get_by_brand_period_filters_by_both(self):
         repo = BrandVendorTargetRepository(db=MagicMock())

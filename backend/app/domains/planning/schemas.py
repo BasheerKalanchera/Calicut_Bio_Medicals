@@ -106,12 +106,16 @@ class PlanWarning(BaseModel):
 
 class TargetPlanCreate(BaseModel):
     """The target amount isn't sent -- it's the SUM of the hospitals'
-    planned amounts, computed server-side (TargetPlanService._apply_accounts).
+    planned amounts plus the optional "My team" amount, computed server-side
+    (TargetPlanService._validate_accounts). `team_amount_lakhs` is offered
+    only to someone with people reporting to them in the SBU, never Admin or
+    General Manager (Target Plan Fixes D2; checked in the service).
     `submit=False` saves a DRAFT visible only to its owner."""
 
     sbu_id: uuid.UUID
     planning_period: str
     accounts: list[PlanAccountEntry] = Field(..., min_length=1)
+    team_amount_lakhs: Decimal | None = Field(None, ge=0, max_digits=15, decimal_places=2)
     brand_splits: list[BrandSplitEntry] | None = None
     submit: bool = True
 
@@ -128,6 +132,8 @@ class TargetPlanUpdate(BaseModel):
     TargetPlanService.update_target_plan, which knows the current status)."""
 
     accounts: list[PlanAccountEntry] = Field(..., min_length=1)
+    # Sent on every save, like the accounts: None clears an earlier amount.
+    team_amount_lakhs: Decimal | None = Field(None, ge=0, max_digits=15, decimal_places=2)
     brand_splits: list[BrandSplitEntry] | None = None
     change_note: str | None = Field(None, max_length=2000)
     submit: bool = True
@@ -166,6 +172,8 @@ class TargetPlanResponse(BaseModel):
     decision_note: str | None
     change_note: str | None = None
     previous_approved_total_lakhs: Decimal | None = None
+    # The manager's "My team" amount (D2); already inside target_amount_lakhs.
+    team_amount_lakhs: Decimal | None = None
     brand_splits: list[BrandSplitResponse] = []
     accounts: list[PlanAccountResponse] = []
     # Filled only on create/update responses (and the overlap check endpoint);

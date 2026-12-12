@@ -173,8 +173,26 @@ class TargetPlanService:
         accounts_by_id = {a.id: a for a in self.repository.get_accounts_by_ids(account_ids)}
         return self._overlap_warnings(accounts_by_id, sbu_id, planning_period)
 
+    def _check_team_amount(
+        self, team_amount: Decimal | None, *, sbu_id: uuid.UUID, current_user: UserProfile
+    ) -> None:
+        """Target Plan Fixes D2: the "My team" amount is offered only to
+        someone with people reporting to them in this SBU, and never to Admin
+        or General Manager (their managers' figures already count apart)."""
+        if team_amount is None:
+            return
+        if current_user.role.role_name in _OVERLAY_ROLES:
+            raise ValidationError("Admin and General Manager don't set a \"My team\" amount.")
+        if not self.repository.has_direct_reports(current_user.id, sbu_id):
+            raise ValidationError("A \"My team\" amount is only for someone with people reporting to them.")
+
     def _validate_accounts(
-        self, entries: list[PlanAccountEntry], *, current_user: UserProfile, submit: bool
+        self,
+        entries: list[PlanAccountEntry],
+        *,
+        current_user: UserProfile,
+        submit: bool,
+        team_amount: Decimal | None = None,
     ) -> tuple[Decimal, dict[uuid.UUID, Account]]:
         """Hospital-Wise Target Planning rules, checked before anything is
         written: no duplicate hospital, every hospital exists, every hospital
@@ -201,7 +219,9 @@ class TargetPlanService:
                 names = ", ".join(sorted(accounts_by_id[i].name for i in outside))
                 raise ValidationError(f"These customers are outside your territory: {names}.")
 
-        total = sum((e.planned_amount_lakhs for e in entries), start=Decimal("0"))
+        # The plan's total is the hospitals plus the manager's "My team"
+        # amount, if any (Target Plan Fixes D2).
+        total = sum((e.planned_amount_lakhs for e in entries), start=Decimal("0")) + (team_amount or Decimal("0"))
         if submit and total <= 0:
             raise ValidationError("The plan's total must be above zero -- enter an amount for at least one customer.")
         return total, accounts_by_id
@@ -320,13 +340,17 @@ class TargetPlanService:
             raise ConflictError(
                 f"You already have a plan for {data.planning_period} in this SBU."
             )
-        total, accounts_by_id = self._validate_accounts(data.accounts, current_user=current_user, submit=data.submit)
+        self._check_team_amount(data.team_amount_lakhs, sbu_id=data.sbu_id, current_user=current_user)
+        total, accounts_by_id = self._validate_accounts(
+            data.accounts, current_user=current_user, submit=data.submit, team_amount=data.team_amount_lakhs
+        )
 
         target_plan = TargetPlan(
             user_id=current_user.id,
             sbu_id=data.sbu_id,
             planning_period=data.planning_period,
             target_amount_lakhs=total,
+            team_amount_lakhs=data.team_amount_lakhs,
             status="PENDING_APPROVAL" if data.submit else "DRAFT",
             created_by=current_user.id,
             updated_by=current_user.id,
@@ -369,7 +393,10 @@ class TargetPlanService:
             raise ValidationError("A submitted plan can't be turned back into a draft.")
         if not was_draft and change_note is None:
             raise ValidationError("Please add a short note saying why the plan changed.")
-        total, accounts_by_id = self._validate_accounts(data.accounts, current_user=current_user, submit=data.submit)
+        self._check_team_amount(data.team_amount_lakhs, sbu_id=target_plan.sbu_id, current_user=current_user)
+        total, accounts_by_id = self._validate_accounts(
+            data.accounts, current_user=current_user, submit=data.submit, team_amount=data.team_amount_lakhs
+        )
 
         # BR-PL-05: remember what the approver last signed off, before the
         # total is overwritten. Only an APPROVED plan sets it -- re-revising a
@@ -377,6 +404,7 @@ class TargetPlanService:
         if target_plan.status == "APPROVED":
             target_plan.previous_approved_total_lakhs = target_plan.target_amount_lakhs
         target_plan.target_amount_lakhs = total
+        target_plan.team_amount_lakhs = data.team_amount_lakhs
         if change_note is not None:
             target_plan.change_note = change_note
         if data.submit and target_plan.status in ("APPROVED", "REJECTED", "DRAFT"):

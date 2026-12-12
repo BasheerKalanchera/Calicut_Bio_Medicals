@@ -13,11 +13,13 @@ import {
 import FormModal from "./FormModal";
 import BusinessPotentialChip from "./BusinessPotentialChip";
 import useDebouncedValue from "../hooks/useDebouncedValue";
+import { useAuth } from "../contexts/AuthContext";
 import { listBrands } from "../services/catalogHierarchy";
 import {
   listEligibleAccounts,
   checkPlanOverlaps,
   createTargetPlan,
+  getTeamTargets,
   updateTargetPlan,
 } from "../services/targetPlanning";
 import type {
@@ -34,6 +36,9 @@ import { BUSINESS_POTENTIAL_LABEL, toBusinessPotential } from "../utils/business
 import { formatPlanningPeriod } from "../utils/formatter";
 
 const DEFAULT_VISIT_FREQUENCY: VisitFrequency = "MONTHLY";
+
+// Admin and General Manager never set a "My team" amount (Target Plan Fixes D2).
+const NO_TEAM_AMOUNT_ROLES = new Set(["Admin", "General Manager"]);
 
 interface PlanRow {
   account: EligibleAccount;
@@ -65,9 +70,25 @@ interface Props {
 
 // Set / revise one person's hospital-wise plan for one SBU and quarter
 // (docs/Hospital-Wise-Target-Planning-Implementation-Plan.md). The target is
-// the sum of the hospitals' amounts -- the server computes it the same way.
+// the sum of the hospitals' amounts plus, for someone with reports, a "My team"
+// amount -- the server computes it the same way.
 // Mounted only while open, so every opening starts from `existing` afresh.
 export default function TargetPlanDialog({ sbuId, period, existing, onClose, onSaved }: Props) {
+  const { userProfile } = useAuth();
+  const roleName: string | undefined = userProfile?.role_name;
+  // "My team" is offered only to someone with people reporting to them in this
+  // SBU (same request, same cache entry as the Team Targets card), never to
+  // Admin or General Manager.
+  const { data: teamTargets } = useQuery({
+    queryKey: ["planning", "team-targets", sbuId, period],
+    queryFn: () => getTeamTargets(sbuId, period),
+    enabled: !!roleName && !NO_TEAM_AMOUNT_ROLES.has(roleName),
+  });
+  const hasReports = (teamTargets?.reports.length ?? 0) > 0;
+  const [teamAmount, setTeamAmount] = useState(existing?.team_amount_lakhs ?? "");
+  // A plan that already carries an amount keeps showing it, so it can be seen
+  // and changed even if the reports list is still loading.
+  const showTeamAmount = hasReports || (existing?.team_amount_lakhs != null && !NO_TEAM_AMOUNT_ROLES.has(roleName ?? ""));
   const [rows, setRows] = useState<PlanRow[]>(() =>
     (existing?.accounts ?? []).map((a) => ({
       account: a.account,
@@ -120,7 +141,12 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const highAtZero = atZero.filter((r) => r.account.business_potential === "HIGH");
   const mediumLowAtZero = atZero.filter((r) => ["MEDIUM", "LOW"].includes(r.account.business_potential));
 
-  const total = roundToPrecision(sumAllocation(rows.map((r) => Number(r.amount))), 2);
+  const teamAmountText = showTeamAmount ? String(teamAmount).trim() : "";
+  const teamAmountValue = teamAmountText === "" ? 0 : Number(teamAmountText);
+  const hospitalsTotal = roundToPrecision(sumAllocation(rows.map((r) => Number(r.amount))), 2);
+  // The plan total is the hospitals plus "My team" -- the one figure the
+  // brand split covers (Target Plan Fixes D4).
+  const total = roundToPrecision(hospitalsTotal + (Number.isNaN(teamAmountValue) ? 0 : teamAmountValue), 2);
   // BR-PL-05: an approved plan is its own benchmark; a revision still in
   // flight carries the last approved total. Drafts have none.
   const approvedBenchmark =
@@ -161,6 +187,9 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     if (invalidRow) throw new Error(`The amount for ${invalidRow.account.name} isn't a valid number.`);
     const blankRow = rows.find((r) => r.amount.trim() === "");
     if (submit && blankRow) throw new Error(`Enter an amount for ${blankRow.account.name} (₹0 is allowed).`);
+    if (teamAmountText !== "" && !isValidAmount(teamAmountText)) {
+      throw new Error("The \"My team\" amount must be a number of ₹0 or more.");
+    }
     if (submit && total <= 0) throw new Error("The plan's total must be more than ₹0 — enter an amount for at least one customer.");
     const badSplit = editSplits.find((s) => !isValidAmount(s.amount));
     if (badSplit) throw new Error("Each brand split amount must be a number of ₹0 or more.");
@@ -191,15 +220,25 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       strategic_objective: r.objective.trim() || null,
     }));
 
+    const team_amount_lakhs = teamAmountText === "" ? null : roundToPrecision(teamAmountValue, 2);
+
     if (existing) {
       await updateTargetPlan(existing.id, {
         accounts,
+        team_amount_lakhs,
         brand_splits,
         change_note: trimmedNote || null,
         submit,
       });
     } else {
-      await createTargetPlan({ sbu_id: sbuId, planning_period: period, accounts, brand_splits, submit });
+      await createTargetPlan({
+        sbu_id: sbuId,
+        planning_period: period,
+        accounts,
+        team_amount_lakhs,
+        brand_splits,
+        submit,
+      });
     }
     onSaved();
   };
@@ -227,6 +266,27 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       )}
       {isDraft && (
         <Alert severity="info">This is a draft — only you can see it until you submit it.</Alert>
+      )}
+
+      {/* My team: the manager's figure for their people, beside the hospital list (D2) */}
+      {showTeamAmount && (
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My team</Typography>
+          <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+            <TextField
+              size="small"
+              type="number"
+              label="Amount (₹ Lakhs)"
+              value={teamAmount}
+              onChange={(e) => setTeamAmount(e.target.value)}
+              slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}
+              sx={{ width: "11rem" }}
+            />
+            <Typography variant="caption" color="text.secondary" sx={{ flex: 1, minWidth: "14rem" }}>
+              What your people are expected to bring in, on top of the customers below. Optional.
+            </Typography>
+          </Box>
+        </Box>
       )}
 
       {/* Hospitals */}
@@ -318,7 +378,14 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           <Typography variant="body2" color="text.secondary">
             {rows.length} customer{rows.length === 1 ? "" : "s"}
           </Typography>
-          <Typography sx={{ fontWeight: 800 }}>Plan total: {formatLakhs2(total)}</Typography>
+          <Typography sx={{ fontWeight: 800 }}>
+            Plan total: {formatLakhs2(total)}
+            {showTeamAmount && teamAmountValue > 0 && (
+              <Typography component="span" variant="caption" color="text.secondary" sx={{ fontWeight: 400, ml: 1 }}>
+                (customers {formatLakhs2(hospitalsTotal)} + My team {formatLakhs2(teamAmountValue)})
+              </Typography>
+            )}
+          </Typography>
         </Box>
       </Box>
 

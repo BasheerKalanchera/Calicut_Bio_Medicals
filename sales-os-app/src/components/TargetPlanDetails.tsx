@@ -21,6 +21,7 @@ export default function TargetPlanDetails({ target }: { target: TargetPlan }) {
   const accounts = [...target.accounts].sort(
     (a, b) => Number(b.planned_amount_lakhs) - Number(a.planned_amount_lakhs),
   );
+  const hasTeamAmount = target.team_amount_lakhs != null && Number(target.team_amount_lakhs) > 0;
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, py: 1 }}>
       {target.change_note && (
@@ -72,8 +73,18 @@ export default function TargetPlanDetails({ target }: { target: TargetPlan }) {
               <TocCell label="Objective" sx={{ color: "text.secondary" }}>{a.strategic_objective || "—"}</TocCell>
             </TocRow>
           ))}
+          {/* The manager's "My team" amount (Target Plan Fixes D2) sits inside the total. */}
+          {hasTeamAmount && (
+            <TocRow>
+              <TocCell title colSpan={4}>My team</TocCell>
+              <TocCell action align="right">{lakhs2(target.team_amount_lakhs as string)}</TocCell>
+              <TocCell phone={false} />
+            </TocRow>
+          )}
           <TocRow total>
-            <TocCell title colSpan={4}>{accounts.length} customer{accounts.length === 1 ? "" : "s"}</TocCell>
+            <TocCell title colSpan={4}>
+              {accounts.length} customer{accounts.length === 1 ? "" : "s"}{hasTeamAmount ? " + My team" : ""}
+            </TocCell>
             <TocCell action align="right">{lakhs2(target.target_amount_lakhs)}</TocCell>
             <TocCell phone={false} />
           </TocRow>

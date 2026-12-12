@@ -91,6 +91,9 @@ export interface TargetPlan {
   // BR-PL-05: the last approved total, kept while a revision of an approved
   // plan is in flight; cleared when that revision is approved.
   previous_approved_total_lakhs: string | null;
+  // The manager's "My team" amount (Target Plan Fixes D2); already inside
+  // target_amount_lakhs.
+  team_amount_lakhs: string | null;
   brand_splits: BrandSplitResponse[];
   accounts: PlanAccount[];
   // Filled on create/update responses only.
@@ -100,11 +103,13 @@ export interface TargetPlan {
 }
 
 // The target amount is never sent -- the server sets it to the sum of the
-// hospitals' planned amounts. submit=false saves (or keeps) a DRAFT.
+// hospitals' planned amounts plus the optional "My team" amount (only for
+// someone with reports, never Admin/GM). submit=false saves (or keeps) a DRAFT.
 export interface TargetPlanCreate {
   sbu_id: string;
   planning_period: string;
   accounts: PlanAccountEntry[];
+  team_amount_lakhs?: number | null;
   brand_splits?: BrandSplitEntry[];
   submit: boolean;
 }
@@ -112,6 +117,8 @@ export interface TargetPlanCreate {
 // change_note is required once the plan has been submitted (server-checked).
 export interface TargetPlanUpdate {
   accounts: PlanAccountEntry[];
+  // Sent on every save, like the accounts: null/absent clears an earlier amount.
+  team_amount_lakhs?: number | null;
   brand_splits?: BrandSplitEntry[];
   change_note?: string | null;
   submit: boolean;
