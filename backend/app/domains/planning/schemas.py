@@ -383,8 +383,8 @@ class TargetRosterPerson(BaseModel):
     on_team: bool
     plan_status: RosterStatus
     # What counts towards the total: the plan's total while waiting or
-    # approved, the last approved total for a rejected revision (BR-PL-05),
-    # else 0.
+    # approved, else 0 (a rejected plan counts nothing, D10; its last
+    # approved total is `previous_approved_total_lakhs`, shown as text only).
     counted_lakhs: Decimal
     previous_approved_total_lakhs: Decimal | None
     # None when there is no plan, or it is someone else's draft (status only).

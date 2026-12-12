@@ -112,12 +112,13 @@ function RosterStatusOnly({ status }: { status: RosterStatus }) {
 }
 
 // Beside a plan's amount (BR-PL-05): a revision waiting for approval notes
-// the figure it replaces; a rejected revision notes the last approved
-// figure, which is what still counts.
+// the figure it replaces. A rejected plan counts nothing until it is sent
+// again (Target Plan Fixes D10); if an earlier version was approved, that
+// figure is shown as text only.
 function previousApprovedNote(status: string, previous: string | number | null | undefined): string | null {
   if (previous == null) return null;
   const amount = formatLakhs(Number(previous));
-  return status === "REJECTED" ? `${amount} approved still counts` : `was ${amount} approved`;
+  return status === "REJECTED" ? `Rejected — last approved ${amount}` : `was ${amount} approved`;
 }
 
 // A plan's amount cell -- the same note under it on every view, so a row
@@ -137,10 +138,9 @@ function PlanAmount({ amount, note }: { amount: string | number; note: string | 
 
 // What one of my own plans adds to my totals -- the same rule as the roster's
 // counted_lakhs (planning service _build_roster), so "My Plan" and the
-// managers' view always agree: a rejected revision counts at its last
-// approved total (BR-PL-05); a draft or a first plan rejected counts nothing.
+// managers' view always agree: only a waiting or approved plan counts; a
+// draft or rejected plan counts nothing (Target Plan Fixes D10).
 function countedLakhs(t: TargetPlan): number {
-  if (t.status === "REJECTED") return Number(t.previous_approved_total_lakhs ?? 0);
   if (t.status === "PENDING_APPROVAL" || t.status === "APPROVED") return Number(t.target_amount_lakhs);
   return 0;
 }
@@ -373,8 +373,8 @@ export default function TargetPlanningScreen({
     })),
   });
   // The totals come from the quarter rosters, so each quarter counts exactly
-  // as the Quarter view and the Target vs Actuals card do: no drafts, a
-  // rejected revision at its last approved total (code review 2026-10-06).
+  // as the Quarter view and the Target vs Actuals card do: no drafts, and a
+  // rejected plan counts nothing (Target Plan Fixes D10).
   // The per-quarter rows below still show each plan as filed.
   const annualRosterQueries = useQueries({
     queries: yearQuarters.map((q) => ({

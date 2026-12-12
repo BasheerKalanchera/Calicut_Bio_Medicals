@@ -30,8 +30,9 @@ from app.domains.reference.models import (
     ZoneClosure,
 )
 
-# Plans whose figures count in Target vs Actuals (the service also counts a
-# rejected revision's last approved total -- BR-PL-05).
+# Plans whose figures count everywhere (Target vs Actuals, Team Plans totals,
+# Brand Target Tracking). A rejected plan counts nothing until it is sent
+# again (Target Plan Fixes D10).
 SUBMITTED_PLAN_STATUSES = ("PENDING_APPROVAL", "APPROVED")
 
 # The roles that carry a quarterly sales target (Admin/GM's Team targets
@@ -195,8 +196,9 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
         self, brand_ids: list[uuid.UUID], planning_period: str
     ) -> dict[uuid.UUID, Decimal]:
         """SUM of every TargetPlanBrandSplit row per brand for this period,
-        across all submitted target_plan statuses (DRAFT excluded: unsubmitted
-        and private to their owner), one GROUP BY for every brand at once instead
+        across waiting and approved plans (DRAFT and REJECTED count nothing:
+        a draft is private to its owner, a rejected plan counts nothing until
+        it is sent again -- Target Plan Fixes D10), one GROUP BY for every brand at once instead
         of a query per brand (/code-review 2026-09-23). A brand with no
         splits yet is simply absent from the returned dict -- callers treat
         a missing key as zero."""
@@ -205,7 +207,7 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
             .join(TargetPlan, TargetPlan.id == TargetPlanBrandSplit.target_plan_id)
             .where(TargetPlanBrandSplit.brand_id.in_(brand_ids))
             .where(TargetPlan.planning_period == planning_period)
-            .where(TargetPlan.status != "DRAFT")
+            .where(TargetPlan.status.in_(SUBMITTED_PLAN_STATUSES))
             .group_by(TargetPlanBrandSplit.brand_id)
         )
         return {brand_id: Decimal(total) for brand_id, total in self.db.execute(stmt).all()}
@@ -812,13 +814,12 @@ class TargetVsActualRepository:
         """(planned, po_received, won) for one whole SBU, or every SBU when
         sbu_id is None -- not narrowed to the caller's team, so the SBU row
         reads the same for its SBU Manager as for the GM. Planned = waiting
-        and approved plans' totals, plus a rejected revision's last approved
-        total (BR-PL-05). One round trip."""
+        and approved plans' totals; a rejected plan counts nothing (Target
+        Plan Fixes D10). One round trip."""
         planned = func.coalesce(
             func.sum(
                 case(
                     (TargetPlan.status.in_(SUBMITTED_PLAN_STATUSES), TargetPlan.target_amount_lakhs),
-                    (TargetPlan.status == "REJECTED", func.coalesce(TargetPlan.previous_approved_total_lakhs, 0)),
                     else_=0,
                 )
             ),

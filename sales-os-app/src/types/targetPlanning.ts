@@ -164,8 +164,8 @@ export interface TargetRosterPerson {
   // plan still counts in the total, not part of "N of M".
   on_team: boolean;
   plan_status: RosterStatus;
-  // What counts towards the total: waiting/approved plan's total, a rejected
-  // revision's last approved total (BR-PL-05), else 0.
+  // What counts towards the total: a waiting/approved plan's total, else 0
+  // (a rejected plan counts nothing, D10; its last approved total is text only).
   counted_lakhs: string;
   previous_approved_total_lakhs: string | null;
   // null: no plan, or someone else's draft (status only).

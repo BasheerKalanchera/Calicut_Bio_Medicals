@@ -547,12 +547,10 @@ class _RosterEntry:
     status: RosterStatus = RosterStatus.NOT_STARTED
     plan: TargetPlan | None = None
     counted: Decimal = _ZERO
-    # Rejected revision counted at its last approved total (BR-PL-05).
-    approved_fallback: bool = False
 
     @property
     def submitted(self) -> bool:
-        return self.status in SUBMITTED_PLAN_STATUSES or self.approved_fallback
+        return self.status in SUBMITTED_PLAN_STATUSES
 
 
 def _not_submitted(roster: list[_RosterEntry]) -> int:
@@ -576,12 +574,9 @@ def _build_roster(
             entry = entries[plan.user_id] = _RosterEntry(plan.user_id, plan.user.display_name, on_roster=False)
         entry.status = RosterStatus(plan.status)
         entry.plan = plan
-        if entry.status is RosterStatus.REJECTED and plan.previous_approved_total_lakhs is not None:
-            # BR-PL-05: a rejected revision of an approved plan leaves the
-            # last approved total as the goal.
-            entry.counted = plan.previous_approved_total_lakhs
-            entry.approved_fallback = True
-        elif entry.status in SUBMITTED_PLAN_STATUSES:
+        # A draft or rejected plan counts nothing until it is sent again
+        # (Target Plan Fixes D10); the last approved figure is text only.
+        if entry.status in SUBMITTED_PLAN_STATUSES:
             entry.counted = plan.target_amount_lakhs
     return list(entries.values())
 
@@ -595,8 +590,6 @@ class _PersonAcc:
         self.plan_status = RosterStatus.NOT_STARTED
         self.is_general_manager = False
         self.previous_approved_total: Decimal | None = None
-        # Rejected revision counted at its last approved total (BR-PL-05).
-        self.approved_fallback = False
         self.po_received = _ZERO
         self.no_po_date = 0
         # The plan's saved total. Plans saved before hospital-wise planning
@@ -1011,16 +1004,14 @@ class TargetVsActualService:
             acc.plan_status = entry.status
             acc.is_general_manager = entry.is_general_manager
             acc.plan_total = entry.counted
-            acc.approved_fallback = entry.approved_fallback
             plan = entry.plan
             if plan is None:
                 continue
             acc.previous_approved_total = plan.previous_approved_total_lakhs
-            if entry.approved_fallback or entry.status not in SUBMITTED_PLAN_STATUSES:
-                # Only a rejected revision's last approved total survives --
-                # the hospitals and brands on file are the rejected revision's.
+            if entry.status not in SUBMITTED_PLAN_STATUSES:
                 # Draft and rejected plans don't count, and their figures are
                 # never shown: a manager sees only "Draft" on someone's draft.
+                # A rejected plan's last approved total is text only (D10).
                 continue
             for pa in plan.accounts:
                 acc.customers[pa.account_id] = [pa.account.name, pa.planned_amount_lakhs, _ZERO]
@@ -1339,7 +1330,7 @@ class TargetVsActualService:
             customers.append(
                 TargetVsActualCustomer(
                     account_id=None,
-                    account_name="Last approved plan" if p.approved_fallback else "Not assigned to a customer",
+                    account_name="Not assigned to a customer",
                     planned_lakhs=p.unassigned,
                     won_lakhs=_ZERO,
                 )

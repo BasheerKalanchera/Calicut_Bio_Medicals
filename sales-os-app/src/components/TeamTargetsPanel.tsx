@@ -15,8 +15,8 @@ function useTeamTargets(sbuId: string, period: string) {
 }
 
 // Each manager divides their own quarterly target among the people who
-// report to them, one figure per person, with a warning while the figures
-// don't add up (D33). Admin/GM divide the SBU target among the people at the
+// report to them, one figure per person, with a plain note while the figures
+// differ from the target (D33; wording changed by Target Plan Fixes D1). Admin/GM divide the SBU target among the people at the
 // top of the SBU (D62). Hidden for anyone with no one reporting to them.
 // Its own card on the screen (D75).
 export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbuId: string; period: string; isCompanyWide: boolean }) {
@@ -73,7 +73,6 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
 
   const total = Number(data.reports_total_lakhs);
   const compareTo = data.compare_to_lakhs === null ? null : Number(data.compare_to_lakhs);
-  const compareLabel = isCompanyWide ? "the SBU target" : "your own target";
   const showYourTarget = !isCompanyWide && compareTo !== null;
   const anySet = data.reports.some((r) => r.target_lakhs !== null);
   // Before anyone has a target, say the target hasn't been handed down yet
@@ -84,11 +83,17 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
       : `Your target of ${formatLakhs(compareTo)} hasn't been passed on to your team yet.`)
     : null;
   let warning: string | null = null;
+  // A difference from the target is not a fault: a manager who sells keeps
+  // the rest as their own share (Target Plan Fixes D1, Basheer 2026-12-11).
+  let difference: string | null = null;
   if (compareTo === null) {
     if (anySet) warning = `${isCompanyWide ? "The SBU target" : "Your own target"} isn't set yet, so these can't be checked against it.`;
   } else if (anySet && Math.round(total * 100) !== Math.round(compareTo * 100)) {
     const diff = Math.abs(total - compareTo);
-    warning = `These add up to ${formatLakhs(total)}, ${formatLakhs(diff)} ${total < compareTo ? "short of" : "over"} ${compareLabel} (${formatLakhs(compareTo)}).`;
+    const targetText = isCompanyWide ? `the SBU target of ${formatLakhs(compareTo)}` : `your ${formatLakhs(compareTo)} target`;
+    difference = total < compareTo
+      ? `You've passed on ${formatLakhs(total)} of ${targetText}. The other ${formatLakhs(diff)} is your own share.`
+      : `You've passed on ${formatLakhs(total)}, ${formatLakhs(diff)} more than ${targetText}.`;
   }
 
   return (
@@ -173,6 +178,7 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
           </TocRow>
       </TableOrCards>
       {notPassedOn && <Alert severity="info" sx={{ mt: 1.5 }}>{notPassedOn}</Alert>}
+      {difference && <Alert severity="info" sx={{ mt: 1.5 }}>{difference}</Alert>}
       {warning && <Alert severity="warning" sx={{ mt: 1.5 }}>{warning}</Alert>}
       {error && <Alert severity="error" sx={{ mt: 1.5 }}>{error}</Alert>}
     </Box>

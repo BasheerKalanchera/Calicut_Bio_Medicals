@@ -43,6 +43,9 @@ class TargetPlan(AuditMixin, Base):
     change_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     # BR-PL-05: the approved total an in-flight revision is measured against.
     previous_approved_total_lakhs: Mapped[Decimal | None] = mapped_column(Numeric(15, 2), nullable=True)
+    # Target Plan Fixes D2/D4: a manager's "My team" amount, beside the
+    # hospital list. target_amount_lakhs = hospitals + this. NULL = none.
+    team_amount_lakhs: Mapped[Decimal | None] = mapped_column(Numeric(15, 2), nullable=True)
 
     user: Mapped["UserProfile"] = relationship(
         back_populates="target_plans", foreign_keys=[user_id], lazy="joined"

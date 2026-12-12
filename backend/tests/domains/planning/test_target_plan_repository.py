@@ -192,7 +192,10 @@ class TestGetBrandRollups:
         expected_in_clause = f"brand_id IN ('{_uuid_literal(BRAND_ID)}', '{_uuid_literal(other_brand_id)}')"
         assert expected_in_clause in sql
         assert "target_plan.planning_period = '2026-Q3'" in sql
-        assert "target_plan.status != 'DRAFT'" in sql
+        # Target Plan Fixes D10: only waiting and approved plans count -- not
+        # a draft, and not a rejected plan.
+        assert "target_plan.status IN ('PENDING_APPROVAL', 'APPROVED')" in sql
+        assert "'REJECTED'" not in sql and "'DRAFT'" not in sql
         assert totals == {BRAND_ID: Decimal("50")}
 
     def test_brand_with_no_splits_is_absent_from_the_result(self):

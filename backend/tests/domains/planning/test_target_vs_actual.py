@@ -235,8 +235,9 @@ def test_draft_and_rejected_plans_show_status_only(monkeypatch, status):
     assert resp.not_submitted_count == 1
 
 
-def test_rejected_revision_counts_at_its_last_approved_total(monkeypatch):
-    # BR-PL-05: approved at 30, revised to 45, revision rejected -- 30 is still the goal.
+def test_rejected_revision_counts_nothing_but_keeps_its_last_approved_total(monkeypatch):
+    # Target Plan Fixes D10: approved at 30, revised to 45, revision rejected --
+    # it counts 0 until sent again; 30 is shown as text only.
     rep, acc, brand = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
     repo = _repo(
         roster=[(rep, "Vivek")],
@@ -249,12 +250,12 @@ def test_rejected_revision_counts_at_its_last_approved_total(monkeypatch):
     resp = _run(repo, IN_QUARTER, monkeypatch, user=_user_with_role("SBU Manager"))
     [vivek] = resp.people
     assert vivek.plan_status == RosterStatus.REJECTED
-    assert (vivek.planned_lakhs, vivek.previous_approved_total_lakhs) == (Decimal("30"), Decimal("30"))
-    # The rejected revision's hospitals and brands never show; only the approved total.
-    assert [(h.account_name, h.planned_lakhs) for h in vivek.customers] == [("Last approved plan", Decimal("30"))]
+    assert (vivek.planned_lakhs, vivek.previous_approved_total_lakhs) == (Decimal("0"), Decimal("30"))
+    # The rejected revision's hospitals and brands never show, and nothing is counted.
+    assert vivek.customers == []
     assert vivek.brands == [] and resp.brands == []
-    assert resp.planned_lakhs == Decimal("30")
-    assert resp.not_submitted_count == 0
+    assert resp.planned_lakhs == Decimal("0")
+    assert resp.not_submitted_count == 1
 
 
 def test_waiting_and_approved_plans_count_and_are_submitted(monkeypatch):
@@ -884,22 +885,23 @@ def test_roster_hides_someone_elses_draft_but_shows_your_own(monkeypatch):
     assert (resp.total_lakhs, resp.not_submitted_count) == (Decimal(0), 2)
 
 
-def test_roster_counts_a_rejected_revision_at_its_last_approved_total(monkeypatch):
-    # BR-PL-05 on Target Planning too: approved at 30, revised to 45, rejected.
+def test_roster_counts_a_rejected_plan_as_nothing_even_after_an_approval(monkeypatch):
+    # D10 on Target Planning too: approved at 30, revised to 45, rejected.
     vivek, nisha = uuid.uuid4(), uuid.uuid4()
     revision = _plan(vivek, "Vivek", [(uuid.uuid4(), "H1", "45")], status="REJECTED", previous="30")
     first_try = _plan(nisha, "Nisha", [(uuid.uuid4(), "H2", "25")], status="REJECTED")
     resp = _roster(_repo(roster=[(vivek, "Vivek"), (nisha, "Nisha")], list_plans=[revision, first_try]), monkeypatch)
     by_name = {p.display_name: p for p in resp.people}
-    # The row still shows the plan asked for; only the last approved total counts.
+    # The row still shows the plan asked for; nothing counts, and the last
+    # approved total (30) is only carried for the text beside it.
     assert by_name["Vivek"].plan.id is revision.id
     assert (by_name["Vivek"].counted_lakhs, by_name["Vivek"].previous_approved_total_lakhs) == (
-        Decimal("30"),
+        Decimal("0"),
         Decimal("30"),
     )
     # A rejected first plan counts nothing and isn't submitted.
     assert by_name["Nisha"].counted_lakhs == Decimal(0)
-    assert (resp.total_lakhs, resp.not_submitted_count) == (Decimal("30"), 1)
+    assert (resp.total_lakhs, resp.not_submitted_count) == (Decimal("0"), 2)
 
 
 def test_roster_lists_a_former_member_after_the_team_and_outside_n_of_m(monkeypatch):
@@ -939,7 +941,8 @@ def test_roster_and_target_vs_actuals_agree_on_people_statuses_and_total(monkeyp
     assert [p.counted_lakhs for p in team] == [p.planned_lakhs for p in card.people]
     # The former member's row is what makes the rows add up to the total.
     assert sum((p.counted_lakhs for p in roster.people), Decimal(0)) == roster.total_lakhs
-    assert roster.total_lakhs == card.planned_lakhs == Decimal("75")
+    # Asha 40 + former member 5; Bala's rejected plan counts nothing (D10).
+    assert roster.total_lakhs == card.planned_lakhs == Decimal("45")
     assert (roster.roster_count, roster.not_submitted_count) == (card.roster_count, card.not_submitted_count)
 
 
@@ -1119,8 +1122,10 @@ def test_summary_totals_are_not_narrowed_to_the_callers_team():
     sql = _summary_sql(SBU_ID)
     assert "user_profile" not in sql  # no owner scope
     assert SBU_ID.hex in sql
-    assert "'REJECTED'" in sql and "previous_approved_total_lakhs" in sql  # BR-PL-05
+    # D10: a rejected plan counts nothing, so the SQL no longer mentions it.
+    assert "'REJECTED'" not in sql and "previous_approved_total_lakhs" not in sql
     assert "FILTER (WHERE" in sql
+
 
 
 def test_company_summary_totals_cover_every_sbu():
