@@ -1330,6 +1330,16 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 
 ## Deferred / undecided items
 
+- **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; not started,
+  waits on videos 14 and 14b).** If planning feels too complicated to start
+  with, Admin or the GM switches the brand split off for an SBU: the plan
+  form hides it and a plan can be sent without one; totals are counted the
+  same way. Turned back on when the team is comfortable. Decided: not built
+  with the target-plan fixes; Basheer looks at it after videos 14 and 14b
+  are recorded on the fixed app (`docs/Target-Plan-Fixes-Implementation-Plan.md`
+  D12). Open: when a change takes effect (suggested: at once, changed only
+  between planning cycles); what Brand Target Tracking shows for a plan
+  sent without a split (suggested: "not split").
 - **Bell notification when a target is set (Basheer, 11 Dec 2026; not
   started, no design yet).** Today nobody is told when their quarterly
   target is set: the bell rings only for a plan submitted, approved or
