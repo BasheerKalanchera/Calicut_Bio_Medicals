@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, Checkbox, FormControlLabel, MenuItem, TextField, Typography } from "@mui/material";
-import { MobileDateTimePicker } from "@mui/x-date-pickers/MobileDateTimePicker";
+import { DateTimeBox } from "./DateBox";
 import dayjs from "dayjs";
 import FormModal from "./FormModal";
 import QuickLeadModal from "./QuickLeadModal";
@@ -10,8 +10,8 @@ import { listRepUsers } from "../services/masterData";
 import { getOpportunity } from "../services/opportunities";
 import { useAuth } from "../contexts/AuthContext";
 import { SilentModalError } from "../lib/formErrors";
-import { DATE_TIME_TOOLBAR } from "../utils/datePicker";
 import { getActivityTypeStyle } from "../utils/activityTypes";
+import { formatDate } from "../utils/dates";
 import useActivityTypes, { ACTIVITY_TYPES_LOAD_ERROR } from "../hooks/useActivityTypes";
 import type { ActivityType, ReminderResponse } from "../types/api-aliases";
 
@@ -595,7 +595,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
               .sort((a, b) => a.due_date.localeCompare(b.due_date))
               .map((r) => (
                 <MenuItem key={r.id} value={r.id} sx={{ whiteSpace: "normal" }}>
-                  {r.reminder_text} — due {dayjs(r.due_date).format("D MMM YYYY")}
+                  {r.reminder_text} — due {formatDate(r.due_date)}
                 </MenuItem>
               ))}
           </TextField>
@@ -609,7 +609,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
           <Box sx={{ px: 1.5, py: 1, borderRadius: "0.75rem", bgcolor: "gray.50", typography: "caption", color: "gray.600" }}>
             <Box sx={{ fontWeight: 700, color: "gray.700" }}>
               {/* "your" only in stage-change mode: Close can be for someone else's (loggedForUserId). */}
-              Closing {stageChange ? "your" : "this"} next action (due {dayjs(reminder.due_date).format("D MMM")}):
+              Closing {stageChange ? "your" : "this"} next action (due {formatDate(reminder.due_date)}):
             </Box>
             <Box sx={{ whiteSpace: "pre-line" }}>{reminder.reminder_text}</Box>
           </Box>
@@ -636,7 +636,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
                   }
                   label={
                     <Typography sx={{ typography: "caption", whiteSpace: "pre-line" }}>
-                      {r.reminder_text} — due {dayjs(r.due_date).format("D MMM YYYY")}
+                      {r.reminder_text} — due {formatDate(r.due_date)}
                     </Typography>
                   }
                 />
@@ -697,11 +697,11 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
                   </MenuItem>
                 ))}
               </TextField>
-              <MobileDateTimePicker
+              <DateTimeBox
                 label="Date & Time *"
-                value={activityDate ? dayjs(activityDate) : null}
-                onChange={(newValue) => setActivityDate(newValue ? newValue.toISOString() : "")}
-                slotProps={{ textField: { fullWidth: true, size: "small" }, toolbar: DATE_TIME_TOOLBAR }}
+                value={activityDate}
+                onChange={setActivityDate}
+                fullWidth
               />
               <TextField
                 label={firstActivity ? "What happened? *" : stageChange ? "Why the change? *" : "What was done? *"}
@@ -759,11 +759,11 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
                     size="small"
                     placeholder="e.g. Send the quote they asked for"
                   />
-                  <MobileDateTimePicker
+                  <DateTimeBox
                     label={followUpRequired ? "Due Date *" : "Due Date"}
-                    value={nextActionDueDate ? dayjs(nextActionDueDate) : null}
-                    onChange={(newValue) => setNextActionDueDate(newValue ? newValue.toISOString() : "")}
-                    slotProps={{ textField: { fullWidth: true, size: "small" }, toolbar: DATE_TIME_TOOLBAR }}
+                    value={nextActionDueDate}
+                    onChange={setNextActionDueDate}
+                    fullWidth
                   />
                   <TextField
                     select
@@ -789,7 +789,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
                       : followUpExempt
                       ? `Optional — this Opportunity is ${statusName}. Leave the follow-up box empty to ${stageChange ? "save" : "close"} with no follow-up.`
                       : stageChange?.newStatus.code === "ON_HOLD" && stageChange.reactivationDate
-                        ? `Required — due on or before the re-activation date (${dayjs(stageChange.reactivationDate).format("D MMM YYYY")}).`
+                        ? `Required — due on or before the re-activation date (${formatDate(stageChange.reactivationDate)}).`
                         : stageChange
                           ? (noteOnly
                             ? "Required — you have no open next action on this Opportunity, so set one now."

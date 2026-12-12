@@ -6,6 +6,7 @@ import { listRepUsers } from "../services/masterData";
 import { getStagnantOpportunities } from "../services/reporting";
 import { statusColors } from "../theme/statusColors";
 import { shadows } from "../theme/shadows";
+import { formatDate } from "../utils/dates";
 
 // BR-OP-20 "Not visited": the user types any number of days, starting at
 // 30, the same as My Work (Weekly Follow-up plan D6c, D25). BR-OP-06 is
@@ -107,7 +108,7 @@ export default function StagnantOpportunitiesReportScreen({
                     </Box>
                     <Box sx={{ typography: "caption", color: "gray.500", mt: 0.25 }}>
                       {row.account_name} · {row.owner_name} · {row.stage_name}
-                      {row.last_activity_date && ` · last touched ${row.last_activity_date}`}
+                      {row.last_activity_date && ` · last touched ${formatDate(row.last_activity_date)}`}
                     </Box>
                   </Box>
                   <Box

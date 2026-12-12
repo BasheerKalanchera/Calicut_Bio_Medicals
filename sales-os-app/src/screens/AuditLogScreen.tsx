@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Box, Button, Chip, MenuItem, TextField, Typography } from "@mui/material";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import type { Dayjs } from "dayjs";
+import dayjs, { type Dayjs } from "dayjs";
 import { useAuth } from "../contexts/AuthContext";
 import { shadows } from "../theme/shadows";
 import { listAuditLog } from "../services/auditLog";
 import type { AuditLogResponse, AuditSaveResponse } from "../types/api-aliases";
+import { formatDate, formatDateTime } from "../utils/dates";
+import { DateBox } from "../components/DateBox";
 
 // Mirrors the backend's own gate (AuditLogService._AUDIT_LOG_ADMIN_ROLES) and
 // the DB-level RLS policy on audit_log itself (audit_log_admin_gm_read,
@@ -58,20 +59,10 @@ function tableLabel(table: string) {
   return TABLE_OPTIONS.find((t) => t.value === table)?.label ?? table;
 }
 
-function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString("en-IN", {
-    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true,
-  });
-}
-
 function formatValue(v: unknown): string {
   if (v === null || v === undefined) return "—";
   if (typeof v === "object") return JSON.stringify(v);
   return String(v);
-}
-
-function formatDay(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 const HANDOVER_LEVEL_LABEL: Record<string, string> = {
@@ -106,7 +97,7 @@ function formatHandoverItems(v: unknown): string | null {
         actions
           .map((a) => {
             const where = `${HANDOVER_LEVEL_LABEL[a.level ?? ""] ?? a.level ?? ""} ${a.target_name ?? "—"}`.trim();
-            return `${where} — "${a.reminder_text ?? "—"}"${a.due_date ? `, due ${formatDay(a.due_date)}` : ""}`;
+            return `${where} — "${a.reminder_text ?? "—"}"${a.due_date ? `, due ${formatDate(a.due_date)}` : ""}`;
           })
           .join("; "),
     );
@@ -327,18 +318,16 @@ export default function AuditLogScreen({ onSelectOpportunity, onSelectAccount }:
               <MenuItem key={a.value} value={a.value}>{a.label}</MenuItem>
             ))}
           </TextField>
-          <DatePicker
+          <DateBox
             label="From"
-            value={dateFrom}
-            onChange={(v) => { setDateFrom(v); setPage(1); }}
-            slotProps={{ textField: { size: "small" }, field: { clearable: true } }}
+            value={dateFrom?.format("YYYY-MM-DD") ?? ""}
+            onChange={(v) => { setDateFrom(v ? dayjs(v) : null); setPage(1); }}
             sx={{ minWidth: 160 }}
           />
-          <DatePicker
+          <DateBox
             label="To"
-            value={dateTo}
-            onChange={(v) => { setDateTo(v); setPage(1); }}
-            slotProps={{ textField: { size: "small" }, field: { clearable: true } }}
+            value={dateTo?.format("YYYY-MM-DD") ?? ""}
+            onChange={(v) => { setDateTo(v ? dayjs(v) : null); setPage(1); }}
             sx={{ minWidth: 160 }}
           />
         </Box>

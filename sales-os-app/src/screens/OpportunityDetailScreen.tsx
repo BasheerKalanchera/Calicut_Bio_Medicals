@@ -54,7 +54,9 @@ import OpportunityItemsList from "../components/OpportunityItemsList";
 import { useAuth } from "../contexts/AuthContext";
 import { shadows } from "../theme/shadows";
 import ConfirmDialog from "../components/ConfirmDialog";
-import { getTodayIso } from "../utils/formatter";
+import { getTodayIso, getTomorrowIso } from "../utils/formatter";
+import { DateBox } from "../components/DateBox";
+import { formatDate } from "../utils/dates";
 
 // Stage display_order thresholds (from Seed-Data.sql) at which each stage-gated
 // field first becomes relevant -- mirrors backend/app/domains/opportunity/
@@ -227,11 +229,11 @@ function OverviewTab({
           </Button>
         </Box>
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-          <Field label="Demo Start"          value={opp.demo_start_date ?? null} />
-          <Field label="Demo End"            value={opp.demo_end_date ?? null} />
-          <Field label="Expected Closure"    value={opp.expected_closure_date ?? null} />
+          <Field label="Demo Start"          value={formatDate(opp.demo_start_date)} />
+          <Field label="Demo End"            value={formatDate(opp.demo_end_date)} />
+          <Field label="Expected Closure"    value={formatDate(opp.expected_closure_date)} />
           <Field label="PO Number"           value={opp.po_number ?? null} />
-          <Field label="PO Date"             value={opp.po_date ?? null} />
+          <Field label="PO Date"             value={formatDate(opp.po_date)} />
           <Field label="SBU"              value={opp.sbu.name} />
           <Field label="Lead Source"         value={opp.lead_source?.name ?? null} />
           <Field label="Associated Project"  value={opp.project?.name ?? null} />
@@ -240,7 +242,7 @@ function OverviewTab({
         {opp.status.status_code === "ON_HOLD" && (
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, mt: 2, p: 1.5, borderRadius: "0.75rem", bgcolor: "amber.50", border: "1px solid", borderColor: "amber.200" }}>
             <Field label="Hold Reason"       value={holdReasonName ?? null} />
-            <Field label="Reactivation Date" value={opp.reactivation_date ?? null} />
+            <Field label="Reactivation Date" value={formatDate(opp.reactivation_date)} />
           </Box>
         )}
         {opp.status.status_code === "LOST" && (
@@ -262,7 +264,7 @@ function OverviewTab({
             <Field label="Full Payment Confirmed By" value={opp.full_payment_confirmed_by_user?.display_name ?? null} />
             <Field
               label="Confirmed On"
-              value={new Date(opp.full_payment_confirmed_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+              value={formatDate(opp.full_payment_confirmed_at)}
             />
             {opp.full_payment_note && <Field label="Payment Note" value={opp.full_payment_note} />}
           </Box>
@@ -272,7 +274,7 @@ function OverviewTab({
             Created
           </Typography>
           <Typography sx={{ typography: "caption", color: "gray.500" }}>
-            {new Date(opp.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+            {formatDate(opp.created_at)}
           </Typography>
         </Box>
       </Box>
@@ -2065,15 +2067,15 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
           label={<Typography sx={{ typography: "body2", fontWeight: 700, color: "gray.700" }}>Fast-Track this Opportunity</Typography>}
         />
         {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoStart !== "") && !gateOverrideChecked && (
-          <TextField label="Demo Start Date" type="date" value={editDemoStart} onChange={(e) => setEditDemoStart(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateBox label="Demo Start Date" value={editDemoStart} onChange={setEditDemoStart} fullWidth />
         )}
         {((editStageOrder >= STAGE_ORDER_DEMO && editLeadSourceCode !== "REPEAT_ORDER") || editDemoEnd !== "") && !gateOverrideChecked && (
-          <TextField label="Demo End Date" type="date" value={editDemoEnd} onChange={(e) => setEditDemoEnd(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateBox label="Demo End Date" value={editDemoEnd} onChange={setEditDemoEnd} fullWidth />
         )}
         {/* BR-OP-19 (plan D7): also shown before Negotiation once the chance is 50 % or more. */}
         {((editStageOrder >= STAGE_ORDER_NEGOTIATION && editLeadSourceCode !== "REPEAT_ORDER") || editClosureDate !== "" || needsClosureDateForChance(editStageOrder, editWinProb)) &&
           !(gateOverrideChecked && editStageOrder >= STAGE_ORDER_ORDER) && (
-          <TextField label="Expected Closure Date" type="date" value={editClosureDate} onChange={(e) => setEditClosureDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateBox label="Expected Closure Date" value={editClosureDate} onChange={setEditClosureDate} fullWidth />
         )}
         {gateOverrideChecked && (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2, p: 1.5, borderRadius: "0.75rem", bgcolor: "red.50", border: "1px solid", borderColor: "red.200" }}>
@@ -2114,11 +2116,13 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
         {(editStageOrder >= STAGE_ORDER_ORDER || editPoNumber.trim() !== "" || editPoDate !== "" || editStatusCode === "WON") && (
           <>
             <TextField label="PO Number" value={editPoNumber} onChange={(e) => setEditPoNumber(e.target.value)} placeholder="e.g. PO-2024-001" fullWidth size="small" />
-            <TextField
-              label="PO Date" type="date" value={editPoDate} onChange={(e) => setEditPoDate(e.target.value)}
-              fullWidth size="small"
+            <DateBox
+              label="PO Date"
+              value={editPoDate}
+              onChange={setEditPoDate}
+              max={getTodayIso()}
               helperText="Date on the customer's purchase order. Needed to move to Delivery and to mark Won."
-              slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: getTodayIso() } }}
+              fullWidth
             />
           </>
         )}
@@ -2131,9 +2135,12 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
               <MenuItem value="">Select reason</MenuItem>
               {holdReasons.map((r) => <MenuItem key={r.id} value={r.id}>{r.reason_name}</MenuItem>)}
             </TextField>
-            <TextField
-              label="Reactivation Date *" type="date" value={editReactivationDate} onChange={(e) => setEditReactivationDate(e.target.value)}
-              fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }}
+            <DateBox
+              label="Reactivation Date *"
+              value={editReactivationDate}
+              onChange={setEditReactivationDate}
+              min={getTomorrowIso()}
+              fullWidth
             />
           </Box>
         )}

@@ -108,11 +108,11 @@ export default function FormModal({
         // so it never describes a form that has since been corrected. Typing and
         // ticking bubble up as change/input events; a drop-down choice is a click
         // on an option (its menu sits in a portal, but React events still bubble
-        // to this form).
+        // to this form). A day picked from a calendar is the same kind of click.
         onChange={() => setError(null)}
         onInput={() => setError(null)}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest('[role="option"]')) setError(null);
+          if ((e.target as HTMLElement).closest('[role="option"], [role="gridcell"]')) setError(null);
         }}
         onKeyDown={(e) => {
           const tag = (e.target as HTMLElement).tagName;

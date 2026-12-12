@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, ToggleButton, ToggleButtonGroup } from "@mui/material";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 import { listReminders } from "../services/activities";
 import ReminderRow from "../components/ReminderRow";
 import CloseReminderModal from "../components/CloseReminderModal";
 import type { ReminderResponse } from "../types/api-aliases";
+import { DateBox } from "../components/DateBox";
 
 export default function NextActionsScreen({
   onSelectAccount,
@@ -80,18 +80,16 @@ export default function NextActionsScreen({
         </ToggleButtonGroup>
 
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-          <DatePicker
+          <DateBox
             label="Due from"
-            value={dueAfter}
-            onChange={(v) => setDueAfter(v)}
-            slotProps={{ textField: { size: "small" }, field: { clearable: true } }}
+            value={dueAfter?.format("YYYY-MM-DD") ?? ""}
+            onChange={(v) => { setDueAfter(v ? dayjs(v) : null); }}
             sx={{ width: 160 }}
           />
-          <DatePicker
+          <DateBox
             label="Due to"
-            value={dueBefore}
-            onChange={(v) => setDueBefore(v)}
-            slotProps={{ textField: { size: "small" }, field: { clearable: true } }}
+            value={dueBefore?.format("YYYY-MM-DD") ?? ""}
+            onChange={(v) => { setDueBefore(v ? dayjs(v) : null); }}
             sx={{ width: 160 }}
           />
         </Box>

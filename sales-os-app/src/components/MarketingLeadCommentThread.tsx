@@ -2,13 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Button, TextField } from "@mui/material";
 import { createMarketingLeadComment, listMarketingLeadComments } from "../services/marketingLeads";
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric", month: "short",
-    hour: "2-digit", minute: "2-digit", hour12: true,
-  });
-}
+import { formatDateTime } from "../utils/dates";
 
 // Lead Follow-up Comments (docs/Lead-Followup-Comments-Implementation-Plan.md):
 // a flat, post-only thread against a single marketing_lead, modeled directly
@@ -62,13 +56,13 @@ export default function MarketingLeadCommentThread({
           display: "flex",
           alignItems: "center",
           gap: 0.75,
-          fontSize: "10px",
+          typography: "tiny",
           fontWeight: 900,
-          color: "#9ca3af",
+          color: "gray.400",
           letterSpacing: "0.05em",
           minWidth: 0,
           p: 0,
-          "&:hover": { color: "#4b5563", bgcolor: "transparent" },
+          "&:hover": { color: "gray.600", bgcolor: "transparent" },
         }}
       >
         {expanded ? (
@@ -79,10 +73,10 @@ export default function MarketingLeadCommentThread({
             <Box
               component="span"
               sx={{
-                bgcolor: "#fee2e2",
-                color: "#dc2626",
+                bgcolor: "red.100",
+                color: "red.600",
                 fontWeight: 900,
-                fontSize: "10px",
+                typography: "tiny",
                 borderRadius: "999px",
                 px: 0.75,
                 py: 0.125,
@@ -101,7 +95,7 @@ export default function MarketingLeadCommentThread({
       {expanded && (
         <Box sx={{ mt: 1, display: "flex", flexDirection: "column", gap: 1 }}>
           {isLoading ? (
-            <Box sx={{ fontSize: "0.7rem", color: "#9ca3af" }}>Loading…</Box>
+            <Box sx={{ typography: "caption2", color: "gray.400" }}>Loading…</Box>
           ) : (
             comments.map((c) => (
               <Box
@@ -109,14 +103,14 @@ export default function MarketingLeadCommentThread({
                 sx={{ bgcolor: "background.default", borderRadius: "0.75rem", px: 1.5, py: 1 }}
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.25 }}>
-                  <Box component="span" sx={{ fontSize: "10px", fontWeight: 700, color: "#6b7280" }}>
+                  <Box component="span" sx={{ typography: "tiny", fontWeight: 700, color: "gray.500" }}>
                     {c.author.display_name}
                   </Box>
-                  <Box component="span" sx={{ fontSize: "10px", color: "#9ca3af" }}>
-                    {formatDate(c.created_at)}
+                  <Box component="span" sx={{ typography: "tiny", color: "gray.400" }}>
+                    {formatDateTime(c.created_at)}
                   </Box>
                 </Box>
-                <Box sx={{ fontSize: "0.75rem", color: "#374151", whiteSpace: "pre-wrap" }}>{c.body}</Box>
+                <Box sx={{ typography: "caption", color: "gray.700", whiteSpace: "pre-wrap" }}>{c.body}</Box>
               </Box>
             ))
           )}
@@ -141,7 +135,7 @@ export default function MarketingLeadCommentThread({
               onClick={handlePost}
               disabled={!draft.trim() || postComment.isPending}
               variant="contained"
-              sx={{ fontSize: "0.75rem", fontWeight: 900 }}
+              sx={{ typography: "caption", fontWeight: 900 }}
             >
               Post
             </Button>

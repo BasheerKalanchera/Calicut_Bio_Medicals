@@ -2,17 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Typography } from "@mui/material";
 import { listReceivedHandovers } from "../services/masterData";
 import type { HandoverItem } from "../types/api-aliases";
-
-function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString("en-IN", {
-    day: "numeric", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", hour12: true,
-  });
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-}
+import { formatDate, formatDateTime } from "../utils/dates";
 
 function ItemList({ title, items }: { title: string; items: HandoverItem[] }) {
   if (items.length === 0) return null;

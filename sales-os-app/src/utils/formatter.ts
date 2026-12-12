@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { formatMonthYear } from "./dates";
 
 export function formatLakhs(v: number) {
   return `₹${v.toFixed(1)}L`;
@@ -35,6 +36,10 @@ export function getFiscalQuarterBounds(date: dayjs.Dayjs = dayjs()): { start: st
 // IST. Used as the `max` of no-future date fields (e.g. PO Date).
 export function getTodayIso(): string {
   return dayjs().format("YYYY-MM-DD");
+}
+
+export function getTomorrowIso(): string {
+  return dayjs().add(1, "day").format("YYYY-MM-DD");
 }
 
 // Target Planning's planning_period format (Business-Rules.md: YYYY-Qn, Indian
@@ -104,7 +109,7 @@ export function reportPeriodFilters(period: ReportPeriod): { period_start?: stri
 // meaning on 1 January). Quarter reads like Target vs Actuals ("Oct–Dec 2026").
 export function reportPeriodDates(period: ReportPeriod): string {
   if (period === "all") return "All time";
-  if (period === "month") return dayjs().format("MMM YYYY");
+  if (period === "month") return formatMonthYear(dayjs());
   return formatPlanningPeriod(getCurrentPlanningPeriod());
 }
 

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -43,6 +43,15 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']
     })
   ],
+  // Automatic checks (Date Format Sweep plan D8): `npm test`. Runs in a
+  // simulated browser (jsdom); the setup file adds the DOM matchers.
+  test: {
+    environment: 'jsdom',
+    // India time, so a check catches a date that shifts by a day.
+    env: { TZ: 'Asia/Kolkata' },
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
   server: {
     allowedHosts: true,
     host: true,

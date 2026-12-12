@@ -1,10 +1,10 @@
 import { Box } from "@mui/material";
-import dayjs from "dayjs";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
 import { WonBar } from "./TargetVsActualsParts";
 import type { TargetVsActualYearResponse } from "../types/targetPlanning";
 import { formatFiscalYear, formatPlanningPeriod, getCurrentPlanningPeriod, getFiscalYearOfPeriod } from "../utils/formatter";
 import { asTree } from "../utils/reportingTree";
+import { formatMonthYear } from "../utils/dates";
 import { lakhs, noteSx, numCellSx, personTarget, summaryLines } from "../utils/targetVsActuals";
 
 // Target vs Actuals, Year view (Redesign D2, D6; Annual Target Planning D66,
@@ -16,7 +16,7 @@ export default function TargetVsActualsYear({ data, isTeamView, sbuName }: { dat
   if (data.not_started) {
     return (
       <Box sx={noteSx}>
-        {formatFiscalYear(data.fiscal_year)} starts in {dayjs(data.starts_on).format("MMM YYYY")} — nothing to show yet.
+        {formatFiscalYear(data.fiscal_year)} starts in {formatMonthYear(data.starts_on)} — nothing to show yet.
       </Box>
     );
   }

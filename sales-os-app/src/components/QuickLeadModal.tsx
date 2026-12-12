@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Autocomplete, Box, Button, Checkbox, FormControlLabel, MenuItem, TextField, Typography } from "@mui/material";
 import FormModal from "./FormModal";
+import { DateBox } from "./DateBox";
 import AddCustomerModal from "./AddCustomerModal";
 import CloseReminderModal, { type FirstActivity, type FirstActivityDraft } from "./CloseReminderModal";
 import { SilentModalError } from "../lib/formErrors";
@@ -625,15 +626,15 @@ export default function QuickLeadModal({
         />
         {selectedStageOrder >= STAGE_ORDER_DEMO && leadSourceCode !== "REPEAT_ORDER" && !gateOverrideChecked && (
           <>
-            <TextField label="Demo Start Date" type="date" value={demoStart} onChange={(e) => setDemoStart(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
-            <TextField label="Demo End Date" type="date" value={demoEnd} onChange={(e) => setDemoEnd(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+            <DateBox label="Demo Start Date" value={demoStart} onChange={setDemoStart} fullWidth />
+            <DateBox label="Demo End Date" value={demoEnd} onChange={setDemoEnd} fullWidth />
           </>
         )}
         {/* BR-OP-19 (plan D7): also shown before Negotiation once the chance is 50 % or more,
             and kept while a date is typed so a hidden date is never sent. */}
         {((selectedStageOrder >= STAGE_ORDER_NEGOTIATION && leadSourceCode !== "REPEAT_ORDER") || needsClosureDateForChance(selectedStageOrder, winProb) || closureDate !== "") &&
           !(gateOverrideChecked && selectedStageOrder >= STAGE_ORDER_ORDER) && (
-          <TextField label="Expected Closure Date" type="date" value={closureDate} onChange={(e) => setClosureDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateBox label="Expected Closure Date" value={closureDate} onChange={setClosureDate} fullWidth />
         )}
         {gateOverrideChecked && (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2, p: 1.5, borderRadius: "0.75rem", bgcolor: "red.50", border: 1, borderColor: "red.200" }}>
@@ -674,11 +675,13 @@ export default function QuickLeadModal({
         {selectedStageOrder >= STAGE_ORDER_ORDER && (
           <>
             <TextField label="PO Number" value={poNumber} onChange={(e) => setPoNumber(e.target.value)} placeholder="e.g. PO-2024-001" fullWidth size="small" />
-            <TextField
-              label="PO Date" type="date" value={poDate} onChange={(e) => setPoDate(e.target.value)}
-              fullWidth size="small"
+            <DateBox
+              label="PO Date"
+              value={poDate}
+              onChange={setPoDate}
+              max={getTodayIso()}
               helperText="Date on the customer's purchase order. Needed from Delivery onwards."
-              slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: getTodayIso() } }}
+              fullWidth
             />
           </>
         )}

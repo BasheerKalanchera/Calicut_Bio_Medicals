@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Autocomplete, Box, Button, Checkbox, FormControlLabel, MenuItem, TextField, Typography } from "@mui/material";
-import { MobileDateTimePicker } from "@mui/x-date-pickers/MobileDateTimePicker";
-import dayjs from "dayjs";
+import { DateTimeBox } from "./DateBox";
 import FormModal from "./FormModal";
 import CloseReminderModal from "./CloseReminderModal";
 import { logActivity, listAccountOpportunitiesLookup, listAccountReminders, listOpportunityReminders } from "../services/activities";
 import { listAccounts, listOpportunities } from "../services/accounts";
 import { SilentModalError } from "../lib/formErrors";
-import { DATE_TIME_TOOLBAR } from "../utils/datePicker";
 import { getActivityTypeStyle } from "../utils/activityTypes";
 import useActivityTypes, { ACTIVITY_TYPES_LOAD_ERROR } from "../hooks/useActivityTypes";
 import { listRepUsers } from "../services/masterData";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import { useAuth } from "../contexts/AuthContext";
+import { formatDate } from "../utils/dates";
 import type { ActivityType, ReminderResponse } from "../types/api-aliases";
 
 interface Props {
@@ -391,11 +390,11 @@ export default function LogActivityModal({
               ))}
             </TextField>
             {!mustClose && (
-              <MobileDateTimePicker
+              <DateTimeBox
                 label="Date & Time *"
-                value={activityDate ? dayjs(activityDate) : null}
-                onChange={(newValue) => setActivityDate(newValue ? newValue.toISOString() : "")}
-                slotProps={{ textField: { fullWidth: true, size: "small" }, toolbar: DATE_TIME_TOOLBAR }}
+                value={activityDate}
+                onChange={setActivityDate}
+                fullWidth
               />
             )}
             <TextField
@@ -458,7 +457,7 @@ export default function LogActivityModal({
                 </Typography>
                 {blockingReminders.map((r) => (
                   <Typography key={r.id} sx={{ typography: "caption", mt: 0.5, whiteSpace: "pre-line" }}>
-                    {r.reminder_text} — due {new Date(r.due_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    {r.reminder_text} — due {formatDate(r.due_date)}
                   </Typography>
                 ))}
               </Alert>
@@ -545,11 +544,11 @@ export default function LogActivityModal({
               size="small"
               placeholder="e.g. Call to confirm demo date"
             />
-            <MobileDateTimePicker
+            <DateTimeBox
               label="Next Action Due Date *"
-              value={nextActionDueDate ? dayjs(nextActionDueDate) : null}
-              onChange={(newValue) => setNextActionDueDate(newValue ? newValue.toISOString() : "")}
-              slotProps={{ textField: { fullWidth: true, size: "small" }, toolbar: DATE_TIME_TOOLBAR }}
+              value={nextActionDueDate}
+              onChange={setNextActionDueDate}
+              fullWidth
             />
             <TextField
               select

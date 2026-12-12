@@ -6,13 +6,7 @@ import type { NotificationResponse } from "../types/api-aliases";
 import { describeNotification } from "../utils/notificationDescribe";
 import { shadows } from "../theme/shadows";
 import ReceivedHandoverDialog from "./ReceivedHandoverDialog";
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric", month: "short",
-    hour: "2-digit", minute: "2-digit", hour12: true,
-  });
-}
+import { formatDateTime } from "../utils/dates";
 
 export default function NotificationBell({
   onSelectOpportunity,
@@ -201,7 +195,7 @@ export default function NotificationBell({
                     secondary={
                       <>
                         {n.account_name && <>{n.account_name} · </>}
-                        {formatDate(n.created_at)}
+                        {formatDateTime(n.created_at)}
                         {n.is_urgent && !n.read_at && " · URGENT"}
                       </>
                     }

@@ -17,6 +17,8 @@ import NextActionsPanel from "../components/NextActionsPanel";
 import { listProjectReminders } from "../services/activities";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import { shadows } from "../theme/shadows";
+import { formatDate } from "../utils/dates";
+import { DateBox } from "../components/DateBox";
 
 // Same chip row as Customer 360 (hospital next-action plan D10).
 const DETAIL_TABS = [
@@ -75,7 +77,7 @@ function ProjectDetailView({
     { label: "Account", value: p.account?.name },
     { label: "Status", value: p.status?.status_name },
     { label: "Owner", value: p.owner?.display_name },
-    { label: "Bid Submission Date", value: p.bid_submission_date || "—" },
+    { label: "Bid Submission Date", value: formatDate(p.bid_submission_date) },
   ];
 
   return (
@@ -468,7 +470,7 @@ export default function ProjectDirectoryScreen({
             <MenuItem value="">Select owner</MenuItem>
             {users.map((u: any) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
           </TextField>
-          <TextField label="Bid Submission Date" type="date" value={editProjectBidDate} onChange={(e) => setEditProjectBidDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateBox label="Bid Submission Date" value={editProjectBidDate} onChange={setEditProjectBidDate} fullWidth />
         </FormModal>
       </>
     );
@@ -634,7 +636,7 @@ export default function ProjectDirectoryScreen({
           <MenuItem value="">Select owner</MenuItem>
           {users.map((u: any) => <MenuItem key={u.id} value={u.id}>{u.display_name}</MenuItem>)}
         </TextField>
-        <TextField label="Bid Submission Date" type="date" value={newProjectBidDate} onChange={(e) => setNewProjectBidDate(e.target.value)} fullWidth size="small" slotProps={{ inputLabel: { shrink: true } }} />
+        <DateBox label="Bid Submission Date" value={newProjectBidDate} onChange={setNewProjectBidDate} fullWidth />
       </FormModal>
     </Box>
   );

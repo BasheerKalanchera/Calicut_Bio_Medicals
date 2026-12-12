@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Button } from "@mui/material";
 import { listActivitiesByAccount, listActivitiesByOpportunity, listActivitiesByProject } from "../services/activities";
 import { getActivityTypeStyle } from "../utils/activityTypes";
+import { formatDateTime } from "../utils/dates";
 import { shadows } from "../theme/shadows";
 import ActivityCommentThread from "./ActivityCommentThread";
 import type { ActivityResponse } from "../types/api-aliases";
@@ -37,13 +38,6 @@ interface Props {
   // thread instead of leaving the user to guess among a list that may have
   // several commented-on entries.
   highlightActivityId?: string;
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", hour12: true,
-  });
 }
 
 function ActivityItem({
@@ -106,7 +100,7 @@ function ActivityItem({
             {activity.activity_type_label}
           </Box>
           <Box component="span" sx={{ typography: "tiny", color: "gray.400" }}>
-            {formatDate(activity.activity_date)}
+            {formatDateTime(activity.activity_date)}
           </Box>
         </Box>
         <Box sx={{ typography: "tiny", fontWeight: 700, color: "gray.500", mb: 0.5 }}>
