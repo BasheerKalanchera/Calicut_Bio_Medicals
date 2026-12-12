@@ -7,6 +7,7 @@ import {
   EMPTY_DATE,
   formatDate,
   formatDateTime,
+  formatIfStoredDate,
   formatMonthYear,
   formatNextActionDue,
   formatTime,
@@ -82,5 +83,21 @@ describe("formatNextActionDue (My Work, D3)", () => {
 describe("formatMonthYear", () => {
   it("shows month and year", () => {
     expect(formatMonthYear("2027-04-01")).toBe("Apr 2027");
+  });
+});
+
+describe("formatIfStoredDate (Audit Log change cards)", () => {
+  it("shows a stored date in the app's style", () => {
+    expect(formatIfStoredDate("2026-12-12")).toBe("12 Dec 2026");
+  });
+  it("shows a stored date-time, with or without a zone", () => {
+    expect(formatIfStoredDate("2026-12-12T10:51:00")).toBe("12 Dec 2026, 10:51 AM");
+    const stored = "2026-12-12T05:21:00.123456+00:00";
+    expect(formatIfStoredDate(stored)).toBe(formatDateTime(new Date("2026-12-12T05:21:00Z")));
+  });
+  it("leaves anything else as it is", () => {
+    for (const text of ["2026-Q3", "12", "Call on 2026-12-12", "PO-2026-12-001", "true"]) {
+      expect(formatIfStoredDate(text)).toBe(text);
+    }
   });
 });

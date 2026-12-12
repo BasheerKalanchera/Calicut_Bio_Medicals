@@ -73,6 +73,18 @@ describe("FormModal with a date box", () => {
     expect(refusal()).not.toBeNull();
   });
 
+  it("does not offer clearing for a required date", async () => {
+    render(
+      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={PICKER_LOCALE}>
+        <FormModal isOpen onClose={() => {}} title="Edit" onSubmit={async () => {}}>
+          <DateBox label="Reactivation Date *" value="2026-01-01" min="2026-12-13" onChange={() => {}} />
+        </FormModal>
+      </LocalizationProvider>,
+    );
+    await save();
+    expect(screen.queryByText("Please check Reactivation Date: complete it or pick an allowed day.")).not.toBeNull();
+  });
+
   it("drops the red message on Clear, then saves no date", async () => {
     const saved = open("2027-01-01", "2026-12-12");
     await save();

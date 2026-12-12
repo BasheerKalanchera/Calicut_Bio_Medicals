@@ -1,6 +1,5 @@
 // Starter check (Date Format Sweep plan D8, step 1): proves the test tool runs
-// and can draw a React component in the simulated page. Real date checks
-// arrive in steps 2-3 of the plan.
+// and can draw a React component in the simulated page.
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 

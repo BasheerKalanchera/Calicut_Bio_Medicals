@@ -22,8 +22,11 @@ function dateBoxProblem(form: HTMLElement | null): string | null {
     return (empty > 0 && empty < parts.length) || field.querySelector(".Mui-error") !== null;
   });
   if (!box) return null;
-  const label = box.querySelector("label")?.textContent?.replace(/[\s*]+$/, "") ?? "the date";
-  return `Please check ${label}: complete it, pick an allowed day, or clear it.`;
+  const text = box.querySelector("label")?.textContent ?? "the date";
+  const label = text.replace(/[\s*]+$/, "");
+  // A required date (label ends in *) can't be left blank, so don't offer that.
+  const fix = /\*\s*$/.test(text) ? "complete it or pick an allowed day" : "complete it, pick an allowed day, or clear it";
+  return `Please check ${label}: ${fix}.`;
 }
 
 interface FormModalProps {
