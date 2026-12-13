@@ -77,7 +77,7 @@ The Enterprise Data Model (EDM) serves as the structural foundation for the Cabi
 * **Target Plan**
   * *Description:* High-level quota definition for a user, SBU, and planning period.
   * *Relationships:* User (Many:1), SBU (Many:1).
-  * *Key Attributes:* `target_amount_lakhs` (the sum of its hospital amounts — BR-PL-07), `sbu_id` (FK → SBU), `planning_period` (VARCHAR, YYYY-Qn format, e.g., `2026-Q1`), `status` (DRAFT / PENDING_APPROVAL / APPROVED / REJECTED), `change_note` (why the latest revision was made — BR-PL-08), `previous_approved_total_lakhs` (last approved total while a revision is in flight — BR-PL-05).
+  * *Key Attributes:* `target_amount_lakhs` (the sum of its hospital amounts, plus `team_amount_lakhs` on a manager's plan — BR-PL-07), `team_amount_lakhs` (the "My team" amount; optional), `sbu_id` (FK → SBU), `planning_period` (VARCHAR, YYYY-Qn format, e.g., `2026-Q1`), `status` (DRAFT / PENDING_APPROVAL / APPROVED / REJECTED), `change_note` (why the latest revision was made — BR-PL-08), `previous_approved_total_lakhs` (last approved total while a revision is in flight — BR-PL-05).
   * *Cardinality:* 1 User has M Target Plans across SBUs and planning periods. A user cannot have two overlapping target plans for the same SBU in the same planning period.
   * *Reference:* ADR-018 (Organizational Structure Entities), ADR-019 (Planning Calendar Model), ADR-013 (2026-09 update: Target and Coverage are one plan).
 

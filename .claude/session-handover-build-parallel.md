@@ -7,33 +7,44 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT — nothing to build
-- **Hand Over Work is on `main`** (`f880c2c`), migration 0071 applied to
-  Dev, schema committed (`0ce7a1a`); its E2E is done (22 of 22, fixes
-  `c2bb9e6`, `433fd1f`). User Manual and in-app help: Build & Test.
-- **5 Dec:** worktree brought up to `main` (9e23779); branch ahead of
-  `origin` by 9 commits, unpushed. Hand Over Work E2E finished 22 of 22
-  (Build & Test). Messages sent to Plan & Chore (Basheer's yes): a test,
-  Payment Terms (take it up; recipient changed from Build & Test) and
-  Demo Qualification (parked). Replies come back as messages.
-- **Not committed (5 Dec wind-up):** the 5 Dec retro (2 corrections) in
-  `docs/Session-Retro-Build.md`, my 5 Dec archive entry in
-  `docs/Progress-Archive-2026-12.md`, and this note.
-- **Demo Qualification (plan N1–N16) is not built.** Basheer takes a replan
-  note to Plan & Chore (four plan gaps, gap 1 unanswered; Q-H1 reply not
-  recorded; "Adoption first" build-or-wait). Resume only when Plan & Chore
-  sends the replanned, approved plan back. Next migration number: 0072.
+## NEXT (13 Dec) — merge to `main`, when Basheer says go
+- The one docs batch (business rules, plan, test plan, notes) is written and
+  shown for commit; check `git log` that it landed. Then merge per the `build`
+  skill. A decided: no counting change (plan D14). No code left to fix.
+- 13 Dec retro not written yet (at wind-up).
+
+## Where the build stands
+- Plan `docs/Target-Plan-Fixes-Implementation-Plan.md` (Approved 12 Dec):
+  steps 1–5 built (`af2af2b`, `5e24b0c`, `e5c4fef`); review fixes and B (D13)
+  in `c031968`; Team Targets wording `473bc89`. All pushed, `main` merged in up to `730dd22`.
+- At `c031968`: server tests 1986 passed, 10 skipped; ruff, tsc clean; lint
+  0 errors; `npm test` 67. Not tried on screen.
+- `npm test` needed `npm ci --legacy-peer-deps` in the worktree (done).
+- Migration 0072 written, NOT applied to Dev. After the merge Basheer runs
+  `alembic upgrade head` FIRST, then regenerate `docs/Physical-Schema.sql`
+  (needs Docker). Merge prep: rebuild `api.ts`, don't merge it.
+- Year view `own_won_lakhs` has no backend test.
+- UAT User Manual is updated at the UAT move, not now.
+- Mailbox `to-build.md`: both 12 Dec messages done and filed. **Don't mention
+  them to Basheer again** (13 Dec). The hook repeats them until the file is
+  emptied; a worktree session can't, so empty it at the merge if Plan & Chore
+  hasn't.
+
+## Waiting / not to start
+- **Demo Qualification (N1–N16) not built.** Plan & Chore replanned it 5
+  Dec (569d110, N17–N22; I haven't read it). Don't start without Basheer.
 - **Not sent:** the Payment Terms message to Build & Test (Basheer yes, 30
   Nov): Payment Terms is Build & Test's once Basheer says the leadership
   review is done (Activity Type table and Marketing done now); re-check its
   12 Nov code references. Basheer said no to stepping out of the worktree to
   send it (30 Nov); don't ask again.
+
+## Working notes
 - The worktree `.claude/worktrees/build` (branch `worktree-build`) is kept;
   at the next `/build`, merge `main` into the branch first.
-- Last migration number chosen by this session: 0071 (`work_handover`).
-- Tests: main's interpreter from the worktree `backend/`; frontend
-  `npx --prefix sales-os-app tsc --noEmit -p sales-os-app` and
-  `npm --prefix sales-os-app run lint`.
+- Tests: main's interpreter from the worktree `backend/`; frontend, from
+  `sales-os-app/` (in brackets): `npx tsc --noEmit -p .`, `npm run lint`,
+  `npm test`.
 
 ## Carried over
 - Still open from 1 Nov: check the "Me (default)" wording in Frontend

@@ -178,8 +178,9 @@
   storyboards, so it rehearses the recording; its section J removes the
   test data before recording. After the E2E, and before recording, the
   storyboards are re-checked against the built screens: 14b scene 03
-  (the warning about being short becomes the "own share" line, fix 1)
-  and its voice line for Arun's ₹15 L own share. Videos 15 and 16 also
+  (the warning about being short becomes the line "The other ₹15 L isn't
+  passed on yet: include it in your target plan.", fix 1) and its voice
+  line for that ₹15 L. Videos 15 and 16 also
   wait for the fixes. Made-up figures: Maquet ₹100 L for 2027, no
   stretch (Jan–Mar ₹15 L); Critical Care Jan–Mar ₹100 L; Arun Adarsh
   ₹60 L, Nishad K V ₹40 L, Vivek ₹45 L — Basheer, 2026-12-12

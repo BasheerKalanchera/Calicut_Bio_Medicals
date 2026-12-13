@@ -1,6 +1,8 @@
 # Target Plan Fixes (manager commits one figure) — Implementation Plan
 
 **Status:** Approved, 2026-12-12 (Basheer). Built by the Build session.
+**Built:** `af2af2b` (steps 1–3), `5e24b0c` (step 4), `e5c4fef` (step 5), `c031968` (review fixes), `473bc89` (Team Targets wording), on the Build branch; not yet on `main` or Dev. Migration 0072 not applied.
+**Reviewed up to:** `e5c4fef` (12 Dec); `c031968` fixes that review's findings and was not reviewed again, nor the wording change `473bc89`.
 **Traceability rows:** none new; changes how Target Planning, Brand Target Tracking and Target vs Actuals count plans.
 **Design / discussion:** `docs/Target-Plan-Training-Implementation-Plan.md` (Decisions, and "The four fixes"); Progress-Archive 6–7 Nov and 11 Dec.
 
@@ -24,7 +26,7 @@ Already decided (copied from the training plan, not reopened here):
 - Team Plans gets a Target column, and each row says when a plan is above or below target — Basheer, 2026-11-07
 
 To decide now:
-- D1. Fix 1 wording, Team Targets: when a manager passes on less than their own target, the line reads "You've passed on ₹140 L of your ₹160 L target. The other ₹20 L is your own share." When more: "You've passed on ₹170 L, ₹10 L more than your ₹160 L target." For Haroon dividing the SBU target, the same wording with "the SBU target" — Basheer, 2026-12-11
+- D1. Fix 1 wording, Team Targets: when a manager passes on less than their own target, the line reads "You've passed on ₹140 L of your ₹160 L target. The other ₹20 L is your own share." When more: "You've passed on ₹170 L, ₹10 L more than your ₹160 L target." For Haroon dividing the SBU target, the same wording with "the SBU target" — Basheer, 2026-12-11. Changed, Basheer, 2026-12-13: the rest "isn't passed on yet: include it in your target plan." for every manager, General Manager included; for Admin, who doesn't sell, it ends at "isn't passed on yet."
 - D2. The "My team" figure is one amount on the manager's plan, beside the hospital list. The plan's total is the hospitals plus "My team". It is offered only to someone who has people reporting to them in that SBU, and never to Admin or General Manager (their managers' figures already count separately) — Basheer, 2026-12-12
 - D3. Dropped: every plan still needs at least one hospital (BR-PL-07 unchanged), because every Area Manager also sells today — Basheer, 2026-12-12
 - D4. One brand split for the manager's whole figure (own hospitals plus "My team"), as today's form; the reps check compares totals only. Two splits (own and "My team" apart) were turned down: a heavier form and brand logic for a brand-by-brand check — one split, Basheer, 2026-12-12 (replaces his earlier "two splits" the same day)
@@ -36,6 +38,8 @@ To decide now:
 - D10. Fix 4: a rejected plan counts ₹0 on every screen (Brand Target Tracking, Team Plans totals, Target vs Actuals) until it is sent again. If an earlier version was approved, the row shows it as text only, e.g. "Rejected — last approved ₹160 L" (made-up figure). Target vs Actuals changes to match (today it counts the last approved total). No old brand split is kept — Basheer, 2026-12-12 (lighter option; replaces his earlier "keep the approved split" the same day)
 - D11. Dropped: no My Work change. It was a sentence for a manager whose plan has no hospitals, which can't happen once D3 is dropped — Basheer, 2026-12-12 (replaces his 2026-12-11 wording)
 - D12. Not built now: a brand-split on/off switch per SBU. After videos 14 and 14b are recorded on the fixed app, Basheer decides whether planning feels too complicated to start with; only then is the switch planned. Idea and its open details in Backlog "Brand-split on/off switch per SBU" — Basheer, 2026-12-12
+- D13. A rep who has since been deactivated: their Won stays in their manager's row (D8), as it already does in the SBU total — Basheer, 2026-12-13 (code review)
+- D14. A deactivated manager whose reps have no new manager yet: counting stays as it is. The manager's sent plan still counts; their reps' plans don't, sent plan or not (D6), until they get a new manager — Basheer, 2026-12-13 (code review)
 
 ## Figures and sources
 

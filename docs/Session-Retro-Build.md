@@ -8,6 +8,21 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 12 Dec 2026 — 5 corrections
+- "What is this migration 0072 for?" — I named a migration number without
+  saying what it was for.
+- "You updated 12 files for such a small change. What is going on?" — I had
+  not said how far the rejected-plan change would reach before making it.
+- "I didn't understand (3. Old rule still written in the docs…)" — a review
+  finding written so that he couldn't tell what would be done, or when.
+- "What are the 3 additions?" — step 5's additions not explained plainly
+  enough inside a long proposal.
+- "2. Customer table?" — the second addition was still unclear after the
+  second try.
+- Not counted: "Can we fix all of them and do one single commit?" (his
+  choice between options) and "How many files will it touch?" (a question).
+  No guard to add.
+
 ## 5 Dec 2026 — 2 corrections
 - "No need to make it this elaborate" — I drafted the Payment Terms message
   to Plan & Chore as a long brief for a message Basheer wanted as a short

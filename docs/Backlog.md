@@ -1347,6 +1347,13 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 
 ## Deferred / undecided items
 
+- **Target figures with three levels, SBU Manager → Area Manager → rep
+  (Basheer, 13 Dec 2026; not built).** Target vs Actuals rolls Won up one
+  level only: with an Area Manager reporting to the SBU Manager, the reps'
+  Won is missing from the SBU Manager's team Won and reps check, and the
+  Area Manager's row shows no team figures. Dev has no such chain (read-only
+  check, 12 Dec); UAT not queried. From the 12 Dec code review of the
+  Target Plan Fixes (`planning/service.py`, team roll-up).
 - **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; not started,
   waits on videos 14 and 14b).** If planning feels too complicated to start
   with, Admin or the GM switches the brand split off for an SBU: the plan

@@ -64,6 +64,7 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   manager's approval.
 * **Not enforced by software:** inflating one hospital's amount to make the sum
   fit — the approver checks this in the expanded hospital rows.
+* **A rejected revision** counts ₹0 until it is sent again (BR-PL-08).
 * **Origin:** Basheer, 2026-09-29 (option A "warn" chosen over B "block
   Submit"). Build: `docs/Hospital-Wise-Target-Planning-Implementation-Plan.md`,
   step 3d.
@@ -83,8 +84,15 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   cover. Each hospital has a visit frequency (fixed list: Weekly, Bi-weekly,
   Monthly, Quarterly, As needed), an expected amount (₹0 or more) and
   an optional objective. The plan's target is the **sum of the hospital
-  amounts** — it is never typed in separately. The brand split (Brand-Level
-  Target Planning) is made on top of that total.
+  amounts**, plus the "My team" amount on a manager's plan — the total is
+  never typed in separately. The brand split (Brand-Level Target Planning) is
+  made on top of that total.
+* **"My team" amount (managers):** one amount for what the manager promises
+  their team will bring, typed beside the hospital list. It is offered only
+  to someone with people reporting to them in that SBU, never to Admin or
+  General Manager. One brand split covers the whole plan, "My team" included.
+  The plan still needs at least one hospital. *(Target Plan Fixes D2–D4,
+  Basheer, 2026-12-12. Built on the Build branch, reaches Dev at the merge.)*
 * **Constraints:** at least one hospital; each hospital at most once per
   plan; only hospitals in the salesperson's own area (their zones), except
   Admin, General Manager and SBU Manager, who may plan any hospital. A plan
@@ -105,6 +113,11 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   hospitals, amounts or brand split, even with the same total — sends the
   plan back to the approver for a fresh decision. The approver sees the
   latest note (and, under BR-PL-05, the last approved total).
+* **A rejected plan counts ₹0** on every screen until it is sent again. If an
+  earlier version was approved, its total shows as text only ("Rejected — last
+  approved ₹160 L", made-up figure); it isn't counted and no old brand split
+  is kept. *(Target Plan Fixes D10, Basheer, 2026-12-12. Built on the Build
+  branch, reaches Dev at the merge.)*
 * **The approver decides only on the latest version, and only while it's
   waiting for approval.** If the salesperson saved a change after the
   approver opened the plan, or someone already decided it, Approve/Reject
@@ -170,15 +183,24 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   separate from the person's plan: the plan is how they mean to reach it.
 * **Who sees it:** the person, anyone above them in the reporting line,
   Admin and General Manager.
-* **Team targets (warn only):** a manager divides their own quarterly
-  target among the people who report to them, one figure per person; while
-  the figures don't add up to the manager's target, a warning shows how far
-  short or over they are. Saving is still allowed. Admin and General
-  Manager divide the SBU target (BR-PL-11) among the people at the top of
-  the SBU (today the Area Managers), against the SBU target.
+* **Team targets (shown, never blocked):** a manager divides their own
+  quarterly target among the people who report to them, one figure per person;
+  while the figures don't add up to the manager's target, a neutral line, not
+  a warning, says so: "You've passed on ₹140 L of your ₹160 L target. The
+  other ₹20 L isn't passed on yet: include it in your target plan." (or that
+  they've passed on more than it; made-up figures). Saving is still allowed,
+  and the app doesn't check that their plan includes the rest. Admin and
+  General Manager divide the SBU target (BR-PL-11) among the people at the top
+  of the SBU (today the Area Managers), against the SBU target. The General
+  Manager sells too, so gets the same line as other managers; Admin doesn't,
+  so Admin's line ends at "isn't passed on yet." *(Target Plan Fixes D1,
+  Basheer, 2026-12-11 and 13; built on the Build branch, reaches Dev at the
+  merge.)*
 * **Target vs Actuals:** an Area Manager's "Your team" row is measured
   against the Area Manager's own target; each rep's target shows beside
-  their plan.
+  their plan. In a manager's own row, Plan is their committed figure
+  (BR-PL-13), Won is the whole team's (reps' and own) with their own beside it
+  as "own ₹X L", and the % is team Won ÷ plan.
 * **Target vs Actuals, Year view:** it shows only Target so far, Won
   (paid) so far, PO received so far and Won % of target, for the Company, SBU or "Your team"
   row and each person, counted from the first quarter whose targets count
@@ -192,6 +214,32 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   reaches Dev at the merge.)
 * **Origin:** Annual Target Planning D30, D33, D35, D45, D49, D57, D61, D62
   (Basheer, 2026-10-19 to 2026-10-21). Build: same plan.
+
+### BR-PL-13: A Manager's Figure Is What Counts
+* **Rule:** a manager commits one figure for the whole team: own hospitals
+  plus "My team" (BR-PL-07). Team committed on Brand Target Tracking and the
+  plan totals on Team Plans and Target vs Actuals count only the plans of
+  people who report to the General Manager or Admin, or to no one, plus the
+  General Manager's own. A rep's plan under a manager stays visible but isn't
+  added. The same for every quarter.
+* **Manager with no figure** (no plan, a draft, or rejected): their reps'
+  plans still don't count. Team Plans shows "Figure: not sent yet" in the
+  manager's row with the reps' plans and their status listed under it, and
+  the SBU total notes "1 manager hasn't sent a figure yet".
+* **Reps check (shown, never blocked):** one total-only line on Team Plans,
+  "Your reps' plans add up to ₹100 L, ₹40 L below your team figure of ₹140 L"
+  (made-up figures), counting reps' plans waiting for approval or approved.
+  The manager's approver sees it too.
+* **People who have left or moved:** the Won of a rep since deactivated, or
+  moved to another SBU while still reporting to the manager, stays in the
+  manager's row. A deactivated manager's sent plan still counts, and their
+  reps' plans don't until they get a new manager.
+* **Limit:** the roll-up is one level deep (`docs/Backlog.md` "Target figures
+  with three levels").
+* **Origin:** Basheer and Haroon, 2026-11-06/07; Target Plan Fixes D5–D7, D9,
+  D13, D14 (Basheer, 2026-12-11 to 13). Build:
+  `docs/Target-Plan-Fixes-Implementation-Plan.md`. Built on the Build branch,
+  reaches Dev at the merge.
 
 ---
 

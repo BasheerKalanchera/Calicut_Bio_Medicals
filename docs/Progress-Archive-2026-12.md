@@ -1619,3 +1619,36 @@ under its size limit; still open):**
   run over every screen rather than changed files only. Run over the code before
   the sweep (`146a091`) they refuse 54 places, all 9 raw dates among them; none
   today. Tests 63/63, type check clean, lint 0 errors, build OK.
+
+## 2026-12-12 — Target Plan Fixes: messages taken up (Build)
+- **Message from Plan & Chore 2, 12 Dec 10:52:** build the Target Plan Fixes (plan Approved 12 Dec), steps 1–5 one at a time with a check-in before each. Basheer: "Start it".
+- **Message from Plan & Chore 2, 12 Dec 11:26:** D6 wording: the manager's own row in Team Plans reads "Figure: not sent yet" beside their name. Basheer: taken up ("Start it"); built in step 5.
+
+## 2026-12-12 — Target Plan Fixes: code review of steps 4 and 5 (Build)
+`/code-review high af2af2b..e5c4fef`, reading only. Basheer: fix the findings on 13 Dec. Nothing fixed yet; A, B and C not decided.
+
+**Fixes needing no decision**
+1. Team Plans (Quarter `TargetPlanningScreen.tsx:928`, Year `:1008`): heading "No longer on this team — their plans still count in the total" is untrue for a former rep under a manager. The "not added" note (`:913`) also needs a manager name, which former rows lack: drive it from the server's `counts`.
+2. Year view (`:468`): a former person's row can show a total the grand total (`:478`, roster) leaves out. Review's example, not checked: the GM appearing as a former member for an SBU Manager.
+3. Failing test `test_summary_totals_are_not_narrowed_to_the_callers_team` (`test_target_vs_actual.py:1201`): `UNRESTRICTED_ROLES` is a set, so the role names' order changes from run to run. Server tests 1984 passed, 1 failed, 10 skipped (after merging `main`, `6f28ae6`).
+4. Ruff, all from `e5c4fef`: `service.py:646` (UP037), `service.py:1141` and the test file line 388 (E501).
+5. Minor, from the review, not checked: brand rows with ₹0 Plan and ₹0 Won from reps' splits (`service.py:1470`); a mistyped "My team" amount saves as empty (`TargetPlanDialog.tsx:278`); unused "likely finish" adds own Won only (`service.py:1484`).
+
+**Basheer's decisions** (with Build's recommendation)
+- **A.** A deactivated manager's reps' plans count nowhere and nothing says so (`repository.py:43`, `deactivate_user` leaves `manager_id`). Recommend: count the reps' plans until they get a new manager. The review also raised a manager in another SBU: not checked.
+- **B.** A rep's Won drops out of the manager's row once the rep is deactivated (`service.py:1139-1142` adds roster members only; SBU total keeps it). Recommend: keep it in the manager's row.
+- **C.** SBU Manager → Area Manager → rep: the SBU Manager's team Won and reps check miss the reps, and the Area Manager's "Your team" Plan is ₹0. Per the training plan, Dev's one SBU Manager sits beside the Area Managers and UAT has none (not queried). Recommend: don't build now; add to Backlog.
+
+## 2026-12-13 — Target Plan Fixes: review findings fixed, committed, pushed (Build)
+
+- `c031968`, pushed to `worktree-build`: review findings 1–5 and decision B
+  (plan D13). Before the commit: server tests 1986 passed, 10 skipped; ruff
+  and tsc clean; lint 0 errors; `npm test` 67 passed. Not tried on screen.
+- B also keeps in the manager's row a rep who moved to the other SBU but still
+  reports to them.
+- C added to Backlog. Still open: A. Build's first recommendation (count the
+  reps' plans) would count twice where the deactivated manager had sent a
+  plan, and goes against D6; it now recommends no counting change.
+- A decided by Basheer (13 Dec): no counting change (plan D14).
+- Docs batch prepared: BR-PL-05/07/08/12 updated, BR-PL-13 new; matrix, data model, training plan, fixes plan and its E2E plan brought up to date.
+- Team Targets line reworded (Basheer, 13 Dec): "The other ₹X isn't passed on yet: include it in your target plan." for every manager, General Manager included; Admin's ends at "isn't passed on yet". He sells; Admin doesn't. TSC, lint (0 errors), npm test 67 passed. Not tried on screen.

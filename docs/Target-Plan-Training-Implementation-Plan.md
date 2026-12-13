@@ -127,6 +127,8 @@ Later on 6 Nov Basheer asked for a minimalist slide showing targets set top down
 
 ### The four fixes (built at step 4 of the order, own short plan)
 
+Built to `docs/Target-Plan-Fixes-Implementation-Plan.md`; the rules now are
+BR-PL-07, BR-PL-08, BR-PL-12 and BR-PL-13, which replace the wording below.
 All amounts are made up.
 1. **Target & Coverage Planning, Team Targets:** a manager who passes on less than their target sees a warning that they are ₹20 L short. Show "₹20 L not passed on" instead.
 2. **Target & Coverage Planning, My Plans:** a manager's plan gets one "My team" figure beside their own hospitals; the whole figure has one brand split, as today. (A My Work message for a manager with no hospitals was dropped: every Area Manager sells, Basheer, 2026-12-12.)

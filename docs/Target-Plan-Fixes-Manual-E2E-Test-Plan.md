@@ -2,7 +2,7 @@
 # Target Plan Fixes — Manual E2E Test Plan
 
 **Covers:** `docs/Target-Plan-Fixes-Implementation-Plan.md` (Approved 2026-12-12).
-**Built:** not yet — the Build session builds it (message 12 Dec 10:52).
+**Built:** `af2af2b`, `5e24b0c`, `e5c4fef`, `c031968`, `473bc89` (13 Dec, on the Build branch; reaches Dev at the merge).
 **Who runs it:** Build & Test, after it has finished building and testing
 the Date Format Sweep (Basheer, 12 Dec). Videos 14 and 14b are recorded
 after this E2E and its clean-up (Explainer plan D27).
@@ -91,13 +91,13 @@ look. Claude measures in the browser only if something looks off.
 4. [Simple] Open EDAN's and Maquet's quarters. **Expected:** Jan–Mar EDAN ₹75 L, Maquet ₹15 L. —
 5. [Simple] Year 2026 page, open Medion. **Expected:** Jan–Mar 2027 ₹10 L (unchanged). —
 6. [Complex: cross-screen] Target & Coverage Planning, Jan–Mar 2027, Critical Care, **Team Targets**. **Expected:** SBU target ₹100 L (EDAN 75 + Maquet 15 + Medion 10). **Set target** Arun Adarsh ₹60 L, Nishad K V ₹40 L. **Expected:** no warning, no fix 1 line. —
-7. [Simple] Fix 1, SBU wording: change Nishad to ₹35 L. **Expected:** "You've passed on ₹95 L of the SBU target of ₹100 L. The other ₹5 L is your own share." (plan wording, D1); no warning colour. Set Nishad back to ₹40 L. —
+7. [Simple] Fix 1, SBU wording: change Nishad to ₹35 L. **Expected:** "You've passed on ₹95 L of the SBU target of ₹100 L. The other ₹5 L isn't passed on yet: include it in your target plan." (D1, 13 Dec; Haroon is General Manager. An Admin sees it end at "isn't passed on yet."); no warning colour. Set Nishad back to ₹40 L. —
 8. [Complex: visual check] Brand Target Tracking and Team Targets: every date shown reads like "11 Dec 2026" or "11 Dec 2026, 10:51 AM". —
 
 ## B — Arun Adarsh: pass the target on (video 14b)
 
 1. [Simple] Target & Coverage Planning, Jan–Mar 2027, **My Targets**. **Expected:** ₹60 L. —
-2. [Simple] **Team Targets**, **Set target** Vivek ₹45 L, Save. **Expected:** "You've passed on ₹45 L of your ₹60 L target. The other ₹15 L is your own share." (D1), not a warning. —
+2. [Simple] **Team Targets**, **Set target** Vivek ₹45 L, Save. **Expected:** "You've passed on ₹45 L of your ₹60 L target. The other ₹15 L isn't passed on yet: include it in your target plan." (D1), not a warning. —
 3. [Simple] Change Vivek to ₹65 L. **Expected:** "You've passed on ₹65 L, ₹5 L more than your ₹60 L target." (D1). Set Vivek back to ₹45 L. —
 4. [Complex: phone layout] Phone width, Team Targets as Arun. **Expected:** the fix 1 line wraps under the list as the warning does today; nothing runs past the card. —
 
