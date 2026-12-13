@@ -6,7 +6,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { shadows } from "../theme/shadows";
 import { listAuditLog } from "../services/auditLog";
 import type { AuditLogResponse, AuditSaveResponse } from "../types/api-aliases";
-import { formatDate, formatDateTime } from "../utils/dates";
+import { formatDate, formatDateTime, formatIfStoredDate } from "../utils/dates";
 import { DateBox } from "../components/DateBox";
 
 // Mirrors the backend's own gate (AuditLogService._AUDIT_LOG_ADMIN_ROLES) and
@@ -62,7 +62,7 @@ function tableLabel(table: string) {
 function formatValue(v: unknown): string {
   if (v === null || v === undefined) return "—";
   if (typeof v === "object") return JSON.stringify(v);
-  return String(v);
+  return formatIfStoredDate(String(v));
 }
 
 const HANDOVER_LEVEL_LABEL: Record<string, string> = {
@@ -107,10 +107,7 @@ function formatHandoverItems(v: unknown): string | null {
 
 // Readable text for one field of a logged row; falls back to the raw value.
 function formatField(table: string, field: string, v: unknown): string {
-  if (table === "work_handover") {
-    if (field === "items") return formatHandoverItems(v) ?? formatValue(v);
-    if (field === "done_at" && typeof v === "string") return formatDateTime(v);
-  }
+  if (table === "work_handover" && field === "items") return formatHandoverItems(v) ?? formatValue(v);
   return formatValue(v);
 }
 

@@ -38,6 +38,19 @@ export function formatDateTime(value: DateInput): string {
   return show(value, DATE_TIME_FORMAT);
 }
 
+/**
+ * For a value whose field is only known at run time (Audit Log change cards):
+ * a stored date or date-time is shown in the app's style, anything else comes
+ * back unchanged.
+ */
+const STORED_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const STORED_DATE_TIME = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}(:?\d{2})?)?$/;
+export function formatIfStoredDate(text: string): string {
+  if (STORED_DATE.test(text)) return formatDate(text);
+  if (STORED_DATE_TIME.test(text)) return formatDateTime(text);
+  return text;
+}
+
 /** "10:51 AM" (hour keeps its zero: "09:05 AM") */
 export function formatTime(value: DateInput): string {
   return show(value, TIME_FORMAT);

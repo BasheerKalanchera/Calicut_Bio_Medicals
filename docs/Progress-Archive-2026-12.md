@@ -1554,3 +1554,68 @@ under its size limit; still open):**
 - **Dev query (Basheer yes, 11 Dec), as Haroon (GM), settings checked, rolled back** (`dev_cc_reporting_check.py`): 17 people visible; Critical Care: Arun Adarsh and Nishad K V (Area Managers) report to Haroon; Vivek (Sales Staff) reports to Arun; nobody reports to Nishad. So in 14b Vivek is Arun's only rep: ₹45 L shows the warning "₹30 L short of your own target (₹75 L)". Backlog entry added: bell when a target is set (Basheer, 11 Dec: Backlog, not a fifth fix). Manual rewrite of the target sections drafted for Basheer's review.
 - **Four target-plan fixes (11 Dec):** each quarter-cycle video runs into one (14b fix 1; 15 fixes 2 and 4; 16 fix 3). No build plan yet, none built; Sessions 2a/2b were to follow them. Recommended to Basheer: (c) write the fixes' build plan and ask Build & Test to size it, then choose fixes-first or train-on-today's-app; 14/14b go ahead, 15/16 wait. Basheer refreshed the session before answering.
 - **Target Plan Fixes plan drafted (11 Dec, Plan & Chore 2):** Basheer chose (c). `docs/Target-Plan-Fixes-Implementation-Plan.md`, Draft, from the training plan's 6–7 Nov decisions and a code read (Team Targets warning, plan form, roster counting, Target vs Actuals, brand rollups, approval). Decided by Basheer: D1 (Team Targets wording "the other ₹20 L is your own share"), D5 (only Haroon's managers' plans plus his own count), D8 (manager's row: team Won, own Won beside it), D11 (My Work sentence). Explained, still open: D2 (no "My team" for Haroon: it would count his team twice), D3 (Nishad not selling was Claude's wrong claim, no source; not in the plan), D4 (two brand splits vs one), D6 (uncommitted manager counts ₹0), D7 (new counting from Jan–Mar 2027), D9 (reps check lines), D10 (code re-read: only the last approved total is kept, not hospitals or brand split; `service.py:376-397`). Plan & Chore 1's retro says Build takes the four fixes; so the sizing message to Build & Test may not be needed — check with Basheer.
+
+## 2026-12-12 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-12_0628.dump` (1,168,026 bytes, 537 entries), 28 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+- Re-checked the 11 Dec two-builds decision (Basheer asked): the date sweep is ready (Build & Test message still held; guidance experiment keep/drop open); the 4 Target & Planning fixes are not (plan Draft with 7 open decisions, no E2E plan, Build worktree untidy). Shared files: `MyWorkScreen.tsx`, `TargetVsActualsYear.tsx`. Recommended: date fix merges first.
+- Date-fix E2E plan written (`docs/Date-Format-Sweep-Manual-E2E-Test-Plan.md`, 23 steps, 4 logins) from a read-only Dev look-up (Admin RLS, rolled back). Found: no approved-plan customer has an open next action, so steps 3–6 log 3 activities as Vivek (permanent); the Overview "Reactivation Date" is shown raw but missing from the plan's 8 raw places; leading zero ("1 Dec" vs "01 Dec") unclear in the plan.
+- Basheer answered all three (12 Dec): Vivek's 3 Dev activities approved; no leading zero → plan D10 (technical addendum box format now `D MMM YYYY` / `D MMM YYYY hh:mm A`); Reactivation Date fixed too → plan D11 (9 raw places). Test plan's open points turned into a "Settled" section. Build & Test's uncommitted D9 in the same plan (standing date rule, Basheer 12 Dec) left untouched — its lines go in its own commit.
+- Message from Build & Test (11:03): does the date-fix E2E plan meet the new per-screen visual date check (skill, D9)? Build status: step 1 done on Dev uncommitted, D10/D11 in the build. Basheer: yes to my proposal — 11 date steps re-tagged `[Complex: visual check]` with "every other date on this screen" added; 3 new steps 3a, 12a, 16a (Customer 360 ×2, Opportunity page); filter/form steps 8, 11, 14 end with the same check.
+
+## 2026-12-12 — Target Plan Fixes decisions (Plan & Chore 2)
+- All open decisions answered by Basheer (`docs/Target-Plan-Fixes-Implementation-Plan.md`): D2 yes (Haroon's own plan lists his hospitals; his managers' figures count, so no "My team" for him); D3 dropped (every Area Manager sells today); D4 one brand split for the manager's whole figure (first "two splits", then switched after a side-by-side); D6 manager without a figure: "Fazal — his figure: not sent yet", reps' plans and status listed under it, SBU total counts ₹0 for that team with a note; D7 dropped (plans on Dev and UAT are trials, so one counting rule, no cut-over); D9 reps check total line only; D10 lighter: a rejected plan counts ₹0 everywhere, last approved figure as text (code re-read: three places used the fallback, `repository.py:821`, `service.py:579-582`, `1018-1019`); D11 dropped.
+- Basheer worried the planning is getting too complicated for the team and the next developer. Three role cards (rep, Area Manager, Haroon) added at the top of the plan as the test for every fix; the training plan points to them. Weighed: brands only on counted figures; staged rollout (total → hospitals → brands, then hospitals → brands). Basheer's call: build all the fixes with brands, record videos 14 and 14b, then judge; a brand-split on/off switch per SBU only if needed (D12; Backlog "Brand-split on/off switch per SBU").
+- Target Plan Fixes approved (Basheer, 12 Dec); message to Build written to its mailbox at 10:52 (build the plan, steps 1–5, check in before each step; no UAT; E2E plan written by Plan & Chore 2). E2E quarter: Jan–Mar 2027 (Basheer), E2E plans and targets removed afterwards, before videos 14–16 are recorded (yesterday's clean-up script copied to this session's scratchpad, to be adapted).
+- **Dev read-only check (Basheer yes, 12 Dec; one read-only transaction as Haroon Sidheeq, GM, settings checked at start and end, rolled back; sanity counts non-zero):** Imaging: Fazal ← Fahad (his only rep; no Gopika pv on Dev), Shruthi ← Rudrappa, Demo Manager ← Demo Rep, Basheer K (SBU Manager) reports to Haroon. Critical Care: Arun Adarsh ← Vivek, Nishad K V no reps. Active brands: Imaging SonoScape and Sony; Critical Care 13 (incl. "E2E Test Brand"). Jan–Mar 2027 (2026-Q4): no people's targets; one plan, Fahad ₹20 L Approved (created 4 Nov, 1 hospital, 1 brand row).
+- Target Plan Fixes plan and training-plan lines committed and pushed early (`146a091`, Basheer yes) so Build sees them on merging main. E2E cast changed to Critical Care, same as videos 14 and 14b (Haroon, Arun Adarsh, Vivek; Nishad K V for the hide-check), so the E2E rehearses the recording (Basheer, 12 Dec: Critical Care has several brands for the split cases).
+- **Dev read-only check 2 (Basheer yes, 12 Dec; as Haroon, settings checked, rolled back):** Critical Care 2027 has no seasonal pattern and no brand year targets; 2026 page: pattern 10/20/30/40, EDAN ₹200 L + 50 %, Maquet ₹100 L, Medion ₹100 L (year from April), Medion Jan–Mar 2027 ₹10 L by hand. E2E plan `docs/Target-Plan-Fixes-Manual-E2E-Test-Plan.md` drafted (Draft; sections A–B follow storyboards 14/14b, C–I the fixes, J clean-up); Maquet ₹300 L worked out from the storyboard's ₹130 L SBU target, to confirm.
+- D6 wording settled (Basheer, 12 Dec): Team Plans row shows "Figure: not sent yet" beside the manager's name; elsewhere "<Name>'s figure: not sent yet". Plan D6 and E2E step D1 updated; message to Build sent 11:26. Maquet 2027 figure open: Maquet's year starts January (Dev, 12 Dec; Medion is the April brand); ₹300 L too large (Basheer); proposed ₹100 L → SBU ₹100 L, Arun ₹60 L, Nishad ₹40 L (made-up), storyboards 14/14b to change — waiting on Basheer.
+- **Maquet 2027 figure settled (Basheer, 12 Dec):** ₹100 L, no stretch (Jan–Mar ₹15 L); SBU Jan–Mar ₹100 L (EDAN 75 + Maquet 15 + Medion 10); Arun Adarsh ₹60 L, Nishad K V ₹40 L, Vivek ₹45 L, so Arun's own share is ₹15 L (was ₹30 L). Storyboard 14 scene 05 and 14b scene 02 voice lines updated. E2E plan: figures in A–B and every dependent figure in D–H recomputed (Arun's plan ₹15 L own + ₹40 L "My team" = ₹55 L, still ₹5 L below target; Nishad ₹40 L on target; revision ₹65 L; over-pass check ₹65 L); A4 now checks Maquet's ₹15 L too.
+- **Target Plan Fixes E2E plan reviewed (Basheer, 12 Dec):** walked through section by section in chat; E3's reps check line explained ("My team" ₹40 L is Arun's own promise, Vivek's plan ₹45 L — the gap is set on purpose). No changes asked. Manual rewrite, video 14b scene 03 voice line and voice sample parked until after the E2E (Basheer). Next: the E2E runs once Build lands steps 1–5.
+- **Who runs the E2E (Basheer, 12 Dec):** Build & Test, after the Date Format Sweep build and its E2E. Explainer plan D27 added (videos 14/14b recorded after the fixes' E2E and clean-up; storyboard 14b scene 03 re-checked against the built screens first; 15 and 16 also wait; the settled figures); video table rows 14/14b point to D27; E2E plan header says who runs it.
+- Message to Build & Test sent 12 Dec 12:50 (Basheer yes): run the Target Plan Fixes E2E after the Date Format Sweep build and E2E, once Build's steps 1–5 are merged and on Dev; section J before videos 14/14b; no UAT; clean-up dry run shown to Basheer first.
+- Two Build & Test sessions at once, and an early merge of the fixes (after the date sweep's steps 4–5 are committed, before its E2E), discussed 12 Dec. Basheer first said yes to the early merge, then kept the current order: date sweep E2E, then the merge, then the fixes' E2E. No rule or message changed.
+
+## 2026-12-12 — Build & Test handover note pruned (79 lines, limit 75)
+- **Guidance experiment parked (12 Dec):** video 5's capture finished; Basheer isn't sure the hints help, so no `git stash pop`. The five files are on the local branch `guidance-experiment` (`836df07`, never pushed). `stash@{0}` still holds them; never drop it until Basheer says delete. Restore and revisit rule: Backlog "In-app guidance hints".
+- **Message to Plan & Chore 1** about the date-fix E2E plan's missing visual date step: sent 12 Dec 11:03, answered 11:09.
+- **Waiting on Basheer:** (1) process fix P120 (dependency-based review trigger, "Reviewed up to" line): show the plan first, then his go; (2) Google Meet agent: what he wants it to do in a meeting; a Backlog entry was offered.
+- **Still to do, from earlier builds:** Date Format Sweep plan D11 wording (Plan & Chore's batch); Annual Target E2E plan wording at 9b and step 21.
+- **Parked:** Annual Target E2E section L (11 steps, three widths), to be re-read against the new screens; the Tabs plan covers its L1–L3 (D11). Detail: entries 28–30 Oct. Dev test data left as found (Maquet ₹100 L; Medion ₹100 L).
+- **Message from Plan & Chore 1 (12 Dec 11:09):** the date-fix E2E plan now has the visual date checks (11 steps re-tagged, new steps 3a, 12a, 16a; no build change; do not commit that plan). Basheer: take it up at the E2E.
+
+## 2026-12-12 — Date Format Sweep, steps 1–3 (part-way commit `1c8c794`, pushed)
+- Shipped: one date style from `utils/dates.ts`; all 24 date boxes use the two
+  shared boxes in `components/DateBox.tsx`; 41 typed colours/sizes replaced in
+  the two comment threads and the On Hold report; `npm test` added.
+- Checks before commit: tests 25/25, type check clean, lint 0 errors, build OK.
+  Not yet looked at in the browser.
+- Found while building: the date box pads the day ("05") unless told to keep the
+  format's zeros; the Indian-English setting defaults to a 24-hour clock; feeding
+  the saved text back into the box on every key press would garble a half-typed
+  year, so the box keeps its own copy.
+- Beyond the plan: no Clear on the Daily Activity Report box; a calendar pick in
+  a pop-up clears the red error message.
+- Still to do: step 4, step 5, pre-E2E review, manual E2E, then the post-commit
+  checklist.
+- Mailbox, Plan & Chore 2, 12 Dec 12:50: run the Target Plan Fixes E2E once the Date Format Sweep is built and tested and Build has merged fixes steps 1–5 to main; section J clean-up as a dry run first, no UAT. Basheer: after the date work.
+- Code review of `1c8c794`, fixes built (Basheer: "Go ahead"), not committed:
+  - The new boxes let Save go through while half filled, blanking a stored date
+    without a message. `FormModal` now refuses, and Edit Opportunity keeps a
+    stored date's box on screen. The first fix (red boxes only) failed its own
+    test: the box turns red only after the person leaves it.
+  - Red message now goes on Clear or typing; Reactivation checks use India's
+    date (was UTC, older bug); "Dates and times" added to the frontend standards.
+  - Tests 32/32, type check clean, lint 0 errors, build OK.
+- Pre-E2E review of `146a091..d08e39b`: Audit Log change cards still show
+  stored dates raw (field name is only known at run time, so the lint rule
+  can't see it; not in the plan's list of 9); the refusal message says "or
+  clear it" for a required date; a date box shown only because it holds a
+  value vanishes when a part is deleted (narrow, nothing stored is lost); the
+  reported year-jump to the 1900s did not reproduce. Basheer approved the
+  first two fixes and the stale test comment; built, tests 67/67,
+  committed and pushed `804bf07`.
+- Step 4 built (committed with the review fixes, `d08e39b`, pushed): two lint rules (`scripts/eslint-date-rules.js`),
+  run over every screen rather than changed files only. Run over the code before
+  the sweep (`146a091`) they refuse 54 places, all 9 raw dates among them; none
+  today. Tests 63/63, type check clean, lint 0 errors, build OK.

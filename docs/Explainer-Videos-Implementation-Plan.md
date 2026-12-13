@@ -170,6 +170,19 @@
   seen (its April year puts its Jan–Mar 2027 target on the 2026 page of
   Brand Target Tracking): it is the real next quarter, and video 14 says
   so in one sentence — Basheer, 2026-12-11
+- D27. Videos 14 and 14b are recorded only after the Target Plan Fixes
+  (`docs/Target-Plan-Fixes-Implementation-Plan.md`) are built and pass
+  their E2E (`docs/Target-Plan-Fixes-Manual-E2E-Test-Plan.md`, reviewed
+  12 Dec). Build & Test runs that E2E after it has finished building and
+  testing the Date Format Sweep. The E2E's sections A and B follow the
+  storyboards, so it rehearses the recording; its section J removes the
+  test data before recording. After the E2E, and before recording, the
+  storyboards are re-checked against the built screens: 14b scene 03
+  (the warning about being short becomes the "own share" line, fix 1)
+  and its voice line for Arun's ₹15 L own share. Videos 15 and 16 also
+  wait for the fixes. Made-up figures: Maquet ₹100 L for 2027, no
+  stretch (Jan–Mar ₹15 L); Critical Care Jan–Mar ₹100 L; Arun Adarsh
+  ₹60 L, Nishad K V ₹40 L, Vivek ₹45 L — Basheer, 2026-12-12
 
 ## Figures and sources
 
@@ -219,8 +232,8 @@ real customer appears.
 | 11 | Give a colleague a split | Owner or their manager |
 | 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
 | 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
-| 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team) | Haroon |
-| 14b | Your target for the quarter: the manager's My Targets and Team Targets, the rep's My Targets (D23) | Managers, Reps |
+| 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team; recorded after the Target Plan Fixes E2E, D27) | Haroon |
+| 14b | Your target for the quarter: the manager's My Targets and Team Targets, the rep's My Targets (D23; recorded after the Target Plan Fixes E2E, D27) | Managers, Reps |
 | 15 | Plans come up: the rep builds and submits the plan, the manager approves or rejects it, the reply in the bell (D23) | Managers, Reps |
 | 16 | Quarter-end review → next quarter's plan (D23, D24) | Managers, Reps |
 

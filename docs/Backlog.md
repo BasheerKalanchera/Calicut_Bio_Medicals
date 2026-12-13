@@ -96,6 +96,23 @@ about any line older than 14 days (Basheer, 2026-10-16).
 
 ## Parked initiatives
 
+### In-app guidance hints and "Watch the video" pop-up — parked on a branch, revisit after the December training only if the team and Haroon ask for it (Basheer, 2026-12-12)
+
+Built as an experiment on 9 Dec (from Plan & Chore 2, checked on Dev at
+desktop and 390 px, nothing saved) and parked: Basheer isn't sure the hints
+will help. It adds explanatory empty-state text and buttons on Customer 360
+(Activities and Opportunities tabs) and on the Opportunity Stakeholders tab
+(the tab's own "+ Log" / "+ Add" / "+ Link" hide while the list is empty),
+and a "Watch the video" link in the Account Management "?" help that opens a
+phone-shaped pop-up with the Drive preview player. Known: Google's player
+asks "Allow cookies" inside the pop-up; Customer 360 buttons inherit italics.
+Kept on the local branch `guidance-experiment` (commit `836df07`, five files
+under `sales-os-app/src/`, never pushed, not for merge as is); `stash@{0}`
+"guidance experiment" also still holds them. To bring it back:
+`git checkout guidance-experiment -- <the five files>` — the files may need
+merging by hand if the Date Format Sweep or other work has changed them.
+If the team says it isn't needed, delete the branch and the stash.
+
 ### Monthly planning and review cycle — Phase 2 (Basheer, 2026-12-11)
 
 Pranav told Basheer SonoScape is moving to a monthly planning and
@@ -1330,6 +1347,16 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 
 ## Deferred / undecided items
 
+- **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; not started,
+  waits on videos 14 and 14b).** If planning feels too complicated to start
+  with, Admin or the GM switches the brand split off for an SBU: the plan
+  form hides it and a plan can be sent without one; totals are counted the
+  same way. Turned back on when the team is comfortable. Decided: not built
+  with the target-plan fixes; Basheer looks at it after videos 14 and 14b
+  are recorded on the fixed app (`docs/Target-Plan-Fixes-Implementation-Plan.md`
+  D12). Open: when a change takes effect (suggested: at once, changed only
+  between planning cycles); what Brand Target Tracking shows for a plan
+  sent without a split (suggested: "not split").
 - **Bell notification when a target is set (Basheer, 11 Dec 2026; not
   started, no design yet).** Today nobody is told when their quarterly
   target is set: the bell rings only for a plan submitted, approved or

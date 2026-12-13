@@ -206,12 +206,25 @@ pickers fixed at the top; only the content below scrolls. Reference:
 - Enter key in form modals must not submit the form. Add `onKeyDown` handling at the `<form>` element (see `FormModal.tsx`), not per-input.
 - Modal `onSubmit` must throw to signal failure — `FormModal` catches the error and displays it via MUI `Alert`.
 - Clear all form state fields before opening the modal (not after closing) so re-opening shows a blank form.
+- **Dates and times** (Basheer, 2026-12-11; Date Format Sweep plan D1–D4, D10):
+  - A date reads "11 Dec 2026"; with a time, "11 Dec 2026, 10:51 AM" (no
+    leading zero on the day, AM/PM in capitals, year always shown). My Work
+    alone says "Today 10:51 AM" or "Fri 11 Dec" for a Next Action due within
+    7 days.
+  - Show dates only through `utils/dates.ts`. `npm run lint` refuses a
+    screen's own date format or date box, and a `_date`/`_at` field shown as
+    stored (`scripts/eslint-date-rules.js`). It goes by names, so a date held
+    under another name gets past it.
+  - Use `DateBox` or `DateTimeBox` (`components/DateBox.tsx`), never a
+    `type="date"` field or a raw MUI picker. Calendar weeks start on Monday.
+  - `FormModal` refuses Save while a date box is half filled or holds a day
+    that isn't allowed; a form outside `FormModal` must do the same.
 - **Date-and-time boxes open in the centre on every device** (Basheer,
-  2026-11-27): use `MobileDateTimePicker`, not `DateTimePicker`, with
-  `slotProps.toolbar: DATE_TIME_TOOLBAR` (`utils/datePicker.ts`), which hides
-  the large date-and-time header on every screen. The box attached to its
-  field ran under the taskbar on short laptop screens; the header's mixed
-  text sizes looked uneven. Date-only boxes are not covered.
+  2026-11-27): `DateTimeBox` uses `MobileDateTimePicker` with
+  `DATE_TIME_TOOLBAR` (`utils/datePicker.ts`), which hides the large
+  date-and-time header on every screen. The box attached to its field ran
+  under the taskbar on short laptop screens; the header's mixed text sizes
+  looked uneven.
 - **One Opportunity create form (D12, built 2026-10-14).** Every way of
   creating an Opportunity opens `QuickLeadModal.tsx`; no screen keeps its
   own inline create form. Opened from a hospital or project page, it gets
