@@ -1652,3 +1652,4 @@ under its size limit; still open):**
 - A decided by Basheer (13 Dec): no counting change (plan D14).
 - Docs batch prepared: BR-PL-05/07/08/12 updated, BR-PL-13 new; matrix, data model, training plan, fixes plan and its E2E plan brought up to date.
 - Team Targets line reworded (Basheer, 13 Dec): "The other ₹X isn't passed on yet: include it in your target plan." for every manager, General Manager included; Admin's ends at "isn't passed on yet". He sells; Admin doesn't. TSC, lint (0 errors), npm test 67 passed. Not tried on screen.
+- Wound up for the day (13 Dec). Merge waits for Basheer's go: Build & Test is running the Date Format Sweep E2E. Retro written; P121 (handled mailbox messages repeat in the Build session) added.

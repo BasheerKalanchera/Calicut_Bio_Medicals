@@ -8,9 +8,14 @@ note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
 ## NEXT (13 Dec) — merge to `main`, when Basheer says go
-- The one docs batch (business rules, plan, test plan, notes) is written and
-  shown for commit; check `git log` that it landed. Then merge per the `build`
-  skill. A decided: no counting change (plan D14). No code left to fix.
+- Basheer (13 Dec): Build & Test is running the Date Format Sweep E2E; he
+  will say when to merge. Before merging, check for overlapping planning
+  screen changes. Wound up for 13 Dec (retro written).
+- Docs batch `2f310ba` committed and pushed (after fix `473bc89`). Merge per
+  the `build` skill. A decided: no counting change (plan D14). No code left
+  to fix.
+- Open, not asked for: the "nothing passed on yet" line on Team Targets
+  doesn't say "include it in your target plan".
 - 13 Dec retro not written yet (at wind-up).
 
 ## Where the build stands

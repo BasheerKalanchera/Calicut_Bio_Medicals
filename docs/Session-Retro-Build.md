@@ -8,6 +8,24 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 13 Dec 2026 — 7 corrections
+- "5 - I didn't understand it. Please explain." — a fix item put so briefly
+  that he couldn't decide on it.
+- "40L of 'My Team" in Arun's Plan … does not make sense" — my made-up
+  figures for Arun and Vivek didn't hang together.
+- "Why did you commit before you finished all the fixes?" — I asked for the
+  fix and the commit in one question and didn't say an approved item was
+  still unbuilt.
+- "stop yapping about it in each of your response!" — I opened reply after
+  reply with mailbox notes already dealt with (P121).
+- "Please explain — … isn't passed on yet" — I reported the difference from
+  his approval without saying why it was so.
+- "But Haroon also does the selling today" — I recommended keeping a
+  separate line for Haroon without knowing that he sells.
+- "Admin does not sell and don't have to submit a plan" — my "same for
+  everyone" line would have told Admin to plan the rest, though I had
+  raised Admin myself just before.
+
 ## 12 Dec 2026 — 5 corrections
 - "What is this migration 0072 for?" — I named a migration number without
   saying what it was for.
