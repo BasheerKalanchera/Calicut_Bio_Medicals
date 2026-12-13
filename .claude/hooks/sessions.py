@@ -21,6 +21,16 @@ has open lines: in one line if note 2 changed in the last 3 days, or with the
 question whether to merge them if it has been unchanged for 3 days or more
 (Basheer, 2026-12-07; the 3-day wait added 2026-12-10).
 
+Numbers come from what Basheer types (Harness review, 13 Dec 2026): `./PC1`
+starts or refreshes session 1 ("/plan-and-chore 1 …"), `./PC2` session 2
+("/plan-and-chore 2 …"); no number means 1. Until then the first free number
+was taken, and on 13 Dec Plan & Chore 2's entry was removed one second after it
+registered (its transcript file did not exist yet), so session 1 took number 1
+too and Plan & Chore 2 was shown session 1's note and chores. Now: an entry
+whose transcript does not exist yet counts as just started (removed 4 hours
+after it started); two live sessions with one number are told to ask Basheer;
+a session whose number changes is told on its next message.
+
 Hook use (reads the hook JSON on stdin; never blocks; fails silent):
   sessions.py hook   UserPromptSubmit: register this session on its first
                      message; on /plan-and-chore show its note; while another
@@ -33,6 +43,8 @@ Command use (Claude, in its own session):
   sessions.py handover <docs/file> <to-slot>   move a claim, only when Basheer says so
   sessions.py topic <slot> <text>   set the topic shown to the other session
   sessions.py slot <old> <new>      renumber a live session by hand (cut-over)
+  sessions.py drop-older <slot>     two live entries hold <slot>: remove all but the
+                                    newest (only when Basheer says the older window is closed)
   sessions.py list                  print the live sessions
 """
 
@@ -45,7 +57,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inbox import find_session, main_folder, session_of  # noqa: E402
+from inbox import STORED_RE, find_session, main_folder, session_of  # noqa: E402
+from session_clock import NOT_TYPED, typed_text  # noqa: E402
 
 KIND = "plan-and-chore"
 IDLE = timedelta(hours=4)  # Basheer, 2026-12-07 (decision: longer than a lunch break, shorter than a day)
@@ -95,9 +108,17 @@ def read_all(root: Path, now=None):
     for path in sorted(d.glob("*.json")):
         try:
             entry = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            entry = None
+        try:
             seen = os.path.getmtime(entry["transcript"])
-        except (OSError, ValueError, KeyError, TypeError):
-            seen = None
+        except (OSError, KeyError, TypeError):
+            # No transcript file yet: a session that has just started (13 Dec 2026),
+            # timed from when it registered.
+            try:
+                seen = datetime.fromisoformat(entry["started"]).timestamp()
+            except (KeyError, TypeError, ValueError):
+                seen = None
         if seen is None or now - seen > IDLE.total_seconds():
             try:
                 path.unlink()
@@ -118,12 +139,32 @@ def write(root: Path, session_id: str, entry: dict) -> None:
     os.replace(tmp, d / f"{session_id}.json")
 
 
-def free_slot(entries) -> int:
-    held = {e.get("slot") for e in entries}
-    n = 1
-    while n in held:
-        n += 1
-    return n
+TYPED_ARGS_RE = re.compile(r"^\s*(?:[A-Za-z]:/Program Files/Git)?/plan-and-chore\s+(\d+)\b")
+STORED_ARGS_RE = re.compile(r"<command-args>\s*(\d+)\b")
+
+
+def slot_from(text: str) -> int:
+    """The number typed after /plan-and-chore (./PC1, ./PC2); 1 if none."""
+    text = text or ""
+    m = TYPED_ARGS_RE.match(text) or (STORED_RE.match(text) and STORED_ARGS_RE.search(text))
+    n = int(m.group(1)) if m else 1
+    return n if n >= 1 else 1
+
+
+def typed_slot(transcript: str, prompt: str) -> int:
+    """Number from the session's first typed message (the start command), else this prompt."""
+    try:
+        with open(transcript, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    text = typed_text(json.loads(line)).strip()
+                except (ValueError, AttributeError):
+                    continue
+                if text and not text.startswith(NOT_TYPED):
+                    return slot_from(text)
+    except OSError:
+        pass
+    return slot_from(prompt)
 
 
 def label(slot) -> str:
@@ -154,13 +195,28 @@ def on_prompt(data: dict, root: Path):
     if first:
         if find_session(transcript, str(data.get("prompt") or "")) != KIND:
             return None
-        mine = {"kind": KIND, "slot": free_slot(entries),
+        slot = typed_slot(transcript, str(data.get("prompt") or ""))
+        mine = {"kind": KIND, "slot": slot, "told": slot,
                 "started": datetime.now().isoformat(timespec="seconds"),
                 "topic": "", "claims": [], "transcript": transcript}
         write(root, session_id, mine)
         mine["id"] = session_id
     others = [e for e in entries if e["id"] != session_id]
     parts = []
+    if mine.get("told", mine["slot"]) != mine["slot"]:
+        parts.append(f"Your number changed: this session was {label(mine.get('told'))} and is now "
+                     f"{label(mine['slot'])}. Its note is {note_path(root, mine['slot'])}. Tell Basheer "
+                     "in one line at the top of this reply.")
+        mine["told"] = mine["slot"]
+        write(root, session_id, mine)
+    twins = [e for e in others if e.get("slot") == mine["slot"]]
+    if twins:
+        parts.append(f"Number clash: {label(mine['slot'])} is also open in another window ("
+                     + "; ".join(describe(e) for e in twins) + "). At the top of this reply, tell "
+                     "Basheer and do nothing else until he answers. If he says that window is closed "
+                     "(a crash or a refresh), run `python -I -X utf8 .claude/hooks/sessions.py "
+                     f"drop-older {mine['slot']}`; if he opened this number twice by mistake, he closes "
+                     "one window.")
     if others:
         lines = [f"Sessions (who's running): you are {label(mine['slot'])}."]
         lines += [f"Also running: {describe(e)}." for e in others]
@@ -269,6 +325,18 @@ def command(args) -> int:
         e["slot"] = new
         write(root, e["id"], e)
         print(describe(e))
+        return 0
+    if args[:1] == ["drop-older"] and len(args) == 2 and args[1].isdigit():
+        same = [e for e in entries if e.get("slot") == int(args[1])]  # oldest first
+        if len(same) < 2:
+            print(f"only one live {label(args[1])}: nothing to drop", file=sys.stderr)
+            return 1
+        for e in same[:-1]:
+            try:
+                (folder(root) / f"{e['id']}.json").unlink()
+            except OSError:
+                pass
+        print(f"kept {describe(same[-1])}")
         return 0
     print(__doc__, file=sys.stderr)
     return 2
