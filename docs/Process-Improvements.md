@@ -129,7 +129,106 @@ Rules: `harness-engineering` skill.
 
 ## For the next review
 
-Nothing waiting.
+**13 Dec 2026 — Basheer: "take Harness Engineering to task".** Written by
+Plan & Chore 2 at 12 Dec wind-up, at Basheer's request. Two items.
+
+**1. Tonight's slip: files staged before Basheer's yes, swept into
+another session's commit.**
+- What happened (12 Dec, about 21:05–21:11): Plan & Chore 2 staged its 9
+  end-of-day docs files, then showed Basheer the file list and commit
+  message and waited. At 21:11 Build & Test committed its own fix
+  (`b31f125`, "fix: Audit Log shows stored dates…") and git took in all 9
+  staged files with it. When Basheer said "commit + push", there was
+  nothing left to commit. Nothing was lost. Build & Test then split it
+  apart: its fix is `804bf07` and the 9 files are `87c8008` with Plan &
+  Chore 2's own message (21:27), both pushed. Cost: Basheer's time and
+  another session's clean-up.
+- Basheer: "Why did you stage the files before me approving it? That is
+  the slip."
+- Cause: P111 (27 Nov) says a commit proposal's counts come from
+  `git diff --cached --stat` *after staging*, so staging came before the
+  proposal. That was safe with one session; with three sessions sharing
+  the main folder's one staging area, anything staged while waiting can
+  be taken by another session's commit. P111 and "every commit needs its
+  own approval" pulled in different directions.
+- Proposed fix (not built; Basheer: decide at this review):
+  (a) change P111: counts come from `stage_docs.py … --dry-run` and
+  `git diff --stat` on the named files, nothing staged; on Basheer's yes,
+  stage and commit in one command;
+  (b) a guard in `shell_guard.py`: refuse `git add` or `stage_docs.py`
+  (without `--dry-run`) unless the same command also runs `git commit`.
+  Protects every session from the others, whether or not a rule is
+  remembered. Needs a test like the other guards.
+
+**2. Cut the written rules down (Basheer: "If you can't follow them then
+we should just get rid of them all right?").**
+Plan & Chore 2's answer, for discussion: not all. Most written rules hold
+most of the time; they fail at edges, when two rules pull against each
+other or several things are going on at once. Tonight showed that rules
+in text don't stop a slip; guards do. Proposed sort:
+- Kind 1, facts Claude can't know otherwise (amounts in lakhs, April–March
+  year, Dev is a live shared database, never touch UAT without asking):
+  keep; no guard can replace them.
+- Kind 2, how Basheer wants to work (plain language first, show before
+  acting, one approval per commit): keep; any that repeats becomes a
+  guard.
+- Kind 3, process detail added one slip at a time: the review lists each
+  one and whether it ever prevented anything; Basheer ticks what goes.
+Size today (counted, 12 Dec): CLAUDE.md 212 lines; 13 skills, 1,171 lines
+of `SKILL.md`; 14 hook scripts; this tracker 104 P-items (21 open,
+15 built, 22 merged, 31 accepted not counted, 9 dropped, 4 done,
+1 partly built, 1 other).
+Corrections since the last review (from the retro headings, counted):
+Plan & Chore 6–12 Dec: 9, 10, 23, 19, 16, 33, 23 (12 Dec before
+tonight's addendum), 133 in 7 days, about 19 a day, against 49 in 5 days
+1–5 Dec (about 10 a day). Build & Test: 9 Dec 3, 12 Dec 11; Build: none
+written since 3 Dec (check for missed days).
+Aim, as the skill says: Basheer's time on process work comes down to
+zero. Output of this review: a shorter rule set Basheer has ticked, and
+guards for the few rules that matter most.
+
+**3. Plan & Chore 2 was shown session 1's note and chores on its first
+message (13 Dec, about 06:04; nothing was run).** Added by Plan & Chore 1
+from Plan & Chore 2's message (13 Dec 06:5x), at Basheer's request.
+- Plan & Chore 2's evidence: it registered at 06:04:37 as slot 1; its
+  transcript file was created at 06:04:38.006. `inbox.py` runs
+  `sessions.py` `read_all()` on the same prompt, and `read_all()` removes
+  any entry whose transcript can't be read, so the new entry was deleted.
+  Session 1 then registered at 06:04:55 as slot 1. Plan & Chore 2
+  re-registered as slot 2 at 06:11:56, and nothing told it its number had
+  changed.
+- Basheer said an API error caused the confusion. The transcripts show none
+  at 06:04; the only error found is the artifact connector failing to reach
+  its server, time not recorded. Any link between the two is a guess.
+- Plan & Chore 2's proposed fix (not approved, nothing edited): (1) a
+  missing transcript counts as "just started", entry removed 4 h after
+  start; (2) settle a duplicate slot after registering, the later session
+  moves; (3) tell a session when its number changes after its first
+  message; (4) tests in `test_sessions.py` (26 today).
+- Basheer's idea to weigh: number by "brand-new session for the day, or a
+  refresh". It wouldn't have stopped this case (both new today, 18 s
+  apart), but could decide who keeps which number (a refresh of
+  yesterday's session 2 keeps 2).
+- Basheer's to decide: build it or not, and in which session. Don't edit
+  `sessions.py` before his yes.
+- Review 13 Dec, decision 1 (Basheer): two Plan & Chore sessions stay —
+  "I will need to run two PC sessions on days when there is nothing to
+  build / test … The way we have set up the harness for it is still not
+  proper." So the parallel set-up gets fixed, not dropped.
+- Decision 2 (Basheer): Plan & Chore 1 builds the fix (Plan & Chore 2
+  stays out of Harness Engineering work). The number comes from what
+  Basheer types, never guessed: `./PC1` starts or refreshes session 1,
+  `./PC2` session 2 (Basheer: "Lets make it PC1 and PC2"). The old `./PC`
+  starts nothing and prints "use ./PC1 or ./PC2" (Basheer: "go with you
+  reco for ./PC").
+- Built 13 Dec by Plan & Chore 1 (Basheer: "Yes, go ahead with steps 1 to
+  4"): `sessions.py` takes the number from the start command; an entry with
+  no transcript file yet is timed from its start; a number clash tells
+  Claude to ask Basheer (`sessions.py drop-older <n>` once he says the old
+  window is closed); a changed number is told once. `test_sessions.py`
+  33/33 (7 new, including the 13 Dec timing and a refresh of 2 while 1 is
+  closed). Start files `PC1`, `PC2` (local, not in git, like `PC`); `PC`
+  retired. Committed `98158b9`, pushed (Basheer: "commit + push").
 
 ## Reviews
 - 2026-10-06 — first fill, from the retros of 2026-09-26 to 2026-10-06.
@@ -142,3 +241,4 @@ Nothing waiting.
 - 2026-11-18 — eighth review (weekly). Corrections counted from the retros: 57 in 20 sessions 10–17 Nov (2.9 a session) vs 106 in 29 sessions 2–9 Nov (3.7). Biggest session: Build & Test 17 Nov (10). Guard-fixable repeat: an internal period code ("2026-Q3") in a test step where the screen shows "Oct – Dec 2026" (Build & Test, twice on 17 Nov, copied from the test plan; plan fixed). Possible check: warn when a test plan's Expected text holds a period code (8 such hits across all test plans today, counted). Basheer: leave it for now; build it if it comes back. Other repeats (unclear first explanation; a claim made before reading the screen or plan) are judgement slips. Built this week: P105 line-ending rule (`dc0f087`, 17 Nov, Basheer asked). Watch list empty, nothing to delete.
 - 2026-11-27 — ninth review (weekly, Option B: the 9 skills). Corrections counted from the retros: 121 in 40 sessions 18–26 Nov (3.0 a session) vs 57 in 20 sessions 10–17 Nov (2.9). Built: retro reminder in the session clock; `/test` retired; `cabio-e2e-testing` 119 → 87 lines; status line; messages between sessions (mailboxes, `session-messages` skill), plus the fix for the start-up note never showing (Git Bash changed the start command); `team-messages` skill. P110 partly met (client data in the scratchpad is now a skill rule; the commit check is not built, so P110 stays open). Open list: 12 (counted). Watch list empty.
 - 2026-12-05 — tenth review (weekly). Corrections counted from the retros: 190 in 8 days 27 Nov–4 Dec (23.8 a day) vs 121 in 9 days 18–26 Nov (13.4 a day); the rise predates the 29 Nov switch to counting from his messages. Biggest kinds (estimate, not counted): explanations he had to ask about again, then claims made without checking — judgement slips. Built (Basheer: (b) then (a)): Build worktree can write the mailbox, proven by two Build messages (Backlog entry closed); P102 reminder on every app-code commit (`shell_guard.py` check 6) plus a `cabio-e2e-testing` §1 line, pipe-tested 6/6. Due chores in the wrong session already fixed by `4647a29` (P120). Acting before his yes left as is (29 Nov decision). Watch list empty.
+- 2026-12-13 — eleventh review (weekly; Basheer: thorough). Corrections counted from the retros: 168 in 8 days 5–12 Dec (21.0 a day; Plan & Chore 141, Build & Test 20, Build 7) vs 190 in 8 days 27 Nov–4 Dec (23.8 a day). Main repeats: two Plan & Chore sessions mixing up numbers (7, 10, 12, 13 Dec), files staged before approval swept into another session's commit (12 Dec), work offered that the other session had already done (6, 7, 8, 11 Dec). Basheer kept two Plan & Chore sessions; built: numbers from `./PC1` / `./PC2` (`98158b9`, item 3). Not finished: item 1 (commit waiting-area check, offered, not answered) and item 2 (rule cut-down) stay under "For the next review" for the next sitting. Watch list empty.

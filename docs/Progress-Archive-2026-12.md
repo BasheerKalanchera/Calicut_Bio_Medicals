@@ -1602,3 +1602,8 @@ under its size limit; still open):**
   run over every screen rather than changed files only. Run over the code before
   the sweep (`146a091`) they refuse 54 places, all 9 raw dates among them; none
   today. Tests 63/63, type check clean, lint 0 errors, build OK.
+## 2026-12-13 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-13_0624.dump` (1,173,212 bytes, 537 entries), 29 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+- 11 Dec journal entry written for Basheer (`/progress-update`); cold reader flagged 22 lines, fixed from the archive; the end-of-day docs-commit decision left out (no reason in the sources).
+- Harness Engineering review (weekly, thorough; Basheer). Corrections 5–12 Dec: 168 in 8 days (Plan & Chore 141, Build & Test 20, Build 7; summed with a tool from the retro headings, 12 Dec Plan & Chore taken as 26 from its addenda) vs 190 in 8 days the week before. Plan & Chore 2's session-numbering report added as "For the next review" item 3. Basheer: two Plan & Chore sessions stay ("The way we have set up the harness for it is still not proper"); Plan & Chore 1 fixes it (Plan & Chore 2 stays out of Harness Engineering work). Built: numbers from `./PC1` / `./PC2`, `./PC` retired; `test_sessions.py` 33/33. Seen: `test_plan_guard.py` stops with a JSON error (E2E test-plan check, not touched here; last changed 25 Oct); not looked into. Still to decide: commit waiting-area check (item 1), rule cut-down (item 2), the "Reviews" line.
+
