@@ -19,7 +19,7 @@ function useTeamTargets(sbuId: string, period: string) {
 // differ from the target (D33; wording changed by Target Plan Fixes D1). Admin/GM divide the SBU target among the people at the
 // top of the SBU (D62). Hidden for anyone with no one reporting to them.
 // Its own card on the screen (D75).
-export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbuId: string; period: string; isCompanyWide: boolean }) {
+export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin }: { sbuId: string; period: string; isCompanyWide: boolean; isAdmin: boolean }) {
   const queryClient = useQueryClient();
   const { data, isError } = useTeamTargets(sbuId, period);
   // The row being edited and its box's text.
@@ -83,8 +83,9 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
       : `Your target of ${formatLakhs(compareTo)} hasn't been passed on to your team yet.`)
     : null;
   let warning: string | null = null;
-  // A difference from the target is not a fault: a manager who sells keeps
-  // the rest as their own share (Target Plan Fixes D1, Basheer 2026-12-11).
+  // A difference from the target is not a fault: a manager who sells, the GM
+  // included, plans the rest themselves. Admin doesn't sell, so isn't asked
+  // to (Target Plan Fixes D1, Basheer 2026-12-13).
   let difference: string | null = null;
   if (compareTo === null) {
     if (anySet) warning = `${isCompanyWide ? "The SBU target" : "Your own target"} isn't set yet, so these can't be checked against it.`;
@@ -92,7 +93,7 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide }: { sbu
     const diff = Math.abs(total - compareTo);
     const targetText = isCompanyWide ? `the SBU target of ${formatLakhs(compareTo)}` : `your ${formatLakhs(compareTo)} target`;
     difference = total < compareTo
-      ? `You've passed on ${formatLakhs(total)} of ${targetText}. ${isCompanyWide ? `The other ${formatLakhs(diff)} isn't passed on yet.` : `The other ${formatLakhs(diff)} is your own share.`}`
+      ? `You've passed on ${formatLakhs(total)} of ${targetText}. The other ${formatLakhs(diff)} isn't passed on yet${isAdmin ? "." : ": include it in your target plan."}`
       : `You've passed on ${formatLakhs(total)}, ${formatLakhs(diff)} more than ${targetText}.`;
   }
 

@@ -863,7 +863,7 @@ export default function TargetPlanningScreen({
             isCompanyWide={isCompanyWide}
           />
         ) : (
-          <TeamTargetsPanel key={`team-targets-${rollupSbuId}-${period}`} sbuId={rollupSbuId} period={period} isCompanyWide={isCompanyWide} />
+          <TeamTargetsPanel key={`team-targets-${rollupSbuId}-${period}`} sbuId={rollupSbuId} period={period} isCompanyWide={isCompanyWide} isAdmin={roleName === "Admin"} />
         ))}
 
         {activeTab === "team-plans" && showRollup && (
