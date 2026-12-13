@@ -643,7 +643,7 @@ class _PersonAcc:
         # under a manager doesn't).
         self.counts = False
         # D8: for a manager, their reps' Won and the reps themselves.
-        self.team: list["_PersonAcc"] = []
+        self.team: list[_PersonAcc] = []
         self.customers: dict[uuid.UUID, list] = {}  # account_id -> [name, planned, won]
         self.unplanned_won = _ZERO
         self.brands: dict[uuid.UUID, list] = {}  # brand_id -> [name, planned, won]
@@ -1135,10 +1135,11 @@ class TargetVsActualService:
         person_targets = repo.person_targets(sbu_id, planning_period)
         managers = repo.managers_of([p.user_id for p in ordered])
         # D8: a manager's row carries their team's Won. Their reps are the
-        # roster members whose plan doesn't count and who report to them.
+        # people whose plan doesn't count and who report to them, including
+        # one since deactivated, so their Won stays with the manager (D13).
         for p in ordered:
             boss = people.get(managers.get(p.user_id))
-            if boss is not None and boss.counts and not boss.is_general_manager and not p.counts and p.user_id in roster_ids:
+            if boss is not None and boss.counts and not boss.is_general_manager and not p.counts:
                 boss.team.append(p)
         rows = [
             self._person_response(p, state, person_targets.get(p.user_id), managers.get(p.user_id))
@@ -1467,7 +1468,10 @@ class TargetVsActualService:
         brands = {bid: list(b) for bid, b in p.brands.items()}
         for rep in p.team:
             for bid, b in rep.brands.items():
-                brands.setdefault(bid, [b[0], _ZERO, _ZERO])[2] += b[2]
+                # Only a brand with Won: one a rep merely planned would add an
+                # empty ₹0 / ₹0 line to the manager's row.
+                if b[2]:
+                    brands.setdefault(bid, [b[0], _ZERO, _ZERO])[2] += b[2]
         return TargetVsActualPerson(
             user_id=p.user_id,
             display_name=p.display_name,
@@ -1481,7 +1485,7 @@ class TargetVsActualService:
             won_lakhs=won,
             own_won_lakhs=own_won if p.team else None,
             expected_lakhs=expected,
-            likely_finish_lakhs=own_won + (expected or _ZERO),
+            likely_finish_lakhs=won + (expected or _ZERO),
             percent_of_target=_percent_of_target(won, planned),
             undated_opportunity_count=p.undated,
             no_po_date_count=p.no_po_date,

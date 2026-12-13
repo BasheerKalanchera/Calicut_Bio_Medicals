@@ -385,13 +385,34 @@ def test_a_reps_plan_does_not_count_under_a_manager_whose_figure_counts(monkeypa
     assert resp.planned_lakhs == Decimal("140")
     by_name = {p.display_name: p for p in resp.people}
     boss, fahad = by_name["Fazal"], by_name["Fahad"]
-    assert (boss.planned_lakhs, boss.won_lakhs, boss.own_won_lakhs) == (Decimal("140"), Decimal("40.00"), Decimal("10.00"))
+    assert (boss.planned_lakhs, boss.won_lakhs, boss.own_won_lakhs) == (
+        Decimal("140"),
+        Decimal("40.00"),
+        Decimal("10.00"),
+    )
+    assert boss.likely_finish_lakhs == boss.won_lakhs + boss.expected_lakhs
     assert boss.percent_of_target == Decimal("28.57")
     # The By customer table adds up to the manager's figure and team Won.
     lines = {c.account_name: (c.planned_lakhs, c.won_lakhs) for c in boss.customers}
     assert lines == {"Hospital A": (Decimal("100"), Decimal("10.00")), "My team": (Decimal("40"), Decimal("30.00"))}
     # The rep's own row still shows their own plan and Won.
     assert (fahad.planned_lakhs, fahad.won_lakhs, fahad.own_won_lakhs) == (Decimal("100"), Decimal("30.00"), None)
+
+
+def test_a_deactivated_reps_won_stays_in_their_managers_row(monkeypatch):
+    # D13: the rep is off the roster (deactivated), so they get no row of their
+    # own, but what they won is still their manager's team Won.
+    fazal, gone, h_fazal, h_gone = (uuid.uuid4() for _ in range(4))
+    repo = _repo(
+        roster=[(fazal, "Fazal")],
+        list_plans=[_plan(fazal, "Fazal", [(h_fazal, "Hospital A", "100")], total="140", team="40")],
+        won_by_person_account=[(gone, "Fahad", h_gone, None, None, Decimal("30.00"))],
+        managers_of={fazal: None, gone: fazal},
+    )
+    repo.counting_owner_ids.side_effect = lambda ids: {fazal} & set(ids)
+    resp = _run(repo, IN_QUARTER, monkeypatch)
+    assert [p.display_name for p in resp.people] == ["Fazal"]
+    assert (resp.people[0].won_lakhs, resp.people[0].own_won_lakhs) == (Decimal("30.00"), Decimal("0.00"))
 
 
 def test_roster_marks_a_manager_with_no_figure_and_does_not_count_the_reps(monkeypatch):
@@ -1198,7 +1219,8 @@ def test_summary_totals_are_not_narrowed_to_the_callers_team():
     # No owner scope by the caller; only the counting rule (D5), decided by
     # the reporting line: the GM, no manager, or a manager who is Admin/GM.
     assert "user_profile.manager_id IS NULL" in sql
-    assert "role_name IN ('General Manager', 'Admin')" in sql
+    # The two roles come from a set, so their order varies from run to run.
+    assert any(f"role_name IN ({r})" in sql for r in ("'General Manager', 'Admin'", "'Admin', 'General Manager'"))
     assert "user_profile.id = " not in sql
     assert SBU_ID.hex in sql
     # D10: a rejected plan counts nothing, so the SQL no longer mentions it.

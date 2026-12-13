@@ -170,6 +170,12 @@ function repLine(rep: TargetRosterPerson, managerName: string): string {
   return `${rep.display_name}${amount} ${state[rep.plan_status]}`;
 }
 
+// Under a plan that isn't added to the total. The manager's name is missing
+// for someone who has left the team, or whose manager has.
+function notAddedText(managerName: string | null): string {
+  return managerName ? `part of ${managerName}'s figure — not added to the total` : "not added to the total";
+}
+
 // What one of my own plans adds to my totals. In My Plans this is the plan's
 // own figure -- a waiting or approved plan; a draft or rejected plan counts
 // nothing (Target Plan Fixes D10). Team Plans may leave a rep's plan out of the
@@ -451,19 +457,12 @@ export default function TargetPlanningScreen({
       }
     }
   }
+  // Only the rosters decide who is listed: a plan outside them (visible to
+  // the viewer but not in any total) would show a row the total leaves out.
   for (const q of annualTeamQueries) {
     for (const t of q.data ?? []) {
-      if (!teamAnnualByUser.has(t.user_id)) {
-        teamAnnualByUser.set(t.user_id, {
-          user_id: t.user_id,
-          display_name: t.user.display_name,
-          manager_id: null,
-          on_team: false,
-          total: 0,
-          byQuarter: {},
-        });
-      }
-      const person = teamAnnualByUser.get(t.user_id)!;
+      const person = teamAnnualByUser.get(t.user_id);
+      if (!person) continue;
       person.byQuarter[t.planning_period] = t;
       person.total += countedLakhs(t);
     }
@@ -910,7 +909,7 @@ export default function TargetPlanningScreen({
                     const waitingOrApproved = p.plan_status === "PENDING_APPROVAL" || p.plan_status === "APPROVED";
                     const gapNote = t && waitingOrApproved ? targetGapNote(t.target_amount_lakhs, p.target_lakhs) : null;
                     // D5: a rep's plan under a manager whose figure counts is shown, not added.
-                    const notAdded = !!t && waitingOrApproved && !p.counts && managerName;
+                    const notAdded = !!t && waitingOrApproved && !p.counts;
                     // D6: the manager's own figure isn't in yet; their reps are listed under them.
                     const repsUnder = p.figure_not_sent ? roster!.people.filter((r) => r.manager_id === p.user_id && r.on_team) : [];
                     // D9: shown to someone else looking at the manager (the manager has theirs above).
@@ -925,7 +924,7 @@ export default function TargetPlanningScreen({
                         {firstFormer && (
                           <TocMessage>
                             <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
-                              No longer on this team — their plans still count in the total
+                              No longer on this team
                             </Typography>
                           </TocMessage>
                         )}
@@ -961,7 +960,7 @@ export default function TargetPlanningScreen({
                             {t ? <PlanAmount amount={t.target_amount_lakhs} note={note} /> : "—"}
                             {notAdded && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                                part of {managerName}'s figure — not added to the total
+                                {notAddedText(managerName)}
                               </Typography>
                             )}
                           </TocCell>
@@ -1005,7 +1004,7 @@ export default function TargetPlanningScreen({
                     {!p.on_team && (i === 0 || rows[i - 1].person.on_team) && (
                       <TocMessage>
                         <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
-                          No longer on this team — their plans still count in the total
+                          No longer on this team
                         </Typography>
                       </TocMessage>
                     )}
@@ -1037,9 +1036,9 @@ export default function TargetPlanningScreen({
                       </TocCell>
                       <TocCell label="Annual Total">
                         {formatLakhs(p.total)}
-                        {managerName && notAddedUsers.has(p.user_id) && (
+                        {notAddedUsers.has(p.user_id) && (managerName || p.total > 0) && (
                           <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
-                            part of {managerName}'s figure — not added to the total
+                            {notAddedText(managerName)}
                           </Typography>
                         )}
                       </TocCell>
