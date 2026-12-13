@@ -15,7 +15,7 @@ import dayjs from "dayjs";
 export const DATE_FORMAT = "D MMM YYYY";
 export const DATE_TIME_FORMAT = "D MMM YYYY, hh:mm A";
 export const TIME_FORMAT = "hh:mm A";
-const WEEKDAY_DATE_FORMAT = "ddd D MMM";
+const WEEKDAY_DATE_FORMAT = "ddd D MMM YYYY";
 const MONTH_YEAR_FORMAT = "MMM YYYY";
 
 export const EMPTY_DATE = "—";
@@ -56,7 +56,7 @@ export function formatTime(value: DateInput): string {
   return show(value, TIME_FORMAT);
 }
 
-/** "Fri 11 Dec" -- only for a date within the next 7 days on My Work (D3). */
+/** "Fri 11 Dec 2026" -- only for a date within the next 7 days on My Work (D3). */
 export function formatWeekdayDate(value: DateInput): string {
   return show(value, WEEKDAY_DATE_FORMAT);
 }
@@ -71,7 +71,7 @@ export function formatMonthYear(value: DateInput): string {
  * (0 = today, negative = still ahead); the caller shows an overdue badge for a
  * positive number, so this is only for today and later:
  *   today              -> "Today 10:51 AM"
- *   1 to 7 days ahead  -> "Fri 11 Dec"  (weekday, no year)
+ *   1 to 7 days ahead  -> "Fri 11 Dec 2026"  (with the weekday)
  *   further ahead      -> "15 Feb 2027"
  */
 export const WEEKDAY_LABEL_MAX_DAYS_AHEAD = 7;

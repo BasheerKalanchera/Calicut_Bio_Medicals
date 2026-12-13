@@ -61,8 +61,8 @@ describe("formatTime", () => {
 });
 
 describe("formatWeekdayDate", () => {
-  it("shows weekday, day and month, no year", () => {
-    expect(formatWeekdayDate("2026-12-11")).toBe("Fri 11 Dec");
+  it("shows the weekday in front of the full date", () => {
+    expect(formatWeekdayDate("2026-12-11")).toBe("Fri 11 Dec 2026");
   });
 });
 
@@ -71,8 +71,8 @@ describe("formatNextActionDue (My Work, D3)", () => {
     expect(formatNextActionDue("2026-12-11T09:05:00", 0)).toBe("Today 09:05 AM");
   });
   it("uses the weekday label only 1 to 7 days ahead", () => {
-    expect(formatNextActionDue("2026-12-12", -1)).toBe("Sat 12 Dec");
-    expect(formatNextActionDue("2026-12-18", -7)).toBe("Fri 18 Dec");
+    expect(formatNextActionDue("2026-12-12", -1)).toBe("Sat 12 Dec 2026");
+    expect(formatNextActionDue("2026-12-18", -7)).toBe("Fri 18 Dec 2026");
   });
   it("shows the full date with the year from 8 days ahead", () => {
     expect(formatNextActionDue("2026-12-19", -8)).toBe("19 Dec 2026");

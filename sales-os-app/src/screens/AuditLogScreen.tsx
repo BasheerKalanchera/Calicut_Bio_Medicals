@@ -8,6 +8,7 @@ import { listAuditLog } from "../services/auditLog";
 import type { AuditLogResponse, AuditSaveResponse } from "../types/api-aliases";
 import { formatDate, formatDateTime, formatIfStoredDate } from "../utils/dates";
 import { DateBox } from "../components/DateBox";
+import { DATE_PAIR_BOX_SX } from "../utils/datePicker";
 
 // Mirrors the backend's own gate (AuditLogService._AUDIT_LOG_ADMIN_ROLES) and
 // the DB-level RLS policy on audit_log itself (audit_log_admin_gm_read,
@@ -315,18 +316,20 @@ export default function AuditLogScreen({ onSelectOpportunity, onSelectAccount }:
               <MenuItem key={a.value} value={a.value}>{a.label}</MenuItem>
             ))}
           </TextField>
-          <DateBox
-            label="From"
-            value={dateFrom?.format("YYYY-MM-DD") ?? ""}
-            onChange={(v) => { setDateFrom(v ? dayjs(v) : null); setPage(1); }}
-            sx={{ minWidth: 160 }}
-          />
-          <DateBox
-            label="To"
-            value={dateTo?.format("YYYY-MM-DD") ?? ""}
-            onChange={(v) => { setDateTo(v ? dayjs(v) : null); setPage(1); }}
-            sx={{ minWidth: 160 }}
-          />
+          <Box sx={{ display: "flex", gap: 1, maxWidth: "100%", minWidth: 0 }}>
+            <DateBox
+              label="From"
+              value={dateFrom?.format("YYYY-MM-DD") ?? ""}
+              onChange={(v) => { setDateFrom(v ? dayjs(v) : null); setPage(1); }}
+              sx={DATE_PAIR_BOX_SX}
+            />
+            <DateBox
+              label="To"
+              value={dateTo?.format("YYYY-MM-DD") ?? ""}
+              onChange={(v) => { setDateTo(v ? dayjs(v) : null); setPage(1); }}
+              sx={DATE_PAIR_BOX_SX}
+            />
+          </Box>
         </Box>
       </Box>
 

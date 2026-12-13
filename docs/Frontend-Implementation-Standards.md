@@ -209,8 +209,8 @@ pickers fixed at the top; only the content below scrolls. Reference:
 - **Dates and times** (Basheer, 2026-12-11; Date Format Sweep plan D1–D4, D10):
   - A date reads "11 Dec 2026"; with a time, "11 Dec 2026, 10:51 AM" (no
     leading zero on the day, AM/PM in capitals, year always shown). My Work
-    alone says "Today 10:51 AM" or "Fri 11 Dec" for a Next Action due within
-    7 days.
+    alone says "Today 10:51 AM" for a Next Action due today, and puts the
+    weekday in front ("Fri 11 Dec 2026") for one due within 7 days.
   - Show dates only through `utils/dates.ts`. `npm run lint` refuses a
     screen's own date format or date box, and a `_date`/`_at` field shown as
     stored (`scripts/eslint-date-rules.js`). It goes by names, so a date held
