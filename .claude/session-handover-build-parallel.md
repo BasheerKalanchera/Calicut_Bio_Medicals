@@ -18,8 +18,8 @@ the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
   (`b40767c`; tsc clean, lint 0 errors, `npm test` 70; not tried on screen,
   `b40767c` itself not reviewed: Build & Test reviews it after the merge,
   before the E2E, Basheer 14 Dec; noted on the plan's "Reviewed up to" line).
-- 14 Dec wound up: retro, archive, plan and Backlog written; docs batch
-  shown to Basheer. He said merge first thing on 15 Dec.
+- 14 Dec wound up: docs batch `75069bb` committed and pushed (retro,
+  archive, plan, Backlog). Basheer: merge first thing on 15 Dec.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".
 

@@ -3,8 +3,9 @@
 
 **Covers:** `docs/Date-Format-Sweep-Implementation-Plan.md` (approved 11 Dec 2026, D1–D8).
 **Built:** `1c8c794`, `d08e39b`, `804bf07` (pre-E2E review's last fixes: Audit
-Log stored dates, refusal wording), pushed 12 Dec 2026. Plan written ahead of
-the build, 12 Dec 2026 (Plan & Chore 1).
+Log stored dates, refusal wording), pushed 12 Dec 2026; E2E fixes `eaf0acf`,
+`c7a43aa`, pushed by 14 Dec 2026. Plan written ahead of the build, 12 Dec 2026
+(Plan & Chore 1).
 **Where:** Dev only. This is a display change, so nothing saved changes shape.
 The saves in this plan are real Dev records (Activity rows can't be deleted):
 3 activities logged as Vivek, 1 Demo End Date and 1 Fast-Track on a "zz"
@@ -280,7 +281,7 @@ the same check.
 22. [Complex: phone layout] At 390, 768 and 1280 px: the Audit Log filters
    and the bell list. **Expected:** nothing runs past the edge of the card;
    no date is split across two lines. — Run 14 Dec (Claude in Chrome; 390 and
-   1280 as a page frame, 768 as the window). **Result waiting for Basheer.**
+   1280 as a page frame, 768 as the window).
    Filters fit at all three, dates filled; nothing past a card edge. Bell list:
    each message's own date on one line, but "Oct–Dec 2026" inside one message
    wraps at all three (Basheer: ignore). Outside the two named parts: at 390,

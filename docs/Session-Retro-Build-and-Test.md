@@ -238,3 +238,45 @@ whose staged files differ from the list shown): for the Harness review.
 
 **Addendum, wind-up — 13 corrections.** One more: he pointed out my commit
 message said nothing about the 9 documents, leading to the two-commit redo.
+
+## 13 Dec 2026 — 12 corrections
+- Sessions: 2 (06:05; 16:03 to wind-up), 30 typed messages
+  (`day_messages.py build`). All 12 are from the morning's E2E.
+- Test plan did not match the screens or the day (5): the tab is "My
+  customers", not "My customers this quarter"; step 2 sent him to Customer 360
+  when "Log Activity" was on My Customers, and again at step 3; "today is 13
+  Dec", so dates marked today had to change; "15 Jan 2027?" and that the Next
+  Actions tab does not show actions more than 7 days ahead (counted once).
+- Did not understand me (3): the step 7 issue; where the date check in step 7
+  was; the proposed plan changes, asked for side by side.
+- Kept an exception to the date style (2): "Wed 16 Dec" without the year, and
+  he had to push a second time ("Have common sense man").
+- Step 8 box fix (2): different box sizes on phone and laptop; handed over
+  without looking at the screen ("Please open the tab… and see it for
+  yourself").
+- Not counted: the narrow date boxes themselves (a build fault the E2E found);
+  step 9 expecting date boxes on Test hospital 2's Log Activity (found by me).
+- What worked: steps 2–19 rewritten against the screens' code in one approval;
+  steps 8–10 passed after that, step 9 checked in the browser at three widths.
+- No tool check proposed; no tracker change. The rule to take labels and order
+  from the code already exists (`cabio-e2e-testing`).
+
+## 14 Dec 2026 — 15 corrections
+- Sessions: 3 (06:21; 08:37; 18:50 to wind-up), 74 typed messages
+  (`day_messages.py build`).
+- Did not understand me and had to ask again (8): which date box had the hint;
+  whether `DateBox.tsx` already existed; what "app's own calendar" in step 14
+  meant; where I saw "Wed, Nov 25"; which field had the hidden calendar header;
+  what the "as of" line was; the date box that disappears; the code review
+  (what it was, whether it waits for the merge, whether Build had done it;
+  counted once).
+- Findings or proposals that did not hold up (6): the name "V.." on the phone,
+  and raising it again after he had said no; a Documents tab fault that was my
+  tool clicking wrongly; keeping "Wed" in the calendar header; date on two
+  lines, already so on UAT; the Audit Log line break he could not see and
+  asked a screenshot for.
+- Wrong assumption (1): that he turns the Chrome tools on every day.
+- What worked: all 29 steps of the Date Format Sweep E2E passed in the day,
+  pushed, and the post-commit checklist done; the review of Build's two
+  unreviewed commits found a fault before the merge.
+- No tool check proposed; no tracker change.

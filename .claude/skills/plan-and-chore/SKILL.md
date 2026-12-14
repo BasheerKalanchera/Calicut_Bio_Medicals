@@ -53,6 +53,18 @@ The every-message hook says which number this session is and what the other is d
 - **Daily retro:** whichever session winds up first writes it, counting
   both sessions' messages. The other adds a short addendum.
 
+## Docs batch
+Moved here word for word from CLAUDE.md "Commit approval" on 2026-12-14
+(`docs/Rule-Cut-Down-Implementation-Plan.md`); also in the `build` skill.
+- **Batch docs-only commits:** docs-only changes (handover, Backlog,
+  Progress-Archive, plan tweaks) accumulate and are committed together once,
+  at the end of the day — not at a task's end, a break or a session
+  restart, and not one commit per edit *(2026-12-11)*. Feature/fix commits stay separate and
+  first; the post-commit checklist may ride in the next docs batch. Each
+  batch still needs its own explicit approval. *(2026-10-03)* For a build
+  that has a pre-E2E review, the docs go in one batch after the review and
+  its fixes, not before. *(2026-10-31)*
+
 ## First reply
 1. If the arguments say "restarted", do "Recovery" below first.
 2. Run `sh .claude/tools/due_today.sh` and open with the "Due today" list

@@ -17,39 +17,16 @@ session edits this note._
 - Server-check method: token read in-page from localStorage, never printed; a
   390 px page frame (iframe) of `/demo`; reload `/demo` to restore the page.
 
-## NOW — Date Format Sweep (`docs/Date-Format-Sweep-Implementation-Plan.md`)
-- **Steps 1–3 committed and pushed 12 Dec: `1c8c794`** (part-way checkpoint,
-  37 files).
-- **Reviewed up to `d08e39b`** (plan has no progress table, so noted here).
-- **After the whole sweep:** Target Plan Fixes E2E (Plan & Chore 2, 12 Dec;
-  detail in Progress-Archive 12 Dec).
-- Decisions D1–D11 (D9: `_date`/`_at` lint rule + E2E visual date check;
-  D10 no leading zero, box format `D MMM YYYY` / `D MMM YYYY hh:mm A`; D11 9th
-  raw date, On Hold card `OpportunityDetailScreen.tsx:243`). E2E plan:
-  `docs/Date-Format-Sweep-Manual-E2E-Test-Plan.md` (Plan & Chore 1's, don't commit).
-- **Steps 1–4 and the first review's fixes are pushed** (`1c8c794`, `d08e39b`);
-  post-commit checklist waits for the finished sweep. Step 5's browser check is
-  folded into the manual E2E (Basheer, 12 Dec).
-- Beyond the plan: Daily Activity Report box has no Clear (date is required).
+## NOW — Target Plan Fixes E2E (waiting for Build's merge)
+- Date Format Sweep shipped to Dev; post-commit checklist done (14 Dec).
+- **Next: Target Plan Fixes E2E** (Plan & Chore 2, 12 Dec; section J clean-up
+  as a dry run first, no UAT). Needs Build's merge to main first: not merged
+  (checked 14 Dec, `git log main..worktree-build`).
+- Before the merge: Build is fixing two findings from the 14 Dec review of
+  `c031968`, `473bc89` (Annual Team Plans load/error handling; Save draft
+  storing an unreadable customer amount as ₹0). Check they are committed on
+  `worktree-build`. Main's documents that blocked the merge went in Build &
+  Test's 14 Dec docs commit.
+- Still to do: Dev data check (test plan P3); date and phone check steps for
+  the Year view.
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
-- **Pre-E2E review done** (`146a091..d08e39b`). Checked: Audit Log change cards
-  still show stored dates raw (`formatValue`, fix); "or clear it" wrong for a
-  required date (`FormModal`, fix); old comment in `test/runner.test.tsx` (fix);
-  date box vanishing when a part is deleted (narrow, nothing stored lost: offered
-  to leave); year jumping to 1900s did not reproduce (2 throwaway tries).
-  **Three fixes built (Basheer: "Make these 3 changes"), not committed:**
-  tests 67/67, tsc clean, build ok. E2E steps added (11, 14, 19; Basheer
-  "Yes").
-- **Next (13 Dec): manual E2E, step 1 as Vivek** (2 of 29: P1, P2 Pass; P3
-  with step 1). Fixes committed and pushed `804bf07`; 12 Dec retro written.
-  The first try (`b31f125`) also took 9 docs Plan & Chore 2 had staged; with
-  Basheer's yes, force-pushed as `804bf07` (fix) + `87c8008` (those docs).
-- **Build's Target Plan Fixes is not merged:** I advised merging after this
-  E2E, and that Basheer tell B to hold (not confirmed). Check `main` for the
-  merge before step 1; if merged, `alembic upgrade head` must have run.
-
-## Uncommitted docs (end-of-day docs batch, Basheer's approval first)
-- Mine: e2e-testing skill bullet, Process-Rules-History entry, Backlog guidance
-  entry, archive lines, this note.
-- Not mine: the Plan & Chore and parallel-build notes, the Date Format and
-  Target Plan Fixes plan and E2E files, `.scratch/*`.

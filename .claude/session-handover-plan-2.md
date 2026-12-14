@@ -21,14 +21,21 @@ them up, or session 1 is offered to merge them._
   Message to Build & Test sent 12 Dec 12:50 (run this E2E after the date
   sweep). **Next:** wait for Build & Test's E2E result.
 - **Fahad's duplicate Hitha Opportunity (13 Dec; archive 13 Dec, Plan &
-  Chore 2):** WhatsApp note sent by Basheer: close the 7 Dec one as Lost,
-  "Other", note "Duplicate of the 31 Aug Opportunity". **Waiting for**
-  Fahad's "done" and his answer on whether he knew the old one existed
-  (case-study candidate). **Next, when Basheer says:** plan for a warning
-  at creation (any open Opportunity, same customer, same SBU; "Open it" /
-  "Create anyway", overrides logged; decided 13 Dec) from the template;
-  manager weekly review as best practice. Not checked: whether On Hold
-  Opportunities show on the Customer 360 Opportunities tab by default.
+  Chore 2; docs pushed `01b0ccf`):** WhatsApp note sent by Basheer: close the 7 Dec one as Lost,
+  "Other", note "Duplicate of the 31 Aug Opportunity". Fahad: "done"
+  (13 Dec night; archive 14 Dec, Plan & Chore 2). **Waiting for** his
+  answer (question sent by Basheer 14 Dec) on whether he knew the old one existed: decides the lesson of
+  an anonymised "Case C" for the Area Managers' group (recommended 14 Dec).
+  **NOW:** plan Approved 14 Dec (Basheer),
+  `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`, uncommitted.
+  Done 14 Dec (uncommitted): BR-OP-23 in Business-Rules; Backlog "Use
+  this one" (decision 7); early warning widened to all 5 ways in
+  (Basheer; plan decision 8 and BR-OP-23 updated). E2E test plan drafted
+  14 Dec, `docs/Duplicate-Opportunity-Warning-Manual-E2E-Test-Plan.md`
+  (22 steps, Dev check 14 Dec), uncommitted. Decision 9 (14 Dec): early
+  warning is the only check, form locked until "Create anyway", no check
+  on Create; plan, BR-OP-23 and test plan updated. **Next:** Basheer
+  reviews the test plan; then message Build when he says.
 - **Parked until after the Target Plan Fixes E2E** (Basheer, 12 Dec): (1) the manual rewrite
   (A2–A4, "Target & Coverage Planning"), re-drafted from the screen code;
   its "warning still calls it short" line changes with fix 1; (2) 14b

@@ -1660,6 +1660,13 @@ under its size limit; still open):**
 - 11 Dec journal entry written for Basheer (`/progress-update`); cold reader flagged 22 lines, fixed from the archive; the end-of-day docs-commit decision left out (no reason in the sources).
 - Harness Engineering review (weekly, thorough; Basheer). Corrections 5–12 Dec: 168 in 8 days (Plan & Chore 141, Build & Test 20, Build 7; summed with a tool from the retro headings, 12 Dec Plan & Chore taken as 26 from its addenda) vs 190 in 8 days the week before. Plan & Chore 2's session-numbering report added as "For the next review" item 3. Basheer: two Plan & Chore sessions stay ("The way we have set up the harness for it is still not proper"); Plan & Chore 1 fixes it (Plan & Chore 2 stays out of Harness Engineering work). Built: numbers from `./PC1` / `./PC2`, `./PC` retired; `test_sessions.py` 33/33. Seen: `test_plan_guard.py` stops with a JSON error (E2E test-plan check, not touched here; last changed 25 Oct); not looked into. Still to decide: commit waiting-area check (item 1), rule cut-down (item 2), the "Reviews" line.
 
+## 2026-12-13 — Date Format Sweep E2E: My Work weekday label gets the year (Build & Test)
+- Found by Basheer before step 1: My Work's "Wed 16 Dec" (due within 7 days) had no year, against the one-date-style aim. Now "Wed 16 Dec 2026"; "Today 06:00 PM" kept (plan D3 changed). Not committed yet: goes with the E2E's small-fixes batch. Tests 67/67, type check clean.
+- Test plan corrected: step 7 expected today's next action under "Next actions due this week"; the app lists anything due today under "Overdue next actions" (days count, no date).
+- Basheer found two more plan errors by step 3 and asked for a full check against the code; steps 2–19 corrected (approved). Cause: the plan was written ahead of the build and never checked against the built screens before step 1.
+- Step 8 failed: Next Actions' "Due from"/"Due to" boxes are a fixed 160 px, too narrow for "13 Dec 2026" (`NextActionsScreen.tsx:87,93`). Missed by the pre-E2E review.
+- Fix (same size on laptop and phone, Basheer's call): 165 px pair with smaller text and buttons (`utils/datePicker.ts` `DATE_PAIR_BOX_SX`), Next Actions and Audit Log. My first two versions were handed over without looking at the screen: phone boxes stretched to a different size, then the calendar icon stuck out past the border. Checked in the browser only after Basheer asked.
+
 ## 2026-12-13 — Duplicate Opportunity at Hitha Multi-speciality Hospital; session-number slip (Plan & Chore 2)
 - **Session-number slip (06:04):** Plan & Chore 2 was shown session 1's note and listed its chores (nothing run). Cause found: `sessions.py read_all()` removed its sign-in (transcript file not yet created, 70 ms gap; `inbox.py` reads the list in parallel). Basheer: an API error caused the confusion (no API error seen in the transcripts; guess only). Handed to today's Harness Engineering review; Plan & Chore 1 built its own fix there (`98158b9`, numbers from `./PC1` / `./PC2`), so this session's proposed fix and message to it were dropped.
 - **Fahad's duplicate (Basheer's call 12 Dec; read-only UAT look 13 Dec 16:23, Basheer's yes):** two "SonoScape S11PLUS" Opportunities, both Fahad's, same hospital, same product, ₹8 L each. 31 Aug one: On-Hold until 11 Dec 23:29, no visit logged 11 Nov–11 Dec, brought up to date 11–12 Dec (PO 11 Dec, now Delivery & Installation; moved Negotiation → Payment Pending → Delivery & Installation on 12 Dec). 7 Dec one: Negotiation, 3 visits/calls (5, 8, 10 Dec) and 1 open next action, no edits since creation. A 5 Dec visit was logged at hospital level, not linked to either Opportunity. Which button created the 7 Dec one can't be told from the data: header + Lead and Customer 360 open the same form and save the same way; it wasn't created by closing a next action. Neither has a contact person.
@@ -1684,3 +1691,76 @@ under its size limit; still open):**
   replaces the 6 Oct "counts as submitted", which assumed the approved total
   still counted). `b40767c` is reviewed by Build & Test after the merge,
   before the E2E. Merge first thing on 15 Dec.
+
+## 2026-12-13 — Date Format Sweep E2E step 9, phone layout (Build & Test)
+- Pass at 390, 768 and 1280 px (Claude in the browser, at Basheer's request; nothing saved): My Work customers card, header "+ Log" (both tabs), "Mark to complete" pop-up (both tabs), Next Actions' date filters.
+- Plan wording was off: it asked for date boxes on Log Activity for Test hospital 2, but that customer has an open next action, so the form shows none. Checked from the header "+ Log" instead.
+- Seen, not from this build's date changes (not checked against the old build): at 390 px on Next Actions, where the header has the "?" button, the user's name is squeezed to "V..". Offered to Basheer for the Backlog.
+
+## 2026-12-14 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-14_0627.dump` (1,174,741 bytes, 537 entries), 30 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+
+## 2026-12-14 — Date Format Sweep E2E step 11; Chrome tools missing (Build & Test)
+- Step 11 Pass (Claude in Chrome at Basheer's request, New Opportunity form as Vivek; nothing saved). Seen: an empty date box with the cursor in it shows the hint "DD MMMM YYYY" (four M's) though a filled box reads "13 Dec 2026"; offered to Basheer as a small fix.
+- Chrome tools: absent from the session at first; `/chrome` then said it was off and to restart with `claude --chrome`. A later `/chrome` run switched them on in the same session, no restart. I had told Basheer a restart was the only way: wrong. Cause of the tools being off not known.
+
+## 2026-12-14 — Chrome tools missing at start: launchers now pass --chrome (Plan & Chore 2)
+- Looked into Build & Test's message (Chrome tools missing at step 11). Chrome is normally on through `~/.claude.json` `claudeInChromeDefaultEnabled: true`; the launchers never passed `--chrome`. Today all three sessions started 00:51:04–00:51:16 UTC showed "Please run /login": Plan & Chore 1 (`11315092`) had the tools, Plan & Chore 2 (`6efeb4bd`) and Build & Test (`2d5b13c9`) did not. Sign-in at start is a guess, not proven (Plan & Chore 1 had them before its `/login`). None of the other 146 transcripts in the project folder shows them missing; the two earlier cases Basheer remembers not found.
+- Basheer then ran `claude --chrome --resume` for Build & Test and asked for Chrome to be on at every start. Done here at his word: `PC1`, `PC2`, `BT`, `B` now run `claude --chrome --model …` (comment added; `bash -n` clean). The four files are local only (`.git/info/exclude`), so nothing to commit. Takes effect at each session's next start. Still needs Chrome open with the extension connected.
+- Dropped (Basheer): a Process-Improvements entry (fix made, this entry records it) and a start-of-session browser check (redundant with `--chrome`; look again only if tools go missing despite it). Correction: I had passed on Build & Test's note that `/chrome` alone brings the tools back; its transcript shows three `/chrome` runs refusing (01:13–01:15 UTC) and the tools only after Basheer's `claude --chrome --resume`. Untested: whether `--chrome` holds when a session starts signed out.
+
+## 2026-12-14 — Harness review item 1: staging only with the commit (Plan & Chore)
+- Basheer chose the smallest form: no new written rule, no pop-up, approval stays in chat; nothing staged while the file list and message are shown, then stage and commit in one command. Built check 7 in `.claude/hooks/shell_guard.py` (refuses `git add`/`stage`/`update-index` or `stage_docs.py` without `--dry-run` unless the same command runs `git commit`); new `.claude/hooks/test_shell_guard.py`, 4 tests pass; live check: `git add --dry-run` refused by the hook. P111 withdrawn. Committed and pushed `adca26a` (Basheer's yes; staged and committed in one command). Rejected on the way: a CLAUDE.md rule change and an approval pop-up (Basheer: "I don't want new rules", "don't complicate the harness").
+- Hint fix made (Basheer's yes, 14 Dec): `components/DateBox.tsx` sets the month hint to "MMM" on both boxes, 2 tests added. 69/69, tsc clean, lint 0 errors (134 warnings). Uncommitted, in this E2E's small-fixes batch.
+
+- 14 Dec, Date Format Sweep E2E step 15 (Build & Test): Pass at 390/768/1280.
+  The new "DD MMM YYYY" hint seen on screen. Finding: the calendar pop-up's
+  top line reads "Wed, Nov 25" (the library's month-first style), not day-first;
+  put to Basheer. Not checked on the date-and-time boxes.
+
+## 2026-12-14 — Rule cut-down: plan written, first 8 rules removed from CLAUDE.md (Plan & Chore)
+- Plan `docs/Rule-Cut-Down-Implementation-Plan.md` (Draft): CLAUDE.md's 59 bullets grouped A 13 / B 11 / C 16 / Fact 11 / Pointer 6 / Done 2 (counted from the plan table). Basheer: convert the "how I want to work" rules to machine checks, delete the text once a check exists; Group A order set by him after counting breaks from the retros. Pointer (20, 22, 23, 39, 45, 58) and Done (7, 31) removed with Basheer's yes after checking each lives in its skill or check; CLAUDE.md 59 → 52 bullets. Not committed (docs batch).
+  Basheer then chose to hide that top line on date boxes, on trial ("lets see
+  how it looks"), as the date-and-time boxes already do. Made, uncommitted;
+  69/69, tsc clean, lint 0 errors.
+
+## 2026-12-14 — Fahad closed the duplicate Hitha Opportunity; warning plan drafted (Plan & Chore 2)
+
+- **Fahad replied "done" on the night of 13 Dec** (relayed by Basheer 14 Dec): the 7 Dec Opportunity is closed as Lost, "Other", per the 13 Dec WhatsApp note. Not checked on UAT. Still open: whether he knew the 31 Aug Opportunity existed; that decides the lesson of a possible anonymised "Case C" for the Area Managers' group (Basheer asked 14 Dec whether to share one; recommended yes, after that answer).
+- **Found while planning the warning:** a Customer 360 Opportunities tab hides On Hold Opportunities unless "Show All" is pressed (`Customer360Screen.tsx:479`). Fahad's 31 Aug one was On Hold until 11 Dec, so it was likely hidden on 7 Dec (a guess, not confirmed with Fahad). A rep can open only their own Opportunities (`opportunity_tier_visibility`), so a warning about a colleague's one needs a narrow look-past (like BR-ACT-10).
+- **Duplicate Opportunity warning plan drafted in chat** (not saved): three questions to Basheer: On Hold counts as open (recommended yes); a colleague's Opportunity shows name, owner, stage and status with "speak to them" instead of "Open it" (recommended); same customer only, not branches (recommended).
+- **WhatsApp question to Fahad sent by Basheer (14 Dec):** three numbered questions: (1) did he know the 31 Aug Opportunity existed, (2) if not, did he check the hospital's Opportunities tab and what he saw, (3) if he knew, why a new one. Text: session scratchpad `whatsapp_fahad_hitha_why.txt` (not in the repo). Waiting for his answers; they set the lesson for "Case C".
+- **Duplicate Opportunity warning plan Approved (Basheer, 14 Dec):** `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`. Basheer's yes to On Hold counting as open, colleagues' Opportunities shown without "Open it", same customer only. Discussed and kept "any open Opportunity" (product matching dropped: products are optional at creation, so it would miss cases). From closing a next action or converting a lead: "Cancel — I'll use the existing one" in place of "Open it" (a one-press "Use this one" goes to the Backlog), and the warning shows as the form opens (Basheer: saves the rep's effort). Server check; UAT with the next full move. Next: BR-OP-23, Backlog entry, test plan.
+- **BR-OP-23 and the Backlog "Use this one" entry written; early warning widened to all five ways in** (Basheer, 14 Dec).
+- **E2E test plan drafted:** `docs/Duplicate-Opportunity-Warning-Manual-E2E-Test-Plan.md`, 22 steps grouped by login, from a read-only Dev check (14 Dec, scratchpad `dev_dup_opp_e2e_check.txt` / `…check2.txt`). Dev has no customer with only Won/Lost Opportunities in an SBU, so the test makes one. Hide-checks: Demo Rep can't open any of the 5 Imaging Opportunities at Al Shifa Hospital Perinthalmanna; Vivek can't open Nishad's On Hold "New ICU Monitor deal" (Aster DM).
+- **Found while writing it:** the New Opportunity form only reaches the server after the First activity pop-up's Save, so a save-time check would warn after the rep had typed the visit. **Decision 9 (Basheer, 14 Dec):** the early warning is the only check; the rest of the form stays locked until "Create anyway"; no check when Create is pressed; the server logs "Create anyway" on save. Plan, BR-OP-23 and test plan updated (no 409 / `force_create` any more).
+
+## 2026-12-14 — Date Format Sweep E2E step 21: one raw date missed (Build & Test)
+
+- **Target vs Actuals shows "as of 2026-12-14"** (Quarter and Year views). Both lines print the server's `as_of` value as it is: `TargetVsActualsSection.tsx:186`, `TargetVsActualsYear.tsx:36`. `origin/uat` has the same two lines, so UAT should show it too (read from code, not seen there).
+- **Why the lint rule let it through:** `dates/no-raw-date` goes by the name (ending `_date` or `_at`); `as_of` is neither (`scripts/eslint-date-rules.js:21`). The rule says as much and leaves such cases to the E2E visual check, which caught it.
+
+## 2026-12-14 — Date Format Sweep E2E step 22: two line breaks at narrow widths (Build & Test)
+- Audit Log change rows at 390 px: a date-and-time value breaks before "AM"/"PM"
+  (9 found by a line-break scan in the page). Not seen at 768 or 1280.
+- Bell list, 390/768/1280: the quarter name "Oct–Dec 2026" inside one message
+  wraps. Each message's own date stays on one line.
+- Fixed the same day (Basheer's yes), uncommitted in the small-fixes batch:
+  Audit Log date-and-time kept together, plan cards' quarter in month names
+  (was "2026-Q4"), bell list 380 wide on tablet and laptop. Step 22 re-run Pass
+  at 390, 768, 1280. The first attempt typed the non-breaking space as a literal
+  character, which lint refused; replaced with a named constant.
+
+## 2026-12-14 — Date Format Sweep shipped to Dev (Build & Test)
+- One date style across the app, "12 Dec 2026" / "11 Dec 2026, 10:51 AM", one shared date box, and two lint rules that keep it so. No saved data changes.
+- Commits, all pushed: `1c8c794`, `d08e39b` (build), `804bf07` (pre-E2E review fixes), `eaf0acf`, `c7a43aa` (E2E fixes). Manual E2E: all 29 steps Pass on Dev, 14 Dec.
+- Not on UAT: goes with the next UAT move "Adoption first" allows (plan D7).
+- Name squeezed to "V.." at 390 px on Next Actions (seen 13 Dec, step 9): not an issue (Basheer, 14 Dec: the first name shows fully on UAT on the phone). Not in the Backlog.
+
+## 2026-12-14 — Rule cut-down, afternoon: CLAUDE.md down to 43 rules (Plan & Chore)
+
+- Build step (1) of `docs/Rule-Cut-Down-Implementation-Plan.md` (Basheer: "Go ahead with step 3"): "load / read X first" rules 21, 32, 47, 17 deleted; rule 16 deleted too after one line went into the pre-E2E review checklist (`cabio-e2e-testing` section 1): "check each changed backend file against the backend standards doc".
+- Quick text-only cuts (Basheer's yes, 14 Dec): rule 27 (Backlog) deleted, its "undecided product questions" folded into "Documentation homes"; rule 41 merged into rule 40. Rules 42 (docs batch) and 43 (small-fixes batch) moved word for word into the `plan-and-chore`, `build-and-test` and `build` skills.
+- Not moved: rules 12, 14, 15 (Dev database, RLS settings, migrations). The "load the DB skill first" rule is gone, so their short CLAUDE.md lines are the only standing reminder until the step 4 checks are built.
+- `.claude/hooks/shell_guard.py`: the docs-batch reminder pointed at CLAUDE.md "Batch docs-only commits"; now names the two skills. Message text only; `test_shell_guard.py` 4 passed.
+- CLAUDE.md 59 → 43 bullets today (counted with `grep -c "^- "`). Next: step 4, the UAT check (rule 13), check in first.
