@@ -30,6 +30,19 @@ afterwards. Written 2026-10-16 from his opening messages since
 - A plan Basheer has handed to `/build` (its note,
   `.claude/session-handover-build-parallel.md`) until it is merged.
 
+## Small-fixes batch
+Moved here word for word from CLAUDE.md "Commit approval" on 2026-12-14
+(`docs/Rule-Cut-Down-Implementation-Plan.md`); also in the `build` skill.
+- **Batch small code fixes:** small fixes found during a feature's code
+  review or E2E (wording, labels, messages, comments — a few lines, no
+  change to what is saved or how the app behaves) aren't committed one by
+  one. They build up and go in one `fix:` commit at the end of that
+  feature's E2E, or before a break or session restart. Full tests, type
+  check and lint still run before that commit; the E2E runs on Dev with
+  the fixes in place but uncommitted. Each batch still needs its own
+  explicit approval. A fix that changes behaviour or data, and any feature
+  build, stays its own commit. *(2026-10-14)*
+
 ## First reply
 1. If the arguments say "restarted", do "Recovery" below first.
 2. The every-message hook has shown this session's note

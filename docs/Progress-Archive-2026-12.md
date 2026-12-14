@@ -1614,10 +1614,28 @@ under its size limit; still open):**
 - **Basheer's answers:** (1) 31 Aug one kept, up to date; 7 Dec one to go. (2) First preferred a "Duplicate Entry" status (not a lost sale), then chose no build: Fahad marks the 7 Dec one Lost, reason "Other", note "Duplicate of the 31 Aug Opportunity" (Basheer, 13 Dec). (3) Warning at creation for any open Opportunity at the same customer in the same SBU. (4) No manager report in the app; best practice: managers review their reps' customers, Opportunities and activities weekly. Possible next case study (Life Line was also Fahad's, a different problem).
 - **WhatsApp note to Fahad sent by Basheer (13 Dec):** close the 7 Dec Opportunity as Lost, Loss Reason "Other", "Why the change?" = "Duplicate of the 31 Aug Opportunity" (closes his open next action, no new one needed); check the Customer 360 Opportunities tab before creating one. Text: session scratchpad `whatsapp_fahad_hitha_duplicate.txt` (not in the repo). Waiting for: (1) "done", (2) whether he knew the 31 Aug one existed on 7 Dec (case-study question). Not checked: whether On Hold Opportunities show on that tab by default. Open: plan for the duplicate warning at creation (decisions 3 and 4 above).
 
+## 2026-12-14 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-14_0627.dump` (1,174,741 bytes, 537 entries), 30 Nov dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+
 ## 2026-12-14 — Chrome tools missing at start: launchers now pass --chrome (Plan & Chore 2)
 - Looked into Build & Test's message (Chrome tools missing at step 11). Chrome is normally on through `~/.claude.json` `claudeInChromeDefaultEnabled: true`; the launchers never passed `--chrome`. Today all three sessions started 00:51:04–00:51:16 UTC showed "Please run /login": Plan & Chore 1 (`11315092`) had the tools, Plan & Chore 2 (`6efeb4bd`) and Build & Test (`2d5b13c9`) did not. Sign-in at start is a guess, not proven (Plan & Chore 1 had them before its `/login`). None of the other 146 transcripts in the project folder shows them missing; the two earlier cases Basheer remembers not found.
 - Basheer then ran `claude --chrome --resume` for Build & Test and asked for Chrome to be on at every start. Done here at his word: `PC1`, `PC2`, `BT`, `B` now run `claude --chrome --model …` (comment added; `bash -n` clean). The four files are local only (`.git/info/exclude`), so nothing to commit. Takes effect at each session's next start. Still needs Chrome open with the extension connected.
 - Dropped (Basheer): a Process-Improvements entry (fix made, this entry records it) and a start-of-session browser check (redundant with `--chrome`; look again only if tools go missing despite it). Correction: I had passed on Build & Test's note that `/chrome` alone brings the tools back; its transcript shows three `/chrome` runs refusing (01:13–01:15 UTC) and the tools only after Basheer's `claude --chrome --resume`. Untested: whether `--chrome` holds when a session starts signed out.
+
+## 2026-12-14 — Harness review item 1: staging only with the commit (Plan & Chore)
+- Basheer chose the smallest form: no new written rule, no pop-up, approval stays in chat; nothing staged while the file list and message are shown, then stage and commit in one command. Built check 7 in `.claude/hooks/shell_guard.py` (refuses `git add`/`stage`/`update-index` or `stage_docs.py` without `--dry-run` unless the same command runs `git commit`); new `.claude/hooks/test_shell_guard.py`, 4 tests pass; live check: `git add --dry-run` refused by the hook. P111 withdrawn. Committed and pushed `adca26a` (Basheer's yes; staged and committed in one command). Rejected on the way: a CLAUDE.md rule change and an approval pop-up (Basheer: "I don't want new rules", "don't complicate the harness").
+- Hint fix made (Basheer's yes, 14 Dec): `components/DateBox.tsx` sets the month hint to "MMM" on both boxes, 2 tests added. 69/69, tsc clean, lint 0 errors (134 warnings). Uncommitted, in this E2E's small-fixes batch.
+
+- 14 Dec, Date Format Sweep E2E step 15 (Build & Test): Pass at 390/768/1280.
+  The new "DD MMM YYYY" hint seen on screen. Finding: the calendar pop-up's
+  top line reads "Wed, Nov 25" (the library's month-first style), not day-first;
+  put to Basheer. Not checked on the date-and-time boxes.
+
+## 2026-12-14 — Rule cut-down: plan written, first 8 rules removed from CLAUDE.md (Plan & Chore)
+- Plan `docs/Rule-Cut-Down-Implementation-Plan.md` (Draft): CLAUDE.md's 59 bullets grouped A 13 / B 11 / C 16 / Fact 11 / Pointer 6 / Done 2 (counted from the plan table). Basheer: convert the "how I want to work" rules to machine checks, delete the text once a check exists; Group A order set by him after counting breaks from the retros. Pointer (20, 22, 23, 39, 45, 58) and Done (7, 31) removed with Basheer's yes after checking each lives in its skill or check; CLAUDE.md 59 → 52 bullets. Not committed (docs batch).
+  Basheer then chose to hide that top line on date boxes, on trial ("lets see
+  how it looks"), as the date-and-time boxes already do. Made, uncommitted;
+  69/69, tsc clean, lint 0 errors.
 
 ## 2026-12-14 — Fahad closed the duplicate Hitha Opportunity; warning plan drafted (Plan & Chore 2)
 
@@ -1630,3 +1648,10 @@ under its size limit; still open):**
 - **E2E test plan drafted:** `docs/Duplicate-Opportunity-Warning-Manual-E2E-Test-Plan.md`, 22 steps grouped by login, from a read-only Dev check (14 Dec, scratchpad `dev_dup_opp_e2e_check.txt` / `…check2.txt`). Dev has no customer with only Won/Lost Opportunities in an SBU, so the test makes one. Hide-checks: Demo Rep can't open any of the 5 Imaging Opportunities at Al Shifa Hospital Perinthalmanna; Vivek can't open Nishad's On Hold "New ICU Monitor deal" (Aster DM).
 - **Found while writing it:** the New Opportunity form only reaches the server after the First activity pop-up's Save, so a save-time check would warn after the rep had typed the visit. **Decision 9 (Basheer, 14 Dec):** the early warning is the only check; the rest of the form stays locked until "Create anyway"; no check when Create is pressed; the server logs "Create anyway" on save. Plan, BR-OP-23 and test plan updated (no 409 / `force_create` any more).
 
+## 2026-12-14 — Rule cut-down, afternoon: CLAUDE.md down to 43 rules (Plan & Chore)
+
+- Build step (1) of `docs/Rule-Cut-Down-Implementation-Plan.md` (Basheer: "Go ahead with step 3"): "load / read X first" rules 21, 32, 47, 17 deleted; rule 16 deleted too after one line went into the pre-E2E review checklist (`cabio-e2e-testing` section 1): "check each changed backend file against the backend standards doc".
+- Quick text-only cuts (Basheer's yes, 14 Dec): rule 27 (Backlog) deleted, its "undecided product questions" folded into "Documentation homes"; rule 41 merged into rule 40. Rules 42 (docs batch) and 43 (small-fixes batch) moved word for word into the `plan-and-chore`, `build-and-test` and `build` skills.
+- Not moved: rules 12, 14, 15 (Dev database, RLS settings, migrations). The "load the DB skill first" rule is gone, so their short CLAUDE.md lines are the only standing reminder until the step 4 checks are built.
+- `.claude/hooks/shell_guard.py`: the docs-batch reminder pointed at CLAUDE.md "Batch docs-only commits"; now names the two skills. Message text only; `test_shell_guard.py` 4 passed.
+- CLAUDE.md 59 → 43 bullets today (counted with `grep -c "^- "`). Next: step 4, the UAT check (rule 13), check in first.

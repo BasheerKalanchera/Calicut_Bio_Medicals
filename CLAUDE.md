@@ -15,7 +15,7 @@ Rule origins (the incident behind each dated tag) live in
 
 ## Architecture
 - Stack: PostgreSQL 17 (Supabase) · FastAPI · React + Vite + TypeScript
-- UI framework: Material UI (MUI) is the sole styling/component framework (ADR-031). No Tailwind classes; lint refuses them (`sales-os-app/scripts/check-no-tailwind.js`), only the `App.jsx` prototype is exempt. *(2026-07-05, 2026-11-29)*
+- UI framework: Material UI (MUI) is the only UI framework (ADR-031).
 - SBUs: Imaging, Critical Care (also RLS security boundaries)
 - Zones: North Kerala, South Kerala, Bangalore, Mangalore (Central Kerala deprecated 2026-08-21 — accounts moved to South Kerala, zone deactivated; see docs/Zone-Hierarchy-Territory-Data-2026-08.md)
 - Fiscal year: Indian FY April–March; period format YYYY-Qn
@@ -39,33 +39,16 @@ Rule origins (the incident behind each dated tag) live in
 ## Authoritative References
 These documents are the source of truth. Consult the relevant one before writing
 code or changing structure. On any conflict, the document wins over this file.
-- Backend standards: `docs/Backend-Implementation-Standards.md` — read before any
-  model / schema / repository / service / router / test change.
-- Frontend standards: `docs/Frontend-Implementation-Standards.md` — read before any
-  new screen or component.
 - Business rules: `docs/Business-Rules.md` — authority for validation, stage gates,
   and state transitions. Both backend and frontend must honor these.
 - Decisions & schema: ADRs in `docs/ADR.md`; `Physical-Schema.sql` is authoritative
   for all DB object names. Consult before any structural change.
-- Phase 1 scorecard process: `docs/Scorecard-Maintenance-Process.md`.
-- DB queries, migrations, scripts, git-branch gaps: the `cabio-db-and-scripting`
-  skill — load it before any of those tasks.
 
 ## Session handoff
-- **Starting a session:** Basheer types `/plan-and-chore`, `/build-and-test`
-  or `/build`. That start skill holds the session's rules, including how
-  to keep its handover note — follow it all session. *(2026-11-29)*
-- **Jobs with a due date** — daily retro and weekly Harness Engineering
-  review (`harness-engineering`), documentation tidy-up
-  (`doc-integrity-sweep`), UAT data-quality check
-  (`cabio-db-and-scripting`): Plan & Chore's chore check says when each
-  is due; load its skill. The tidy-up, Harness review and data-quality
-  check are Plan & Chore's only (see the `plan-and-chore` skill, "Due today
-  list"); the daily retro stays with every session. *(2026-11-29, 2026-12-04)*
 - **Documentation homes:** each kind of fact lives in one doc. Everywhere else
   links to it and never restates it. Feature status → Traceability; E2E
   result → that feature's test plan; environments/rollout/UAT→Prod gates →
-  `docs/Deployment-Topology.md`; open or deferred work → Backlog; rules and
+  `docs/Deployment-Topology.md`; open or deferred work and undecided product questions → Backlog; rules and
   decisions → Business-Rules / ADR; history → Progress-Archive; current task
   → that session's handover note; process suggestions → `docs/Process-Improvements.md`;
   retros → that session type's `docs/Session-Retro-<type>.md`. Rules for how Claude works go in CLAUDE.md, not
@@ -79,7 +62,6 @@ code or changing structure. On any conflict, the document wins over this file.
 - **Running commentary** (root causes, design debates, verification results) goes
   directly to `docs/Progress-Archive-<year>-<month>.md` as the work happens. Roll
   to a new monthly file when the month changes.
-- **Backlog:** deferred ideas and undecided product questions live in `docs/Backlog.md`.
 - **Phase 1 sequencing** comes from `docs/Signed-Requirements-to-PRD-Traceability.md`'s
   Partial/Not-started rows. `docs/Phase1-Completion-Sprint-Plan.md` is deprecated
   (~2026-09-12) — don't propose edits to it or treat it as current. *(2026-09-19)*
@@ -91,14 +73,8 @@ code or changing structure. On any conflict, the document wins over this file.
   answer is not a decision — bring it back to him. *(2026-10-17)*
 - New generated/exported files go to the session scratchpad by explicit full path
   from the first write — never a bare relative filename.
-- A task that runs a script cleans up the Python cache it leaves behind;
-  for `scripts/` the `clean-pycache` hook does it automatically. The
-  backend's cache stays (the running server uses it). *(2026-10-07)*
 
 ## Feature planning
-- Before writing or changing a plan, or asking Basheer to decide anything:
-  load the `cabio-planning` skill (plan file, template, how to ask for
-  decisions, scope checks). *(2026-11-29)*
 - When a conversation escalates from a quick question into a real
   architecture/feature decision, say so explicitly in the moment — and
   load `cabio-planning`.
@@ -121,47 +97,20 @@ code or changing structure. On any conflict, the document wins over this file.
 - When an agreement between sessions changes (e.g. commit order), write it the
   same turn where the other session looks — its plan's progress table or its
   handover section. *(2026-10-06)*
-- Two Plan & Chore sessions can run at once: numbers, notes, plan lock and
-  chores are in the `plan-and-chore` skill. *(2026-12-07)*
 
 ## Commit approval
 - **Every commit needs its own explicit approval, shown first.** Before running
   `git commit`, show the exact file list and full commit message as their own step
   and wait for a yes to *that*. A "go ahead" to a plan that merely *mentions*
   committing ("…then commit and push") approves the edits only, not the commit.
-- Applies to every commit: feature, fix, docs-only follow-ups, checklist commits,
-  checkpoint commits. No size exemption. *(2026-09-23)*
-- **Batch docs-only commits:** docs-only changes (handover, Backlog,
-  Progress-Archive, plan tweaks) accumulate and are committed together once,
-  at the end of the day — not at a task's end, a break or a session
-  restart, and not one commit per edit *(2026-12-11)*. Feature/fix commits stay separate and
-  first; the post-commit checklist may ride in the next docs batch. Each
-  batch still needs its own explicit approval. *(2026-10-03)* For a build
-  that has a pre-E2E review, the docs go in one batch after the review and
-  its fixes, not before. *(2026-10-31)*  
-- **Batch small code fixes:** small fixes found during a feature's code
-  review or E2E (wording, labels, messages, comments — a few lines, no
-  change to what is saved or how the app behaves) aren't committed one by
-  one. They build up and go in one `fix:` commit at the end of that
-  feature's E2E, or before a break or session restart. Full tests, type
-  check and lint still run before that commit; the E2E runs on Dev with
-  the fixes in place but uncommitted. Each batch still needs its own
-  explicit approval. A fix that changes behaviour or data, and any feature
-  build, stays its own commit. *(2026-10-14)*
+  Applies to every commit, of any size. *(2026-09-23)*
 - A bare "yes" to an either/or offer means the plan-first option; otherwise ask.
   If a reply answers only part of a multi-part question, the rest is still
   open. *(2026-09-15, 2026-09-17)*
 
 ## Checkpoint commits
-- On a long build, propose a commit at each safe, test-passing milestone;
-  details in the `build` and `build-and-test` skills. *(2026-11-29)*
 - If a routine command (test run, lint) takes far longer than normal, flag it —
   don't silently wait it out.
-
-## E2E testing
-- Once a feature or fix is built and before its manual E2E, before writing or
-  changing a test plan, and before any E2E step: load the `cabio-e2e-testing`
-  skill — it starts with the pre-E2E code review. *(2026-10-08)*
 
 ## Show before you act
 When an action is hard to undo, spends real time/cost, or is visible to Basheer,
@@ -202,8 +151,6 @@ shown first. *(2026-10-08, 2026-10-17)*
 - **Expensive jobs** (full-repo review, broad audit) — show scope and expected
   cost/duration, then wait. A single feature's routine `/code-review` is exempt.
   *(2026-09-17)*
-- Republishing anything client-visible: rule in `cabio-post-commit`; a
-  requested retrospective: rule in `harness-engineering`. *(2026-11-29)*
 
 ## After a push
 - After any `git push`, and before any commit touching Traceability, the

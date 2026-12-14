@@ -71,6 +71,28 @@ of the build**, after Build & Test's E2E is done and Basheer says go
 - Plan decisions: if building shows a plan's shape must change, stop and
   ask (CLAUDE.md).
 
+## Docs and small-fixes batches
+Moved here word for word from CLAUDE.md "Commit approval" on 2026-12-14
+(`docs/Rule-Cut-Down-Implementation-Plan.md`); also in the `plan-and-chore`
+and `build-and-test` skills.
+- **Batch docs-only commits:** docs-only changes (handover, Backlog,
+  Progress-Archive, plan tweaks) accumulate and are committed together once,
+  at the end of the day — not at a task's end, a break or a session
+  restart, and not one commit per edit *(2026-12-11)*. Feature/fix commits stay separate and
+  first; the post-commit checklist may ride in the next docs batch. Each
+  batch still needs its own explicit approval. *(2026-10-03)* For a build
+  that has a pre-E2E review, the docs go in one batch after the review and
+  its fixes, not before. *(2026-10-31)*
+- **Batch small code fixes:** small fixes found during a feature's code
+  review or E2E (wording, labels, messages, comments — a few lines, no
+  change to what is saved or how the app behaves) aren't committed one by
+  one. They build up and go in one `fix:` commit at the end of that
+  feature's E2E, or before a break or session restart. Full tests, type
+  check and lint still run before that commit; the E2E runs on Dev with
+  the fixes in place but uncommitted. Each batch still needs its own
+  explicit approval. A fix that changes behaviour or data, and any feature
+  build, stays its own commit. *(2026-10-14)*
+
 ## First reply
 1. If the arguments say "restarted", do "Recovery" below first.
 2. Move into the worktree: `EnterWorktree` with

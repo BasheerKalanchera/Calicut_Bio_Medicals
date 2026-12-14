@@ -29,6 +29,8 @@ live-data section, a Simple/Complex tag on each step, or a phone-layout step.
   regenerated since. *(2026-09-23)*
 - Run pytest, ruff, tsc and lint; report plainly, noting failures that
   already existed. *(2026-07-03)*
+- Check each changed backend file against the backend standards doc
+  (`docs/Backend-Implementation-Standards.md`). *(2026-12-14)*
 - Phone risks, from the code (no browser check before handover): tables
   through `TableOrCards`, no fixed width wider than a phone. *(2026-10-25)*
 - MUI rules the automatic check can't see (Frontend standards §6.11), across
