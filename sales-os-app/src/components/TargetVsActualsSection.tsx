@@ -15,6 +15,7 @@ import type { QuarterState } from "../types/targetPlanning";
 import { lakhs, noteSx, numCellSx, personTarget, summaryLines } from "../utils/targetVsActuals";
 import { formatFiscalYear, formatPlanningPeriod, getCurrentPlanningPeriod, getFiscalYearOfPeriod, shiftPlanningPeriod } from "../utils/formatter";
 import { asTree } from "../utils/reportingTree";
+import { formatDate } from "../utils/dates";
 
 // Local stopgap type -- listSbus returns Promise<unknown> today (see
 // docs/Backlog.md "Type the shared frontend service functions properly").
@@ -183,7 +184,7 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
       {data && !openPerson && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <Box sx={noteSx}>
-            {QUARTER_STATE_LABEL[data.quarter_state]} · as of {data.as_of}
+            {QUARTER_STATE_LABEL[data.quarter_state]} · as of {formatDate(data.as_of)}
             {isTeamView && " · Totals show only your team members' shares of shared Opportunities"}
           </Box>
 

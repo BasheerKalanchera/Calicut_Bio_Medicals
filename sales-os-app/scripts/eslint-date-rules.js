@@ -6,8 +6,8 @@
 //
 //   dates/shared-format  no formatting a date outside utils/dates.ts, and no
 //                        date box outside components/DateBox.tsx
-//   dates/no-raw-date    no stored date (a name ending _date or _at) put on
-//                        screen as it is
+//   dates/no-raw-date    no stored date (a name ending _date or _at, or
+//                        as_of) put on screen as it is
 //
 // Both work from names and method calls, so they can't catch everything: a date
 // held under another name gets through. The E2E visual date check covers that.
@@ -18,7 +18,7 @@ const DATE_INPUT_TYPES = ["date", "datetime-local", "time", "month", "week"];
 const DATE_OPTIONS = ["day", "month", "year", "hour", "minute", "weekday", "dateStyle", "timeStyle"];
 // The stored form, used for API keys and comparisons rather than for reading.
 const STORED_FORMAT = "YYYY-MM-DD";
-const RAW_DATE_NAME = /_(date|at)$/;
+const RAW_DATE_NAME = /(_(date|at)|^as_of)$/;
 const TEXT_PROPS = ["value", "label", "title", "primary", "secondary", "subheader", "subtitle", "helperText", "alt", "aria-label"];
 // These take the stored date and do their own display.
 const DATE_INPUTS = ["DateBox", "DateTimeBox", "TextField", "input"];

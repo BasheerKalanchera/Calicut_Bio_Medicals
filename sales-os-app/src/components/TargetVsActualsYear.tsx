@@ -4,7 +4,7 @@ import { WonBar } from "./TargetVsActualsParts";
 import type { TargetVsActualYearResponse } from "../types/targetPlanning";
 import { formatFiscalYear, formatPlanningPeriod, getCurrentPlanningPeriod, getFiscalYearOfPeriod } from "../utils/formatter";
 import { asTree } from "../utils/reportingTree";
-import { formatMonthYear } from "../utils/dates";
+import { formatDate, formatMonthYear } from "../utils/dates";
 import { lakhs, noteSx, numCellSx, personTarget, summaryLines } from "../utils/targetVsActuals";
 
 // Target vs Actuals, Year view (Redesign D2, D6; Annual Target Planning D66,
@@ -33,7 +33,7 @@ export default function TargetVsActualsYear({ data, isTeamView, sbuName }: { dat
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <Box sx={noteSx}>
-        {yearState} · as of {data.as_of}
+        {yearState} · as of {formatDate(data.as_of)}
         {!counted.endsWith("-Q1") && ` · counted from ${formatPlanningPeriod(counted)}, when this year's targets start`}
         {isTeamView && " · Totals show only your team members' shares of shared Opportunities"}
       </Box>

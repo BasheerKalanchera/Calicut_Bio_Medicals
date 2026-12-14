@@ -51,5 +51,6 @@ tester.run("no-raw-date", dates.rules["no-raw-date"], {
     refused("<p>{row.last_at && ` · seen ${row.last_at}`}</p>;", "raw"),
     refused('const fields = [{ label: "Bid Date", value: p.bid_date }];', "raw"),
     refused("<p>{due_date}</p>;", "raw"),
+    refused("<p>as of {data.as_of}</p>;", "raw"),
   ],
 });

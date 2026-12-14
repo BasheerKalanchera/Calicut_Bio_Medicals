@@ -94,7 +94,8 @@ the same check.
   rule (D6). — **Pass** 12 Dec: tests 67 of 67, type check clean, lint 0
   errors (134 warnings), build ok.
 - P3. [Simple] Dev screens running; logins Vivek, Basheer K, Haroon Sidheeq
-  and Fazal available. —
+  and Fazal available. — **Pass** 14 Dec (all steps run on Dev with these
+  logins).
 
 ## A — As Vivek (Sales Staff, Critical Care)
 
@@ -177,7 +178,8 @@ the same check.
    stage Demo, type only the day in "Demo Start Date" and press "Create": the
    red message reads "Please check Demo Start Date: complete it, pick an
    allowed day, or clear it." Then close the form. **Expected:** as described; every other date on the form follows D1;
-   nothing is saved. —
+   nothing is saved. — **Pass** 14 Dec (run by Claude in Chrome at Basheer's
+   request; Name left blank so "Create" could not save).
 
 ## B — As Basheer K (SBU Manager, Imaging)
 
@@ -190,14 +192,18 @@ the same check.
    one). Then press "Edit" again, tick "Fast-Track this Opportunity", choose
    any "Approved By" and "Reason *", and save. **Expected:** Demo Start and
    Demo End are both empty on the Overview (Fast-Track still empties
-   them). —
+   them). **Pass** 14 Dec (Basheer saved both; Claude read each back after a
+   reload).
 12a. [Complex: visual check] Same Opportunity, every tab opened (Overview,
    Activity and the rest). **Expected:** every date shown follows D1/D2 — no
-   "2026-12-12", no "12/12/2026", no "Sept", no lowercase am/pm. —
+   "2026-12-12", no "12/12/2026", no "Sept", no lowercase am/pm. **Pass**
+   14 Dec (run by Claude in Chrome at Basheer's request: all seven tabs, plus
+   Next Actions "Completed"; dates seen: "24 Nov 2026", "24 Nov 2026,
+   02:55 PM", "Due: 25 Nov 2026").
 13. [Complex: visual check] Opportunity "New USG m/c" (KIMS Hospital
    Trivandrum), Overview. **Expected:** Demo Start "25 Nov 2026", Demo End
    "2 Dec 2026" (not "2026-11-25"); every other date on the page follows
-   D1/D2. —
+   D1/D2. **Pass** 14 Dec (Basheer).
 14. [Complex: no save] Opportunity "Imaging department refresh" (Baby
    Memorial Hospital), Overview. **Expected:** the On Hold card shows
    Reactivation Date "17 Nov 2026" (D11). Press "Edit":
@@ -205,29 +211,45 @@ the same check.
    greyed out; every other date on the form follows D1. Press "Save" without
    changing anything: because 17 Nov 2026 is already past, the red message
    reads "Please check Reactivation Date: complete it or pick an allowed
-   day." Close without saving. —
+   day." Close without saving. **Pass** 14 Dec (Basheer).
 15. [Complex: phone layout] At 390, 768 and 1280 px: Edit Opportunity with
    the date boxes showing, and the "New Opportunity" form at stage Order.
    **Expected:** the date boxes open the app's calendar, not the phone's own
-   (D5); nothing runs past the edge of the form. —
+   (D5); nothing runs past the edge of the form. **Pass** 14 Dec (run by Claude
+   in Chrome at Basheer's request, in a 390/768/1280 px frame on a laptop that
+   reports a touch screen, not a real phone). Seen: the calendar's top line
+   reads "Wed, Nov 25" (month before day) — header hidden on date boxes
+   (plan D12, Basheer 14 Dec).
 16. [Complex: save, Basheer clicks, Claude watches] Customer 360 for
    Government Medical College Kozhikode. **Check first:** Projects show "Bid
    Date: 15 Jul 2026" and "1 Aug 2026"; Assets show "Installed: 1 Jun 2022"
    and "15 Sep 2021". Edit project "CT Scanner Replacement — Phase 1":
    "Bid Submission Date" reads "15 Jul 2026". Pick 15 Jul 2026 again, save,
    and reopen. **Expected:** still 15 Jul 2026. Edit an asset:
-   "Installation Date" reads "1 Jun 2022"; close without saving. —
+   "Installation Date" reads "1 Jun 2022"; close without saving. **Pass** 14
+   Dec (run by Claude in Chrome at Basheer's request, including "Save"; a
+   third project, "CT Scanner Tender", has no bid date and shows none; the
+   calendar showed no large date line).
 16a. [Complex: visual check] Customer 360 for Government Medical College
    Kozhikode, every tab opened (Projects, Assets and the rest).
-   **Expected:** every date shown follows D1/D2. —
+   **Expected:** every date shown follows D1/D2. **Pass** 14 Dec (run by
+   Claude in Chrome at Basheer's request: all seven tabs. Dates appear only on
+   Projects and Installed Base; this customer has no activities or next
+   actions).
 17. [Complex: visual check] Account Management → "Projects" → "CT Scanner
    Replacement — Phase 1". **Expected:** Bid Submission Date "15 Jul 2026"; its Edit box
    reads the same; every other date on the screen follows D1; close
-   without saving. —
+   without saving. **Pass** 14 Dec (run by Claude in Chrome at Basheer's
+   request: all four tabs and the Edit box; the only date is the Bid
+   Submission Date).
 18. [Complex: visual check] Reports → Stagnant Opportunities, Customer with No Activity,
    Opportunities On Hold, Sales Loss Report. **Expected:** every date is in
    the D1 style (e.g. "last touched 18 Sep 2026", not "2026-09-18"); no
-   "Sept" anywhere. One look per report, every date on it. —
+   "Sept" anywhere. One look per report, every date on it. **Pass** 14 Dec
+   (run by Claude in Chrome at Basheer's request: all four reports, Sales
+   Loss on both tabs). Seen, not from the sweep: at desktop width some dates
+   in the Customer with No Activity and Sales Loss tables break onto two
+   lines.
 
 ## C — As Haroon Sidheeq (General Manager)
 
@@ -237,10 +259,12 @@ the same check.
    AM" style; step 12's changes are listed (activities and next actions are
    not recorded in the Audit Log); on step 12's cards the
    Demo End Date change reads "5 Dec 2026", not "2026-12-05"; every other
-   date on the screen, old and new values included, follows D1/D2. —
+   date on the screen, old and new values included, follows D1/D2. **Pass**
+   14 Dec (Basheer; double-checked by Claude in Chrome at phone width, both
+   step 12 changes listed).
 20. [Complex: visual check] Notification bell. **Expected:** every line is dated with the
    year in the D2 style, e.g. "10 Sep 2026, 07:56 PM" (not "10 Sept, 07:56
-   pm"). —
+   pm"). **Pass** 14 Dec (Basheer).
 21. [Complex: visual check] Opportunity "zz E2E Margin – win" (Baby Memorial Hospital),
    Overview. **Expected:** Confirmed On "27 Nov 2026"; Created in the D1
    style. Then Opportunity "critical care icu" (Aster MIMS Calicut) →
@@ -248,13 +272,30 @@ the same check.
    Then Marketing Lead Queue: dates in the D2 style. Then Insights → Target
    vs Actuals, Year view, a year not yet started (if one is offered):
    "starts in Apr 2027". On each of these four screens, every other date
-   shown follows D1/D2. —
+   shown follows D1/D2. **Fail** 14 Dec (run by Claude in Chrome at
+   Basheer's request): Target vs Actuals shows "as of 2026-12-14", in both
+   Quarter and Year views. Everything else on the four screens passed.
+   Fixed the same day (small-fixes batch); re-run **Pass** 14 Dec (Claude in
+   Chrome): "as of 14 Dec 2026" in both views.
 22. [Complex: phone layout] At 390, 768 and 1280 px: the Audit Log filters
    and the bell list. **Expected:** nothing runs past the edge of the card;
-   no date is split across two lines. —
+   no date is split across two lines. — Run 14 Dec (Claude in Chrome; 390 and
+   1280 as a page frame, 768 as the window). **Result waiting for Basheer.**
+   Filters fit at all three, dates filled; nothing past a card edge. Bell list:
+   each message's own date on one line, but "Oct–Dec 2026" inside one message
+   wraps at all three (Basheer: ignore). Outside the two named parts: at 390,
+   date-and-time values in the Audit Log change rows break before "AM"/"PM".
+   Re-measured without the desktop scrollbar, as a phone shows it: 4 values
+   still break at 390 (not the top card's), 9 at 360; the bell message fits on
+   a 390 phone. Basheer approved three fixes (plan cards' quarter in month
+   names; wider bell list; date-and-time kept together). Re-run **Pass** 14 Dec
+   (Claude in Chrome, 390, 768, 1280, also 360): no split date on the Audit Log
+   or bell list at 390, 768, 1280; nothing past a card edge; Plan cards read
+   "Jan–Mar 2027". Where a date-and-time does not fit beside the field name it
+   moves under it. At 360 only, "Oct–Dec 2026" wraps in one bell message.
 
 ## D — As Fazal (Area Manager)
 
 23. [Complex: visual check] Bell → the hand-over notification → "What was
    handed to you". **Expected:** "From Vivek · 4 Dec 2026, 04:13 PM"; every
-   other date in the box follows D1/D2. —
+   other date in the box follows D1/D2. — **Pass** 14 Dec (Basheer).

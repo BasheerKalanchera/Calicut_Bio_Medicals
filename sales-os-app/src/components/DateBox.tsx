@@ -6,7 +6,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { MobileDateTimePicker } from "@mui/x-date-pickers/MobileDateTimePicker";
 import type { SxProps, Theme } from "@mui/material/styles";
 import dayjs, { type Dayjs } from "dayjs";
-import { DATE_BOX_FORMAT, DATE_TIME_BOX_FORMAT, DATE_TIME_TOOLBAR } from "../utils/datePicker";
+import { DATE_BOX_FORMAT, DATE_TIME_BOX_FORMAT, PICKER_TOOLBAR } from "../utils/datePicker";
 
 // The picker keeps its own copy of what is being picked or typed. Rebuilding it
 // from the saved text on every key press would garble a half-typed year (year 2
@@ -25,6 +25,9 @@ function usePickerValue(value: string, toText: (picked: Dayjs | null) => string)
 
 const toDayText = (picked: Dayjs | null) => (picked?.isValid() ? picked.format("YYYY-MM-DD") : "");
 const toMomentText = (picked: Dayjs | null) => (picked?.isValid() ? picked.toISOString() : "");
+
+// The hint in an empty box. The library's own reads "MMMM" (a full month name).
+const HINTS = { fieldMonthPlaceholder: () => "MMM" };
 
 interface BoxProps {
   label: string;
@@ -50,13 +53,14 @@ export function DateBox({ label, value, onChange, min, max, helperText, clearabl
     <DatePicker
       label={label}
       format={DATE_BOX_FORMAT}
+      localeText={HINTS}
       value={picked}
       // A half-filled box sends "" too; FormModal refuses Save for it.
       onChange={(next) => { setPicked(next); onChange(toDayText(next)); }}
       minDate={min ? dayjs(min) : undefined}
       maxDate={max ? dayjs(max) : undefined}
       // Without this the box pads the day to "05" (D10).
-      slotProps={{ textField: { size: "small", fullWidth, helperText }, field: { clearable, shouldRespectLeadingZeros: true } }}
+      slotProps={{ textField: { size: "small", fullWidth, helperText }, field: { clearable, shouldRespectLeadingZeros: true }, toolbar: PICKER_TOOLBAR }}
       sx={sx}
     />
   );
@@ -73,11 +77,12 @@ export function DateTimeBox({ label, value, onChange, fullWidth, sx }: DateTimeB
     <MobileDateTimePicker
       label={label}
       format={DATE_TIME_BOX_FORMAT}
+      localeText={HINTS}
       // The Indian setting defaults to a 24-hour clock; the app shows AM/PM (D2).
       ampm
       value={picked}
       onChange={(next) => { setPicked(next); onChange(toMomentText(next)); }}
-      slotProps={{ textField: { size: "small", fullWidth }, field: { shouldRespectLeadingZeros: true }, toolbar: DATE_TIME_TOOLBAR }}
+      slotProps={{ textField: { size: "small", fullWidth }, field: { shouldRespectLeadingZeros: true }, toolbar: PICKER_TOOLBAR }}
       sx={sx}
     />
   );
