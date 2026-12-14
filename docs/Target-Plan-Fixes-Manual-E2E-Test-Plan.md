@@ -137,7 +137,7 @@ look. Claude measures in the browser only if something looks off.
 
 1. [Complex: multi-step] As Arun: **Revise** his plan, "My team" ₹50 L (total ₹65 L, EDAN ₹50 L, Maquet ₹15 L), note "E2E revision", **Submit for approval**. —
 2. [Simple] As Haroon: **Reject** it with a note. —
-3. [Complex: cross-screen] As Haroon. **Expected:** Brand Target Tracking Team committed EDAN ₹40 L, Maquet ₹0 (Arun counts ₹0); Team Plans Arun's row "Rejected — last approved ₹55 L" as text, not in the SBU total (₹40 L); Target vs Actuals Arun's Plan ₹0 (D10). —
+3. [Complex: cross-screen] As Haroon. **Expected:** Brand Target Tracking Team committed EDAN ₹40 L, Maquet ₹0 (Arun counts ₹0); Team Plans Arun's row "Rejected — last approved ₹55 L" as text, not in the SBU total (₹40 L); Target vs Actuals Arun's row, under Won %, "Rejected — last approved ₹55 L", the same line under the boxes on Arun's own screen (D10). —
 
 ## I — Year view
 

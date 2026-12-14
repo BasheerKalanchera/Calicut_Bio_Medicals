@@ -87,6 +87,8 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const hasReports = (teamTargets?.reports.length ?? 0) > 0;
   const [teamAmount, setTeamAmount] = useState(existing?.team_amount_lakhs ?? "");
   const teamAmountRef = useRef<HTMLInputElement>(null);
+  // Each customer's amount box, by account id.
+  const amountRefs = useRef(new Map<string, HTMLInputElement>());
   // A plan that already carries an amount keeps showing it, so it can be seen
   // and changed even if the reports list is still loading.
   const showTeamAmount = hasReports || (existing?.team_amount_lakhs != null && !NO_TEAM_AMOUNT_ROLES.has(roleName ?? ""));
@@ -184,12 +186,15 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   // of that is enforced on Submit, here and server-side (Basheer, 2026-09-28).
   const save = async (submit: boolean) => {
     if (rows.length === 0) throw new Error("Add at least one customer to the plan.");
-    const invalidRow = rows.find((r) => r.amount.trim() !== "" && !isValidAmount(r.amount));
+    // A number box holding something unreadable ("40-") reports itself as
+    // blank, which would save without a word: as ₹0 for a customer, as no
+    // amount for "My team".
+    const invalidRow = rows.find(
+      (r) => amountRefs.current.get(r.account.id)?.validity.badInput || (r.amount.trim() !== "" && !isValidAmount(r.amount)),
+    );
     if (invalidRow) throw new Error(`The amount for ${invalidRow.account.name} isn't a valid number.`);
     const blankRow = rows.find((r) => r.amount.trim() === "");
     if (submit && blankRow) throw new Error(`Enter an amount for ${blankRow.account.name} (₹0 is allowed).`);
-    // A number box holding something unreadable ("40-") reports itself as
-    // blank, which would save as no "My team" amount without a word.
     const teamAmountUnreadable = teamAmountRef.current?.validity.badInput ?? false;
     if (teamAmountUnreadable || (teamAmountText !== "" && !isValidAmount(teamAmountText))) {
       throw new Error("The \"My team\" amount must be a number of ₹0 or more.");
@@ -362,6 +367,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
                 size="small"
                 type="number"
                 label="Amount (₹ Lakhs)"
+                inputRef={(el: HTMLInputElement | null) => {
+                  if (el) amountRefs.current.set(r.account.id, el);
+                  else amountRefs.current.delete(r.account.id);
+                }}
                 value={r.amount}
                 onChange={(e) => updateRow(i, { amount: e.target.value })}
                 slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}

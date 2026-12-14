@@ -118,6 +118,9 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   approved ₹160 L", made-up figure); it isn't counted and no old brand split
   is kept. *(Target Plan Fixes D10, Basheer, 2026-12-12. Built on the Build
   branch, reaches Dev at the merge.)*
+* **A rejected plan counts as not submitted** (the "N of M haven't
+  submitted" line), including a rejected revision, until it is sent again.
+  *(Basheer, 2026-12-14)*
 * **The approver decides only on the latest version, and only while it's
   waiting for approval.** If the salesperson saved a change after the
   approver opened the plan, or someone already decided it, Approve/Reject

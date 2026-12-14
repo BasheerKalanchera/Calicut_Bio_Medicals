@@ -12,7 +12,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { listSbus } from "../services/masterData";
 import { getTargetVsActual, getTargetVsActualYear } from "../services/targetPlanning";
 import type { QuarterState } from "../types/targetPlanning";
-import { lakhs, noteSx, numCellSx, personTarget, summaryLines } from "../utils/targetVsActuals";
+import { lakhs, noteSx, numCellSx, personTarget, rejectedNote, summaryLines } from "../utils/targetVsActuals";
 import { formatFiscalYear, formatPlanningPeriod, getCurrentPlanningPeriod, getFiscalYearOfPeriod, shiftPlanningPeriod } from "../utils/formatter";
 import { asTree } from "../utils/reportingTree";
 import { formatDate } from "../utils/dates";
@@ -230,7 +230,7 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
                   <TocCell label="PO received" align="right" sx={numCellSx}>{lakhs(p.po_received_lakhs)}</TocCell>
                   <TocCell label="Won %">
                     {/* No percent = no counted plan: not started, Draft or Rejected. */}
-                    <WonBar wonPct={p.percent_of_target} basis={`of plan ${lakhs(p.planned_lakhs)}`} emptyText="No approved plan" />
+                    <WonBar wonPct={p.percent_of_target} basis={`of plan ${lakhs(p.planned_lakhs)}`} emptyText={rejectedNote(p) ?? "No approved plan"} />
                   </TocCell>
                 </TocRow>
               ))}

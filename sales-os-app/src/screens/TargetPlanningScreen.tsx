@@ -122,7 +122,7 @@ function previousApprovedNote(status: string, previous: string | number | null |
 }
 
 // A plan's amount cell -- the same note under it on every view, so a row
-// showing a rejected ₹45 explains why only the approved ₹30 is in the total.
+// showing a rejected ₹45 says it isn't counted, and what was approved before.
 function PlanAmount({ amount, note }: { amount: string | number; note: string | null }) {
   return (
     <>
@@ -430,6 +430,11 @@ export default function TargetPlanningScreen({
       enabled: showRollup && isAnnual && !!rollupSbuId,
     })),
   });
+  // The Annual view needs every quarter: with one missing, the list and the
+  // total would be silently short.
+  const annualQueries = [...annualRosterQueries, ...annualTeamQueries];
+  const annualFailed = annualQueries.some((q) => q.isError && !q.data);
+  const annualLoading = annualQueries.some((q) => q.isPending);
   // A person's own row shows their own plans (waiting or approved), even a
   // rep's under a manager; the grand total below is the rosters' and follows
   // the counting rule (D5). Reps whose plan isn't added are noted on their row.
@@ -581,6 +586,8 @@ export default function TargetPlanningScreen({
     queryClient.invalidateQueries({ queryKey: ["target-plans"] });
     // The Insights Dashboard's Target vs Actuals card shows plan statuses too.
     queryClient.invalidateQueries({ queryKey: ["planning", "target-vs-actuals"] });
+    // Brand Target Tracking's Team committed adds up the same plans.
+    queryClient.invalidateQueries({ queryKey: ["brand-rollups"] });
   };
 
   const openTargetDialog = (quarterPeriod: string, existing: TargetPlan | null, sbuId: string) => {
@@ -991,6 +998,12 @@ export default function TargetPlanningScreen({
                   )}
                 </TableOrCards>
               </>
+            ) : annualFailed ? (
+              <Typography color="error">Couldn't load the team list. Please refresh.</Typography>
+            ) : annualLoading ? (
+              <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+                <CircularProgress size={28} />
+              </Box>
             ) : (
               <>
                 <Typography sx={{ mb: 1.5 }}>

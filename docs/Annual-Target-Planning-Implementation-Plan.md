@@ -95,7 +95,8 @@ quarterly/annual tracking") — this plan finishes its "annual" part (D10).
   figure, else the brand total) against Won revenue for the whole year;
   each rep's yearly figure is the four quarters added up, each quarter
   counted as the Quarter view's "Team plans" counts it (pending or
-  approved; a rejected plan falls back to its last approved figure), so
+  approved; a rejected plan counts ₹0 — Target Plan Fixes D10,
+  2026-12-12), so
   the two views always agree; brands show their yearly target against
   Won — Basheer, 2026-10-16 (wants to see how it looks: a mock-up is
   shown before build step 5). Changed by D31 (running total at each

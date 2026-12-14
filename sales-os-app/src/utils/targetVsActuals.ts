@@ -16,6 +16,13 @@ export const SAME_AS_SBU_TARGET = "Same as SBU target";
 export function personTarget(p: { target_lakhs: string | null; is_general_manager: boolean }): string {
   return p.target_lakhs === null && p.is_general_manager ? SAME_AS_SBU_TARGET : lakhs(p.target_lakhs);
 }
+// A rejected plan counts nothing; an earlier approved total is shown as text
+// only (Target Plan Fixes D10). Null when there is nothing to say.
+export function rejectedNote(p: { plan_status: string; previous_approved_total_lakhs: string | null }): string | null {
+  return p.plan_status === "REJECTED" && p.previous_approved_total_lakhs !== null
+    ? `Rejected — last approved ${lakhs(p.previous_approved_total_lakhs)}`
+    : null;
+}
 export function percent(v: string | null): string {
   return v === null ? DASH : `${parseFloat(v).toFixed(2)}%`;
 }

@@ -5,7 +5,7 @@ import { StatTile } from "./ReportingUI";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
 import { NoPoDateNote, TileCell, TileGrid, WonBar } from "./TargetVsActualsParts";
 import type { TargetVsActualPerson } from "../types/targetPlanning";
-import { lakhs, noteSx, numCellSx, percent, personTarget, ratio } from "../utils/targetVsActuals";
+import { lakhs, noteSx, numCellSx, percent, personTarget, ratio, rejectedNote } from "../utils/targetVsActuals";
 
 // One person's own screen in Target vs Actuals' Quarter view (Redesign D4,
 // D10; Simpler Table D7): their three boxes, By hospital and By brand
@@ -50,6 +50,7 @@ export default function TargetVsActualsPerson({
   onBack: () => void;
 }) {
   const wonPct = ratio(person.won_lakhs, person.target_lakhs);
+  const rejected = rejectedNote(person);
   // A name sits on a line of its own so a long one wraps rather than pushing the button.
   const section = (title: string, body: ReactNode) => (
     <Box>
@@ -92,6 +93,8 @@ export default function TargetVsActualsPerson({
           </StatTile>
         </TileCell>
       </TileGrid>
+
+      {rejected && <Box sx={noteSx}>{rejected}</Box>}
 
       {person.customers.length > 0 &&
         section(
