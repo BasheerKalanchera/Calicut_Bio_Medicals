@@ -14,10 +14,10 @@ the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
   it also made plan decisions D17 and D18 (bell line, different-SBU
   message) and the code for them, uncommitted in the main folder at my
   wind-up. User Manual and in-app help: Build & Test, after the E2E.
-- **Not committed (3 Dec wind-up):** the 3 Dec retro (4 corrections) in
-  `docs/Session-Retro-Build.md`, my updated Hand Over Work archive entry in
-  `docs/Progress-Archive-2026-12.md`, and this note. Plan & Chore, Build &
-  Test and other edits are in the same files; stage mine only (diff first).
+- **3 Dec wind-up committed and pushed: `56b7cb5`** (retro with 4
+  corrections, my Hand Over Work archive entry, this note). Plan & Chore's
+  explainer-video lines in `docs/Progress-Archive-2026-12.md` were left
+  unstaged for it. Only this "committed" line is newer than the commit.
 - **Demo Qualification (plan N1–N16) is not built.** Basheer takes a replan
   note to Plan & Chore (four plan gaps, gap 1 unanswered; Q-H1 reply not
   recorded; "Adoption first" build-or-wait). Resume only when Plan & Chore

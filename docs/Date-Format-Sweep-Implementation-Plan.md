@@ -1,7 +1,7 @@
 # Date Format Sweep — Implementation Plan
 
-**Status:** Approved, 2026-12-11 (Basheer).
-**Traceability rows:** none (a quality fix, not a signed requirement). Backlog entry: "Date format sweep across the app".
+**Status:** Built and tested on Dev, 2026-12-14 (approved 2026-12-11, Basheer): `1c8c794`, `d08e39b`, `804bf07`, `eaf0acf`, `c7a43aa`; manual E2E all 29 steps Pass. Not yet on UAT (D7).
+**Traceability rows:** none (a quality fix, not a signed requirement).
 **Design / discussion:** found while making explainer video 8 (Dev screenshots, 11 Dec).
 
 ## Decisions

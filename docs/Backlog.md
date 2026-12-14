@@ -340,6 +340,13 @@ name, and only active reps for the assign-to list; then re-run B6 and B7.
 Do it if marketing staff ever include someone outside Cabio, or if payer
 behaviour and business potential get filled in widely.
 
+### Report tables: keep a date on one line — only if the team asks (Basheer, 2026-12-14)
+
+On a laptop, some dates break onto two lines in Customer with No Activity
+("Last activity") and Sales Loss Report ("Closed date"). Phones show cards,
+so it does not arise there. Older than the Date Format Sweep: UAT's copy of
+both screens has the same table (read from code, not seen on a UAT screen).
+
 ### Query load fixes — fixes 1–3 on UAT; fix 4 low priority, no date (2026-10-06)
 
 Eight screens fetch far more than they show (the cause of the Next Actions
@@ -671,11 +678,11 @@ steps 1–3. Pick up when prices are in real use.
   Fold into one list per side when a fourth role (an own SBU Manager level,
   plan D3) is added.
 
-### Date format sweep across the app — plan approved, to build (Basheer, 2026-12-11)
+### Lead Source shows stored codes, not names — not started (Basheer, 2026-12-11)
 
-- **What:** dates appear in different styles across the app: "2026-12-12" (Opportunity Overview), "11 Dec 2026, 10:51 am" (Activity cards), and "12/11/2026 10:51 AM" for 11 Dec in the "Why this change?" form's Date box — month first, which an Indian reader takes as 12 Nov. Seen on Dev, 11 Dec, video 8 screenshots. Pick one style for dates and one for date-with-time, then apply it everywhere.
-- **Scale (counted 11 Dec, `sales-os-app/src`):** 13 files use `toLocaleDateString` (in at least two styles), 8 use `dayjs`, 8 use a `formatDate` helper, 4 cut dates out of `toISOString()`, 2 use `toLocaleString`; there is a `utils/datePicker.ts`. Not yet checked: the date pickers' display style, reports and exports.
-- **Plan:** `docs/Date-Format-Sweep-Implementation-Plan.md` (approved 11 Dec: "11 Dec 2026, 10:51 AM", build on Dev now). **Next:** Build & Test builds it (Basheer, 11 Dec; message not sent yet); the Build session takes the four Target & Planning fixes.
+- **What:** on the Opportunity page, the Edit form's Lead Source list and the Overview show the stored code ("COVERAGE_PLAN") instead of a plain name ("Coverage Plan"). Seen on Dev while capturing explainer video 8, 11 Dec.
+- **Also seen:** Dev's list has three sources beyond the original ten: INDIAMART, CONFERENCE and META AD. Check whether UAT has them and whether they were meant to be added.
+- **Code:** both places print the lead source's `name` field (`sales-os-app/src/screens/OpportunityDetailScreen.tsx`, Overview `Field label="Lead Source"` and the Edit form's menu), which holds the code.
 
 ### Won/Lost Opportunity: lock Overview and other edits too? — not started, undecided (Basheer, 2026-11-25)
 
@@ -2281,12 +2288,6 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   activity type with no Opportunity (visits, calls, ordinary notes, Sales Development Activities)
   stays visible to everyone — option A, recorded as decided, not built.
 
-- **9 date-only `type="date"` fields left unconverted, on purpose.**
-  Basheer's explicit scope call during the MUI migration (see the
-  `@mui/x-date-pickers` archive entry) — `Customer360Screen.tsx`/
-  `OpportunityDetailScreen.tsx` (7 fields) and `ProjectDirectoryScreen.tsx`
-  (2 fields). Pick up only if Basheer decides to extend scope; not
-  blocking anything.
 - **`sales-os-app/src/App.jsx` legacy `/prototype` route still says
   "Sales Manager."** Mock-data-only route, unaffected by the real Sales
   Manager Tier Collapse elsewhere in the app. Not yet decided whether the
