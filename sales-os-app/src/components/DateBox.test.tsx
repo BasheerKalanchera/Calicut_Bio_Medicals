@@ -37,6 +37,11 @@ describe("DateBox", () => {
     expect(boxText()).toBe("12 Dec 2026");
   });
 
+  it('hints "DD MMM YYYY" when empty', () => {
+    inApp(<Form start="" onSaved={() => {}} />);
+    expect(boxText()).toBe("DD MMM YYYY");
+  });
+
   it("saves the day that was picked", async () => {
     const saved = vi.fn();
     inApp(<Form start="2026-12-01" onSaved={saved} />);
@@ -81,6 +86,11 @@ describe("DateTimeBox", () => {
   it('shows "12 Dec 2026 10:51 PM" on a 12-hour clock', () => {
     inApp(<DateTimeBox label="Date & Time" value="2026-12-12T22:51:00" onChange={() => {}} />);
     expect(boxText()).toBe("12 Dec 2026 10:51 PM");
+  });
+
+  it('hints "DD MMM YYYY" when empty', () => {
+    inApp(<DateTimeBox label="Date & Time" value="" onChange={() => {}} />);
+    expect(boxText()).toMatch(/^DD MMM YYYY /);
   });
 
   it("drops the zero on the day but keeps it on the hour (D10)", () => {

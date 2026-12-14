@@ -20,10 +20,16 @@ them up, or session 1 is offered to merge them._
   ₹60 L, Nishad ₹40 L, Vivek ₹45 L; Arun's own share ₹15 L.
   Message to Build & Test sent 12 Dec 12:50 (run this E2E after the date
   sweep). **Next:** wait for Build & Test's E2E result.
-  Uncommitted for the end-of-day batch: Target Plan Fixes plan D6 edit,
-  E2E plan, storyboards 14/14b, Explainer D27, Backlog switch entry,
-  archive lines.
-  Parked until after the E2E (Basheer, 12 Dec): (1) the manual rewrite
+- **Fahad's duplicate Hitha Opportunity (13 Dec; archive 13 Dec, Plan &
+  Chore 2):** WhatsApp note sent by Basheer: close the 7 Dec one as Lost,
+  "Other", note "Duplicate of the 31 Aug Opportunity". **Waiting for**
+  Fahad's "done" and his answer on whether he knew the old one existed
+  (case-study candidate). **Next, when Basheer says:** plan for a warning
+  at creation (any open Opportunity, same customer, same SBU; "Open it" /
+  "Create anyway", overrides logged; decided 13 Dec) from the template;
+  manager weekly review as best practice. Not checked: whether On Hold
+  Opportunities show on the Customer 360 Opportunities tab by default.
+- **Parked until after the Target Plan Fixes E2E** (Basheer, 12 Dec): (1) the manual rewrite
   (A2–A4, "Target & Coverage Planning"), re-drafted from the screen code;
   its "warning still calls it short" line changes with fix 1; (2) 14b
   scene 03 voice line (Arun's ₹15 L own share); (3) EDAN/Maquet voice

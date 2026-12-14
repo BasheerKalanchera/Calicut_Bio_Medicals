@@ -32,6 +32,12 @@ of the code; added 2026-10-17). Written 2026-10-16 from his opening messages sin
 ## Two Plan & Chore sessions at once *(2026-12-07)*
 Basheer may run two at once (`docs/Parallel-Plan-and-Chore-Sessions-Implementation-Plan.md`).
 The every-message hook says which number this session is and what the other is doing.
+- **Numbers:** Basheer starts or refreshes with `./PC1` or `./PC2`, so the
+  command arrives as `/plan-and-chore 1` or `/plan-and-chore 2` (plus
+  "restarted" after a crash); the number is not a task. *(2026-12-13)* When
+  recommending a refresh, name the command for this session's number. If the
+  hook reports a number clash, tell Basheer first and do nothing else until
+  he answers.
 - **Session 2** keeps `.claude/session-handover-plan-2.md`, ends its
   Progress-Archive headings "(Plan & Chore 2)", and stages with
   `stage_docs.py plan2`. It skips First reply steps 2 and 4 (the chores

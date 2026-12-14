@@ -7,6 +7,7 @@ import ReminderRow from "../components/ReminderRow";
 import CloseReminderModal from "../components/CloseReminderModal";
 import type { ReminderResponse } from "../types/api-aliases";
 import { DateBox } from "../components/DateBox";
+import { DATE_PAIR_BOX_SX } from "../utils/datePicker";
 
 export default function NextActionsScreen({
   onSelectAccount,
@@ -79,18 +80,18 @@ export default function NextActionsScreen({
           </ToggleButton>
         </ToggleButtonGroup>
 
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+        <Box sx={{ display: "flex", gap: 1 }}>
           <DateBox
             label="Due from"
             value={dueAfter?.format("YYYY-MM-DD") ?? ""}
             onChange={(v) => { setDueAfter(v ? dayjs(v) : null); }}
-            sx={{ width: 160 }}
+            sx={DATE_PAIR_BOX_SX}
           />
           <DateBox
             label="Due to"
             value={dueBefore?.format("YYYY-MM-DD") ?? ""}
             onChange={(v) => { setDueBefore(v ? dayjs(v) : null); }}
-            sx={{ width: 160 }}
+            sx={DATE_PAIR_BOX_SX}
           />
         </Box>
       </Box>

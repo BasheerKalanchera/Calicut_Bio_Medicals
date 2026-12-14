@@ -27,7 +27,10 @@ class Sessions(unittest.TestCase):
         (self.root / ".git").mkdir()
         self.env = dict(os.environ, CLAUDE_PROJECT_DIR=str(self.root))
 
-    def transcript(self, name, first="/plan-and-chore"):
+    def transcript(self, name, first=None):
+        # Session "b" is started as ./PC2 ("/plan-and-chore 2"); every other name as ./PC1.
+        if first is None:
+            first = "/plan-and-chore 2" if name == "b" else "/plan-and-chore 1"
         path = self.root / f"{name}.jsonl"
         path.write_text(json.dumps(typed(first)) + "\n", encoding="utf-8")
         return str(path)
@@ -71,7 +74,7 @@ class Sessions(unittest.TestCase):
         self.hook("a", self.transcript("a"))
         empty = self.root / "b.jsonl"
         empty.write_text("", encoding="utf-8")
-        self.assertIn("you are Plan & Chore 2", self.hook("b", str(empty), prompt="/plan-and-chore restarted"))
+        self.assertIn("you are Plan & Chore 2", self.hook("b", str(empty), prompt="/plan-and-chore 2 restarted"))
 
     def test_session_end_frees_the_number(self):
         ta, tb, tc = self.transcript("a"), self.transcript("b"), self.transcript("c")
@@ -89,7 +92,7 @@ class Sessions(unittest.TestCase):
         os.utime(ta, (old, old))
         self.assertEqual(self.hook("b", tb), "")
         self.assertFalse((self.root / ".claude" / "sessions" / "a.json").exists())
-        self.assertEqual(self.entry("b")["slot"], 1)
+        self.assertEqual(self.entry("b")["slot"], 2)  # a number comes from ./PC2, not from what is free
 
     def test_idle_under_4_hours_still_running(self):
         ta, tb = self.transcript("a"), self.transcript("b")
@@ -265,6 +268,64 @@ class Sessions(unittest.TestCase):
         self.two()
         self.guard("a", "Edit", file_path=self.plan())
         self.assertEqual(self.guard("build-test-session", "Edit", file_path=self.plan()), "")
+
+    # ---- numbers from ./PC1 and ./PC2 (Harness review, 13 Dec 2026) ----
+    def test_13_dec_new_session_not_removed_before_its_transcript_exists(self):
+        missing = str(self.root / "b-not-yet.jsonl")
+        self.hook("b", missing, prompt="/plan-and-chore 2")
+        self.assertIn("Plan & Chore 2", self.cmd("list").stdout)  # a second read keeps it
+        a = self.hook("a", self.transcript("a"), prompt="/plan-and-chore 1")
+        self.assertIn("you are Plan & Chore 1", a)
+        self.assertNotIn("Number clash", a)
+        self.assertEqual(self.entry("b")["slot"], 2)
+
+    def test_missing_transcript_removed_4_hours_after_start(self):
+        self.hook("b", str(self.root / "never.jsonl"), prompt="/plan-and-chore 2")
+        e = self.entry("b")
+        e["started"] = "2020-01-01T09:00:00"
+        (self.root / ".claude" / "sessions" / "b.json").write_text(json.dumps(e), encoding="utf-8")
+        self.assertIn("no live", self.cmd("list").stdout)
+
+    def test_refresh_of_2_while_1_is_closed_stays_2(self):
+        self.note(2, "# Handover 2\n- second item\n")
+        self.hook("a", self.transcript("a"))
+        self.hook("b", self.transcript("b"))
+        self.hook("a", self.transcript("a"), event="SessionEnd")
+        self.hook("b", self.transcript("b"), event="SessionEnd")
+        c = self.hook("c", self.transcript("c", "/plan-and-chore 2"), prompt="/plan-and-chore 2")
+        self.assertEqual(self.entry("c")["slot"], 2)
+        self.assertIn("- second item", c)
+        self.assertIn("skip the plan-and-chore skill's chore check", c)
+
+    def test_no_number_means_1(self):
+        self.hook("a", self.transcript("a", "/plan-and-chore"))
+        self.assertEqual(self.entry("a")["slot"], 1)
+
+    def test_number_read_from_stored_command(self):
+        path = self.root / "s.jsonl"
+        stored = ("<command-message>plan-and-chore</command-message>\n<command-name>/plan-and-chore"
+                  "</command-name>\n<command-args>2 restarted</command-args>")
+        path.write_text(json.dumps(typed(stored)) + "\n", encoding="utf-8")
+        self.hook("s", str(path))
+        self.assertEqual(self.entry("s")["slot"], 2)
+
+    def test_same_number_twice_asks_basheer(self):
+        self.hook("a", self.transcript("a"))
+        c = self.hook("c", self.transcript("c"))
+        self.assertIn("Number clash: Plan & Chore 1", c)
+        self.assertIn("drop-older 1", c)
+        r = self.cmd("drop-older", "1")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse((self.root / ".claude" / "sessions" / "a.json").exists())
+        self.assertNotIn("Number clash", self.hook("c", self.transcript("c")))
+        self.assertNotEqual(self.cmd("drop-older", "1").returncode, 0)  # only one left
+
+    def test_changed_number_is_told_once(self):
+        self.two()
+        self.assertEqual(self.cmd("slot", "2", "3").returncode, 0)
+        b = self.hook("b", self.transcript("b"))
+        self.assertIn("was Plan & Chore 2 and is now Plan & Chore 3", b)
+        self.assertNotIn("Your number changed", self.hook("b", self.transcript("b")))
 
     def test_bad_input_is_silent(self):
         r = subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT, "hook"], input="not json",

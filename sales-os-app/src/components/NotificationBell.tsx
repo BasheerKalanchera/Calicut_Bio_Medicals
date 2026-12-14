@@ -169,7 +169,7 @@ export default function NotificationBell({
         // its own edge margin each side.
         slotProps={{ paper: { sx: { width: { xs: "100%", sm: "auto" } } } }}
       >
-        <Box sx={{ width: { xs: "100%", sm: 320 }, maxHeight: 420, overflowY: "auto" }}>
+        <Box sx={{ width: { xs: "100%", sm: 380 }, maxHeight: 420, overflowY: "auto" }}>
           <Typography sx={{ px: 2, py: 1.5, typography: "body2", fontWeight: 800, borderBottom: 1, borderColor: "gray.100" }}>
             Notifications
           </Typography>

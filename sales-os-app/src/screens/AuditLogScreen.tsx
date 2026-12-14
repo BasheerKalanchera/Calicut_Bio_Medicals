@@ -7,7 +7,9 @@ import { shadows } from "../theme/shadows";
 import { listAuditLog } from "../services/auditLog";
 import type { AuditLogResponse, AuditSaveResponse } from "../types/api-aliases";
 import { formatDate, formatDateTime, formatIfStoredDate } from "../utils/dates";
+import { formatPlanningPeriod } from "../utils/formatter";
 import { DateBox } from "../components/DateBox";
+import { DATE_PAIR_BOX_SX } from "../utils/datePicker";
 
 // Mirrors the backend's own gate (AuditLogService._AUDIT_LOG_ADMIN_ROLES) and
 // the DB-level RLS policy on audit_log itself (audit_log_admin_gm_read,
@@ -59,10 +61,24 @@ function tableLabel(table: string) {
   return TABLE_OPTIONS.find((t) => t.value === table)?.label ?? table;
 }
 
+const NBSP = String.fromCharCode(160);
+
 function formatValue(v: unknown): string {
   if (v === null || v === undefined) return "—";
   if (typeof v === "object") return JSON.stringify(v);
-  return formatIfStoredDate(String(v));
+  const text = String(v);
+  const date = formatIfStoredDate(text);
+  // Non-breaking spaces: a date and its time never split across two lines.
+  if (date !== text) return date.replace(/ /g, NBSP);
+  // A whole value like "2026-Q4" reads in month names; other text is unchanged.
+  return formatPlanningPeriod(text);
+}
+
+const HAS_DATE_TIME = new RegExp(`${NBSP}[AP]M`);
+
+// A Plan record is labelled "Name · 2026-Q4" by the backend.
+function recordLabel(table: string | null | undefined, label: string) {
+  return table === "target_plan" ? label.replace(/\d{4}-Q[1-4]/, formatPlanningPeriod) : label;
 }
 
 const HANDOVER_LEVEL_LABEL: Record<string, string> = {
@@ -137,7 +153,7 @@ function EntryRow({ entry, isOwner }: { entry: AuditLogResponse; isOwner: boolea
         {!isOwner && (
           <Typography variant="body2">
             <Box component="span" sx={{ color: "text.secondary" }}>{tableLabel(entry.table_name)}: </Box>
-            <strong>{entry.record_label ?? "—"}</strong>
+            <strong>{recordLabel(entry.table_name, entry.record_label ?? "—")}</strong>
           </Typography>
         )}
       </Box>
@@ -149,8 +165,10 @@ function EntryRow({ entry, isOwner }: { entry: AuditLogResponse; isOwner: boolea
           // else falls back to its raw stored value.
           const oldDisplay = entry.old_data_display?.[field] ?? formatField(entry.table_name, field, entry.old_data?.[field]);
           const newDisplay = entry.new_data_display?.[field] ?? formatField(entry.table_name, field, entry.new_data?.[field]);
+          // A date with a time that does not fit beside the field name moves under it.
+          const wraps = HAS_DATE_TIME.test(`${oldDisplay} ${newDisplay}`);
           return (
-            <Box key={field} sx={{ display: "flex", gap: 1, typography: "caption" }}>
+            <Box key={field} sx={{ display: "flex", flexWrap: wraps ? "wrap" : "nowrap", columnGap: 1, typography: "caption" }}>
               <Box component="span" sx={{ fontWeight: 700, minWidth: 140 }}>{field}</Box>
               {isUpdate ? (
                 <Box component="span" sx={{ whiteSpace: "pre-line" }}>
@@ -187,7 +205,7 @@ function RecordCard({
 }: { save: AuditSaveResponse; entries: AuditLogResponse[] } & AuditLogScreenProps) {
   const first = entries[0];
   const ownerEntry = entries.find((e) => e.table_name === first.owner_type && e.record_id === first.owner_id);
-  const ownerName = first.owner_label ?? first.owner_id ?? "—";
+  const ownerName = recordLabel(first.owner_type, first.owner_label ?? first.owner_id ?? "—");
   const ownerId = first.owner_id;
   const clickable = !!ownerId && (first.owner_type === "opportunity" || first.owner_type === "account");
   const context = ownerEntry && ownerEntry.parent_type && ownerEntry.parent_id && ownerEntry.parent_label ? ownerEntry : null;
@@ -213,7 +231,7 @@ function RecordCard({
         )}
         {context && (
           <Chip
-            label={`${tableLabel(context.parent_type!)}: ${context.parent_label}`}
+            label={`${tableLabel(context.parent_type!)}: ${recordLabel(context.parent_type, context.parent_label!)}`}
             size="small"
             variant="outlined"
             clickable={context.parent_type === "account"}
@@ -315,18 +333,20 @@ export default function AuditLogScreen({ onSelectOpportunity, onSelectAccount }:
               <MenuItem key={a.value} value={a.value}>{a.label}</MenuItem>
             ))}
           </TextField>
-          <DateBox
-            label="From"
-            value={dateFrom?.format("YYYY-MM-DD") ?? ""}
-            onChange={(v) => { setDateFrom(v ? dayjs(v) : null); setPage(1); }}
-            sx={{ minWidth: 160 }}
-          />
-          <DateBox
-            label="To"
-            value={dateTo?.format("YYYY-MM-DD") ?? ""}
-            onChange={(v) => { setDateTo(v ? dayjs(v) : null); setPage(1); }}
-            sx={{ minWidth: 160 }}
-          />
+          <Box sx={{ display: "flex", gap: 1, maxWidth: "100%", minWidth: 0 }}>
+            <DateBox
+              label="From"
+              value={dateFrom?.format("YYYY-MM-DD") ?? ""}
+              onChange={(v) => { setDateFrom(v ? dayjs(v) : null); setPage(1); }}
+              sx={DATE_PAIR_BOX_SX}
+            />
+            <DateBox
+              label="To"
+              value={dateTo?.format("YYYY-MM-DD") ?? ""}
+              onChange={(v) => { setDateTo(v ? dayjs(v) : null); setPage(1); }}
+              sx={DATE_PAIR_BOX_SX}
+            />
+          </Box>
         </Box>
       </Box>
 
