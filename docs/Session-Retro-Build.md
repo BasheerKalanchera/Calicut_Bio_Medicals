@@ -91,3 +91,13 @@ Progress-Archive.
   Terms leadership-review reminder instead of saying it once.
 - "That is why I asked you the reason" — I answered with what the record
   says, not why he had said it, so he had to ask again.
+
+## 14 Dec 2026 — 3 corrections
+- "I thought you did code-review for all the code changes you had made
+  right?" — I said the build was ready to merge without saying that
+  `c031968`, `473bc89` and steps 1–3 had not been reviewed; Build & Test
+  found faults in it. Guard: +1 on P102.
+- "two fixes already made?" — I spoke of "the two fixes already made"
+  without naming them.
+- "Should BT session do it after the merge?" — I proposed a review myself
+  without saying Build & Test's pre-E2E review would cover that commit.

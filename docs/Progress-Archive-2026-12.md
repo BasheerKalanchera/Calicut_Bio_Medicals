@@ -1665,3 +1665,22 @@ under its size limit; still open):**
 - **Fahad's duplicate (Basheer's call 12 Dec; read-only UAT look 13 Dec 16:23, Basheer's yes):** two "SonoScape S11PLUS" Opportunities, both Fahad's, same hospital, same product, ₹8 L each. 31 Aug one: On-Hold until 11 Dec 23:29, no visit logged 11 Nov–11 Dec, brought up to date 11–12 Dec (PO 11 Dec, now Delivery & Installation; moved Negotiation → Payment Pending → Delivery & Installation on 12 Dec). 7 Dec one: Negotiation, 3 visits/calls (5, 8, 10 Dec) and 1 open next action, no edits since creation. A 5 Dec visit was logged at hospital level, not linked to either Opportunity. Which button created the 7 Dec one can't be told from the data: header + Lead and Customer 360 open the same form and save the same way; it wasn't created by closing a next action. Neither has a contact person.
 - **Basheer's answers:** (1) 31 Aug one kept, up to date; 7 Dec one to go. (2) First preferred a "Duplicate Entry" status (not a lost sale), then chose no build: Fahad marks the 7 Dec one Lost, reason "Other", note "Duplicate of the 31 Aug Opportunity" (Basheer, 13 Dec). (3) Warning at creation for any open Opportunity at the same customer in the same SBU. (4) No manager report in the app; best practice: managers review their reps' customers, Opportunities and activities weekly. Possible next case study (Life Line was also Fahad's, a different problem).
 - **WhatsApp note to Fahad sent by Basheer (13 Dec):** close the 7 Dec Opportunity as Lost, Loss Reason "Other", "Why the change?" = "Duplicate of the 31 Aug Opportunity" (closes his open next action, no new one needed); check the Customer 360 Opportunities tab before creating one. Text: session scratchpad `whatsapp_fahad_hitha_duplicate.txt` (not in the repo). Waiting for: (1) "done", (2) whether he knew the 31 Aug one existed on 7 Dec (case-study question). Not checked: whether On Hold Opportunities show on that tab by default. Open: plan for the duplicate warning at creation (decisions 3 and 4 above).
+## 2026-12-14 — Target Plan Fixes: main brought in, late review and fixes (Build)
+
+- `main` up to `c7a43aa` merged into the branch (`13d9f4a`, pushed); tsc and
+  lint clean, `npm test` 70. Server tests not re-run (no server code came in).
+- Build & Test's look at `c031968`/`473bc89` found two points to fix (Team
+  Plans Annual view showing an empty team when the list fails to load; Save
+  draft storing an unreadable customer amount as ₹0). Steps 1–3 (`af2af2b`)
+  had never been reviewed: the 12 Dec review range left it out. Reviewed
+  today (`/code-review high`): 7 points, 2 already fixed by `c031968`, the
+  rest fixed with Basheer's yes.
+- `b40767c`, pushed: the two fixes above; Target vs Actuals shows "Rejected —
+  last approved ₹X L"; Brand Target Tracking refreshes after a plan changes;
+  older plans and E2E step H3 brought up to date. tsc clean, lint 0 errors,
+  `npm test` 70; no server code changed; not tried on screen. The commit was
+  first refused because the rule matrix was not updated with Business Rules.
+- Basheer (14 Dec): a rejected plan counts as not submitted (BR-PL-08;
+  replaces the 6 Oct "counts as submitted", which assumed the approved total
+  still counted). `b40767c` is reviewed by Build & Test after the merge,
+  before the E2E. Merge first thing on 15 Dec.

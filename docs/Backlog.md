@@ -560,6 +560,14 @@ is not decided.
 (Today: `set_annual` reads only that year's `sbu_seasonal_pattern`;
 `brand_annual_target.pct_*` is per brand per year.)
 
+### Target vs Actuals: a manager's "likely finish" leaves out the reps' expected — no screen shows it (2026-12-14)
+
+A manager's Won is their team's, but the "likely finish" the server works
+out adds only the manager's own expected. No screen shows the figure today.
+Fix it, or remove the figure, before any screen starts showing it.
+(`planning/service.py` `_person_response`, `likely_finish_lakhs`.) Found in
+the Target Plan Fixes review, 14 Dec.
+
 ### Annual Target Part 2: code tidy-ups from the pre-E2E review — not started (2026-10-25)
 
 Nothing a user sees; found in the review of `f5d30d5` and `99c64ad`, left

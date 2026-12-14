@@ -1,8 +1,8 @@
 # Target Plan Fixes (manager commits one figure) — Implementation Plan
 
 **Status:** Approved, 2026-12-12 (Basheer). Built by the Build session.
-**Built:** `af2af2b` (steps 1–3), `5e24b0c` (step 4), `e5c4fef` (step 5), `c031968` (review fixes), `473bc89` (Team Targets wording), on the Build branch; not yet on `main` or Dev. Migration 0072 not applied.
-**Reviewed up to:** `e5c4fef` (12 Dec); `c031968` fixes that review's findings and was not reviewed again, nor the wording change `473bc89`.
+**Built:** `af2af2b` (steps 1–3), `5e24b0c` (step 4), `e5c4fef` (step 5), `c031968` (review fixes), `473bc89` (Team Targets wording), `b40767c` (14 Dec review fixes), on the Build branch; not yet on `main` or Dev. Migration 0072 not applied.
+**Reviewed up to:** `e5c4fef` (12 Dec); `c031968` fixes that review's findings and was not reviewed again, nor the wording change `473bc89`. `b40767c` (14 Dec) not reviewed: Build & Test reviews it after the merge, before the E2E (Basheer, 2026-12-14).
 **Traceability rows:** none new; changes how Target Planning, Brand Target Tracking and Target vs Actuals count plans.
 **Design / discussion:** `docs/Target-Plan-Training-Implementation-Plan.md` (Decisions, and "The four fixes"); Progress-Archive 6–7 Nov and 11 Dec.
 

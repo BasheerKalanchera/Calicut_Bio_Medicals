@@ -7,16 +7,21 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT (13 Dec) — merge to `main`, when Basheer says go
+## NEXT (15 Dec, first thing) — merge to `main`
 - Basheer (13 Dec): Build & Test is running the Date Format Sweep E2E; he
-  will say when to merge. Before merging, check for overlapping planning
-  screen changes. Wound up for 13 Dec (retro written).
-- Docs batch `2f310ba` committed and pushed (after fix `473bc89`). Merge per
-  the `build` skill. A decided: no counting change (plan D14). No code left
-  to fix.
+  will say when to merge. No code left to fix. Merge per the `build` skill.
+- 14 Dec: `main` up to `c7a43aa` brought in (`13d9f4a`, pushed); the date
+  fix's two target screens merged clean; tsc clean, lint 0 errors, `npm test`
+  70. Server tests not re-run (no server code came in). Bring `main` in again
+  if it has moved.
+- 14 Dec: BT's two points and the steps 1–3 review fixed and pushed
+  (`b40767c`; tsc clean, lint 0 errors, `npm test` 70; not tried on screen,
+  `b40767c` itself not reviewed: Build & Test reviews it after the merge,
+  before the E2E, Basheer 14 Dec; noted on the plan's "Reviewed up to" line).
+- 14 Dec wound up: retro, archive, plan and Backlog written; docs batch
+  shown to Basheer. He said merge first thing on 15 Dec.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".
-- 13 Dec retro not written yet (at wind-up).
 
 ## Where the build stands
 - Plan `docs/Target-Plan-Fixes-Implementation-Plan.md` (Approved 12 Dec):
