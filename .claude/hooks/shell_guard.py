@@ -49,6 +49,15 @@ Two repeat mistakes, each now refused instead of written up again
    up to <commit>" in the plan's progress table. In practice only Build and
    Build & Test commit app code, so only they see it.
 
+7. Staging only with the commit (Process-Improvements review item 1,
+   Basheer 2026-12-14). On 12 Dec Plan & Chore 2 staged its docs while
+   showing Basheer the file list and message; Build & Test's commit took
+   them in first. Refuses a command that stages (`git add`, `git stage`,
+   `git update-index`, or `stage_docs.py` without `--dry-run`) unless the
+   same command also runs `git commit`. So files are staged only after
+   Basheer's yes, together with the commit. Only commands actually run
+   count: text in heredocs, -m messages and here-strings is ignored.
+
 Reads the hook JSON on stdin; prints a "deny" decision, an "updatedInput"
 rewrite and/or "additionalContext" reminder, or nothing. Fails open: the sh wrapper lets the command through if
 this script errors.
@@ -131,6 +140,28 @@ def inline_edit_script(cmd: str) -> bool:
     return bool(INPLACE_RE.search(run)) and not TEMP_RE.search(run)
 
 
+HERESTRING_RE = re.compile(r"@(['\"])\r?\n.*?\r?\n\1@", re.S)
+SEGMENT_SPLIT_RE = re.compile(r"[;&|()\n]")
+GIT_SUB = r"^['\"]?[^\s'\"]*\bgit(?:\.exe)?['\"]?(?:\s+-C\s+(?:\"[^\"]+\"|'[^']+'|\S+))?\s+"
+GIT_STAGE_RE = re.compile(GIT_SUB + r"(?:add|stage|update-index)\b")
+GIT_COMMIT_SEG_RE = re.compile(GIT_SUB + r"commit\b")
+STAGE_DOCS_RE = re.compile(r"^(?:['\"]?[^\s'\"]*python[^\s'\"]*['\"]?(?:\s+-\S+(?:\s+utf8)?)*\s+)?['\"]?[^\s'\"]*stage_docs\.py\b")
+
+
+def run_segments(cmd: str) -> list:
+    """The commands actually run: heredoc bodies, -m messages and
+    PowerShell here-strings removed, split at ; & | ( ) and line breaks."""
+    run = MSG_RE.sub("", HEREDOC_RE.sub("", HERESTRING_RE.sub("", cmd)))
+    return [s.strip() for s in SEGMENT_SPLIT_RE.split(run) if s.strip()]
+
+
+def stages_without_commit(cmd: str) -> bool:
+    segs = run_segments(cmd)
+    stages = any(GIT_STAGE_RE.search(s) or (STAGE_DOCS_RE.search(s) and "--dry-run" not in s)
+                 for s in segs)
+    return stages and not any(GIT_COMMIT_SEG_RE.search(s) for s in segs)
+
+
 GIT_C_RE = re.compile(r"\bgit\s+-C\s+(\"[^\"]+\"|'[^']+'|\S+)\s+commit\b")
 DOCS_BATCH_NOTE = (
     "P102 reminder: this is a docs-only commit. Before it goes in, check whether any code fix "
@@ -198,6 +229,11 @@ def main() -> None:
     elif commit_says_deal(cmd, data.get("cwd") or "."):
         reason = ("Blocked by the shell guard rail: the commit message says 'deal'. CLAUDE.md "
                   "terminology: say 'Opportunity'. Reword the message and commit again.")
+    elif stages_without_commit(cmd):
+        reason = ("Blocked by the shell guard rail (item 7, 14 Dec): this stages files without committing "
+                  "them in the same command. Show Basheer the file list and commit message with nothing "
+                  "staged (stage_docs.py --dry-run and git diff are fine); after his yes, stage and commit "
+                  "in one command, e.g. `git add <files> && git commit -F <msg>`.")
     if reason:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
