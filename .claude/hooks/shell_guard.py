@@ -38,7 +38,8 @@ Two repeat mistakes, each now refused instead of written up again
    batch before the review). On a `git commit` whose staged files are all
    under docs/ or .claude/, adds a reminder for Claude -- never a block:
    the docs batch goes in after the pre-E2E review of any code fix that
-   deserves one (CLAUDE.md "Batch docs-only commits", 2026-10-31). Whether
+   deserves one ("Batch docs-only commits" in the plan-and-chore and build
+   skills, 2026-10-31; moved from CLAUDE.md 2026-12-14). Whether
    a fix deserves a review is Claude's judgement, not the tool's.
 
 6. Code review on multi-step builds (P102, 2026-12-05 weekly review).
@@ -166,7 +167,8 @@ GIT_C_RE = re.compile(r"\bgit\s+-C\s+(\"[^\"]+\"|'[^']+'|\S+)\s+commit\b")
 DOCS_BATCH_NOTE = (
     "P102 reminder: this is a docs-only commit. Before it goes in, check whether any code fix "
     "since the last pre-E2E review deserves one; if so, the review and its fixes come first and "
-    "the docs batch after (CLAUDE.md \"Batch docs-only commits\", 2026-10-31). If you need to "
+    "the docs batch after (\"Batch docs-only commits\" in the plan-and-chore and build skills, "
+    "2026-10-31). If you need to "
     "pause, say so to Basheer before committing.")
 
 
