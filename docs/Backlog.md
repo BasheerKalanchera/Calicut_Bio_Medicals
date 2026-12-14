@@ -113,6 +113,16 @@ under `sales-os-app/src/`, never pushed, not for merge as is); `stash@{0}`
 merging by hand if the Date Format Sweep or other work has changed them.
 If the team says it isn't needed, delete the branch and the stash.
 
+### "Use this one" — log the visit or convert the lead straight into the existing Opportunity — after the duplicate warning is in use (Basheer, 2026-12-14)
+
+When the duplicate Opportunity warning (BR-OP-23) shows while a rep is
+closing a next action or converting a marketing lead, the first build
+offers only "Cancel — I'll use the existing one"; the rep then logs the
+visit on the existing Opportunity as a separate step. A one-press "Use
+this one" would save the visit and its follow-up on the existing
+Opportunity, or mark the lead converted into it. Raise it if reps find the
+Cancel route awkward. Plan: `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`, decision 7.
+
 ### Monthly planning and review cycle — Phase 2 (Basheer, 2026-12-11)
 
 Pranav told Basheer SonoScape is moving to a monthly planning and

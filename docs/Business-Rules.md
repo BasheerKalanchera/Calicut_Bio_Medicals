@@ -399,6 +399,16 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 * **Rationale:** Haroon, 2026-10-12 (note on every change); Basheer, 2026-10-12 (the closed next action is the note; manager case).
 * **Enforcement:** built on Dev, manual E2E passed 2026-10-18; on UAT 2026-10-25 — see `docs/Next-Action-Rules-Implementation-Plan.md` and `docs/Business-Rule-Implementation-Matrix.md`.
 
+### BR-OP-23: Warning Before a Second Open Opportunity (agreed 2026-12-13/14, not built)
+* **Rule:** as soon as the New Opportunity form knows the customer, the app checks whether that customer already has an Active or On Hold Opportunity in the same SBU, whatever its products. If so, the rest of the form stays locked: the rep sees each open one (name, owner, stage, status) and either goes to the existing one or presses "Create anyway", which unlocks the form; Create then saves as normal. Won and Lost don't count. A branch and its main hospital are checked separately. For Admin and General Manager, the SBU they picked on the form is used (BR-OP-12).
+* **A colleague's Opportunity:** shown with name, owner, stage and status and "Owned by <name> — speak to them first"; never its value or notes.
+* **Shown early, once:** the warning appears before the rep fills in the form — as soon as the form opens where the customer is already known, and the moment the customer is picked with "+ Lead" (again if the customer, or for Admin and General Manager the SBU, is changed). There is no second check when Create is pressed (Basheer, 2026-12-14).
+* **From closing a next action or converting a marketing lead:** "Cancel — I'll use the existing one" replaces "Open it" and closes the form without saving, so the visit or lead being worked on isn't lost.
+* **Every way in:** all five ways of opening the New Opportunity form get the warning, because they all use the one form.
+* **Logged, nobody notified:** every warning and every "Create anyway" is written to the server's log, as for the similar-hospital warning (BR-ACC-03). Managers review their reps' customers, Opportunities and activities weekly as a working practice; no report in the app.
+* **Rationale:** Fahad's two SonoScape S11PLUS Opportunities at Hitha Multi-speciality Hospital (31 Aug and 7 Dec), found 13 Dec; the 7 Dec one closed Lost as a duplicate. Basheer, 2026-12-13 and 14.
+* **Enforcement:** not built — see `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`.
+
 ---
 
 # 3a. Product Catalog Rules
