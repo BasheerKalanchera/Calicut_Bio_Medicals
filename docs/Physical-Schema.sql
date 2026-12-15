@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-12-03 from the Dev database, catching up migration
--- 0071: add work_handover table
+-- Regenerated 2026-12-15 from the Dev database, catching up migration
+-- 0072: target_plan: the manager's "My team" amount
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict XdtgQw8YciIhH2o5AbtxFGXthvMBNi2hg448wePsbJxklaC36NjN0mmXD48EcI3
+\restrict mDpaEGIICqxjG6A1jIhIEvuxdeGPa7q9NWdY4urOIEmrVOXFaK7rmnVBXXhhB3r
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -1093,6 +1093,7 @@ CREATE TABLE public.target_plan (
     decision_note text,
     change_note text,
     previous_approved_total_lakhs numeric(15,2),
+    team_amount_lakhs numeric(15,2),
     CONSTRAINT ck_target_plan_status CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PENDING_APPROVAL'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying])::text[]))),
     CONSTRAINT target_plan_planning_period_check CHECK (((planning_period)::text ~ '^\d{4}-Q[1-4]$'::text))
 );
@@ -4187,5 +4188,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict XdtgQw8YciIhH2o5AbtxFGXthvMBNi2hg448wePsbJxklaC36NjN0mmXD48EcI3
+\unrestrict mDpaEGIICqxjG6A1jIhIEvuxdeGPa7q9NWdY4urOIEmrVOXFaK7rmnVBXXhhB3r
 
