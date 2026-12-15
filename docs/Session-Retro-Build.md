@@ -8,6 +8,13 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 15 Dec 2026 — 1 correction
+- "I thought you had already fixed them in your code right?" — I had
+  reported the review findings as fixed, but "likely finish" was half fixed
+  (team's Won added, not the team's expected amount), and my 14 Dec loading
+  wheel on the Annual view spins for ever when the SBU list fails to load.
+  Build & Test found both in its review. No guard: judgement slips.
+
 ## 13 Dec 2026 — 7 corrections
 - "5 - I didn't understand it. Please explain." — a fix item put so briefly
   that he couldn't decide on it.

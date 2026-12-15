@@ -1806,6 +1806,17 @@ The Plan & Chore 1 note was over 9,000 characters; these lines moved here word f
 
 - Code and UI checks trial (Basheer, 28 Oct): Backlog "Code and UI checks — minimal-effort trial". Cap one day; show scope first.
 
+## 2026-12-15 — Target Plan Fixes merged to `main` and Dev (Build)
+
+- Branch brought level with `main` (`d0b1584`; two docs clashes, both sides
+  kept). Then server tests 1986 passed, 10 skipped; ruff and tsc clean; lint
+  0 errors; `npm test` 70; `api.ts` rebuilt, unchanged.
+- Merged into `main` (fast-forward) and pushed, Basheer's yes. Plan & Chore's
+  41 uncommitted archive lines were set aside for the merge and put back.
+- Basheer applied migration 0072 to Dev (`alembic current` = `0072 (head)`);
+  `docs/Physical-Schema.sql` regenerated, committed `cdf2537`, pushed.
+- Not tried on screen. Next: Build & Test reviews `b40767c`, then the E2E.
+
 ## 2026-12-15 — Weekly usage check vs 1 and 8 Dec (Plan & Chore)
 
 Step by step, each with Basheer's yes. Sources: UAT server log 8 Dec 11:11

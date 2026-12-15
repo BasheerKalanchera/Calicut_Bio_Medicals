@@ -7,38 +7,21 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT (15 Dec, first thing) — merge to `main`
-- Basheer (13 Dec): Build & Test is running the Date Format Sweep E2E; he
-  will say when to merge. No code left to fix. Merge per the `build` skill.
-- 14 Dec: `main` up to `c7a43aa` brought in (`13d9f4a`, pushed); the date
-  fix's two target screens merged clean; tsc clean, lint 0 errors, `npm test`
-  70. Server tests not re-run (no server code came in). Bring `main` in again
-  if it has moved.
-- 14 Dec: BT's two points and the steps 1–3 review fixed and pushed
-  (`b40767c`; tsc clean, lint 0 errors, `npm test` 70; not tried on screen,
-  `b40767c` itself not reviewed: Build & Test reviews it after the merge,
-  before the E2E, Basheer 14 Dec; noted on the plan's "Reviewed up to" line).
-- 14 Dec wound up: docs batch `75069bb` committed and pushed (retro,
-  archive, plan, Backlog). Basheer: merge first thing on 15 Dec.
+## NEXT — hand Target Plan Fixes to Build & Test
+- **Merged and on Dev (15 Dec):** `main` at `cdf2537`, pushed. Migration 0072
+  applied to Dev, `alembic current` = `0072 (head)`; schema committed.
+- 15 Dec: handed to Build & Test, which reviewed it and is fixing two
+  findings (Annual view spinner from `b40767c`; old approved amount of a
+  draft plan) before the E2E; "likely finish" goes to the Backlog. Both
+  "Built" lines updated. Build fixes nothing there.
+- To do at wind-up: retro (two misses: the spinner from `b40767c`; "likely
+  finish" reported fixed when half fixed), then the docs batch.
+- This note was edited after the merge, in the worktree: for the docs batch,
+  copy it to the main folder's copy, then bring the branch level with `main`.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".
-
-## Where the build stands
-- Plan `docs/Target-Plan-Fixes-Implementation-Plan.md` (Approved 12 Dec):
-  steps 1–5 built (`af2af2b`, `5e24b0c`, `e5c4fef`); review fixes and B (D13)
-  in `c031968`; Team Targets wording `473bc89`. All pushed, `main` merged in up to `730dd22`.
-- At `c031968`: server tests 1986 passed, 10 skipped; ruff, tsc clean; lint
-  0 errors; `npm test` 67. Not tried on screen.
-- `npm test` needed `npm ci --legacy-peer-deps` in the worktree (done).
-- Migration 0072 written, NOT applied to Dev. After the merge Basheer runs
-  `alembic upgrade head` FIRST, then regenerate `docs/Physical-Schema.sql`
-  (needs Docker). Merge prep: rebuild `api.ts`, don't merge it.
 - Year view `own_won_lakhs` has no backend test.
 - UAT User Manual is updated at the UAT move, not now.
-- Mailbox `to-build.md`: both 12 Dec messages done and filed. **Don't mention
-  them to Basheer again** (13 Dec). The hook repeats them until the file is
-  emptied; a worktree session can't, so empty it at the merge if Plan & Chore
-  hasn't.
 
 ## Waiting / not to start
 - **Demo Qualification (N1–N16) not built.** Plan & Chore replanned it 5
@@ -54,7 +37,7 @@ the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
   at the next `/build`, merge `main` into the branch first.
 - Tests: main's interpreter from the worktree `backend/`; frontend, from
   `sales-os-app/` (in brackets): `npx tsc --noEmit -p .`, `npm run lint`,
-  `npm test`.
+  `npm test`. `npm test` needed `npm ci --legacy-peer-deps` there (done).
 
 ## Carried over
 - Still open from 1 Nov: check the "Me (default)" wording in Frontend
