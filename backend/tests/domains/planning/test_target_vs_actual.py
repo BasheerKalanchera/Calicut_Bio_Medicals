@@ -262,6 +262,20 @@ def test_rejected_revision_counts_nothing_but_keeps_its_last_approved_total(monk
     assert resp.not_submitted_count == 1
 
 
+@pytest.mark.parametrize("own, expected", [(False, None), (True, Decimal("30"))])
+def test_a_drafts_last_approved_total_goes_only_to_its_owner(monkeypatch, own, expected):
+    # As the Team Plans roster does: someone else's draft carries no figure.
+    viewer = _user_with_role("SBU Manager")
+    owner_id = viewer.id if own else uuid.uuid4()
+    repo = _repo(
+        roster=[(owner_id, "Vivek")],
+        list_plans=[_plan(owner_id, "Vivek", [(uuid.uuid4(), "Hospital A", "45")], status="DRAFT", previous="30")],
+    )
+    resp = _run(repo, IN_QUARTER, monkeypatch, user=viewer)
+    [vivek] = resp.people
+    assert vivek.previous_approved_total_lakhs == expected
+
+
 def test_waiting_and_approved_plans_count_and_are_submitted(monkeypatch):
     a, b, c = (uuid.uuid4() for _ in range(3))
     repo = _repo(

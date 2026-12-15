@@ -299,7 +299,7 @@ export default function TargetPlanningScreen({
   const isAnnual = viewMode === "annual";
   const periodLabel = isAnnual ? formatFiscalYear(fyStartYear) : formatPlanningPeriod(period);
 
-  const { data: sbus = [] } = useQuery({
+  const { data: sbus = [], isError: sbusFailed } = useQuery({
     queryKey: ["sbus"],
     queryFn: () => listSbus() as Promise<SbuOption[]>,
     enabled: needsSbuChoice,
@@ -433,7 +433,9 @@ export default function TargetPlanningScreen({
   // The Annual view needs every quarter: with one missing, the list and the
   // total would be silently short.
   const annualQueries = [...annualRosterQueries, ...annualTeamQueries];
-  const annualFailed = annualQueries.some((q) => q.isError && !q.data);
+  // With no SBU list there is no SBU to ask about: those requests stay
+  // switched off and would read as loading for ever.
+  const annualFailed = (sbusFailed && !rollupSbuId) || annualQueries.some((q) => q.isError && !q.data);
   const annualLoading = annualQueries.some((q) => q.isPending);
   // A person's own row shows their own plans (waiting or approved), even a
   // rep's under a manager; the grand total below is the rosters' and follows

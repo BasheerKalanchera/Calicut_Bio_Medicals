@@ -1069,7 +1069,9 @@ class TargetVsActualService:
             plan = entry.plan
             if plan is None:
                 continue
-            acc.previous_approved_total = plan.previous_approved_total_lakhs
+            # As on the roster, someone else's draft carries no figure at all.
+            if entry.status is not RosterStatus.DRAFT or entry.user_id == current_user.id:
+                acc.previous_approved_total = plan.previous_approved_total_lakhs
             if entry.status not in SUBMITTED_PLAN_STATUSES:
                 # Draft and rejected plans don't count, and their figures are
                 # never shown: a manager sees only "Draft" on someone's draft.
