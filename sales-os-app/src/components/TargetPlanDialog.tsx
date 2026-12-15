@@ -85,7 +85,13 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     enabled: !!roleName && !NO_TEAM_AMOUNT_ROLES.has(roleName),
   });
   const hasReports = (teamTargets?.reports.length ?? 0) > 0;
-  const [teamAmount, setTeamAmount] = useState(existing?.team_amount_lakhs ?? "");
+  // A new plan starts "My team" at the total of the targets the manager has
+  // given their reps (Target Plan Fixes D15); until they type, it follows that
+  // total. A saved plan keeps its own figure, and a box the manager has
+  // cleared stays cleared.
+  const givenToReps = Number(teamTargets?.reports_total_lakhs ?? 0);
+  const [typedTeamAmount, setTeamAmount] = useState<string | null>(existing ? (existing.team_amount_lakhs ?? "") : null);
+  const teamAmount = typedTeamAmount ?? (givenToReps > 0 ? String(givenToReps) : "");
   const teamAmountRef = useRef<HTMLInputElement>(null);
   // Each customer's amount box, by account id.
   const amountRefs = useRef(new Map<string, HTMLInputElement>());
