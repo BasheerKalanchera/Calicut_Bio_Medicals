@@ -280,3 +280,38 @@ message said nothing about the 9 documents, leading to the two-commit redo.
   pushed, and the post-commit checklist done; the review of Build's two
   unreviewed commits found a fault before the merge.
 - No tool check proposed; no tracker change.
+
+**Addendum, second wind-up — 16 corrections.** One more: I told him Plan &
+Chore should commit the documents blocking Build's merge; they were this
+session's own, which came out only after he said Plan & Chore had finished,
+asked whose files they were and brought Plan & Chore 1's answer.
+
+## 15 Dec 2026 — 19 corrections
+- Sessions: 4 (04:45; 08:37; 15:59; 20:57 to wind-up), 106 typed messages
+  (`day_messages.py build`). Counted by judgement from those messages.
+- **Added after the wind-up (+1):** with commit 2 still waiting, I began
+  reading and saving docs for the docs batch; he stopped it ("Lets do the
+  warning review first. Do the commit 2 and then do the docs batch commit").
+- Checks or wording I put in that he had to question (6): the date checks in
+  the test plan, twice ("what kind of nonsense", whose idea, how many); the
+  "below target" line under the Target instead of the plan figure; "not added to
+  the total" reading as if Vivek's figures were lost; the order of the extra
+  step between G1 and G2; the normal case not coming first in the plan.
+- Gaps found in what I built or claimed (6): the pop-up message that stayed
+  after the brand split was added (F2); Haroon counted as owing a plan after
+  passing everything on; the Target vs Actuals people table I said showed "Not
+  started"; My Plans still letting Haroon plan; the manual refresh after a
+  Team Targets change; an open item I said was missing that he had already
+  checked.
+- Did not understand me and had to ask again (5): where Vivek's figures go;
+  the brand-split comparison (what is compared with what, twice); what I1 was
+  about; what "note it in Business-Rules" meant.
+- Process (1): I proposed commits before the late code had been reviewed; he
+  asked whether it had been ("We have not done code-review of all the code
+  fixes we made right?"). The rule already exists (`cabio-e2e-testing`, "code
+  that lands after the review is reviewed before the next step"), and a shell
+  guard reminds at each code commit.
+- What worked: 42 of 43 E2E steps passed in one day; I2 run in the browser;
+  J rehearsed safely and held back; his idea of a warning instead of a refusal
+  was simpler and was built the same evening.
+- No tool check proposed; no tracker change.

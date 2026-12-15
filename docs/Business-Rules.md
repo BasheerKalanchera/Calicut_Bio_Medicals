@@ -92,7 +92,9 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   to someone with people reporting to them in that SBU, never to Admin or
   General Manager. One brand split covers the whole plan, "My team" included.
   The plan still needs at least one hospital. *(Target Plan Fixes D2–D4,
-  Basheer, 2026-12-12. Built on the Build branch, reaches Dev at the merge.)*
+  Basheer, 2026-12-12.)* On a new plan the box starts at the total of the
+  targets the manager has given their reps for that quarter, and can be
+  changed. *(D15, Basheer, 2026-12-15; built.)*
 * **Constraints:** at least one hospital; each hospital at most once per
   plan; only hospitals in the salesperson's own area (their zones), except
   Admin, General Manager and SBU Manager, who may plan any hospital. A plan
@@ -197,8 +199,7 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   of the SBU (today the Area Managers), against the SBU target. The General
   Manager sells too, so gets the same line as other managers; Admin doesn't,
   so Admin's line ends at "isn't passed on yet." *(Target Plan Fixes D1,
-  Basheer, 2026-12-11 and 13; built on the Build branch, reaches Dev at the
-  merge.)*
+  Basheer, 2026-12-11 and 13; on `main` and Dev since 15 Dec.)*
 * **Target vs Actuals:** an Area Manager's "Your team" row is measured
   against the Area Manager's own target; each rep's target shows beside
   their plan. In a manager's own row, Plan is their committed figure
@@ -237,12 +238,25 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   moved to another SBU while still reporting to the manager, stays in the
   manager's row. A deactivated manager's sent plan still counts, and their
   reps' plans don't until they get a new manager.
+* **General Manager with nothing left to plan:** the General Manager is
+  expected to plan only the part of the SBU target he has not passed on (the
+  SBU target less his managers' targets). When that is ₹0, he is left out of
+  "N of M haven't submitted", My Plans (Quarter and Annual view) and his row
+  on Team Plans say "Nothing to plan — full target passed on" with no Plan
+  button, and the server refuses a new plan from him for that quarter. A plan
+  he already has shows as normal. If it is a draft or a rejected plan, its
+  pop-up warns "You have passed the whole target on. Submitting this plan
+  takes the total above the SBU target; the approver can reject it." and he
+  decides whether to send it; he is not blocked. Area Managers keep planning
+  as before, because every Area Manager sells. Capping his plan at the part
+  not passed on is not built (`docs/Backlog.md` "Cap the General Manager's
+  plan at the part of the target not passed on").
 * **Limit:** the roll-up is one level deep (`docs/Backlog.md` "Target figures
   with three levels").
 * **Origin:** Basheer and Haroon, 2026-11-06/07; Target Plan Fixes D5–D7, D9,
-  D13, D14 (Basheer, 2026-12-11 to 13). Build:
-  `docs/Target-Plan-Fixes-Implementation-Plan.md`. Built on the Build branch,
-  reaches Dev at the merge.
+  D13, D14, D16 (Basheer, 2026-12-11 to 15). Build:
+  `docs/Target-Plan-Fixes-Implementation-Plan.md`. On `main` and Dev since
+  15 Dec; D16 built in `98450de`.
 
 ---
 

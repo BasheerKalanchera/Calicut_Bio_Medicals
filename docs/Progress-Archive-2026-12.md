@@ -1817,6 +1817,32 @@ The Plan & Chore 1 note was over 9,000 characters; these lines moved here word f
   `docs/Physical-Schema.sql` regenerated, committed `cdf2537`, pushed.
 - Not tried on screen. Next: Build & Test reviews `b40767c`, then the E2E.
 
+## 2026-12-15 — Target Plan Fixes: review after the merge (Build & Test)
+
+- `/code-review` (medium) of `c031968`, `473bc89` and `b40767c`: no serious
+  bugs, nothing against D1–D14. Three minor points; (1) and (3) fixed the
+  same day, (2) was already in Backlog. (1) Team
+  Plans Annual view spins for ever if the SBU list fails to load (Admin/GM);
+  (2) a manager's "likely finish" adds team Won to own Expected only (no
+  screen shows it); (3) Target vs Actuals sends a manager the last approved
+  amount of a rep's plan now back in draft (not shown on screen; older code).
+- On `main`: pytest 1986 passed, 10 skipped; ruff, tsc clean; lint 0 errors;
+  `npm test` 70; Dev `alembic current` = `0072 (head)`.
+- After the two fixes: pytest 1988 passed, 10 skipped; ruff, tsc clean;
+  lint 0 errors; `npm test` 70. Committed and pushed, `f3d9e27`.
+- Test plan corrected to the built screens (D1, G1, G4, H3, I1, amounts) and
+  Year view date and phone steps added: 40 steps (Basheer's yes).
+- E2E, D1 (Basheer's yes to each): in the manager's Team Plans row,
+  "reports to" moved above "Figure:" and "Reps:", those two words made bold,
+  and "waiting for <manager>" now reads "waiting for approval". In the
+  small-fixes batch, not committed; tsc, lint, `npm test` 70 pass.
+- E2E plan: the four separate date checks removed (Basheer), 36 steps. Three
+  were written with the plan (12 Dec), one added at the review; none had
+  been checked against whether the screen shows a date.
+- Testing rule changed (Basheer): a date is checked only where a screen
+  shows one, inside the step that opens it (`cabio-e2e-testing` skill,
+  rules history, Date Format Sweep plan D9).
+
 ## 2026-12-15 — Weekly usage check vs 1 and 8 Dec (Plan & Chore)
 
 Step by step, each with Basheer's yes. Sources: UAT server log 8 Dec 11:11
@@ -1908,6 +1934,138 @@ description, flagged as not explicitly approved), a "Retired" note added to the
 old plan as its last edit, `.claude/hooks/retired-files-guard.sh` refuses
 further saves to it (2 tests). CLAUDE.md 42 → 41 bullets (counted). Left in
 step 4: rules 14, 15, 40, 59 B and C.
+
+## 2026-12-15 — Pop-up red message stayed after a button fixed the form (Build & Test)
+
+Found by Basheer at E2E step F2 (Plan & Coverage pop-up, Nishad K V): pressing
+**Submit for approval** with the EDAN amount typed but not **Add**ed gave the
+"brand amounts add up to ₹0.00L" message, correctly; it then stayed after
+**Add**. The message cleared only on typing or choosing from a list, so the
+buttons that change a form (**Add**, the **×** removes) left it showing. Fixed
+in the shared frame (`FormModal.tsx`): any button click inside a pop-up now
+clears it. Test added; npm test 71 pass, tsc and lint pass. Not committed —
+in the small-fixes batch.
+
+## 2026-12-15 — "My team" starts at the targets given to reps (Build & Test, E2E pause)
+
+At G1 Basheer found "Vivek ₹45 L, but Arun sets aside ₹40 L" confusing: the E2E
+had started with the exception case. Options weighed: no box (the app adds
+up; would reverse Haroon's confirmed 6–7 Nov decision), the box locked to the
+targets given (rejected: Arun could not bridge a rep's shortfall, a typed ₹10 L
+more in own hospitals would read ₹70 L against ₹60 L of hospitals), and the box
+starting at the targets given but editable. Basheer chose the last: D15 in the
+plan and Business-Rules ("more flexible"). Built in `TargetPlanDialog.tsx`: a
+new plan follows the total of the reps' targets until the manager types; a
+saved plan keeps its figure. A gap-line wording idea was dropped. Test plan
+gets section E2 (normal case in Jan–Mar after removing Arun's plan; the
+exception stays for G and H). Not committed: a feature change of its own, not
+the small-fixes batch.
+
+## 2026-12-15 — E2 run, and the "below target" line moved (Build & Test)
+
+E2 steps 1–5 passed. Step 1 removed Arun Adarsh's Jan–Mar plan from Dev (₹55.00L
+waiting, with its hospital and 2 brand lines; Basheer's yes; read back after).
+"My team" opened at ₹45 L on the new plan (D15 works). At step 5 Basheer saw
+"₹5.0L below target" printed under the Target number in Arun's Team Plans card:
+the words compare the plan (₹55.0L) with the target (₹60.0L), so they belong
+under the Amount. Moved in `TargetPlanningScreen.tsx` (Amount cell, not
+Target cell); test plan phone step G5 reworded. tsc, lint, npm test 71 pass.
+Not committed — in the small-fixes batch.
+
+## 2026-12-15 — G1: wording under a rep, and "1 of 4 haven't submitted" (Build & Test)
+
+Team Plans, Vivek's row read "part of Arun Adarsh's figure — not added to the
+total", which sounds as if his plan is left out of the total; it is counted,
+inside Arun's figure (D5). Now "included in Arun Adarsh's figure" (and "not
+counted separately" with no manager). One function, `notAddedText` in
+`TargetPlanningScreen.tsx`, so Target vs Actuals' people list changes too; G1
+in the test plan reworded. tsc and 71 tests pass; in the small-fixes batch.
+
+Haroon's Team Plans showed "1 of 4 haven't submitted". The four are Haroon,
+Arun, Nishad and Vivek: the roster lists every active person in the SBU plus
+the General Manager on every SBU (`repository.roster`, from the Target-Coverage
+Roster plan, 5 Oct), and a person with no plan counts as not submitted
+(`_not_submitted`, `service.py`). Haroon passed the whole ₹100 L down and has no
+Critical Care plan, so he is counted as someone who hasn't submitted. Not part
+of this fix; behaviour as built in October. Basheer's rule: the GM plans only
+what he has not passed on; at ₹0 he is not expected to plan. **Decided as D16**
+(Haroon only; Area Managers unchanged, every one sells).
+
+**D16 built (uncommitted).** `_build_roster` marks the GM `nothing_to_plan`
+when the managers' targets (people whose plans count, GM excluded) add up to
+the SBU target; `_not_submitted` and both `roster_count`s skip him while he has
+no plan started (a draft, rejected or sent plan shows as normal). New flag on
+`TargetRosterPerson`; Haroon's Team Plans row reads "Nothing to plan — full
+target passed on". Target vs Actuals people table is unchanged: it shows
+"No approved plan" in Won % for Haroon (I first said "Not started"; wrong,
+Basheer corrected it) — but its "haven't submitted" line shares the count.
+4+1 tests added; full pytest 1993 passed, ruff, tsc, lint, 71 frontend tests
+pass. `/code-review` medium: two "important" findings (reps double-counted;
+unsubmitted managers left out) were wrong on reading `counting_owner_ids_stmt`
+— `counts` is by reporting line only, so reps under a manager are already
+excluded and an unsubmitted manager still counts. One valid nit fixed (a GM
+with a draft was dropped from the count). Other nits left: FormModal clears on
+any button (agreed at F2); autofill derived per render (D15 as agreed);
+`api.ts` regenerates at commit time.
+
+## 2026-12-15 — I2 pass, J dry run, review of the late code (Build & Test)
+- **I2 Pass (Year view at 390 px, run by Claude in Chrome as Haroon, Critical
+  Care, FY 2026-27):** page and card list never wider than the screen, nothing
+  past the card edge. The Year view has no arrows to open
+  (`TargetVsActualsYear.tsx`). 42 of 43 steps done; J is the only one left.
+- **J dry run (Dev, rolled back, nothing changed):** script
+  `dev_remove_jan_mar_2027_e2e.py` (session scratchpad) would remove the
+  E2E's Jan–Mar 2027 data: 3 Critical Care plans (Arun rejected ₹65 L, Nishad
+  ₹40 L, Vivek ₹45 L) with their hospital, brand-split and notification rows,
+  3 person targets, the 2027 seasonal pattern, EDAN and Maquet's 2027 year
+  targets and 8 quarter rows. Kept: the 2026 data, Medion's ₹10 L (by hand)
+  and three older 2027-Q1 (Apr–Jun) plans from 13 Oct. **Apply deferred to
+  16 Dec morning (Basheer: not urgent); needs his explicit yes first.**
+- **`/code-review` medium on the late code** (server refusal, My Plans Plan
+  button, Team Targets reload, pop-up red message): 1 important and 4 nits.
+  Important: a General Manager with a saved draft or rejected plan can still
+  submit it after passing the whole target on (the refusal covers new plans
+  only). Basheer chose a warning, not a refusal (his words: Haroon decides,
+  the Admin can reject). Built: `_build_roster` sets `nothing_to_plan` for
+  not-started, draft and rejected plans; `TargetPlanDialog.tsx` shows an amber
+  warning; the draft still counts in "N of M". Nits left as they are (managers
+  off the roster not summed; red message clears on any button; autofill appears
+  when reps' targets load; Plan button shows until the roster loads).
+  pytest 1997 passed, 10 skipped; ruff, tsc, lint (0 errors), 71 npm tests
+  pass. The warning change was reviewed afterwards (next entry).
+
+## 2026-12-15 — Warning reviewed; D15 and D16 committed and pushed (Build & Test)
+- **`/code-review` medium on the warning change:** 1 "important" and 4 nits.
+  The "important" said people with narrower access might see a different
+  "nothing to plan" flag. Read from the code and checked with Basheer: the
+  General Manager's roster row is hidden from everyone but Admin and General
+  Manager (his record has no SBU, so an SBU Manager's scope never matches), so
+  the flag cannot differ between viewers. Not a fault. The nits (create-only
+  check, a manager off the roster not summed, no amber line on the New-plan
+  pop-up, Plan button until the roster loads) are in the Backlog entry "Cap the
+  General Manager's plan at the part of the target not passed on".
+- **Read-only Dev check (admin connection, rolled back, nothing changed):**
+  Haroon Sidheeq is the active General Manager with no SBU; he also sits on
+  both SBU rosters. His plans: Critical Care Apr–Jun 2026 approved ₹80 L,
+  Imaging Apr–Jun approved ₹120 L, Critical Care Oct–Dec pending ₹20 L,
+  Imaging Oct–Dec approved ₹30 L. None for Jan–Mar 2027, so no draft or
+  rejected plan exists and the amber warning cannot appear on Dev as things
+  stand. Critical Care Jan–Mar 2027 managers' targets: Arun ₹60 L, Nishad ₹40 L
+  (Vivek ₹45 L is a rep) = ₹100 L, so Haroon has nothing to plan there.
+- **Commits, both pushed to `main`:** `6a571b4` (`feat:` D15, the "My team"
+  box starts at the targets given to reps; `TargetPlanDialog.tsx`, the D15 hunk
+  only) and `98450de` (`fix:` D16 plus the E2E's wording fixes, 12 files;
+  `api.ts` regenerated, adds `nothing_to_plan`). Checks before both: pytest
+  1997 passed, 10 skipped; ruff, tsc and lint (0 errors) clean; 71 npm tests.
+- **On-screen look at the warning moved to 16 Dec, before J** (Basheer). It
+  needs a draft Haroon plan for Critical Care Jan–Mar 2027, so J must come
+  after it. Method: Arun to ₹50 L, Haroon saves a draft (₹10 L), Arun back to
+  ₹60 L, open the draft, see the amber line. Dev backend to be restarted
+  first. Added to the test plan as step G8 (42 of 44 steps done, G8 and J left).
+- Docs batch written the same evening: BR-PL-13 (D16 rule and the warning),
+  BR-PL-12 wording, plan and test plan Built lines, one Backlog entry, handover
+  note. The brand-targets-per-person plan is Plan & Chore 2's and is not part of
+  this batch.
 
 ## 2026-12-15 — Team meeting briefing and brand targets per person (Plan & Chore 2)
 - Target and Plan meetings: Basheer's answers — two parts (setting targets

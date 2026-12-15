@@ -62,13 +62,13 @@ live-data section, a Simple/Complex tag on each step, or a phone-layout step.
 - A `[Complex: phone layout]` step per screen, card or pop-up added or
   changed: Basheer checks 390, 768 and 1280 px, every row, arrow and tab
   opened, told exactly what to open. *(2026-10-25, 2026-10-29)*
-- **Visual date check on every screen**: every plan has a
-  `[Complex: visual check]` step per screen, card or pop-up it touches,
-  where Basheer confirms every date shown reads "11 Dec 2026" or
-  "11 Dec 2026, 10:51 AM" (My Work: Date Format Sweep plan D3) — no
-  "2026-12-12", no "12/11/2026", no "Sept", no lowercase am/pm. The code
-  check can't see every date; this is the safety net (Date Format Sweep
-  plan D9). *(2026-12-12)*
+- **Date check only where a date shows**: read the screen's code first. If
+  it shows a full date, the step that opens that screen names the line and
+  how it reads ("as of 15 Dec 2026"); no separate date step. No full date,
+  no check. The style is "11 Dec 2026" or "11 Dec 2026, 10:51 AM" (My
+  Work: Date Format Sweep plan D3) — no "2026-12-12", no "12/11/2026", no
+  "Sept", no lowercase am/pm. The code check can't see every date; this is
+  the safety net (Date Format Sweep plan D9). *(2026-12-12, 2026-12-15)*
 - Permission or visibility features: a hide-check case — a real person who
   must NOT see a row, picked from live data. *(2026-10-04)*
 - Saves to the shared Dev DB are planned as "Basheer clicks, Claude watches"

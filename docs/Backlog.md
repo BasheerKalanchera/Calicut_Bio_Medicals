@@ -577,6 +577,29 @@ is not decided.
 (Today: `set_annual` reads only that year's `sbu_seasonal_pattern`;
 `brand_annual_target.pct_*` is per brand per year.)
 
+### Cap the General Manager's plan at the part of the target not passed on — not started (Basheer, 2026-12-15)
+
+Today (Target Plan Fixes D16, `98450de`): when the General Manager has
+passed the whole SBU target on, he cannot start a plan and is left out of
+"N of M haven't submitted"; a draft or rejected plan he already has can
+still be sent, after an amber warning, and the approver can reject it
+(Basheer chose a warning over a refusal, 15 Dec). Not built: a hard cap, so
+his plan can never go above the SBU target less his managers' targets. Build
+it only if a plan sent over the line turns out to cause trouble.
+
+Leftovers from the 15 Dec code reviews, all small, none changes what is saved:
+- The "passed on" sum leaves out a manager who has left the roster but still
+  holds a target, so the General Manager can look like he has something to
+  plan when the target is in fact fully given out.
+- A new plan from him is refused only after he saves it; the pop-up shows no
+  warning first. Hardly reachable: My Plans hides the Plan button for him in
+  that state.
+- On the plan pop-up, "My team" fills in when the reps' targets finish
+  loading, not before; My Plans shows the Plan button until the roster has
+  loaded.
+- Checked 15 Dec: Haroon's record has no SBU, so an SBU Manager never sees
+  his row; the "nothing to plan" flag cannot differ between viewers.
+
 ### Target vs Actuals: a manager's "likely finish" leaves out the reps' expected — no screen shows it (2026-12-14)
 
 A manager's Won is their team's, but the "likely finish" the server works
