@@ -103,3 +103,20 @@ describe("FormModal with a date box", () => {
     expect(refusal()).toBeNull();
   });
 });
+
+describe("FormModal's red message and buttons inside the form", () => {
+  it("goes away when a button changes the form", async () => {
+    const refuse = async () => {
+      throw new Error("Brands do not add up.");
+    };
+    render(
+      <FormModal isOpen onClose={() => {}} title="Edit" onSubmit={refuse}>
+        <button type="button">Add</button>
+      </FormModal>,
+    );
+    await save();
+    expect(screen.queryByText("Brands do not add up.")).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(screen.queryByText("Brands do not add up.")).toBeNull();
+  });
+});

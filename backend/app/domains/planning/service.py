@@ -98,10 +98,25 @@ class TargetPlanService:
         repository: TargetPlanRepository,
         brand_repository: BrandRepository,
         notification_service: NotificationService,
+        roster_repository: TargetVsActualRepository,
     ):
         self.repository = repository
         self.brand_repository = brand_repository
         self.notification_service = notification_service
+        self.roster_repository = roster_repository
+
+    def _check_something_to_plan(self, sbu_id: uuid.UUID, planning_period: str, *, current_user: UserProfile) -> None:
+        """D16: a General Manager who has passed the whole SBU target on has
+        nothing left to plan. Uses the roster's own calculation, so the screen
+        and this check always agree."""
+        if current_user.role.role_name != "General Manager":
+            return
+        roster = _build_roster(self.roster_repository, current_user, sbu_id, planning_period)
+        if any(e.user_id == current_user.id and e.nothing_to_plan for e in roster):
+            raise ValidationError(
+                "You have passed the whole target on, so there is nothing left for you to plan "
+                "in this quarter."
+            )
 
     def _notify_submitted(self, target_plan: TargetPlan, current_user: UserProfile) -> None:
         """D18: the owner's own manager hears a plan was submitted or revised;
@@ -340,6 +355,7 @@ class TargetPlanService:
             raise ConflictError(
                 f"You already have a plan for {data.planning_period} in this SBU."
             )
+        self._check_something_to_plan(data.sbu_id, data.planning_period, current_user=current_user)
         self._check_team_amount(data.team_amount_lakhs, sbu_id=data.sbu_id, current_user=current_user)
         total, accounts_by_id = self._validate_accounts(
             data.accounts, current_user=current_user, submit=data.submit, team_amount=data.team_amount_lakhs
@@ -554,6 +570,8 @@ class BrandVendorTargetService:
 
 _ZERO = Decimal("0")
 _CENT = Decimal("0.01")
+# A plan that has not been sent (or was sent back): counts nothing yet.
+_NOT_SENT_STATUSES = (RosterStatus.NOT_STARTED, RosterStatus.DRAFT, RosterStatus.REJECTED)
 
 
 def _percent_of_target(won: Decimal, target: Decimal | None) -> Decimal | None:
@@ -582,15 +600,28 @@ class _RosterEntry:
     counts: bool = True
     # What adds to the totals: own_figure if the plan counts, else 0.
     counted: Decimal = _ZERO
+    # D16: the General Manager has passed the whole SBU target on, so there is
+    # nothing left for him to plan.
+    nothing_to_plan: bool = False
 
     @property
     def submitted(self) -> bool:
         return self.status in SUBMITTED_PLAN_STATUSES
 
+    @property
+    def expected(self) -> bool:
+        """On the roster and expected to send a plan (a plan he already started still shows)."""
+        return self.on_roster and not (self.nothing_to_plan and self.status == RosterStatus.NOT_STARTED)
+
 
 def _not_submitted(roster: list[_RosterEntry]) -> int:
     """The N in "N of M haven't submitted" -- one definition for both screens."""
-    return sum(1 for e in roster if e.on_roster and not e.submitted)
+    return sum(1 for e in roster if e.expected and not e.submitted)
+
+
+def _roster_count(roster: list[_RosterEntry]) -> int:
+    """The M in "N of M haven't submitted" -- one definition for both screens."""
+    return sum(1 for e in roster if e.expected)
 
 
 def _build_roster(
@@ -618,6 +649,23 @@ def _build_roster(
     for entry in entries.values():
         entry.counts = entry.user_id in counting
         entry.counted = entry.own_figure if entry.counts else _ZERO
+    # D16: the General Manager plans only what he has not passed on (the SBU
+    # target less his managers' targets); at ₹0 there is nothing to plan. Also
+    # true for his draft or rejected plan, so the plan pop-up can warn before he
+    # sends it; a plan already sent or approved is left alone.
+    general_managers = [
+        e
+        for e in entries.values()
+        if e.on_roster and e.is_general_manager and e.status in _NOT_SENT_STATUSES
+    ]
+    if general_managers:
+        sbu_target = repo.active_sbu_targets(planning_period).get(sbu_id)
+        if sbu_target:
+            targets = repo.person_targets(sbu_id, planning_period)
+            managers = [e for e in entries.values() if e.on_roster and e.counts and not e.is_general_manager]
+            passed_on = sum((targets.get(e.user_id, _ZERO) for e in managers), _ZERO)
+            for gm in general_managers:
+                gm.nothing_to_plan = passed_on >= sbu_target
     return list(entries.values())
 
 
@@ -1228,7 +1276,7 @@ class TargetVsActualService:
             likely_finish_lakhs=won + (expected or _ZERO),
             percent_of_target=_percent_of_target(won, planned),
             no_po_date_count=sum(p.no_po_date for p in people.values()),
-            roster_count=len(roster_ids),
+            roster_count=_roster_count(roster),
             not_submitted_count=not_submitted,
             sbu_row=sbu_row,
             company_row=company_row,
@@ -1408,6 +1456,7 @@ class TargetVsActualService:
                     counts=e.counts,
                     target_lakhs=targets.get(e.user_id),
                     figure_not_sent=not_sent(e),
+                    nothing_to_plan=e.nothing_to_plan,
                     reps_total_lakhs=reps_total(e),
                     previous_approved_total_lakhs=e.plan.previous_approved_total_lakhs if visible else None,
                     plan=TargetPlanResponse.model_validate(e.plan) if visible else None,
@@ -1417,7 +1466,7 @@ class TargetVsActualService:
             sbu_id=sbu_id,
             planning_period=planning_period,
             total_lakhs=sum((e.counted for e in roster), _ZERO),
-            roster_count=sum(1 for e in roster if e.on_roster),
+            roster_count=_roster_count(roster),
             not_submitted_count=_not_submitted(roster),
             not_sent_manager_count=sum(1 for e in roster if not_sent(e)),
             people=rows,

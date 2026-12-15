@@ -9,7 +9,11 @@ from app.core.exceptions import AuthorizationError, ConflictError, NotFoundError
 from app.domains.notification.service import NotificationService
 from app.domains.organization.models import UserProfile
 from app.domains.planning.models import BrandVendorTarget, TargetPlan
-from app.domains.planning.repository import BrandVendorTargetRepository, TargetPlanRepository
+from app.domains.planning.repository import (
+    BrandVendorTargetRepository,
+    TargetPlanRepository,
+    TargetVsActualRepository,
+)
 from app.domains.planning.schemas import (
     BrandSplitEntry,
     BrandVendorTargetSet,
@@ -107,7 +111,11 @@ def _make_brand_repo(*, has_brands: bool = False) -> MagicMock:
 
 
 def _make_service(
-    repo: MagicMock, *, has_brands: bool = False, notification_service: MagicMock | None = None
+    repo: MagicMock,
+    *,
+    has_brands: bool = False,
+    notification_service: MagicMock | None = None,
+    roster_repository: MagicMock | None = None,
 ) -> TargetPlanService:
     """Tests that don't care about brand splits default to `has_brands=False`
     -- _apply_brand_splits becomes a no-op, preserving pre-Brand-Level-
@@ -117,6 +125,7 @@ def _make_service(
         repository=repo,
         brand_repository=_make_brand_repo(has_brands=has_brands),
         notification_service=notification_service or MagicMock(spec=NotificationService),
+        roster_repository=roster_repository or MagicMock(),
     )
 
 
@@ -140,6 +149,55 @@ class TestCreateTargetPlan:
 
         with pytest.raises(ConflictError, match="already have a plan"):
             service.create_target_plan(data, current_user=current_user)
+
+
+class TestGeneralManagerWithNothingToPlan:
+    """Target Plan Fixes D16: a General Manager who passed the whole SBU target
+    on can't start a plan for that quarter."""
+
+    @staticmethod
+    def _roster_repo(gm: MagicMock, sbu_target: str, nishad_target: str) -> MagicMock:
+        arun, nishad = uuid.uuid4(), uuid.uuid4()
+        roster_repo = MagicMock(spec=TargetVsActualRepository)
+        roster_repo.roster.return_value = [
+            (gm.id, "Haroon", "General Manager"),
+            (arun, "Arun", "Area Manager"),
+            (nishad, "Nishad", "Area Manager"),
+        ]
+        roster_repo.list_plans.return_value = []
+        roster_repo.counting_owner_ids.side_effect = lambda ids: set(ids)
+        roster_repo.active_sbu_targets.return_value = {SBU_ID: Decimal(sbu_target)}
+        roster_repo.person_targets.return_value = {arun: Decimal("60"), nishad: Decimal(nishad_target)}
+        return roster_repo
+
+    def test_cannot_start_a_plan_when_the_whole_target_is_passed_on(self):
+        gm = _make_user("General Manager", sbu_id=None)
+        repo = _make_repo()
+        service = _make_service(repo, roster_repository=self._roster_repo(gm, "100", "40"))
+        data = TargetPlanCreate(sbu_id=SBU_ID, planning_period="2026-Q4", accounts=_entries("5"))
+
+        with pytest.raises(ValidationError, match="nothing left for you to plan"):
+            service.create_target_plan(data, current_user=gm)
+
+        repo.create.assert_not_called()
+
+    def test_can_start_a_plan_when_part_of_the_target_is_left(self):
+        gm = _make_user("General Manager", sbu_id=None)
+        service = _make_service(_make_repo(), roster_repository=self._roster_repo(gm, "100", "35"))
+        data = TargetPlanCreate(sbu_id=SBU_ID, planning_period="2026-Q4", accounts=_entries("5"))
+
+        result, _warnings = service.create_target_plan(data, current_user=gm)
+
+        assert result.status == "PENDING_APPROVAL"
+
+    def test_other_roles_are_not_checked(self):
+        roster_repo = MagicMock(spec=TargetVsActualRepository)
+        service = _make_service(_make_repo(), roster_repository=roster_repo)
+        data = TargetPlanCreate(sbu_id=SBU_ID, planning_period="2026-Q4", accounts=_entries("5"))
+
+        service.create_target_plan(data, current_user=_make_user("SBU Manager"))
+
+        roster_repo.roster.assert_not_called()
 
 
 class TestTeamAmount:

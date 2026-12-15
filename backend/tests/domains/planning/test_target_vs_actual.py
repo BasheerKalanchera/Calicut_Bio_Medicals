@@ -1056,6 +1056,67 @@ def test_roster_and_target_vs_actuals_agree_on_people_statuses_and_total(monkeyp
     assert (roster.roster_count, roster.not_submitted_count) == (card.roster_count, card.not_submitted_count)
 
 
+# --- D16: the General Manager plans only what he has not passed on ----------
+
+
+def _gm_roster(monkeypatch, sbu_target, passed_on, gm_plan=None):
+    gm, arun, nishad = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    repo = _repo(
+        roster=[(gm, "Haroon", "General Manager"), (arun, "Arun"), (nishad, "Nishad")],
+        active_sbu_targets={SBU_ID: sbu_target},
+        person_targets={arun: Decimal(passed_on[0]), nishad: Decimal(passed_on[1])},
+        list_plans=[
+            _plan(arun, "Arun", [(uuid.uuid4(), "H1", "55")], status="APPROVED"),
+            _plan(nishad, "Nishad", [(uuid.uuid4(), "H2", "40")], status="PENDING_APPROVAL"),
+            *([_plan(gm, "Haroon", [(uuid.uuid4(), "H3", "5")], status=gm_plan)] if gm_plan else []),
+        ],
+    )
+    user = _user_with_role("General Manager", sbu_id=None)
+    return repo, _roster(repo, monkeypatch, user=user), user
+
+
+def test_gm_who_passed_on_the_whole_target_has_nothing_to_plan_and_is_not_counted(monkeypatch):
+    repo, roster, user = _gm_roster(monkeypatch, Decimal("100"), ("60", "40"))
+    haroon = next(p for p in roster.people if p.display_name == "Haroon")
+    assert (haroon.nothing_to_plan, haroon.plan_status) == (True, RosterStatus.NOT_STARTED)
+    assert (roster.roster_count, roster.not_submitted_count) == (2, 0)
+    # Target vs Actuals card says the same.
+    card = TargetVsActualService(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
+    assert (card.roster_count, card.not_submitted_count) == (2, 0)
+    # He still has his row on the card.
+    assert "Haroon" in [p.display_name for p in card.people]
+
+
+def test_gm_with_part_of_the_target_left_is_still_expected_to_plan(monkeypatch):
+    _, roster, _ = _gm_roster(monkeypatch, Decimal("100"), ("60", "30"))
+    haroon = next(p for p in roster.people if p.display_name == "Haroon")
+    assert haroon.nothing_to_plan is False
+    assert (roster.roster_count, roster.not_submitted_count) == (3, 1)
+
+
+def test_gm_with_no_sbu_target_set_is_still_expected_to_plan(monkeypatch):
+    _, roster, _ = _gm_roster(monkeypatch, None, ("60", "40"))
+    assert next(p for p in roster.people if p.display_name == "Haroon").nothing_to_plan is False
+    assert (roster.roster_count, roster.not_submitted_count) == (3, 1)
+
+
+@pytest.mark.parametrize("plan_status", ["DRAFT", "REJECTED"])
+def test_gm_with_an_unsent_plan_is_flagged_but_still_counts_as_not_submitted(monkeypatch, plan_status):
+    # His row shows the Draft/Rejected chip, so the totals must not say nothing
+    # is expected; the flag lets the plan pop-up warn before he sends it.
+    _, roster, _ = _gm_roster(monkeypatch, Decimal("100"), ("60", "40"), gm_plan=plan_status)
+    haroon = next(p for p in roster.people if p.display_name == "Haroon")
+    assert (haroon.nothing_to_plan, haroon.plan_status) == (True, RosterStatus(plan_status))
+    assert (roster.roster_count, roster.not_submitted_count) == (3, 1)
+
+
+def test_gm_who_already_has_a_plan_shows_as_normal(monkeypatch):
+    _, roster, _ = _gm_roster(monkeypatch, Decimal("100"), ("60", "40"), gm_plan="PENDING_APPROVAL")
+    haroon = next(p for p in roster.people if p.display_name == "Haroon")
+    assert (haroon.nothing_to_plan, haroon.plan_status) == (False, RosterStatus.PENDING_APPROVAL)
+    assert (roster.roster_count, roster.not_submitted_count) == (3, 0)
+
+
 # --- SBU target service -----------------------------------------------------
 
 

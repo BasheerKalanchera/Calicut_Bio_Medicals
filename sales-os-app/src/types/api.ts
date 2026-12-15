@@ -6499,6 +6499,11 @@ export interface components {
              * @default false
              */
             figure_not_sent: boolean;
+            /**
+             * Nothing To Plan
+             * @default false
+             */
+            nothing_to_plan: boolean;
             /** Reps Total Lakhs */
             reps_total_lakhs?: string | null;
             /** Previous Approved Total Lakhs */

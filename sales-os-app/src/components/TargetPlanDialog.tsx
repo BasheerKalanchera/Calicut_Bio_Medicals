@@ -19,6 +19,7 @@ import {
   listEligibleAccounts,
   checkPlanOverlaps,
   createTargetPlan,
+  getTargetRoster,
   getTeamTargets,
   updateTargetPlan,
 } from "../services/targetPlanning";
@@ -85,6 +86,16 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     enabled: !!roleName && !NO_TEAM_AMOUNT_ROLES.has(roleName),
   });
   const hasReports = (teamTargets?.reports.length ?? 0) > 0;
+  // D16: a General Manager who has passed the whole SBU target on can still send
+  // a draft or rejected plan he already has; the pop-up warns him first, and the
+  // approver can reject it. Same request, same cache entry as My Plans.
+  const isGeneralManager = roleName === "General Manager";
+  const { data: roster } = useQuery({
+    queryKey: ["target-plans", "roster", sbuId, period],
+    queryFn: () => getTargetRoster(sbuId, period),
+    enabled: isGeneralManager && !!existing && (existing.status === "DRAFT" || existing.status === "REJECTED"),
+  });
+  const nothingLeftToPlan = roster?.people.some((p) => p.user_id === userProfile?.id && p.nothing_to_plan) ?? false;
   // A new plan starts "My team" at the total of the targets the manager has
   // given their reps (Target Plan Fixes D15); until they type, it follows that
   // total. A saved plan keeps its own figure, and a box the manager has
@@ -281,6 +292,11 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       )}
       {isDraft && (
         <Alert severity="info">This is a draft — only you can see it until you submit it.</Alert>
+      )}
+      {nothingLeftToPlan && (
+        <Alert severity="warning">
+          You have passed the whole target on. Submitting this plan takes the total above the SBU target; the approver can reject it.
+        </Alert>
       )}
 
       {/* My team: the manager's figure for their people, beside the hospital list (D2) */}

@@ -47,7 +47,7 @@ import {
   formatLakhs,
   formatPlanningPeriod,
 } from "../utils/formatter";
-import type { RosterStatus, TargetPlan, TargetPlanSbu, TargetPlanStatus, TargetRosterPerson } from "../types/targetPlanning";
+import type { RosterStatus, TargetPlan, TargetPlanSbu, TargetPlanStatus, TargetRosterPerson, TargetRosterResponse } from "../types/targetPlanning";
 import type { BrandResponse } from "../types/api-aliases";
 import { asTree } from "../utils/reportingTree";
 import TableOrCards, { TocCell, TocMessage, TocRow } from "../components/TableOrCards";
@@ -103,7 +103,11 @@ function StatusChip({ status }: { status: TargetPlanStatus }) {
 
 // A roster row with no plan to show: nobody has started one, or it is
 // someone else's draft (drafts are private to their owner).
-function RosterStatusOnly({ status }: { status: RosterStatus }) {
+function RosterStatusOnly({ status, nothingToPlan }: { status: RosterStatus; nothingToPlan?: boolean }) {
+  // D16: the General Manager has passed the whole SBU target on.
+  if (nothingToPlan && status === "NOT_STARTED") {
+    return <Typography variant="body2" color="text.secondary">Nothing to plan — full target passed on</Typography>;
+  }
   return status === "NOT_STARTED" ? (
     <Chip label="Not started" variant="outlined" size="small" />
   ) : (
@@ -156,14 +160,14 @@ function repsCheckText(who: string, repsTotal: string, teamAmount: string | null
 }
 
 // D6: one rep in the list under a manager who hasn't sent a figure --
-// "Fahad ₹100 L approved", "Gopika ₹40 L waiting for Fazal".
-function repLine(rep: TargetRosterPerson, managerName: string): string {
+// "Fahad ₹100 L approved", "Gopika ₹40 L waiting for approval".
+function repLine(rep: TargetRosterPerson): string {
   const submitted = rep.plan_status === "PENDING_APPROVAL" || rep.plan_status === "APPROVED";
   const amount = submitted && rep.plan ? ` ${formatLakhs(Number(rep.plan.target_amount_lakhs))}` : "";
   const state: Record<RosterStatus, string> = {
     NOT_STARTED: "not started",
     DRAFT: "draft",
-    PENDING_APPROVAL: `waiting for ${managerName}`,
+    PENDING_APPROVAL: "waiting for approval",
     APPROVED: "approved",
     REJECTED: "rejected",
   };
@@ -173,7 +177,7 @@ function repLine(rep: TargetRosterPerson, managerName: string): string {
 // Under a plan that isn't added to the total. The manager's name is missing
 // for someone who has left the team, or whose manager has.
 function notAddedText(managerName: string | null): string {
-  return managerName ? `part of ${managerName}'s figure — not added to the total` : "not added to the total";
+  return managerName ? `included in ${managerName}'s figure` : "not counted separately";
 }
 
 // What one of my own plans adds to my totals. In My Plans this is the plan's
@@ -403,6 +407,10 @@ export default function TargetPlanningScreen({
   // D9: when the viewer is the manager, their reps' plans against their own
   // "My team" figure, as one line above the list.
   const myRosterRow = roster?.people.find((p) => p.user_id === userProfile?.id && p.reps_total_lakhs !== null);
+  // D16: the General Manager who has passed the whole SBU target on has
+  // nothing to plan, so My Plans offers no Plan button for that quarter.
+  const nothingToPlanIn = (quarterRoster: TargetRosterResponse | undefined) =>
+    quarterRoster?.people.some((p) => p.user_id === userProfile?.id && p.nothing_to_plan) ?? false;
   const myRepsCheck =
     myRosterRow && myRosterRow.reps_total_lakhs !== null
       ? repsCheckText("Your", myRosterRow.reps_total_lakhs, myRosterRow.plan?.team_amount_lakhs ?? null)
@@ -737,10 +745,16 @@ export default function TargetPlanningScreen({
                   <TocRow key={sbu.id}>
                     <TocCell title>{sbu.name}</TocCell>
                     <TocCell colSpan={2}>
-                      <Typography color="text.secondary">No plan set for {formatPlanningPeriod(period)} yet.</Typography>
+                      {sbu.id === rollupSbuId && nothingToPlanIn(roster) ? (
+                        <Typography color="text.secondary">Nothing to plan — full target passed on</Typography>
+                      ) : (
+                        <Typography color="text.secondary">No plan set for {formatPlanningPeriod(period)} yet.</Typography>
+                      )}
                     </TocCell>
                     <TocCell action align="right">
-                      <Button size="small" variant="contained" onClick={() => openTargetDialog(period, null, sbu.id)}>Plan</Button>
+                      {!(sbu.id === rollupSbuId && nothingToPlanIn(roster)) && (
+                        <Button size="small" variant="contained" onClick={() => openTargetDialog(period, null, sbu.id)}>Plan</Button>
+                      )}
                     </TocCell>
                   </TocRow>
                 ))}
@@ -761,6 +775,7 @@ export default function TargetPlanningScreen({
                     total
                     subRows={yearQuarters.map((q) => {
                       const t = block.byQuarter[q];
+                      const nothingToPlan = !t && block.sbu.id === rollupSbuId && nothingToPlanIn(annualRosterQueries[yearQuarters.indexOf(q)]?.data);
                       return (
                         <TocRow key={`${block.sbu.id}-${q}`}>
                           <TocCell title sx={{ pl: { sm: 3 }, color: "text.secondary" }}>{formatPlanningPeriod(q)}</TocCell>
@@ -768,11 +783,13 @@ export default function TargetPlanningScreen({
                             {t ? <PlanAmount amount={t.target_amount_lakhs} note={previousApprovedNote(t.status, t.previous_approved_total_lakhs)} /> : "—"}
                           </TocCell>
                           <TocCell label="Status">
-                            {t ? <StatusWithNote target={t} sbuHasBrands={mySbuHasBrands.has(block.sbu.id)} /> : <Typography color="text.secondary" variant="body2">Not set</Typography>}
+                            {t ? <StatusWithNote target={t} sbuHasBrands={mySbuHasBrands.has(block.sbu.id)} /> : <Typography color="text.secondary" variant="body2">{nothingToPlan ? "Nothing to plan — full target passed on" : "Not set"}</Typography>}
                           </TocCell>
                           <TocCell action align="right">
                             {/* "Plan" is the same filled button as in the Quarter view (D17). */}
-                            <Button size="small" variant={t ? "text" : "contained"} onClick={() => openTargetDialog(q, t ?? null, block.sbu.id)}>{!t ? "Plan" : t.status === "DRAFT" ? "Continue" : "Revise"}</Button>
+                            {!nothingToPlan && (
+                              <Button size="small" variant={t ? "text" : "contained"} onClick={() => openTargetDialog(q, t ?? null, block.sbu.id)}>{!t ? "Plan" : t.status === "DRAFT" ? "Continue" : "Revise"}</Button>
+                            )}
                           </TocCell>
                         </TocRow>
                       );
@@ -943,19 +960,20 @@ export default function TargetPlanningScreen({
                           </TocCell>
                           <TocCell title>
                             {p.display_name}
-                            {p.figure_not_sent && (
-                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
-                                Figure: not sent yet
-                              </Typography>
-                            )}
                             {managerName && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
                                 reports to {managerName}
                               </Typography>
                             )}
+                            {p.figure_not_sent && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                                <Box component="span" sx={{ fontWeight: 700, color: "text.primary" }}>Figure:</Box> not sent yet
+                              </Typography>
+                            )}
                             {repsUnder.length > 0 && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
-                                Reps: {repsUnder.map((r) => repLine(r, p.display_name)).join(" · ")}
+                                <Box component="span" sx={{ fontWeight: 700, color: "text.primary" }}>Reps:</Box>{" "}
+                                {repsUnder.map(repLine).join(" · ")}
                               </Typography>
                             )}
                             {repsCheck && (
@@ -967,6 +985,11 @@ export default function TargetPlanningScreen({
                           <TocCell label="Customers" align="right">{t ? customerCount(t) : "—"}</TocCell>
                           <TocCell label="Amount">
                             {t ? <PlanAmount amount={t.target_amount_lakhs} note={note} /> : "—"}
+                            {gapNote && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                                {gapNote}
+                              </Typography>
+                            )}
                             {notAdded && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
                                 {notAddedText(managerName)}
@@ -975,14 +998,9 @@ export default function TargetPlanningScreen({
                           </TocCell>
                           <TocCell label="Target" align="right">
                             {p.target_lakhs !== null ? formatLakhs(Number(p.target_lakhs)) : "—"}
-                            {gapNote && (
-                              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                                {gapNote}
-                              </Typography>
-                            )}
                           </TocCell>
                           <TocCell label="Status">
-                            {t ? <StatusWithNote target={t} sbuHasBrands={rollupSbuHasBrands} /> : <RosterStatusOnly status={p.plan_status} />}
+                            {t ? <StatusWithNote target={t} sbuHasBrands={rollupSbuHasBrands} /> : <RosterStatusOnly status={p.plan_status} nothingToPlan={p.nothing_to_plan} />}
                           </TocCell>
                         </TocRow>
                       </Fragment>

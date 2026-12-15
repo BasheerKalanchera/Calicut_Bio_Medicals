@@ -65,6 +65,7 @@ def _get_service(
         repository=TargetPlanRepository(db),
         brand_repository=BrandRepository(db),
         notification_service=NotificationService(repository=NotificationRepository(db)),
+        roster_repository=TargetVsActualRepository(db),
     )
 
 

@@ -40,6 +40,9 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["planning", "team-targets"] });
     queryClient.invalidateQueries({ queryKey: ["planning", "target-vs-actuals"] });
+    // The roster says whether the General Manager has anything left to plan
+    // (D16), so My Plans and Team Plans follow a target change at once.
+    queryClient.invalidateQueries({ queryKey: ["target-plans", "roster"] });
   };
 
   const handleSave = async () => {

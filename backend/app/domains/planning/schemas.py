@@ -406,6 +406,9 @@ class TargetRosterPerson(BaseModel):
     target_lakhs: Decimal | None = None
     # D6: a manager with reps and no plan that counts.
     figure_not_sent: bool = False
+    # D16: the General Manager has passed the whole SBU target on, so there is
+    # nothing for him to plan; he is left out of "N of M haven't submitted".
+    nothing_to_plan: bool = False
     # D9: their reps' plans (waiting or approved) added up, for a manager
     # whose plan has a "My team" figure to compare it with; else None.
     reps_total_lakhs: Decimal | None = None

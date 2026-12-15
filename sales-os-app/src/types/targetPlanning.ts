@@ -181,6 +181,8 @@ export interface TargetRosterPerson {
   target_lakhs: string | null;
   // D6: a manager with reps and no plan that counts yet.
   figure_not_sent: boolean;
+  // D16: the General Manager has passed the whole SBU target on, nothing to plan.
+  nothing_to_plan: boolean;
   // D9: their reps' plans (waiting or approved) added up, against the manager's
   // "My team" figure; null unless the manager's plan has one.
   reps_total_lakhs: string | null;

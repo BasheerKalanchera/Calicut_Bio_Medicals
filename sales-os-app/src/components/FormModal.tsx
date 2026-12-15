@@ -133,12 +133,14 @@ export default function FormModal({
         // so it never describes a form that has since been corrected. Typing and
         // ticking bubble up as change/input events; a drop-down choice is a click
         // on an option (its menu sits in a portal, but React events still bubble
-        // to this form). The date box sends none of these: it needs its calendar
-        // day, its Clear button and its own typing keys listed here.
+        // to this form). A button (Add, ×, a date's Clear) changes the form
+        // without any of those, so any button click counts too; Save clears
+        // the old message and sets it again if it still applies. The date box
+        // also needs its calendar day and its own typing keys listed here.
         onChange={() => setError(null)}
         onInput={() => setError(null)}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest('[role="option"], [role="gridcell"], button[title="Clear"]')) setError(null);
+          if ((e.target as HTMLElement).closest('button, [role="option"], [role="gridcell"]')) setError(null);
         }}
         onKeyDown={(e) => {
           const tag = (e.target as HTMLElement).tagName;
