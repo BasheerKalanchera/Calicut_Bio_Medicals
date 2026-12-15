@@ -22,6 +22,7 @@ checks. Once machine checks are in place, we can delete the rules."
   (C) scorecard never hand-edited: `.githooks/pre-commit` runs `scripts/generate_scorecard.py --check` when Traceability, `docs/Phase1-Delivery-Scorecard.md` or either `.scratch/phase1-scorecard*.html` is staged, and refuses the commit on a mismatch.
   Rule 59 deleted once B and C are committed — Basheer, 2026-12-14
 - Build order: (1) step 3 deletions first (rules 21, 32, 47, 17; rule 16 line into the pre-E2E review checklist; no build); (2) UAT check, rule 13; (3) "deal" check widened to doc and code saves, rule 5; (4) small checks: rule 14 three settings on queries of protected tables, rule 15 schema file with every migration, rule 28 old sprint plan locked, rules 40/41 Basheer's yes before a commit (one line stays: the yes must be to this commit), rule 59 B and C. Check in before each step — Basheer, 2026-12-14
+- Step (2), UAT check, wider than written: besides a command naming `.env.uat`, it looks inside any script file the command runs for `.env.uat`, and it also refuses opening the UAT web address in the browser (P104). A yes = Basheer's last typed message starts with an approval word and Claude's reply before it names exactly what will run (the script's file name, `.env.uat`, or the UAT web address); only mentioning UAT is not enough ("make it stricter", same day). Not caught: a UAT script running more than was described (P47) — Basheer, 2026-12-15
 
 ## Figures and sources
 
@@ -197,7 +198,10 @@ Nothing in the app changes; Dev and UAT are untouched throughout.
   "Batch docs-only commits" — pointer fixed 14 Dec (Basheer: "Yes. Go
   ahead"): both now name the `plan-and-chore` and `build` skills; message
   text only, 4 shell guard tests pass. Uncommitted, needs its own small
-  commit. Next: step (2), UAT check — check in first.
+  commit.
+- 15 Dec: step (2), UAT check, built (`.claude/hooks/uat_guard.py`, 11 tests
+  pass) and rule 13 deleted from CLAUDE.md in the same commit. Next: step (3),
+  the "deal" check widened — check in first.
 
 ## 4. What could be affected
 

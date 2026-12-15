@@ -25,9 +25,6 @@ Rule origins (the incident behind each dated tag) live in
   first. `Activity` rows are immutable (no DELETE endpoint), so test writes there
   are permanent. Investigative actions (e.g. a read-only query) need announcing
   first too — see "Show before you act".
-- **Safety:** never connect directly to the UAT Supabase project (`backend/.env.uat`)
-  — no queries, size checks, dumps, or scripts, even read-only — without asking
-  Basheer first. State exactly what will run and wait for explicit go-ahead.
 - **Raw SQL on RLS tables:** never trust a zero/low count until all three session
   settings (user, role, SBU) are set and verified — a missing one silently returns
   too few rows. Full recipe in the `cabio-db-and-scripting` skill. *(2026-09-22)*
