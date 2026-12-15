@@ -8,34 +8,33 @@ batch stages with `stage_docs.py plan2`. When it ends with lines still open, the
 them up, or session 1 is offered to merge them._
 
 ## In progress
-- **NOW — Target Plan Fixes and videos 14/14b** (Explainer D23–D27;
-  detail in Progress-Archive 11–12 Dec, Plan & Chore 2). Plan Approved,
-  pushed `146a091`; Build builds steps 1–5 (message 10:52; D6 wording
-  11:26). E2E plan `docs/Target-Plan-Fixes-Manual-E2E-Test-Plan.md`
-  reviewed by Basheer 12 Dec, no changes. Build & Test runs it after the
-  Date Format Sweep build + E2E (Basheer, 12 Dec). Videos 14/14b recorded
-  after that E2E and its clean-up (D27; clean-up script to adapt:
-  `dev_remove_jan_mar_2027_test_plans.py`, copied to this session's
-  scratchpad). Figures settled: Maquet ₹100 L; CC Jan–Mar ₹100 L; Arun
-  ₹60 L, Nishad ₹40 L, Vivek ₹45 L; Arun's own share ₹15 L.
-  Message to Build & Test sent 12 Dec 12:50 (run this E2E after the date
-  sweep). **Next:** wait for Build & Test's E2E result.
-- **Fahad's duplicate Hitha Opportunity (13 Dec; archive 13 Dec, Plan &
-  Chore 2; docs pushed `01b0ccf`):** WhatsApp note sent by Basheer: close the 7 Dec one as Lost,
-  "Other", note "Duplicate of the 31 Aug Opportunity". Fahad: "done"
-  (13 Dec night; archive 14 Dec, Plan & Chore 2). **Waiting for** his
-  answer (question sent by Basheer 14 Dec) on whether he knew the old one existed: decides the lesson of
-  an anonymised "Case C" for the Area Managers' group (recommended 14 Dec).
-  **NOW:** plan Approved 14 Dec (Basheer),
-  `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`, uncommitted.
-  Done 14 Dec (uncommitted): BR-OP-23 in Business-Rules; Backlog "Use
-  this one" (decision 7); early warning widened to all 5 ways in
-  (Basheer; plan decision 8 and BR-OP-23 updated). E2E test plan drafted
-  14 Dec, `docs/Duplicate-Opportunity-Warning-Manual-E2E-Test-Plan.md`
-  (22 steps, Dev check 14 Dec), uncommitted. Decision 9 (14 Dec): early
-  warning is the only check, form locked until "Create anyway", no check
-  on Create; plan, BR-OP-23 and test plan updated. **Next:** Basheer
-  reviews the test plan; then message Build when he says.
+- **NOW — Brand Targets per Person plan (archive 15 Dec, Plan & Chore 2).**
+  `docs/Brand-Targets-Per-Person-Implementation-Plan.md`, Draft: 13 of 23
+  decisions settled. **Next (16 Dec morning):** Basheer's answer on D7 ("Add
+  brand") and D20 (Won column), both explained 15 Dec, and the smaller ones
+  D8–D10, D18, D19, D21–D23. Then: mark Approved; E2E test plan from the
+  template (read-only Dev check, announced first); message to Build & Test,
+  shown to him first: hold Fixes section J, commit the remaining Fixes code
+  (11 files uncommitted, 15 Dec), start Stage 1. Ready by 18 Dec evening →
+  UAT 19 Dec. Also ask: yes to a read-only UAT check that Jan–Mar 2027 brand
+  figures exist there.
+- **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
+  https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (slug
+  `d3919f2d-d3fa-44f7-8706-fb64566f7a2c`, private). **Fix before the call,
+  proposed, not yet agreed:** item 3 drop "Brand(s)"; item 5 → "Brand split:
+  your best guess is fine this quarter" (reword if Stages 1–2 make 19 Dec);
+  item 14 → SBU brand targets set on Brand Target Tracking (Admin/GM login).
+  Call time needed for the WhatsApp date poll. Meeting decisions (archive
+  15 Dec) still to go into `docs/Team-Training-December-Implementation-Plan.md`
+  (Plan & Chore 1's file; check who owns it).
+- **Target Plan Fixes and videos 14/14b** (Explainer D23–D27). E2E done but
+  for section J; J and the videos wait for the last Brand Targets stage's
+  E2E (D6). **Clash:** Build & Test's note has J's clean-up on Dev for 16 Dec
+  morning, on Basheer's yes (dry run done 15 Dec). Tell it to hold, first thing.
+- **Duplicate Opportunity warning:** plan Approved, pushed `244cf75`.
+  **Next:** Basheer reviews the 22-step test plan; message Build when he
+  says. Fahad's answer (did they know the old Hitha one existed?) awaited:
+  decides an anonymised "Case C" (archive 13 and 14 Dec).
 - **Parked until after the Target Plan Fixes E2E** (Basheer, 12 Dec): (1) the manual rewrite
   (A2–A4, "Target & Coverage Planning"), re-drafted from the screen code;
   its "warning still calls it short" line changes with fix 1; (2) 14b

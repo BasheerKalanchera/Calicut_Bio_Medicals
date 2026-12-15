@@ -148,10 +148,12 @@ No new guard: nearly all are explanations not plain enough, or several questions
 
 **Addendum, Plan & Chore 1 wind-up — no further corrections.** Since 16:36: rule 27 deleted, 41 merged into 40, batching rules 42 and 43 moved word for word into the session-start skills, and the shell guard's docs-batch reminder now points to those skills (message text only, 4 tests pass). CLAUDE.md 59 → 43 bullets today (counted). The 19:06 mis-press caused no rework.
 
-## 15 Dec 2026 — 12 corrections
+## 15 Dec 2026 — 13 corrections
 
 Counted from `day_messages.py plan 2026-12-15` (4 sessions, 66 messages). Written by Plan & Chore 1, the first to wind up; Plan & Chore 2 (still running) adds an addendum if it sees more.
 - Plan & Chore 1 (5): the Render key steps didn't say which services to pick (06:51, again 06:54; one); "Explain this" — the UAT check's limit not in plain words (08:18); "Why can't this … be checked again? … Make it stricter" (08:30); "What are these groups" — the rule table shown without explaining its groups (15:10); "stop" during more checks on the D17 review, with no findings shown yet (20:22).
 - Plan & Chore 2 (7), meeting briefing and brand targets: laptop said to be needed, phones work too (15:31); reps asked to bring a brand-wise total they can't know (15:38), and the same for item 3, "you are writing this from the docs not from what is implemented" (15:45); "still not clear why" the brand check was turned down (16:19); reps told to bring a brand breakdown the manager only makes in the meeting (16:40); customer and brand planning confused (17:34); the design too complicated to explain to the team (17:53).
 - Not counted: questions and decisions (07:14, 13:27, 17:25, 17:58, 18:08, 20:57).
 No new guard: plain wording, and the 15:45 slip is already covered by CLAUDE.md ("before a doc describes what a screen does today, read that screen's code"). None touched live data or UAT. Done today: UAT backup and Drive copy; weekly usage check; rule cut-down steps 2–4, CLAUDE.md 43 → 41 (Plan & Chore 1); 14 Dec journal entry, meeting briefing page, Brand Targets per Person plan started (Plan & Chore 2).
+
+**Addendum, Plan & Chore 2 wind-up — 1 more correction** (70 messages now counted): "Didn't understand what you mean by 'Add Brand'" (22:13), a button named in a question without saying what it does. Not counted: 21:42, which added a separate E2E section per stage to the request; 22:13 "Explain how it is done", a question. No guard fits. Done since: Brand Targets per Person plan rewritten in three stages, 13 of its 23 decisions settled.

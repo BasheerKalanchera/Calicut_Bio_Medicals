@@ -1909,6 +1909,38 @@ old plan as its last edit, `.claude/hooks/retired-files-guard.sh` refuses
 further saves to it (2 tests). CLAUDE.md 42 → 41 bullets (counted). Left in
 step 4: rules 14, 15, 40, 59 B and C.
 
+## 2026-12-15 — Team meeting briefing and brand targets per person (Plan & Chore 2)
+- Target and Plan meetings: Basheer's answers — two parts (setting targets
+  and plans in the app; how the app helps reach them); all Kerala teams in
+  Kozhikode (19 or 21 Dec), Bangalore and Mangalore in Bangalore (21, 22 or
+  23 Dec); Target Plan Fixes on UAT before the meetings; a 30-minute
+  briefing call for everyone on 16 Dec. Briefing page published (private):
+  https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ. Laptop or phone both
+  fine (phone layouts passed the Fixes E2E).
+- Mistake Basheer caught: the page told reps to bring brands per customer
+  and their "brand-wise total", written from the docs, not the screens.
+  The code shows a person's target has no brand split; brand figures live
+  only on Brand Target Tracking (Admin/GM), and a plan's brand split is a
+  guess checked only at Haroon's level. Fixes to the page proposed, not
+  yet made.
+- Why per-person brand targets were never built: Brand-Level Target
+  Planning decision 3 (19 Sep) refused a top-down cascade to keep targets
+  self-set; Annual Target Planning D30 (19 Oct) made targets top-down, and
+  D33 kept "one total, not per brand" with no reason written. The 19 Sep
+  reason was never revisited.
+- Seasonal split on Brand Target Tracking: it makes each quarter's SBU
+  target (brands' quarter figures added up), used by the SBU target box,
+  Team Targets and Target vs Actuals' SBU row, and compared with Team
+  committed on Brand Target Tracking.
+- Basheer, 15 Dec: first quarter is about setting targets; brand and
+  customer drill-down is the long-term aim. Recommended finishing the
+  Target Plan Fixes E2E first. Plan started:
+  `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (Draft, D1–D2
+  Basheer, D3–D15 proposed).
+- Open: way 1 for 19 Dec (brand split as a rough guess, option 1 dropped)
+  — not answered; briefing page changes; message to Plan & Chore 1 to
+  record the meeting decisions in the training plan.
+
 ## 2026-12-15 — Rule cut-down write-up, D17 review, wind-up (Plan & Chore)
 
 - Rule cut-down paused until next week (Basheer). Where each of the 41
@@ -1922,3 +1954,19 @@ step 4: rules 14, 15, 40, 59 B and C.
 - One point left from that reading, not checked: if a General Manager covers
   two SBUs, My Plans may still show the Plan button (D16) for the SBU not
   selected, while the server refuses the save. Not sent to Build & Test.
+## 2026-12-15 — Brand Targets per Person: three stages, and a UAT date (Plan & Chore 2)
+- Target Plan Fixes: Basheer dropped D17 (brand check lines) and step 5a;
+  its E2E is done except section J, the clean-up.
+- Basheer's timing: build Brand Targets per Person on Dev now, in three
+  stages (targets, plans, results by brand), each with its own E2E. What
+  has passed by the evening of 18 Dec goes to UAT on 19 Dec; Target Plan
+  Fixes alone is the backup. Replaces "not before the meetings".
+- Plan rewritten: 34 E2E steps and 5 pre-flight checks (counted).
+- Settled (D4–D6, D11–D17): full UAT move on 19 Dec, with the Date Format
+  Sweep too (exception to "UAT moves wait for adoption", in
+  Deployment-Topology); section J and videos 14/14b wait for the last
+  stage's E2E; two splits on a manager's form, "Own Plan" and "My Team".
+- Why a full move (git, 15 Dec): the Fixes need migrations 0070–0072, a
+  strict chain; 121 commits on `main` were not on UAT.
+- Open, parked to 16 Dec morning: D7 ("Add brand", explained), D20 (Won
+  column, explained), D8–D10, D18, D19, D21–D23.

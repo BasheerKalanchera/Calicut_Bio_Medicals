@@ -202,6 +202,10 @@ Features built after the 29 Nov UAT move stay on Dev until the team's use
 of the features already on UAT has gone up after the training (from 11
 Dec). Fixes to what is already on UAT are not held back. How much use is
 enough is not yet decided (Backlog "Adoption first").
+**One exception (Basheer, 2026-12-15):** the 19 Dec 2026 move, for the
+Target and Plan meetings, is a full move of `main`: Activity Types, Hand
+Over Work, Marketing User access and the Date Format Sweep go with it
+(Brand Targets per Person plan, D5).
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**
 Every UAT move of a feature or fix — a full move or a fix ahead of one —
