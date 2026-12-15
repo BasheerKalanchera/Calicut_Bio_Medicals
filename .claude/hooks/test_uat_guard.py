@@ -80,6 +80,24 @@ class Guard(unittest.TestCase):
         self.assertFalse(self.run_guard(no, tool="mcp__claude-in-chrome__navigate",
                                         url="http://localhost:5173/"))
 
+    def test_text_only_written_to_a_file_goes_through(self):
+        # 15 Dec false alarm: an archive note naming the UAT file and a script was refused
+        no = [("assistant", "Done."), ("user", "What next?")]
+        note = "cat >> notes.md <<'EOF'\nRefuses `backend/.env.uat` and `backup_uat.ps1.\nEOF\ntail -3 notes.md"
+        self.assertFalse(self.run_guard(no, note))
+        self.assertFalse(self.run_guard(no, "ls; cat <<EOF > n.md\npython reads_uat.py\nEOF"))
+        # ...but a here-document fed to python is code that runs, so it is still checked
+        code = "python - <<'EOF'\nopen('backend/.env.uat').read()\nEOF"
+        self.assertTrue(self.run_guard(no, code))
+
+    def test_refusal_names_the_script_cleanly(self):
+        no = [("assistant", "Done."), ("user", "What next?")]
+        data = {"tool_name": "Bash", "cwd": self.dir, "transcript_path": transcript(self.dir, no),
+                "tool_input": {"command": "python `pwd`/reads_uat.py"}}
+        out = subprocess.run([sys.executable, "-I", "-X", "utf8", SCRIPT], input=json.dumps(data),
+                             capture_output=True, text=True, encoding="utf-8").stdout
+        self.assertIn("needs in that question: reads_uat.py.", out)
+
     # --- what counts as a yes --------------------------------------------
     def test_yes_to_a_uat_question_goes_through(self):
         for reply in ["yes", "Yes. Go ahead.", "go ahead", "OK, run it", "Proceed"]:

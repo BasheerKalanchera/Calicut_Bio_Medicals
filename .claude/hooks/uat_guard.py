@@ -39,12 +39,27 @@ from session_clock import NOT_TYPED, typed_text  # noqa: E402
 
 UAT_URL = "cabio-sales-os-uat"  # docs/Deployment-Topology.md (UAT frontend on Render)
 ENV_RE = re.compile(r"\.env\.uat\b", re.I)
-SCRIPT_RE = re.compile(r"""[^\s"'<>|;&()]+\.(?:py|ps1|sh)\b""", re.I)
+SCRIPT_RE = re.compile(r"""[^\s"'`<>|;&()]+\.(?:py|ps1|sh)\b""", re.I)
+# A here-document: <<EOF / <<'EOF' / <<-EOF, its text, and the closing line.
+HEREDOC_RE = re.compile(r"""<<-?\s*(['"]?)(\w+)\1[^\n]*\n.*?\n[ \t]*\2[ \t]*(?=\n|$)""", re.S)
 UAT_NAME_RE = re.compile(r"(?:^|[_\-.])uat(?:[_\-.]|$)", re.I)
 GIT_RE = re.compile(r"^\s*git\b")
 SEGMENT_RE = re.compile(r"\|\||&&|[;|\n]")
 READERS = {"cat", "head", "tail", "sed", "grep", "rg", "ls", "wc", "less", "more", "cp", "mv", "diff",
-           "git", "echo", "printf", "type", "get-content", "select-string", "get-childitem", "stat"}
+           "git", "echo", "printf", "type", "get-content", "select-string", "get-childitem", "stat",
+           "tee"}
+
+
+def drop_written_text(cmd: str) -> str:
+    """Remove the text of a here-document that is only written to a file
+    (`cat >> notes.md <<'EOF' ... EOF`): naming UAT there runs nothing (false
+    alarm 15 Dec, archive entry). A here-document fed to python, psql, sh etc.
+    is code that runs, so it is kept and checked."""
+    def repl(m):
+        line_start = cmd.rfind("\n", 0, m.start()) + 1
+        before = SEGMENT_RE.split(cmd[line_start:m.start()])[-1].split()
+        return "<<written-text" if before and before[0].lower() in READERS else m.group(0)
+    return HEREDOC_RE.sub(repl, cmd)
 YES_RE = re.compile(r"^\W*(yes|yeah|yep|ok|okay|go ahead|proceed|approved|sure|run it|do it|"
                     r"please do|please go ahead|carry on)\b", re.I)
 STRIP_RE = re.compile(r"<(pasted_content|system-reminder)\b[^>]*>.*?</\1\b[^>]*>", re.I | re.S)
@@ -92,7 +107,7 @@ def uat_names(data: dict) -> set:
     inp = data.get("tool_input") or {}
     if "claude-in-chrome" in tool:
         return {UAT_URL} if UAT_URL in str(inp.get("url") or "").lower() else set()
-    cmd = str(inp.get("command") or "")
+    cmd = drop_written_text(str(inp.get("command") or ""))
     names = set()
     if not cmd:
         return names
