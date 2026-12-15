@@ -212,6 +212,9 @@ Nothing in the app changes; Dev and UAT are untouched throughout.
   (`.claude/hooks/retired-files-guard.sh`, 2 tests pass), sequencing line moved
   to `cabio-planning`, rule deleted. CLAUDE.md 42 → 41 bullets. Next: step (4)
   continues — rules 14, 15, 40, 59 B and C.
+- 15 Dec: paused; the rest of the list is for next week (Basheer). Where
+  each of the 41 remaining rules stands: `docs/Process-Improvements.md`
+  "For the next review" item 2, "Progress, 15 Dec 2026".
 
 ## 4. What could be affected
 

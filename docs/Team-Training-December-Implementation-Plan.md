@@ -62,6 +62,11 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
 - D15. Part A starts from 14 Dec, tentatively, not 11 Dec: Haroon's team
   is busy for a few more days — Basheer (after speaking to Haroon),
   2026-12-11
+- D16. Haroon says the team is ready. Two Part A meetings: one in the
+  week of 15 Dec, the second the week after; exact dates not confirmed.
+  Videos 1, 2 and 3 are made after the Target Plan Fixes E2E (15 Dec).
+  The best-practice note (D8) is not sent yet: Target and Plan setting
+  best practices are added to it first — Basheer, 2026-12-15
 
 ## Figures and sources
 

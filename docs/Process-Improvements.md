@@ -194,6 +194,35 @@ Aim, as the skill says: Basheer's time on process work comes down to
 zero. Output of this review: a shorter rule set Basheer has ticked, and
 guards for the few rules that matter most.
 
+**Progress, 15 Dec 2026 — 59 → 41 rules; the rest next week (Basheer).**
+Plan and full table: `docs/Rule-Cut-Down-Implementation-Plan.md`. The
+groups sort the rules by one question: can a program stop Claude from
+breaking the rule, or does it depend on Claude remembering it? Numbers are
+the plan's (1–59); the 41 were counted from CLAUDE.md on 15 Dec.
+- **A, a program can fully enforce it (5):** build the check, then delete
+  the rule. Done: 5 ("Opportunity" wording; saves checked, rule cut to
+  chat only). Open: 14 (database queries need all three settings), 15
+  (migration applied, recorded, schema file refreshed), 40 (Basheer's yes
+  before each commit; one line stays), 59 (after-push paperwork and
+  scorecard).
+- **B, a program can catch only part (10):** build that part, keep one
+  short line. 4 SonoScape in examples, 12 Dev is live, 24 documentation
+  homes, 30 new files to the scratchpad, 36 check for another session's
+  edits, 37 commit only your own lines (partly covered by shell guard
+  check 7), 46 flag slow commands, 52 status line, 56 plain language
+  first, 57 scope and cost first. Not started, except as noted on 37.
+- **C, needs judgement, no program can check it (15):** Basheer decides
+  keep or delete, one by one: 25, 26, 29, 33, 34, 35, 38, 44, 48, 49, 50,
+  51, 53, 54, 55.
+- **Facts about Cabio, nothing to enforce (11):** keep: 1, 2, 3, 6, 7, 8,
+  9, 10, 11, 18, 19.
+- Still open: Basheer has approved the group A build order and each cut so
+  far, but not the B, C and Facts slots. Claude's suggestion, not answered:
+  delete 14 and 15 without building checks, because their steps are in the
+  `cabio-db-and-scripting` skill and no breaks were found; compare both
+  with the skill line by line first.
+- Next week: group A's open four, then B, then C.
+
 **3. Plan & Chore 2 was shown session 1's note and chores on its first
 message (13 Dec, about 06:04; nothing was run).** Added by Plan & Chore 1
 from Plan & Chore 2's message (13 Dec 06:5x), at Basheer's request.

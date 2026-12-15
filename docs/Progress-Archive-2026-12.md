@@ -1764,3 +1764,150 @@ under its size limit; still open):**
 - Not moved: rules 12, 14, 15 (Dev database, RLS settings, migrations). The "load the DB skill first" rule is gone, so their short CLAUDE.md lines are the only standing reminder until the step 4 checks are built.
 - `.claude/hooks/shell_guard.py`: the docs-batch reminder pointed at CLAUDE.md "Batch docs-only commits"; now names the two skills. Message text only; `test_shell_guard.py` 4 passed.
 - CLAUDE.md 59 → 43 bullets today (counted with `grep -c "^- "`). Next: step 4, the UAT check (rule 13), check in first.
+
+## 2026-12-15 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-15_0448.dump` (1,180,383 bytes, 537 entries), 1 Dec dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+
+## 2026-12-15 — Moved from the handover note (Plan & Chore)
+The Plan & Chore 1 note was over 9,000 characters; these lines moved here word for word on 15 Dec. The note keeps a one-line pointer to each open thread. Date Format Sweep line: shipped to Dev 14 Dec (`bca7939`), nothing left for this session.
+
+- **DONE (11 Dec) — trainer guides, Opportunity journey and quarter-cycle pages** (archive 11 Dec: links, files, Basheer's approvals; quarter-cycle file `C:\Users\Basheer\AppData\Local\Temp\claude\s\297851268295\scratchpad\sales-cycle\index.html`, live `1796981545-556d`). Guide PDFs in `Desktop\Cabio\`. **Next:** per-rep figures (UAT run, ask first) — on hold until Plan & Chore 2 has recorded the quarter-cycle trial videos with Basheer (Basheer, 11 Dec). Haroon best-practice note (`Desktop\Cabio\haroon-best-practices-note.txt`) sent? not known — asked.
+- **Date format sweep** (plan Approved, D10/D11 added 12 Dec; archive 11–12 Dec): Build & Test built it (`1c8c794`, `d08e39b`, `804bf07`) and is running the E2E from Plan & Chore 1's test plan `docs/Date-Format-Sweep-Manual-E2E-Test-Plan.md` (visual check steps added 12 Dec). **Next:** nothing from this session unless Build & Test asks; plan and test plan committed and pushed `82cdf81` (12 Dec, with Build & Test's D9 and P1–P2 Pass); Build & Test's later E2E results go in its own E2E commit.
+- **NOW — doc tidy-up 10 Dec, paused at question e** (archive 10 Dec PC section: fixes, a–d answers). **Next:** (e) Haroon on elite V6 / SE-1202E — still open? (f) add waiting line: leadership USG list review, 5 answers (sent 8 Dec); (g) add waiting line: Haroon switching off the 11 unused unpriced products (13 unpriced = 11 + 2 in use). Sweep-log line written 10 Dec as PARTIAL; record e–g in the archive when done.
+- **NOW (9 Dec) — start small to improve adoption and data** (archive 9 Dec "Adoption measures…": all runs and findings). Done 9 Dec: four read-only UAT runs; training plan D14 (per-rep lists for trainers); check 3 now from Lead (Basheer; new count not run); notes-vs-fields trial on Vivek's 17 found a won order still at Order. Scratchpad (names people; lost on reboot) `C:\Users\Basheer\AppData\Local\Temp\claude\s\362587301874\scratchpad\`: `uat_vivek_timeline_review.txt`, `uat_clean_opportunity.txt`, `leadership-opportunity-health-whatsapp.txt`. **Asked, not answered:** do the other reps' notes (UAT pull each); closing date required from Qualified on every open Opportunity; Part A opens with the 13 checks then the figures (Q1); week-1 checks (Q3); per-trainer lists — which reps in which sitting. **Then:** D13 → measure set; strategy 8.1 (line 491) pointer, shown first; UAT figures into the Haroon note; WhatsApp note reordered, "1 clean" → "none passes once a manager reads it" (not sent). `scripts/opportunity_quality_check.py` committed `f480723` (pushed).
+  **Open decisions:** weekly review per rep (5th My Work tab) after 11 Dec; coverage per rep/zone; rep measure = failing count; check 4 clears only with a Manager Note; 80% rule. **Not sent:** Log Activity "Linked to" message to Build & Test; 8 Dec journal 19/week line removal.
+
+- **NOW — weekly usage check 8 Dec: steps 1–4 done** (archive 8 Dec "Weekly usage check"). Scripts and outputs: `C:\Users\Basheer\AppData\Local\Temp\claude\s\355491724447\scratchpad\usage\`. **Offered, not answered:** read the 5 Opportunities saved after each burst (UAT read-only) to guess the rule; Backlog: server logs the refusal message.
+- **PARKED (Basheer travelling, 6 Dec) — mistakes not going down / software factory** (archive 6 Dec): per-session rate flat ~3 since 10 Nov. Proposed next: no new written rules; target top 3 mistake kinds with machine checks, starting with a fresh checker on replies, one-week trial, weekly per-session count. Factory paper only after the rate drops. **Open:** keep transcripts beyond 30 days (`cleanupPeriodDays`; oldest left 6 Nov) — asked, not answered.
+- **4 Dec open:** Backlog line 1773 wording fix (asked, not answered); `.scratch` trial videos (3 Dec) deletable, `.scratch/c_drive_advisor.py` (26 Nov) owner unknown — ask.
+- **NOW (Plan & Chore 1) — Explainer video 4 "Add a New Customer"** (archive 7 Dec, "Plan & Chore, second session" entry): draft at `Desktop\Cabio\Explainers\drafts\04-add-customer\04-Add-Customer-enIN.mp4` (115.4 s); Basheer: "This is good" (7 Dec) — moving it out of drafts not yet asked. **Next (Basheer, 8 Dec):** more polish to look professional before it moves out of drafts — his changes to come. Don't delete the `.scratch` videos.
+- **Adoption first (Basheer, 1 Dec; all pushed `c740c97`; open: anonymise the 3 customer names in the archive baseline entry? asked, not answered):** builds to 10 Dec, training from 11 Dec, new features to UAT only after usage rises; weekly usage check vs the 1 Dec baseline (archive 1 Dec, Backlog). Training mode and content decided 8 Dec (training plan); first weekly check done 8 Dec; next check ~15 Dec (new Render key). Raw outputs in the 1 Dec scratchpad (name people — never in the repo).
+- **Probe sets paper (archive 2, 7, 8 Dec):** v2 page shown to Cabio leadership 7 Dec evening (Basheer); older page, MP4, GIF and online copy keep the old arrows. Q1–Q3 answered 8 Dec (Backlog entry); fixed sets stay (BR-CAT-08). USG list review message sent to leadership 8 Dec — waiting for 5 answers. **Next:** Q4–Q8 one by one (Q6 answered by the list? asked); B/W category + L741 removal = UAT/Dev catalogue change, show first. Both Sales OS changes: wait (decided).
+- **Pranav checklist:** not sent yet; Haroon to follow up (Backlog waiting line, 10 Dec). Question doc https://claude.ai/artifact/D9TeYkwg75w3C6m8Es1YrP; answers → Demo Qualification plan and E2E plan.
+- **Waiting on Haroon:** switching off 11 unsold products; answers on elite V6 and SE-1202E — then a read-only UAT check (Basheer's yes). 5 price-sheet questions (Backlog "Waiting on people").
+- **Waiting items** (Target-Plan training opens; "Waiting on Basheer" list) moved to the archive (10 Dec PC section, "Moved from the handover note").
+- **Also urgent:** doc set for running 2–3 sessions in parallel, including the archive split (three decisions open).
+- Backlog: remove Audit Trail Redesign and Milestone 2, move the Target vs Actuals Marketing User bullet into the sweep entry (check `git diff docs/Backlog.md` first). Annual SBU card: ignore quarters before 2026-Q3? (Basheer).
+## Rollout: when planning counts — to plan (Basheer, 30 Oct)
+
+- Backlog "Rollout: when planning starts to count" holds Q1–Q3 (decided). App counts from Oct–Dec today (`FIRST_SAVED_PERIOD`, service.py:649).
+  Still to add Q2 to Simpler Table plan Decisions, its E2E plan, Business-Rules. **Next:** Q4 (exit criteria); then ADR.
+
+## In-app help (help plan step 3a) — in progress 2026-10-22
+
+- Step 3b (help editor) is Build & Test's plan (`4aadacc`), not yet built.
+- Help wording into the help plan's section 7: 11 of 32 agreed (`8c853d4`;
+  30 → 32 by D17, 28 Nov). Every reply closes with "Help wording: N of 32
+  (P %)" (Basheer, 25 Oct). Help editor E2E plan still says 30: its save
+  guard refuses any edit until it gets a phone-layout step — fix at build.
+  **Next:** word-rules pass over the 10 earlier entries, then next screen.
+
+## Harness Engineering
+
+- Code and UI checks trial (Basheer, 28 Oct): Backlog "Code and UI checks — minimal-effort trial". Cap one day; show scope first.
+
+## 2026-12-15 — Weekly usage check vs 1 and 8 Dec (Plan & Chore)
+
+Step by step, each with Basheer's yes. Sources: UAT server log 8 Dec 11:11
+UTC – 15 Dec 01:34 UTC (Render, temporary read-only key
+`Weekly uat usage check api key`, Services + Monitoring only; 29,268 lines,
+starts where the 8 Dec pull stopped); UAT database count (read-only, 15 Dec
+07:25, Admin view, rolled back; new period 9–15 Dec, today to 07:25, so
+about 6.3 days counted as 7). Scripts and outputs (they name people) stay in
+the session scratchpad. Names left out of this entry.
+
+**Database, per week (2–8 Dec → 9–15 Dec).** Activities 251 → 135; next
+actions set 245 → 132, closed 257 → 105; Opportunities created 16 → 7;
+customers added 36 → 22; contacts added 11 → 3; close several at once 19 →
+2; comments on activities 1 → 12; bell notifications read 6 → 0; Won with
+full payment 5 → 0. Still nothing: target plans started or sent for
+approval, quarter targets set, contacts linked to Opportunities, Manager
+Notes. People with any save in the week of 7 Dec: Sales Staff 6 (7 the week
+before), Area Managers 5 (5). Monday 14 Dec: 20 activities.
+
+**Server log (8 Dec week in brackets).** Real requests 16,571 (28,808);
+111 visits from 74 addresses (162 from 127), typically 5 minutes (5); 150
+separate app opens (196). Saves: 29 activities logged directly (42), 100
+next actions closed or changed (183); 25 customers added, 10 refused as
+duplicates (34, 25); 7 new Opportunities, none refused (18 refused);
+Opportunity edits refused 6 (4); server errors 0 (0). Bell list opened in
+10 visits (15); Daily Activity Report for another person in 3 (8); My Work
+for another person 1 (2); Pipeline filtered 1 (4); Sales Loss Report 1 (1).
+Visits per day: Wed 28, Thu 23, Fri 22, Sat 10, Sun 5, Mon 17.
+
+**Open next actions (UAT, 15 Dec 07:25).** Open 1,105 → 1,136; overdue 721
+→ 752 (due today, 29, not counted — D6); piles 68 → 66 (179 → 175 next
+actions in them). Against the 1 Dec estimate, overdue rose for 9 of the
+14 people who have any (one of them inactive) and fell for 5.
+
+**Against D13 (training plan).** Overdue halved (about 362): not met, up by
+31. Opportunities about 19 a week: 7, down from 16. Monday Overdue review by
+every Area Manager: not measurable from the log (no names). Usage fell this
+week on almost every measure, before Part A training has started (D16: first
+meeting this week). Why is not known from the data.
+
+**Key:** Basheer revoked the Render key; Claude deleted
+`Desktop\Cabio\render_key.txt` (15 Dec).
+
+## 2026-12-15 — Rule cut-down step 2: UAT check shipped (Plan & Chore)
+
+`b523e4a` (pushed): `.claude/hooks/uat_guard.py` runs before every shell
+command and Chrome visit. It refuses a UAT step (a command naming
+`backend/.env.uat`, a script whose text reads it, a script named `uat_*`,
+or the UAT web address) unless Basheer's last message is a yes and Claude's
+reply before it named exactly what will run. CLAUDE.md rule 13 removed in the
+same commit. Two things wider than the plan, approved: it looks inside
+scripts, and it covers the browser (P104). Not caught, by decision: a UAT
+script doing more than described (P47).
+
+The first version only needed the reply before the yes to mention "UAT".
+Claude pointed out that Basheer's "Yes. Go ahead." to *building* the check
+would then have let a UAT script run. Basheer asked why the check can't tell
+what the question asked: it matches words, it can't read meaning. Changed to
+"the exact script, file or address must be named" (Basheer: "make it
+stricter"). 11 tests pass; a trial on this session's record refused the backup
+script and asked for `backup_uat.ps1` to be named.
+
+First false alarm, minutes after the push: a command that only appended this
+entry to the archive (text mentioning the UAT file and a UAT script name) was
+refused. Written with the Edit tool instead. Fix (Basheer: yes): text a
+here-document only writes to a file is ignored; one fed to python, psql or sh
+is still checked. Also a stray backtick no longer sticks to a script name in
+the refusal message. 13 tests pass. `9936282`, pushed.
+
+## 2026-12-15 — Rule cut-down step 3: "deal" check on saves shipped (Plan & Chore)
+
+`125af06` (pushed): `.claude/hooks/word_guard.py` refuses a doc or code save
+that adds the word "deal"; commit messages were already checked. Only new uses
+count, because the word is already in many files (`App.jsx` 182 lines, the
+September archive 239, file names such as High-Priority-Deal-Flag — `git grep
+-c`, 15 Dec). File names and the word in quotes are allowed. Chat isn't
+checked (Basheer: saves only), so rule 5 was shortened to one line about chat
+instead of deleted (Basheer: "shorten it"). CLAUDE.md stays at 42 bullets
+(counted). 5 tests pass.
+
+## 2026-12-15 — Rule cut-down step 4: rule 28 done (Plan & Chore)
+
+`eb88957` (pushed): before deleting rule 28, Claude found its first half
+("Phase 1 sequencing comes from Traceability") written nowhere else (search
+of the skills), and the retired Sprint Plan's own top still saying "this doc
+is the build order". Basheer approved: the line moved word for word to
+`cabio-planning` (plus "when deciding what Phase 1 work comes next" in its
+description, flagged as not explicitly approved), a "Retired" note added to the
+old plan as its last edit, `.claude/hooks/retired-files-guard.sh` refuses
+further saves to it (2 tests). CLAUDE.md 42 → 41 bullets (counted). Left in
+step 4: rules 14, 15, 40, 59 B and C.
+
+## 2026-12-15 — Rule cut-down write-up, D17 review, wind-up (Plan & Chore)
+
+- Rule cut-down paused until next week (Basheer). Where each of the 41
+  remaining rules stands is in `docs/Process-Improvements.md` "For the next
+  review" item 2. Last week's retros added no rules to CLAUDE.md.
+- Build & Test asked for a review of D17 (brand check lines on Team Plans)
+  and test section G-B. Read in full but not delivered: Basheer stopped it
+  (20:22) and dropped D17 the same evening, so it is closed. Main finding,
+  same as the reason for dropping it: the manager's brand split mixes own
+  hospitals and team, so the two figures don't compare exactly.
+- One point left from that reading, not checked: if a General Manager covers
+  two SBUs, My Plans may still show the Plan button (D16) for the SBU not
+  selected, while the server refuses the save. Not sent to Build & Test.
