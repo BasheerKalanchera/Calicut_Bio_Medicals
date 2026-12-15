@@ -10,8 +10,8 @@ Rule origins (the incident behind each dated tag) live in
 - Made-up examples use SonoScape (a brand Cabio sells), never Mindray, GE
   or another competitor — name a competitor only when pointing it out as
   one. *(2026-09, 2026-10-17, 2026-10-21)*
-- Terminology: say "Opportunity", never "deal", in code, comments, docs,
-  commit messages and chat with Basheer. *(2026-10-01)*
+- Terminology: say "Opportunity", never "deal", in chat with Basheer (saves
+  and commits are checked). *(2026-10-01, 2026-12-15)*
 
 ## Architecture
 - Stack: PostgreSQL 17 (Supabase) · FastAPI · React + Vite + TypeScript
