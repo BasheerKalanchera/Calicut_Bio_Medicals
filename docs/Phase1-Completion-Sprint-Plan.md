@@ -1,5 +1,9 @@
 # Phase 1 Completion Sprint Plan
 
+> **Retired (~12 Sep 2026):** the build order now comes from the Partial /
+> Not started rows in `docs/Signed-Requirements-to-PRD-Traceability.md`. Kept
+> for history only; a save check refuses further edits (15 Dec 2026).
+
 **Created:** 14 Sep 2026, out of the Phase 1 Delivery Scorecard review with Basheer.
 **Source:** every item below is one row (or half a row) of the 15 "partly done" lines
 in `docs/Signed-Requirements-to-PRD-Traceability.md`, plus one related "not started"

@@ -1,6 +1,6 @@
 ---
 name: cabio-planning
-description: Cabio Sales OS planning rules — load before writing or changing an implementation plan (docs/<Feature>-Implementation-Plan.md), when a task's scope becomes feature-sized, when a chat question turns into an architecture or feature decision, and before asking Basheer to decide several things.
+description: Cabio Sales OS planning rules — load before writing or changing an implementation plan (docs/<Feature>-Implementation-Plan.md), when a task's scope becomes feature-sized, when a chat question turns into an architecture or feature decision, when deciding what Phase 1 work comes next, and before asking Basheer to decide several things.
 ---
 
 # Cabio — planning
@@ -10,6 +10,11 @@ Moved here word for word from CLAUDE.md "Feature planning" on 2026-11-29
 (`docs/Trim-CLAUDE-md-Implementation-Plan.md`, M5). CLAUDE.md keeps "say
 so when a question becomes a decision", "Approved plans, step by step" and
 "a second time, build the structural fix" — they apply during builds too.
+
+- **Phase 1 sequencing** comes from `docs/Signed-Requirements-to-PRD-Traceability.md`'s
+  Partial/Not-started rows. *(2026-09-19)* Moved here from CLAUDE.md on
+  2026-12-15 (rule cut-down step 4); the retired Sprint Plan is locked by a
+  save check.
 
 - The moment a task's scope becomes feature-sized, write
   `docs/<Feature>-Implementation-Plan.md` and present its actual content as chat

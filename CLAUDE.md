@@ -59,9 +59,6 @@ code or changing structure. On any conflict, the document wins over this file.
 - **Running commentary** (root causes, design debates, verification results) goes
   directly to `docs/Progress-Archive-<year>-<month>.md` as the work happens. Roll
   to a new monthly file when the month changes.
-- **Phase 1 sequencing** comes from `docs/Signed-Requirements-to-PRD-Traceability.md`'s
-  Partial/Not-started rows. `docs/Phase1-Completion-Sprint-Plan.md` is deprecated
-  (~2026-09-12) — don't propose edits to it or treat it as current. *(2026-09-19)*
 - **Standing decisions** (business rule, architecture call, API shape, convention)
   go straight into the authoritative doc for that domain — never a progress file.
   An agreed design decision for a feature goes into its plan doc the same turn.

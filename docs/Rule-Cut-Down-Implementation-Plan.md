@@ -25,6 +25,7 @@ checks. Once machine checks are in place, we can delete the rules."
 - Step (2), UAT check, wider than written: besides a command naming `.env.uat`, it looks inside any script file the command runs for `.env.uat`, and it also refuses opening the UAT web address in the browser (P104). A yes = Basheer's last typed message starts with an approval word and Claude's reply before it names exactly what will run (the script's file name, `.env.uat`, or the UAT web address); only mentioning UAT is not enough ("make it stricter", same day). Not caught: a UAT script running more than was described (P47) — Basheer, 2026-12-15
 - Step (3), "deal" check on saves: a doc or code save is refused only when it adds the word (more uses than the text it replaces, or than the file had); the uses already in the files (182 lines in `App.jsx`, counted 15 Dec) don't block edits. File names containing it (e.g. `High-Priority-Deal-Flag-…md`) and the word in quotes (talking about the word itself) are allowed. Saves only, not Claude's chat replies — Basheer, 2026-12-15
 - Rule 5 is shortened, not deleted, because chat is not checked: one line, "say "Opportunity", never "deal", in chat with Basheer (saves and commits are checked)" — Basheer, 2026-12-15
+- Step (4), rule 28: its first half ("Phase 1 sequencing comes from Traceability's Partial/Not-started rows") was written nowhere else, so it moves word for word into the `cabio-planning` skill (description: "when deciding what Phase 1 work comes next"). The retired Sprint Plan gets a one-line "Retired" note at its top as its last edit, then a save check refuses edits to it. Rule 28 deleted — Basheer, 2026-12-15
 
 ## Figures and sources
 
@@ -206,7 +207,11 @@ Nothing in the app changes; Dev and UAT are untouched throughout.
   `9936282` (text only written to a file ignored; 13 tests).
 - 15 Dec: step (3) built: `.claude/hooks/word_guard.py` on doc and code saves
   (5 tests pass); rule 5 shortened to chat only, same commit. CLAUDE.md stays
-  at 42 bullets. Next: step (4), the small checks — check in first.
+  at 42 bullets.
+- 15 Dec: step (4), rule 28 done: retired Sprint Plan marked and locked
+  (`.claude/hooks/retired-files-guard.sh`, 2 tests pass), sequencing line moved
+  to `cabio-planning`, rule deleted. CLAUDE.md 42 → 41 bullets. Next: step (4)
+  continues — rules 14, 15, 40, 59 B and C.
 
 ## 4. What could be affected
 
