@@ -35,11 +35,9 @@ import { sumAllocation, isAllocationBalanced, roundToPrecision } from "../utils/
 import { VISIT_FREQUENCY_LABEL, VISIT_FREQUENCIES } from "../utils/visitFrequency";
 import { BUSINESS_POTENTIAL_LABEL, toBusinessPotential } from "../utils/businessPotential";
 import { formatPlanningPeriod } from "../utils/formatter";
+import { NO_TEAM_AMOUNT_ROLES, showsTeamAmountBox } from "../utils/teamAmountBox";
 
 const DEFAULT_VISIT_FREQUENCY: VisitFrequency = "MONTHLY";
-
-// Admin and General Manager never set a "My team" amount (Target Plan Fixes D2).
-const NO_TEAM_AMOUNT_ROLES = new Set(["Admin", "General Manager"]);
 
 interface PlanRow {
   account: EligibleAccount;
@@ -107,8 +105,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   // Each customer's amount box, by account id.
   const amountRefs = useRef(new Map<string, HTMLInputElement>());
   // A plan that already carries an amount keeps showing it, so it can be seen
-  // and changed even if the reports list is still loading.
-  const showTeamAmount = hasReports || (existing?.team_amount_lakhs != null && !NO_TEAM_AMOUNT_ROLES.has(roleName ?? ""));
+  // and changed even if the reports list is still loading. Never for Admin or
+  // General Manager: the team list may already be loaded by the screen behind
+  // this pop-up (same cache entry), so the role decides first (D2).
+  const showTeamAmount = showsTeamAmountBox(roleName, hasReports, existing?.team_amount_lakhs);
   const [rows, setRows] = useState<PlanRow[]>(() =>
     (existing?.accounts ?? []).map((a) => ({
       account: a.account,
