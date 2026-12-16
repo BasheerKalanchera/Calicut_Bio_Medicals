@@ -312,7 +312,11 @@ class TargetPlanService:
         create/update call, not optional-once-set -- this also closes the
         "amount changed, stale splits left behind" gap the same review
         found, since a caller can no longer update the amount without
-        resending a matching split."""
+        resending a matching split.
+
+        Brand Targets per Person D12, D23: on submit the "My Team" parts must
+        also add up to the plan's "My team" amount, which leaves the rest of
+        the brands adding up to the customers' total."""
         if not self.brand_repository.has_active_brand(target_plan.sbu_id):
             return
         if not submit:
@@ -320,11 +324,7 @@ class TargetPlanService:
             # or not (even none) -- the full rule below applies on submit, so
             # an approver never sees an unbalanced split (Basheer, 2026-09-28).
             self._check_no_duplicate_brands(splits or [])
-            self.repository.replace_brand_splits(
-                target_plan,
-                [(s.brand_id, s.split_amount_lakhs) for s in splits or []],
-                user_id=current_user.id,
-            )
+            self._save_brand_splits(target_plan, splits or [], current_user=current_user)
             return
         if not splits:
             raise ValidationError(
@@ -337,9 +337,21 @@ class TargetPlanService:
                 f"Brand splits must sum to exactly the plan total: "
                 f"splits total {total}, plan total is {target_plan.target_amount_lakhs}."
             )
+        team_total = sum((s.team_split_amount_lakhs or _ZERO for s in splits), start=_ZERO)
+        team_amount = target_plan.team_amount_lakhs or _ZERO
+        if team_total != team_amount:
+            raise ValidationError(
+                f"\"My Team\" brand figures must add up to the \"My team\" amount: "
+                f"they total {team_total}, \"My team\" is {team_amount}."
+            )
+        self._save_brand_splits(target_plan, splits, current_user=current_user)
+
+    def _save_brand_splits(
+        self, target_plan: TargetPlan, splits: list[BrandSplitEntry], *, current_user: UserProfile
+    ) -> None:
         self.repository.replace_brand_splits(
             target_plan,
-            [(s.brand_id, s.split_amount_lakhs) for s in splits],
+            [(s.brand_id, s.split_amount_lakhs, s.team_split_amount_lakhs) for s in splits],
             user_id=current_user.id,
         )
 
@@ -1557,6 +1569,22 @@ class TargetVsActualService:
                 return None
             return sum((r.own_figure for r in reps_of.get(e.user_id, [])), _ZERO)
 
+        def reps_brand_totals(e: _RosterEntry) -> list[PersonBrandAmountResponse] | None:
+            """D17: the plans reps_total adds up, brand by brand."""
+            if reps_total(e) is None:
+                return None
+            totals: dict[uuid.UUID, tuple[str, Decimal]] = {}
+            for r in reps_of.get(e.user_id, []):
+                if not (r.submitted and r.plan is not None):
+                    continue
+                for split in r.plan.brand_splits:
+                    _, so_far = totals.get(split.brand_id, ("", _ZERO))
+                    totals[split.brand_id] = (split.brand.name, so_far + split.split_amount_lakhs)
+            return [
+                PersonBrandAmountResponse(brand_id=b, brand_name=n, amount_lakhs=a)
+                for b, (n, a) in sorted(totals.items(), key=lambda item: item[1][0].lower())
+            ]
+
         rows = []
         # Team members first, then former members; each group by name.
         for e in sorted(roster, key=lambda e: (not e.on_roster, e.display_name.lower())):
@@ -1578,6 +1606,7 @@ class TargetVsActualService:
                     figure_not_sent=not_sent(e),
                     nothing_to_plan=e.nothing_to_plan,
                     reps_total_lakhs=reps_total(e),
+                    reps_brand_totals=reps_brand_totals(e),
                     previous_approved_total_lakhs=e.plan.previous_approved_total_lakhs if visible else None,
                     plan=TargetPlanResponse.model_validate(e.plan) if visible else None,
                 )

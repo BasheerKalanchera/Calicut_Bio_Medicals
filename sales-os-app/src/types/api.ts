@@ -3909,7 +3909,12 @@ export interface components {
             /** Gap */
             gap: string | null;
         };
-        /** BrandSplitEntry */
+        /**
+         * BrandSplitEntry
+         * @description `split_amount_lakhs` is the whole plan's figure for the brand;
+         *     `team_split_amount_lakhs` is the "My Team" part of it (Brand Targets per
+         *     Person D12), sent only by someone whose plan has a "My team" amount.
+         */
         BrandSplitEntry: {
             /**
              * Brand Id
@@ -3918,6 +3923,8 @@ export interface components {
             brand_id: string;
             /** Split Amount Lakhs */
             split_amount_lakhs: number | string;
+            /** Team Split Amount Lakhs */
+            team_split_amount_lakhs?: number | string | null;
         };
         /** BrandSplitResponse */
         BrandSplitResponse: {
@@ -3934,6 +3941,8 @@ export interface components {
             brand: components["schemas"]["BrandNested"];
             /** Split Amount Lakhs */
             split_amount_lakhs: string;
+            /** Team Split Amount Lakhs */
+            team_split_amount_lakhs?: string | null;
         };
         /** BrandVendorTargetResponse */
         BrandVendorTargetResponse: {
@@ -6541,6 +6550,8 @@ export interface components {
             nothing_to_plan: boolean;
             /** Reps Total Lakhs */
             reps_total_lakhs?: string | null;
+            /** Reps Brand Totals */
+            reps_brand_totals?: components["schemas"]["PersonBrandAmountResponse"][] | null;
             /** Previous Approved Total Lakhs */
             previous_approved_total_lakhs: string | null;
             plan: components["schemas"]["TargetPlanResponse"] | null;

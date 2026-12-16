@@ -194,11 +194,12 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
     def replace_brand_splits(
         self,
         target_plan: TargetPlan,
-        splits: list[tuple[uuid.UUID, Decimal]],
+        splits: list[tuple[uuid.UUID, Decimal, Decimal | None]],
         *,
         user_id: uuid.UUID,
     ) -> None:
-        """Diffed against the saved rows (matched by brand): only brands
+        """`splits` is (brand, whole figure, "My Team" part).
+        Diffed against the saved rows (matched by brand): only brands
         that were added, changed or dropped are written, so the audit log
         shows just those and not a fake remove/re-add of every unchanged
         brand (BR-AUD-01, Audit Trail Redesign step 2). Edits and adds
@@ -211,12 +212,12 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
                 select(TargetPlanBrandSplit).where(TargetPlanBrandSplit.target_plan_id == target_plan.id)
             ).all()
         }
-        wanted = {brand_id: amount for brand_id, amount in splits}
+        wanted = {brand_id: (amount, team) for brand_id, amount, team in splits}
 
         dropped = [row.id for brand_id, row in existing.items() if brand_id not in wanted]
         if dropped:
             self.db.execute(delete(TargetPlanBrandSplit).where(TargetPlanBrandSplit.id.in_(dropped)))
-        for brand_id, amount in wanted.items():
+        for brand_id, (amount, team) in wanted.items():
             row = existing.get(brand_id)
             if row is None:
                 self.db.add(
@@ -224,12 +225,14 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
                         target_plan_id=target_plan.id,
                         brand_id=brand_id,
                         split_amount_lakhs=amount,
+                        team_split_amount_lakhs=team,
                         created_by=user_id,
                         updated_by=user_id,
                     )
                 )
-            elif row.split_amount_lakhs != amount:
+            elif (row.split_amount_lakhs, row.team_split_amount_lakhs) != (amount, team):
                 row.split_amount_lakhs = amount
+                row.team_split_amount_lakhs = team
                 row.updated_by = user_id
         self.db.flush()
         self.db.expire(target_plan, ["brand_splits"])

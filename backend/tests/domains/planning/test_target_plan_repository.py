@@ -113,6 +113,7 @@ class TestReplaceBrandSplits:
         row.id = uuid.uuid4()
         row.brand_id = brand_id
         row.split_amount_lakhs = amount
+        row.team_split_amount_lakhs = None
         return row
 
     @staticmethod
@@ -127,7 +128,7 @@ class TestReplaceBrandSplits:
         repo = TargetPlanRepository(db=_rows_db([row]))
         target_plan = self._plan()
 
-        repo.replace_brand_splits(target_plan, [(brand_a, Decimal("30.00"))], user_id=USER_ID)
+        repo.replace_brand_splits(target_plan, [(brand_a, Decimal("30.00"), None)], user_id=USER_ID)
 
         repo.db.execute.assert_not_called()
         repo.db.add.assert_not_called()
@@ -139,7 +140,7 @@ class TestReplaceBrandSplits:
         row = self._row(brand_a, Decimal("30"))
         repo = TargetPlanRepository(db=_rows_db([row]))
 
-        repo.replace_brand_splits(self._plan(), [(brand_a, Decimal("45"))], user_id=USER_ID)
+        repo.replace_brand_splits(self._plan(), [(brand_a, Decimal("45"), None)], user_id=USER_ID)
 
         assert row.split_amount_lakhs == Decimal("45")
         assert row.updated_by == USER_ID
@@ -147,13 +148,23 @@ class TestReplaceBrandSplits:
         repo.db.add.assert_not_called()
         repo.db.flush.assert_called_once()
 
+    def test_a_changed_my_team_part_alone_is_saved(self):
+        brand_a = uuid.uuid4()
+        row = self._row(brand_a, Decimal("30"))
+        repo = TargetPlanRepository(db=_rows_db([row]))
+
+        repo.replace_brand_splits(self._plan(), [(brand_a, Decimal("30"), Decimal("12"))], user_id=USER_ID)
+
+        assert row.team_split_amount_lakhs == Decimal("12")
+        assert row.updated_by == USER_ID
+
     def test_adds_new_and_drops_removed_brand_only(self):
         brand_a, brand_b = uuid.uuid4(), uuid.uuid4()
         row_a = self._row(brand_a, Decimal("30"))
         repo = TargetPlanRepository(db=_rows_db([row_a]))
         target_plan = self._plan()
 
-        repo.replace_brand_splits(target_plan, [(brand_b, Decimal("20"))], user_id=USER_ID)
+        repo.replace_brand_splits(target_plan, [(brand_b, Decimal("20"), None)], user_id=USER_ID)
 
         sql = _compiled(repo.db.execute.call_args[0][0])
         assert _uuid_literal(row_a.id) in sql

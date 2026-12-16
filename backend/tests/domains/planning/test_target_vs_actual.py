@@ -469,6 +469,30 @@ def test_roster_adds_up_the_reps_plans_against_the_managers_team_figure(monkeypa
     assert resp.total_lakhs == Decimal("140")
 
 
+def test_roster_adds_up_the_reps_plans_brand_by_brand(monkeypatch):
+    # D17: the same plans as the reps' total; a draft is left out.
+    fazal, r1, r2, r3 = (uuid.uuid4() for _ in range(4))
+    edan, maquet = uuid.uuid4(), uuid.uuid4()
+    repo = _repo(
+        roster=[(fazal, "Fazal"), (r1, "Fahad"), (r2, "Gopika"), (r3, "Hari")],
+        list_plans=[
+            _plan(fazal, "Fazal", [], total="40", team="40"),
+            _plan(r1, "Fahad", [], total="30", brand_splits=[(maquet, "Maquet", "10"), (edan, "EDAN", "20")]),
+            _plan(r2, "Gopika", [], total="15", brand_splits=[(edan, "EDAN", "15")], status="PENDING_APPROVAL"),
+            _plan(r3, "Hari", [], total="50", brand_splits=[(edan, "EDAN", "50")], status="DRAFT"),
+        ],
+        managers_of={fazal: None, r1: fazal, r2: fazal, r3: fazal},
+    )
+    repo.counting_owner_ids.side_effect = lambda ids: {fazal} & set(ids)
+    resp = _roster(repo, monkeypatch)
+    by_name = {p.display_name: p for p in resp.people}
+    assert [(b.brand_name, b.amount_lakhs) for b in by_name["Fazal"].reps_brand_totals] == [
+        ("EDAN", Decimal("35")),
+        ("Maquet", Decimal("10")),
+    ]
+    assert by_name["Fahad"].reps_brand_totals is None
+
+
 def test_each_person_carries_who_they_report_to(monkeypatch):
     # D76 (Basheer, 2026-10-24): a manager's team is listed under them, as
     # their targets are a share of the manager's.

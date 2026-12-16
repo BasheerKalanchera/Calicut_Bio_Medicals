@@ -4,7 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class UserNested(BaseModel):
@@ -29,8 +29,19 @@ class BrandNested(BaseModel):
 
 
 class BrandSplitEntry(BaseModel):
+    """`split_amount_lakhs` is the whole plan's figure for the brand;
+    `team_split_amount_lakhs` is the "My Team" part of it (Brand Targets per
+    Person D12), sent only by someone whose plan has a "My team" amount."""
+
     brand_id: uuid.UUID
     split_amount_lakhs: Decimal = Field(..., ge=0, decimal_places=2)
+    team_split_amount_lakhs: Decimal | None = Field(None, ge=0, decimal_places=2)
+
+    @model_validator(mode="after")
+    def team_within_the_brand(self) -> "BrandSplitEntry":
+        if (self.team_split_amount_lakhs or 0) > self.split_amount_lakhs:
+            raise ValueError("The \"My Team\" part of a brand can't be more than the brand's figure.")
+        return self
 
 
 class BrandSplitResponse(BaseModel):
@@ -40,6 +51,8 @@ class BrandSplitResponse(BaseModel):
     brand_id: uuid.UUID
     brand: BrandNested
     split_amount_lakhs: Decimal
+    # None: no "My Team" part, or the plan was sent before it was asked for.
+    team_split_amount_lakhs: Decimal | None = None
 
 
 class VisitFrequency(StrEnum):
@@ -384,6 +397,18 @@ class TargetVsActualYearResponse(BaseModel):
     people: list[TargetVsActualYearPerson]
 
 
+class PersonBrandAmount(BaseModel):
+    """One brand's figure in a person's quarterly target (Brand Targets per
+    Person D1)."""
+
+    brand_id: uuid.UUID
+    amount_lakhs: Decimal = Field(..., ge=0, max_digits=15, decimal_places=2)
+
+
+class PersonBrandAmountResponse(PersonBrandAmount):
+    brand_name: str
+
+
 class TargetRosterPerson(BaseModel):
     """One row of the Target Planning roster (Target-Coverage-Roster plan)."""
 
@@ -412,6 +437,8 @@ class TargetRosterPerson(BaseModel):
     # D9: their reps' plans (waiting or approved) added up, for a manager
     # whose plan has a "My team" figure to compare it with; else None.
     reps_total_lakhs: Decimal | None = None
+    # D17: the same plans added up brand by brand; None when reps_total_lakhs is.
+    reps_brand_totals: list[PersonBrandAmountResponse] | None = None
     previous_approved_total_lakhs: Decimal | None
     # None when there is no plan, or it is someone else's draft (status only).
     plan: TargetPlanResponse | None
@@ -536,18 +563,6 @@ class SbuSeasonalPatternResponse(SeasonalPattern):
 
     sbu_id: uuid.UUID
     year: int
-
-
-class PersonBrandAmount(BaseModel):
-    """One brand's figure in a person's quarterly target (Brand Targets per
-    Person D1)."""
-
-    brand_id: uuid.UUID
-    amount_lakhs: Decimal = Field(..., ge=0, max_digits=15, decimal_places=2)
-
-
-class PersonBrandAmountResponse(PersonBrandAmount):
-    brand_name: str
 
 
 class PersonQuarterTargetSet(BaseModel):

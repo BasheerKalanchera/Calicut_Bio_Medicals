@@ -304,13 +304,81 @@ class TestTeamAmount:
                 planning_period="2026-Q3",
                 accounts=_entries("50"),
                 team_amount_lakhs=Decimal("30"),
-                brand_splits=[BrandSplitEntry(brand_id=brand_id, split_amount_lakhs=Decimal(split))],
+                brand_splits=[
+                    BrandSplitEntry(
+                        brand_id=brand_id,
+                        split_amount_lakhs=Decimal(split),
+                        team_split_amount_lakhs=Decimal("30"),
+                    )
+                ],
             )
 
-        with pytest.raises(ValidationError):
+        with pytest.raises(ValidationError, match="plan total"):
             service.create_target_plan(make("50"), current_user=manager)
         result, _warnings = service.create_target_plan(make("80"), current_user=manager)
         assert result.target_amount_lakhs == Decimal("80")
+
+
+class TestMyTeamBrandSplit:
+    """Brand Targets per Person D12, D23: the "My Team" part of each brand."""
+
+    @staticmethod
+    def _plan(*team_parts: str | None, submit: bool = True) -> TargetPlanCreate:
+        """Customers ₹50 plus "My team" ₹30, over two brands of ₹40 each."""
+        return TargetPlanCreate(
+            sbu_id=SBU_ID,
+            planning_period="2026-Q3",
+            accounts=_entries("50"),
+            team_amount_lakhs=Decimal("30"),
+            brand_splits=[
+                BrandSplitEntry(
+                    brand_id=uuid.uuid4(),
+                    split_amount_lakhs=Decimal("40"),
+                    team_split_amount_lakhs=None if part is None else Decimal(part),
+                )
+                for part in team_parts
+            ],
+            submit=submit,
+        )
+
+    @staticmethod
+    def _service():
+        repo = _make_repo(has_direct_reports=MagicMock(return_value=True))
+        return repo, _make_service(repo, has_brands=True)
+
+    def test_submit_saves_each_brands_team_part(self):
+        repo, service = self._service()
+
+        service.create_target_plan(self._plan("25", "5"), current_user=_make_user("Area Manager"))
+
+        _plan, saved = repo.replace_brand_splits.call_args[0]
+        assert [(amount, team) for _brand, amount, team in saved] == [
+            (Decimal("40"), Decimal("25")),
+            (Decimal("40"), Decimal("5")),
+        ]
+
+    @pytest.mark.parametrize("parts", [("25", "0"), ("40", "5"), (None, None)])
+    def test_submit_refuses_team_parts_that_dont_add_up(self, parts):
+        repo, service = self._service()
+
+        with pytest.raises(ValidationError, match="My Team"):
+            service.create_target_plan(self._plan(*parts), current_user=_make_user("Area Manager"))
+
+        repo.replace_brand_splits.assert_not_called()
+
+    def test_a_draft_may_be_incomplete(self):
+        repo, service = self._service()
+
+        service.create_target_plan(self._plan("10", None, submit=False), current_user=_make_user("Area Manager"))
+
+        _plan, saved = repo.replace_brand_splits.call_args[0]
+        assert [team for _brand, _amount, team in saved] == [Decimal("10"), None]
+
+    def test_team_part_above_the_brand_figure_is_refused_by_the_schema(self):
+        with pytest.raises(ValueError, match="My Team"):
+            BrandSplitEntry(
+                brand_id=uuid.uuid4(), split_amount_lakhs=Decimal("10"), team_split_amount_lakhs=Decimal("11")
+            )
 
 
 class TestUpdateTargetPlan:
@@ -749,7 +817,7 @@ class TestBrandSplits:
         repo.replace_brand_splits.assert_called_once()
         _called_target_plan_id, called_splits = repo.replace_brand_splits.call_args[0]
         assert sorted(called_splits) == sorted(
-            [(brand_a, Decimal("30")), (brand_b, Decimal("20"))]
+            [(brand_a, Decimal("30"), None), (brand_b, Decimal("20"), None)]
         )
 
     def test_create_with_mismatched_split_sum_raises(self):
@@ -1261,7 +1329,7 @@ class TestDrafts:
 
         assert result.status == "DRAFT"
         _plan_id, called_splits = repo.replace_brand_splits.call_args[0]
-        assert called_splits == [(brand_a, Decimal("30"))]
+        assert called_splits == [(brand_a, Decimal("30"), None)]
 
     def test_draft_may_have_no_brand_split_yet(self):
         owner = _make_user("Sales Staff")
