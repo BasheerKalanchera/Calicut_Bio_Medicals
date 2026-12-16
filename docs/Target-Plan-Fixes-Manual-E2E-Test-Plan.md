@@ -2,7 +2,7 @@
 # Target Plan Fixes — Manual E2E Test Plan
 
 **Covers:** `docs/Target-Plan-Fixes-Implementation-Plan.md` (Approved 2026-12-12).
-**Built:** `af2af2b`, `5e24b0c`, `e5c4fef`, `c031968`, `473bc89`, `b40767c` (on `main` and Dev since 15 Dec), `f3d9e27` (15 Dec), `6a571b4` (D15), `98450de` (D16 and the wording fixes).
+**Built:** `af2af2b`, `5e24b0c`, `e5c4fef`, `c031968`, `473bc89`, `b40767c` (on `main` and Dev since 15 Dec), `f3d9e27` (15 Dec), `6a571b4` (D15), `98450de` (D16 and the wording fixes), `c055236` (16 Dec, pop-up fix found at G8).
 **Who runs it:** Build & Test, after it has finished building and testing
 the Date Format Sweep (Basheer, 12 Dec). Videos 14 and 14b are recorded
 after this E2E and its clean-up (Explainer plan D27).
