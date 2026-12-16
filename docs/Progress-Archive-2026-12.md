@@ -2221,3 +2221,11 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Basheer, 16 Dec: change nothing for this now; if it is seen again, fix it (Backlog "Number boxes can change by accident").
 - Stage 1 E2E: all 22 steps passed, 16 Dec.
 - Shipped to `main`, 16 Dec: `d064fd4` (Save on Team Targets), `4ec59aa` (D35 line under each box, messages above the list). No Traceability change: row 6.5 is extended, not closed. UAT: with the 19 Dec full move.
+
+## 2026-12-16 — Brand Targets per Person, Stage 2 built on the Build branch (Build)
+- Steps 1–6 committed and pushed on `worktree-build`: `8b51713`, `33968df`, `b3ab0b3`, `bf92693`, `c9663c9`, `9f3952c`. Migration 0074 is not on Dev; nothing is on `main`. Plan: `docs/Brand-Targets-Per-Person-Implementation-Plan.md`.
+- `main` (to `106b9c7`) merged into the branch, `5ed8abd`: one clash in `planning/schemas.py` (the person brand figures had been moved; kept the branch's one copy with `main`'s added setting). After it: 2021 server tests passed, 10 skipped; type check clean; lint 0 errors; 108 screen tests passed.
+- Both copies of the plan had a different D35. Basheer approved keeping `main`'s and renumbering the branch's to **D38** (commit messages before the merge still say D35).
+- Short low `/code-review` of the last three fixes in `9f3952c`: no bugs found (code changes only, tests not read).
+- Test plan step 31 reworded to match the screen (Basheer, 16 Dec): the "below target" wording is under "Whole plan by brand"; under "Own Plan" the screen says "below what is left for you".
+- Next: Basheer's go for the merge (Stage 1's E2E has passed), then migration 0074 on Dev; Build & Test runs P3–P5 and steps 20–32. Due 17 Dec; E2E to pass by the evening of 18 Dec (Plan & Chore 2's message, 16 Dec).

@@ -129,7 +129,7 @@ amounts as "₹45.00L" today; "₹45 L" below means the figure, not the style.
 
 ## L — A brand added after the plan is approved
 
-31. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. As Arun, **My Plans**. **Expected:** the plan is still approved at ₹60 L; **Revise** shows "Own Plan" Medion ₹0 with its ₹5 L target and the below-target warning. Close without saving; as Haroon, set Arun's Medion back to 0. —
+31. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. As Arun, **My Plans**. **Expected:** the plan is still approved at ₹60 L; **Revise** shows "Own Plan" Medion ₹0 with its ₹5 L target and "₹5.00L below what is left for you" under it, and "Whole plan by brand" shows Medion "₹5.00L below target". Close without saving; as Haroon, set Arun's Medion back to 0. —
 
 ## M — Layout
 

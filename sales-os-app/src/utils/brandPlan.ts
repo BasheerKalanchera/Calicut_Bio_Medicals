@@ -153,7 +153,7 @@ export function unsplitTeamAmount(
 // the reps were given of each brand; "Own Plan" at what is left (D13). A saved
 // plan keeps its figures, the saved brand figure being the two together. A plan
 // with a "My team" amount but no brand parts was sent before Stage 2: its
-// "My Team" opens with what the reps were given (D35).
+// "My Team" opens with what the reps were given (D38).
 export function managerSplits(
   plan: SavedPlanSplit | null,
   targets: BrandTarget[],

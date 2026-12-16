@@ -7,17 +7,35 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT — hand Target Plan Fixes to Build & Test
-- **Merged and on Dev (15 Dec):** `main` at `cdf2537`, pushed. Migration 0072
-  applied to Dev, `alembic current` = `0072 (head)`; schema committed.
-- 15 Dec: handed to Build & Test, which reviewed it and is fixing two
-  findings (Annual view spinner from `b40767c`; old approved amount of a
-  draft plan) before the E2E; "likely finish" goes to the Backlog. Both
-  "Built" lines updated. Build fixes nothing there.
-- To do at wind-up: retro (two misses: the spinner from `b40767c`; "likely
-  finish" reported fixed when half fixed), then the docs batch.
-- This note was edited after the merge, in the worktree: for the docs batch,
-  copy it to the main folder's copy, then bring the branch level with `main`.
+## NEXT — Brand Targets per Person, Stage 2: built; merge to `main` and apply 0074 on Basheer's go
+- Step 7 (documents) is in the docs commit that carries this note.
+- Then: ask for the go to merge (order in the `/build` skill), apply 0074 on
+  Dev, `cabio-post-commit`, and tell Build & Test its E2E is P3–P5, steps 20–32.
+- Due 17 Dec; its E2E must pass by the evening of 18 Dec (message from Plan &
+  Chore 2, 16 Dec). Stage 2 only; Basheer decides Stage 3 separately.
+- Steps approved 16 Dec: (1) 0074 + model, **done** `8b51713`, pushed
+  (branch); 0074 not on Dev; (2) server + `api.ts`, **done** `33968df`,
+  pushed (branch); (3) plan form for a rep and the General Manager, **done**
+  `b3ab0b3`, pushed (branch); (4) manager's two splits, **done** `bf92693`,
+  pushed (branch); (5) approver's view + Team Plans brand lines, **done**
+  `c9663c9`, pushed (branch); (6) checks + high `/code-review` + fixes,
+  **done** `9f3952c`, pushed (branch), frontend tests 108 passed, pytest 2020
+  passed, 10 skipped; (7) documents. `main` merged in: `5ed8abd`, pushed,
+  pytest 2021 passed, 10 skipped.
+- Step 5 choices told to Basheer (commit approved, not discussed): brand lines
+  show two decimals (the total line above shows one); quarter view only.
+- The form's rules are in `sales-os-app/src/utils/brandPlan.ts`.
+- Step 4 choices told to Basheer (commit approved, not discussed): "My Team"
+  rows show no target; "Whole plan by brand" says "₹X below target" in
+  warning colour; Save/Submit before targets load is refused with a message.
+- Step 3 choices told to Basheer (commit approved, not discussed): Admin gets
+  nothing filled in; GM gets no row for a brand with nothing left; a removed
+  targeted brand is warned about below the list.
+- Stage 1's E2E passed (16 Dec). Don't merge to `main` or apply 0074 until
+  Basheer says go. Don't remove plans on Dev (test plan P4 needs his yes).
+- At the merge: the main folder has an older unsaved copy of this note;
+  discard it there before merging.
+- Target Plan Fixes: merged 15 Dec, now Build & Test's.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".
 - Year view `own_won_lakhs` has no backend test.

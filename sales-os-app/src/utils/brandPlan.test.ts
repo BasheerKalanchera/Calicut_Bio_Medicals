@@ -84,7 +84,7 @@ describe("a manager's two splits", () => {
     expect(managerSplits(plan, targets).own).toEqual([{ brand_id: "a", amount: "0" }]);
   });
 
-  it("opens a plan sent before Stage 2 with the reps' figures taken out (D35)", () => {
+  it("opens a plan sent before Stage 2 with the reps' figures taken out (D38)", () => {
     const plan = { team_amount_lakhs: "50.00", brand_splits: [split("a", "50.00", null), split("b", "10.00", null)] };
     expect(managerSplits(plan, targets)).toEqual({ own: [{ brand_id: "a", amount: "20" }], team });
   });

@@ -90,11 +90,30 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
 * **"My team" amount (managers):** one amount for what the manager promises
   their team will bring, typed beside the hospital list. It is offered only
   to someone with people reporting to them in that SBU, never to Admin or
-  General Manager. One brand split covers the whole plan, "My team" included.
-  The plan still needs at least one hospital. *(Target Plan Fixes D2–D4,
-  Basheer, 2026-12-12.)* On a new plan the box starts at the total of the
-  targets the manager has given their reps for that quarter, and can be
-  changed. *(D15, Basheer, 2026-12-15; built.)*
+  General Manager. The plan still needs at least one hospital. *(Target Plan
+  Fixes D2–D3, Basheer, 2026-12-12.)* Where the SBU has no active brands, it
+  is typed as one amount, and on a new plan starts at the total of the
+  targets the manager has given their reps for that quarter *(D15, Basheer,
+  2026-12-15)*.
+* **Brands (Brand Targets per Person D12–D14, D16, D23, D24, D38, Basheer,
+  2026-12-15/16):** where the SBU has active brands, a manager's plan has two
+  brand splits. **Own Plan** covers the hospital amounts; **My Team** is
+  filled brand by brand, and the "My team" amount is worked out from it, not
+  typed. Everyone else has one split.
+  * A new plan opens with the brands filled in from the targets, all
+    changeable: a rep's own brand targets; for a manager, **Own Plan** from
+    their targets less what they passed on, and **My Team** from the targets
+    given to their reps; for the General Manager, the SBU's brand targets
+    less what was passed on, with no **My Team**. Admin gets nothing filled
+    in.
+  * Each brand shows its target beside the planned figure. Below target is
+    warned about, never blocked. If a target changes later, the plan keeps
+    its figures and shows the new target.
+  * On **Submit**, the **My Team** brand figures must add up to "My team",
+    and the rest of the brands to the hospital total.
+  * A plan sent before this change, when revised, opens **My Team** from the
+    reps' targets and **Own Plan** with the saved brand figure less that,
+    never below ₹0.
 * **Constraints:** at least one hospital; each hospital at most once per
   plan; only hospitals in the salesperson's own area (their zones), except
   Admin, General Manager and SBU Manager, who may plan any hospital. A plan
@@ -233,7 +252,10 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
 * **Reps check (shown, never blocked):** one total-only line on Team Plans,
   "Your reps' plans add up to ₹100 L, ₹40 L below your team figure of ₹140 L"
   (made-up figures), counting reps' plans waiting for approval or approved.
-  The manager's approver sees it too.
+  The manager's approver sees it too. Below it, one line for each brand where
+  the reps' plans differ from the manager's **My Team** figure for that
+  brand, also never blocking; a plan sent before "My Team" was split by brand
+  shows none. *(Brand Targets per Person D17, Basheer, 2026-12-15.)*
 * **People who have left or moved:** the Won of a rep since deactivated, or
   moved to another SBU while still reporting to the manager, stays in the
   manager's row. A deactivated manager's sent plan still counts, and their

@@ -1,8 +1,9 @@
 # Brand Targets per Person — Implementation Plan
 
 **Status:** Approved — Basheer, 2026-12-16 (each stage under its own heading
-in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stages 2
-and 3 not built. Three stages (Basheer, 15 Dec,
+in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
+built on the Build branch, 16 Dec, not merged, E2E not run; Stage 3 not
+built. Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
 18 Dec. Backup: Target Plan Fixes alone.
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
@@ -50,6 +51,9 @@ Stage 2
 - D24. The General Manager sets targets by brand exactly as an Area Manager does (Stage 1), but has no "My Team" on his plan, and nor does Admin: his managers' plans already count in the totals, so a figure of his for them would count twice. His "Own Plan" starts at the SBU's brand targets less what he passed on; with the whole target passed on he has nothing to plan (Target Plan Fixes D2 and D16 unchanged). Brand Target Tracking gives him the comparison by brand — Basheer, 2026-12-16
 - D25. The top of the plan form shows what is left to plan: a manager "Your target ₹60 L · passed on ₹45 L · left for you ₹15 L", the General Manager the same with "SBU target", a person with no team only "Your target ₹45 L". Each "Own Plan" brand row shows its "left for you" too. "Own Plan" above or below what is left is said in neutral words and never blocks. Part of Stage 2, not of Target Plan Fixes; a hard cap on the General Manager's plan stays in the Backlog — Basheer, 2026-12-16 (from Build & Test's suggestion)
 - D32. When a manager passed on more than their whole target, the plan form's top line reads "Your target ₹60 L · passed on ₹65 L · ₹5 L more than your target", in place of "left for you". The General Manager's says "SBU target" instead, as in D25. Shown, never blocked; the same wording as D30 gives for one brand — Basheer, 2026-12-16
+- D36. An Admin's plan form has no top line: Admin has no target to compare with — Basheer, 2026-12-16
+- D37. Where reps' targets aren't split by brand (set before Stage 1), "My Team" can't be filled in, so a warning under "My Team total" reads "₹X for your team is not split by brand yet — add it here by brand." Saving is not blocked, so a draft saved without adding it drops an older plan's "My team" amount — Basheer, 2026-12-16
+- D38. **Revise** on a plan that has a "My team" amount but no "My Team" brand figures (sent before Stage 2): "My Team" opens with the brand targets given to the reps, and "Own Plan" with the saved brand figure less that, never below ₹0. The manager adjusts until they add up, then submits (first noted as D35; renumbered, `main` already used that) — Basheer, 2026-12-16
 
 Stage 3
 
@@ -174,6 +178,8 @@ no brand lines on Team Plans until revised.
 
 **E2E, Stage 2:** P3–P5 and steps 20–32 in
 `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
+
+**Built:** steps 1–6 of 7 on the Build branch (`worktree-build`), 16 Dec 2026: `8b51713` (migration 0074 and model), `33968df` (server), `b3ab0b3` (plan form, rep and General Manager), `bf92693` (manager's two splits), `c9663c9` (approver's view, Team Plans lines), `9f3952c` (fixes from the high code review); `5ed8abd` brought in `main`. Step 7: these documents. Still to come: the merge to `main` and migration 0074 on Dev, both on Basheer's go.
 
 ### Stage 3 — Results by brand
 

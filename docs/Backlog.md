@@ -1412,10 +1412,6 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Area Manager's row shows no team figures. Dev has no such chain (read-only
   check, 12 Dec); UAT not queried. From the 12 Dec code review of the
   Target Plan Fixes (`planning/service.py`, team roll-up).
-- **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; being dropped,
-  16 Dec 2026).** Not to be built: the split will arrive filled in
-  (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D22). Remove this
-  entry when Stage 2 of that plan ships.
 - **Bell notification when a target is set (Basheer, 11 Dec 2026; built
   16 Dec 2026, E2E passed; not yet on UAT).** Part of Stage 1 of
   `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D28). Remove this
