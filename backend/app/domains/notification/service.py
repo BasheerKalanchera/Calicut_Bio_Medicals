@@ -239,6 +239,29 @@ class NotificationService:
         )
         return self.repository.create(notification)
 
+    def notify_person_target(
+        self,
+        *,
+        recipient_user_id: uuid.UUID,
+        target_id: uuid.UUID,
+        actor_id: uuid.UUID,
+        change: str,
+    ) -> Notification:
+        # Brand Targets per Person D28: the person hears their target was
+        # set, changed or removed -- no amount, bell only. change is "set",
+        # "changed" or "removed". For "removed" the target row is gone, so the
+        # bell's quarter look-up finds nothing and the click opens the
+        # current quarter.
+        notification = Notification(
+            recipient_user_id=recipient_user_id,
+            type=f"PERSON_TARGET_{change.upper()}",
+            entity_type="person_quarter_target",
+            entity_id=target_id,
+            created_by=actor_id,
+            is_urgent=False,
+        )
+        return self.repository.create(notification)
+
     def notify_marketing_lead_comment_added(
         self,
         *,

@@ -217,6 +217,10 @@ class PersonQuarterTargetBrand(AuditMixin, Base):
     target: Mapped["PersonQuarterTarget"] = relationship(back_populates="brand_amounts", lazy="select")
     brand: Mapped["Brand"] = relationship(lazy="joined")
 
+    @property
+    def brand_name(self) -> str:
+        return self.brand.name
+
 
 class BrandVendorTarget(AuditMixin, Base):
     """The number a brand/vendor actually promised Cabio for a quarter --

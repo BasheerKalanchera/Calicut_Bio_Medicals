@@ -15,6 +15,7 @@ from app.domains.planning.models import (
     BrandAnnualTarget,
     BrandVendorTarget,
     PersonQuarterTarget,
+    PersonQuarterTargetBrand,
     SbuSeasonalPattern,
     TargetPlan,
     TargetPlanAccount,
@@ -486,6 +487,57 @@ class PersonQuarterTargetRepository(BaseRepository[PersonQuarterTarget]):
             PersonQuarterTarget.planning_period == planning_period,
         )
         return dict(self.db.execute(stmt).all())
+
+    def brand_amounts_for(
+        self, user_ids: list[uuid.UUID], sbu_id: uuid.UUID, planning_period: str
+    ) -> dict[uuid.UUID, list[tuple[uuid.UUID, str, Decimal]]]:
+        """Each person's brand figures (brand id, name, amount) for the
+        quarter, by brand name. People with an older total-only target are
+        absent (Brand Targets per Person D11)."""
+        if not user_ids:
+            return {}
+        stmt = (
+            select(
+                PersonQuarterTarget.user_id,
+                PersonQuarterTargetBrand.brand_id,
+                Brand.name,
+                PersonQuarterTargetBrand.amount_lakhs,
+            )
+            .join(PersonQuarterTargetBrand, PersonQuarterTargetBrand.target_id == PersonQuarterTarget.id)
+            .join(Brand, Brand.id == PersonQuarterTargetBrand.brand_id)
+            .where(
+                PersonQuarterTarget.user_id.in_(user_ids),
+                PersonQuarterTarget.sbu_id == sbu_id,
+                PersonQuarterTarget.planning_period == planning_period,
+            )
+            .order_by(Brand.name)
+        )
+        out: dict[uuid.UUID, list[tuple[uuid.UUID, str, Decimal]]] = {}
+        for user_id, brand_id, name, amount in self.db.execute(stmt).all():
+            out.setdefault(user_id, []).append((brand_id, name, amount))
+        return out
+
+    def sbu_brand_targets(self, sbu_id: uuid.UUID, planning_period: str) -> list[tuple[uuid.UUID, str, Decimal]]:
+        """The SBU's active brands with a Brand Target Tracking figure above
+        zero for the quarter -- what Admin/GM divide among the top people
+        (Brand Targets per Person D7). Admin/GM only under RLS (0062)."""
+        stmt = (
+            select(Brand.id, Brand.name, BrandVendorTarget.vendor_target_amount_lakhs)
+            .join(BrandVendorTarget, BrandVendorTarget.brand_id == Brand.id)
+            .where(
+                Brand.sbu_id == sbu_id,
+                Brand.is_active.is_(True),
+                BrandVendorTarget.planning_period == planning_period,
+                BrandVendorTarget.vendor_target_amount_lakhs > 0,
+            )
+            .order_by(Brand.name)
+        )
+        return [(b, n, a) for b, n, a in self.db.execute(stmt).all()]
+
+    def get_brands(self, brand_ids: list[uuid.UUID]) -> dict[uuid.UUID, Brand]:
+        if not brand_ids:
+            return {}
+        return {b.id: b for b in self.db.scalars(select(Brand).where(Brand.id.in_(brand_ids))).all()}
 
     def direct_reports(self, manager_id: uuid.UUID, sbu_id: uuid.UUID) -> list[UserProfile]:
         stmt = (

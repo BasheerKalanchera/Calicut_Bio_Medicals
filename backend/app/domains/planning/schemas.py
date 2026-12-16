@@ -538,10 +538,25 @@ class SbuSeasonalPatternResponse(SeasonalPattern):
     year: int
 
 
+class PersonBrandAmount(BaseModel):
+    """One brand's figure in a person's quarterly target (Brand Targets per
+    Person D1)."""
+
+    brand_id: uuid.UUID
+    amount_lakhs: Decimal = Field(..., ge=0, max_digits=15, decimal_places=2)
+
+
+class PersonBrandAmountResponse(PersonBrandAmount):
+    brand_name: str
+
+
 class PersonQuarterTargetSet(BaseModel):
+    """The brand figures are always required -- the total is their sum
+    (Brand Targets per Person D1; Basheer, 2026-12-16: no total-only save)."""
+
     user_id: uuid.UUID
     planning_period: str
-    target_amount_lakhs: Decimal = Field(..., ge=0, max_digits=15, decimal_places=2)
+    brand_amounts: list[PersonBrandAmount]
 
     @field_validator("planning_period")
     @classmethod
@@ -558,6 +573,7 @@ class PersonQuarterTargetResponse(BaseModel):
     sbu_id: uuid.UUID
     planning_period: str
     target_amount_lakhs: Decimal
+    brand_amounts: list[PersonBrandAmountResponse] = []
 
 
 class TeamTargetPerson(BaseModel):
@@ -565,6 +581,8 @@ class TeamTargetPerson(BaseModel):
     display_name: str
     role_name: str | None
     target_lakhs: Decimal | None
+    # Empty for an older target saved as a total only (D11: "Not split by brand").
+    brands: list[PersonBrandAmountResponse] = []
 
 
 class TeamTargetsResponse(BaseModel):
@@ -582,3 +600,10 @@ class TeamTargetsResponse(BaseModel):
     # What the reports' total is checked against: the caller's own target,
     # or for Admin/GM the SBU target (the brands' total).
     compare_to_lakhs: Decimal | None
+    # Brand Targets per Person D7, D26: the caller's own brand figures (not
+    # for Admin/GM), and the brands the caller has to divide among the
+    # reports -- their own brands, or for Admin/GM the SBU's active brands
+    # with a Brand Target Tracking figure that quarter. Empty means the
+    # caller can't set anyone's target yet (Remove still works).
+    own_brands: list[PersonBrandAmountResponse] = []
+    compare_to_brands: list[PersonBrandAmountResponse] = []

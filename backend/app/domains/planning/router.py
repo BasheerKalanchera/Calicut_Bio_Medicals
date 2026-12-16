@@ -97,7 +97,9 @@ def _get_person_target_service(
     db: Session = Depends(get_db),
 ) -> PersonTargetService:
     return PersonTargetService(
-        repository=PersonQuarterTargetRepository(db), sbu_target_repository=TargetVsActualRepository(db)
+        repository=PersonQuarterTargetRepository(db),
+        sbu_target_repository=TargetVsActualRepository(db),
+        notification_service=NotificationService(repository=NotificationRepository(db)),
     )
 
 

@@ -14,6 +14,7 @@ from app.domains.planning.models import (
     BrandAnnualTarget,
     BrandVendorTarget,
     PersonQuarterTarget,
+    PersonQuarterTargetBrand,
     SbuSeasonalPattern,
     TargetPlan,
 )
@@ -31,6 +32,7 @@ from app.domains.planning.schemas import (
     BrandAnnualTargetSet,
     BrandSplitEntry,
     BrandVendorTargetSet,
+    PersonBrandAmountResponse,
     PersonQuarterTargetSet,
     PlanAccountEntry,
     PlanWarning,
@@ -980,11 +982,26 @@ class AnnualTargetService:
 class PersonTargetService:
     """Per-person quarterly targets (D30, D32, D33, D45, D57): set by the
     person's direct manager (the reporting line plan approvals use), Admin
-    or GM; seen by the person, those above them, Admin and GM (RLS)."""
+    or GM; seen by the person, those above them, Admin and GM (RLS).
 
-    def __init__(self, repository: PersonQuarterTargetRepository, sbu_target_repository: TargetVsActualRepository):
+    Brand Targets per Person: a target is a figure per brand and its total
+    is their sum (D1). Brands only flow down (D7): a person can be given the
+    brands in their manager's own target, or -- at the top -- the SBU's
+    active brands with a Brand Target Tracking figure that quarter."""
+
+    def __init__(
+        self,
+        repository: PersonQuarterTargetRepository,
+        sbu_target_repository: TargetVsActualRepository,
+        notification_service: NotificationService,
+    ):
         self.repository = repository
         self.sbu_target_repository = sbu_target_repository
+        self.notification_service = notification_service
+
+    @staticmethod
+    def _brand_responses(rows: list[tuple[uuid.UUID, str, Decimal]] | None) -> list[PersonBrandAmountResponse]:
+        return [PersonBrandAmountResponse(brand_id=b, brand_name=n, amount_lakhs=a) for b, n, a in rows or []]
 
     def get_team_targets(
         self, sbu_id: uuid.UUID, planning_period: str, *, current_user: UserProfile
@@ -1000,10 +1017,16 @@ class PersonTargetService:
             else self.repository.direct_reports(current_user.id, sbu_id)
         )
         targets = self.repository.targets_for([r.id for r in reports], sbu_id, planning_period)
+        ids = [r.id for r in reports] if is_overlay else [current_user.id, *(r.id for r in reports)]
+        brands = self.repository.brand_amounts_for(ids, sbu_id, planning_period)
+        own_brands = self._brand_responses(None if is_overlay else brands.get(current_user.id))
         # Admin/GM divide the SBU target itself; everyone else divides their
         # own figure (D33, D57).
-        compare_to = (
-            self.sbu_target_repository.active_sbu_targets(planning_period).get(sbu_id) if is_overlay else own
+        compare_to = self.sbu_target_repository.active_sbu_targets(planning_period).get(sbu_id) if is_overlay else own
+        compare_to_brands = (
+            self._brand_responses(self.repository.sbu_brand_targets(sbu_id, planning_period))
+            if is_overlay
+            else own_brands
         )
         return TeamTargetsResponse(
             planning_period=planning_period,
@@ -1015,11 +1038,14 @@ class PersonTargetService:
                     display_name=r.display_name,
                     role_name=r.role.role_name if r.role else None,
                     target_lakhs=targets.get(r.id),
+                    brands=self._brand_responses(brands.get(r.id)),
                 )
                 for r in reports
             ],
             reports_total_lakhs=sum(targets.values(), _ZERO),
             compare_to_lakhs=compare_to,
+            own_brands=own_brands,
+            compare_to_brands=compare_to_brands,
         )
 
     def _settable_person(self, user_id: uuid.UUID, current_user: UserProfile) -> UserProfile:
@@ -1035,35 +1061,128 @@ class PersonTargetService:
             raise ValidationError("This person has no SBU, so they can't be given a target.")
         return person
 
+    def _brands_above(
+        self, person: UserProfile, planning_period: str, current_user: UserProfile
+    ) -> list[tuple[uuid.UUID, str, Decimal]]:
+        """The brands this person's figures can be drawn from (D7); refuses
+        when there are none (D26)."""
+        manager = self.repository.get_user(person.manager_id) if person.manager_id else None
+        if manager is None or manager.role.role_name in _OVERLAY_ROLES:
+            brands = self.repository.sbu_brand_targets(person.sbu_id, planning_period)
+            if not brands:
+                raise ValidationError(
+                    "No brand has a target for the quarter yet. Set the brand targets on Brand Target Tracking first."
+                )
+            return brands
+        mine = manager.id == current_user.id
+        if self.repository.get_target(manager.id, person.sbu_id, planning_period) is None:
+            subject = "Your target isn't" if mine else f"{manager.display_name}'s target isn't"
+            raise ValidationError(f"{subject} set yet." + (" Ask your manager to set it first." if mine else ""))
+        brands = self.repository.brand_amounts_for([manager.id], person.sbu_id, planning_period).get(manager.id, [])
+        if not brands:
+            subject = "Your target isn't" if mine else f"{manager.display_name}'s target isn't"
+            raise ValidationError(
+                f"{subject} split by brand yet." + (" Ask your manager to set it first." if mine else "")
+            )
+        return brands
+
     def set_target(self, data: PersonQuarterTargetSet, *, current_user: UserProfile) -> PersonQuarterTarget:
-        """Upsert. The SBU is the person's own."""
+        """Upsert by brand. The SBU is the person's own; the total is the sum
+        of the brand figures, saved with them in one transaction (D1). A
+        brand left at 0 or left out stores nothing. The person hears about it
+        only when something changed (D28)."""
         person = self._settable_person(data.user_id, current_user)
+        amounts: dict[uuid.UUID, Decimal] = {}
+        for item in data.brand_amounts:
+            if item.brand_id in amounts:
+                raise ValidationError("A brand appears more than once.")
+            amounts[item.brand_id] = item.amount_lakhs
         existing = self.repository.get_target(person.id, person.sbu_id, data.planning_period)
+        held = {row.brand_id: row for row in existing.brand_amounts} if existing else {}
+
+        above = self._brands_above(person, data.planning_period, current_user)
+        allowed = {brand_id for brand_id, _, _ in above} | set(held)
+        brands = self.repository.get_brands(list(amounts))
+        for brand_id in amounts:
+            brand = brands.get(brand_id)
+            # A brand already in the person's target stays valid even if it
+            # was later removed above or deactivated; a new one must be
+            # active, of their SBU and one of the brands passed down.
+            if brand is None or brand.sbu_id != person.sbu_id:
+                raise ValidationError("A brand isn't in this person's SBU. Refresh the screen and try again.")
+            if brand_id not in held and (not brand.is_active or brand_id not in allowed):
+                raise ValidationError(
+                    f"{brand.name} isn't one of the brands passed down to this person. "
+                    "Refresh the screen and try again."
+                )
+        nonzero = {brand_id: amount for brand_id, amount in amounts.items() if amount > 0}
+        if not nonzero:
+            raise ValidationError("Enter an amount for at least one brand. To clear the target, use Remove.")
+        total = sum(nonzero.values(), _ZERO)
+
+        if existing and {b: r.amount_lakhs for b, r in held.items()} == nonzero:
+            return existing  # nothing changed: no new set_by, no bell (D28)
         if existing:
-            existing.target_amount_lakhs = data.target_amount_lakhs
+            for brand_id, row in held.items():
+                if brand_id not in nonzero:
+                    existing.brand_amounts.remove(row)
+                elif row.amount_lakhs != nonzero[brand_id]:
+                    row.amount_lakhs = nonzero[brand_id]
+                    row.updated_by = current_user.id
+            for brand_id, amount in nonzero.items():
+                if brand_id not in held:
+                    existing.brand_amounts.append(self._brand_row(brand_id, brands[brand_id], amount, current_user))
+            existing.target_amount_lakhs = total
             existing.set_by = current_user.id
             existing.updated_by = current_user.id
-            return self.repository.update(existing)
-        return self.repository.create(
-            PersonQuarterTarget(
-                user_id=person.id,
-                sbu_id=person.sbu_id,
-                planning_period=data.planning_period,
-                target_amount_lakhs=data.target_amount_lakhs,
-                set_by=current_user.id,
-                created_by=current_user.id,
-                updated_by=current_user.id,
+            target = self.repository.update(existing)
+            change = "changed"
+        else:
+            target = self.repository.create(
+                PersonQuarterTarget(
+                    user_id=person.id,
+                    sbu_id=person.sbu_id,
+                    planning_period=data.planning_period,
+                    target_amount_lakhs=total,
+                    set_by=current_user.id,
+                    created_by=current_user.id,
+                    updated_by=current_user.id,
+                    brand_amounts=[
+                        self._brand_row(brand_id, brands[brand_id], amount, current_user)
+                        for brand_id, amount in nonzero.items()
+                    ],
+                )
             )
+            change = "set"
+        self.notification_service.notify_person_target(
+            recipient_user_id=person.id, target_id=target.id, actor_id=current_user.id, change=change
+        )
+        return target
+
+    @staticmethod
+    def _brand_row(
+        brand_id: uuid.UUID, brand: Brand, amount: Decimal, current_user: UserProfile
+    ) -> PersonQuarterTargetBrand:
+        return PersonQuarterTargetBrand(
+            brand_id=brand_id,
+            brand=brand,
+            amount_lakhs=amount,
+            created_by=current_user.id,
+            updated_by=current_user.id,
         )
 
     def remove_target(self, user_id: uuid.UUID, planning_period: str, *, current_user: UserProfile) -> None:
         """Back to "Not set" (D74): the same people who may set it. The audit
-        trigger keeps the removed figure."""
+        trigger keeps the removed figure; the person is told (D28)."""
         person = self._settable_person(user_id, current_user)
         existing = self.repository.get_target(person.id, person.sbu_id, planning_period)
         if existing is None:
             raise NotFoundError("This person has no target for that quarter.")
+        target_id = existing.id
         self.repository.delete(existing)
+        self.notification_service.notify_person_target(
+            recipient_user_id=person.id, target_id=target_id, actor_id=current_user.id, change="removed"
+        )
 
 
 class TargetVsActualService:

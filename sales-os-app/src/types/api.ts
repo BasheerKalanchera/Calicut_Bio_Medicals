@@ -5293,6 +5293,32 @@ export interface components {
          * @enum {string}
          */
         PayerBehavior: "GOOD" | "AVERAGE" | "PROBLEMATIC" | "UNKNOWN";
+        /**
+         * PersonBrandAmount
+         * @description One brand's figure in a person's quarterly target (Brand Targets per
+         *     Person D1).
+         */
+        PersonBrandAmount: {
+            /**
+             * Brand Id
+             * Format: uuid
+             */
+            brand_id: string;
+            /** Amount Lakhs */
+            amount_lakhs: number | string;
+        };
+        /** PersonBrandAmountResponse */
+        PersonBrandAmountResponse: {
+            /**
+             * Brand Id
+             * Format: uuid
+             */
+            brand_id: string;
+            /** Amount Lakhs */
+            amount_lakhs: string;
+            /** Brand Name */
+            brand_name: string;
+        };
         /** PersonQuarterTargetResponse */
         PersonQuarterTargetResponse: {
             /**
@@ -5309,8 +5335,17 @@ export interface components {
             planning_period: string;
             /** Target Amount Lakhs */
             target_amount_lakhs: string;
+            /**
+             * Brand Amounts
+             * @default []
+             */
+            brand_amounts: components["schemas"]["PersonBrandAmountResponse"][];
         };
-        /** PersonQuarterTargetSet */
+        /**
+         * PersonQuarterTargetSet
+         * @description The brand figures are always required -- the total is their sum
+         *     (Brand Targets per Person D1; Basheer, 2026-12-16: no total-only save).
+         */
         PersonQuarterTargetSet: {
             /**
              * User Id
@@ -5319,8 +5354,8 @@ export interface components {
             user_id: string;
             /** Planning Period */
             planning_period: string;
-            /** Target Amount Lakhs */
-            target_amount_lakhs: number | string;
+            /** Brand Amounts */
+            brand_amounts: components["schemas"]["PersonBrandAmount"][];
         };
         /**
          * PipelineOpportunity
@@ -6765,6 +6800,11 @@ export interface components {
             role_name: string | null;
             /** Target Lakhs */
             target_lakhs: string | null;
+            /**
+             * Brands
+             * @default []
+             */
+            brands: components["schemas"]["PersonBrandAmountResponse"][];
         };
         /**
          * TeamTargetsResponse
@@ -6784,6 +6824,16 @@ export interface components {
             reports_total_lakhs: string;
             /** Compare To Lakhs */
             compare_to_lakhs: string | null;
+            /**
+             * Own Brands
+             * @default []
+             */
+            own_brands: components["schemas"]["PersonBrandAmountResponse"][];
+            /**
+             * Compare To Brands
+             * @default []
+             */
+            compare_to_brands: components["schemas"]["PersonBrandAmountResponse"][];
         };
         /** UnreadCountResponse */
         UnreadCountResponse: {

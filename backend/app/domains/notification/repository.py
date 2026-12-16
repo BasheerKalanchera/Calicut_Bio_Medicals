@@ -10,7 +10,7 @@ from app.domains.marketing_lead.models import MarketingLead
 from app.domains.notification.models import Notification
 from app.domains.opportunity.models import Opportunity
 from app.domains.organization.models import UserProfile
-from app.domains.planning.models import TargetPlan
+from app.domains.planning.models import PersonQuarterTarget, TargetPlan
 
 # (Notification, opportunity name, account name, account_id, opportunity_id,
 # plan period, plan SBU id, entity user's name -- see the last note below)
@@ -25,7 +25,9 @@ from app.domains.planning.models import TargetPlan
 # Activity has no detail screen of its own (unlike Opportunity, where
 # entity_id already doubles as the navigable id). The last two (plan
 # period, plan SBU id) are only populated for entity_type == "target_plan"
-# (Annual Target Planning D21: the click opens that quarter and SBU). The
+# (Annual Target Planning D21: the click opens that quarter and SBU) or
+# "person_quarter_target" (Brand Targets per Person D28: the click opens My
+# Targets on that quarter; empty once the target is removed). The
 # last (the entity user's display name) is only populated for entity_type ==
 # "user_profile" (WORK_HANDED_OVER: entity_id is the giver, so the bell can
 # say whose work -- Hand Over Work D17).
@@ -60,8 +62,8 @@ class NotificationRepository(BaseRepository[Notification]):
                 ),
                 Activity.account_id,
                 Activity.opportunity_id,
-                TargetPlan.planning_period,
-                TargetPlan.sbu_id,
+                func.coalesce(TargetPlan.planning_period, PersonQuarterTarget.planning_period),
+                func.coalesce(TargetPlan.sbu_id, PersonQuarterTarget.sbu_id),
                 entity_user.c.display_name,
             )
             .outerjoin(
@@ -93,6 +95,13 @@ class NotificationRepository(BaseRepository[Notification]):
                 and_(
                     Notification.entity_type == "target_plan",
                     TargetPlan.id == Notification.entity_id,
+                ),
+            )
+            .outerjoin(
+                PersonQuarterTarget,
+                and_(
+                    Notification.entity_type == "person_quarter_target",
+                    PersonQuarterTarget.id == Notification.entity_id,
                 ),
             )
             .outerjoin(

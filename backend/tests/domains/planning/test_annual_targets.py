@@ -30,6 +30,7 @@ from app.domains.planning.service import (
     split_brand_year,
     stretched_amount,
 )
+from app.domains.reference.models import Brand
 
 SBU_ID = uuid.uuid4()
 EVEN = {"pct_jan_mar": Decimal(25), "pct_apr_jun": Decimal(25), "pct_jul_sep": Decimal(25), "pct_oct_dec": Decimal(25)}
@@ -274,34 +275,153 @@ def test_list_shows_billing_split_evenly_and_marks(monkeypatch):
 
 
 # --- person targets ---------------------------------------------------------
+# Brand Targets per Person: a target is a figure per brand, the total is their
+# sum (D1); brands only flow down (D7, D26); the person hears of a change (D28).
+
+EDAN, MAQUET, MEDION = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+BRAND_NAMES = {EDAN: "EDAN", MAQUET: "Maquet", MEDION: "Medion"}
 
 
-def _person_repo(person) -> MagicMock:
+def _sbu_brand(brand_id, *, active=True, sbu_id=SBU_ID):
+    return Brand(id=brand_id, name=BRAND_NAMES[brand_id], sbu_id=sbu_id, is_active=active)
+
+
+def _held(brand_id, amount):
+    return SimpleNamespace(brand_id=brand_id, amount_lakhs=Decimal(amount), updated_by=None)
+
+
+def _person_repo(person, *, manager=None, manager_brands=None, sbu_brands=None) -> MagicMock:
+    """manager_brands: the manager's own brand figures, or None for a manager
+    with no target at all; [] for a target saved as a total only."""
     repo = MagicMock(spec=PersonQuarterTargetRepository)
-    repo.get_user.return_value = person
-    repo.get_target.return_value = None
+    people = {p.id: p for p in (person, manager) if p is not None}
+    repo.get_user.side_effect = people.get
+    repo.get_target.side_effect = lambda uid, sbu, period: (
+        SimpleNamespace(id=uuid.uuid4(), target_amount_lakhs=Decimal("50"))
+        if manager is not None and uid == manager.id and manager_brands is not None
+        else None
+    )
+    repo.brand_amounts_for.return_value = {manager.id: manager_brands} if manager is not None and manager_brands else {}
+    repo.sbu_brand_targets.return_value = sbu_brands or []
+    repo.get_brands.return_value = {b: _sbu_brand(b) for b in BRAND_NAMES}
     repo.create.side_effect = lambda obj: obj
     repo.update.side_effect = lambda obj: obj
     return repo
 
 
-def _body(user_id) -> PersonQuarterTargetSet:
-    return PersonQuarterTargetSet(user_id=user_id, planning_period="2026-Q3", target_amount_lakhs=Decimal("50"))
+def _service(repo, notifier=None) -> PersonTargetService:
+    return PersonTargetService(repo, MagicMock(), notifier or MagicMock())
 
 
-def test_manager_sets_a_direct_reports_target_in_their_sbu():
+def _body(user_id, **figures) -> PersonQuarterTargetSet:
+    ids = {"edan": EDAN, "maquet": MAQUET, "medion": MEDION}
+    return PersonQuarterTargetSet(
+        user_id=user_id,
+        planning_period="2026-Q3",
+        brand_amounts=[{"brand_id": ids[k], "amount_lakhs": Decimal(v)} for k, v in figures.items()],
+    )
+
+
+def _area_manager_with_report(manager_brands=((EDAN, 30), (MAQUET, 20))):
     am = _user("Area Manager")
+    am.display_name = "Anil"
     rep = SimpleNamespace(id=uuid.uuid4(), manager_id=am.id, sbu_id=SBU_ID)
-    created = PersonTargetService(_person_repo(rep), MagicMock()).set_target(_body(rep.id), current_user=am)
+    brands = [(b, BRAND_NAMES[b], Decimal(a)) for b, a in manager_brands] if manager_brands is not None else None
+    return am, rep, _person_repo(rep, manager=am, manager_brands=brands)
+
+
+def test_manager_sets_a_direct_reports_target_by_brand():
+    am, rep, repo = _area_manager_with_report()
+    notifier = MagicMock()
+    created = _service(repo, notifier).set_target(_body(rep.id, edan="20", maquet="10"), current_user=am)
     assert isinstance(created, PersonQuarterTarget)
-    assert (created.sbu_id, created.set_by, created.target_amount_lakhs) == (SBU_ID, am.id, Decimal("50"))
+    assert (created.sbu_id, created.set_by, created.target_amount_lakhs) == (SBU_ID, am.id, Decimal("30"))
+    assert {r.brand_id: r.amount_lakhs for r in created.brand_amounts} == {EDAN: Decimal("20"), MAQUET: Decimal("10")}
+    notifier.notify_person_target.assert_called_once_with(
+        recipient_user_id=rep.id, target_id=created.id, actor_id=am.id, change="set"
+    )
+
+
+def test_a_brand_at_zero_stores_no_row():
+    am, rep, repo = _area_manager_with_report()
+    created = _service(repo).set_target(_body(rep.id, edan="20", maquet="0"), current_user=am)
+    assert [r.brand_id for r in created.brand_amounts] == [EDAN]
+    assert created.target_amount_lakhs == Decimal("20")
+
+
+def test_all_zero_is_refused():
+    am, rep, repo = _area_manager_with_report()
+    with pytest.raises(ValidationError, match="at least one brand"):
+        _service(repo).set_target(_body(rep.id, edan="0", maquet="0"), current_user=am)
+    repo.create.assert_not_called()
+
+
+def test_the_same_brand_twice_is_refused():
+    am, rep, repo = _area_manager_with_report()
+    body = PersonQuarterTargetSet(
+        user_id=rep.id,
+        planning_period="2026-Q3",
+        brand_amounts=[{"brand_id": EDAN, "amount_lakhs": 5}, {"brand_id": EDAN, "amount_lakhs": 6}],
+    )
+    with pytest.raises(ValidationError, match="more than once"):
+        _service(repo).set_target(body, current_user=am)
+
+
+def test_a_brand_the_manager_does_not_have_is_refused():
+    am, rep, repo = _area_manager_with_report()
+    with pytest.raises(ValidationError, match="Medion isn't one of the brands passed down"):
+        _service(repo).set_target(_body(rep.id, edan="20", medion="5"), current_user=am)
+    repo.create.assert_not_called()
+
+
+def test_a_new_inactive_brand_is_refused():
+    am, rep, repo = _area_manager_with_report()
+    repo.get_brands.return_value = {EDAN: _sbu_brand(EDAN, active=False)}
+    with pytest.raises(ValidationError, match="EDAN isn't one of the brands"):
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=am)
+
+
+def test_a_brand_of_another_sbu_is_refused():
+    am, rep, repo = _area_manager_with_report()
+    repo.get_brands.return_value = {EDAN: _sbu_brand(EDAN, sbu_id=uuid.uuid4())}
+    with pytest.raises(ValidationError, match="isn't in this person's SBU"):
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=am)
+
+
+def test_manager_whose_own_target_is_not_split_by_brand_cant_set_a_team_target():
+    am, rep, repo = _area_manager_with_report(manager_brands=())
+    with pytest.raises(ValidationError, match=r"Your target isn't split by brand yet\. Ask your manager"):
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=am)
+    repo.create.assert_not_called()
+
+
+def test_manager_with_no_target_at_all_cant_set_a_team_target():
+    am, rep, repo = _area_manager_with_report(manager_brands=None)
+    with pytest.raises(ValidationError, match="Your target isn't set yet"):
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=am)
+
+
+def test_gm_is_told_whose_target_is_not_split_when_setting_for_someone_below_a_manager():
+    gm = _user("General Manager", None)
+    _am, rep, repo = _area_manager_with_report(manager_brands=())
+    with pytest.raises(ValidationError, match="Anil's target isn't split by brand yet"):
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=gm)
+
+
+def test_gm_with_no_brand_targets_for_the_quarter_cant_set_a_target():
+    gm = _user("General Manager", None)
+    am = SimpleNamespace(id=uuid.uuid4(), manager_id=gm.id, sbu_id=SBU_ID)
+    repo = _person_repo(am, manager=gm, sbu_brands=[])
+    with pytest.raises(ValidationError, match="Set the brand targets on Brand Target Tracking first"):
+        _service(repo).set_target(_body(am.id, edan="20"), current_user=gm)
+    repo.create.assert_not_called()
 
 
 def test_someone_elses_report_is_refused():
     rep = SimpleNamespace(id=uuid.uuid4(), manager_id=uuid.uuid4(), sbu_id=SBU_ID)
     repo = _person_repo(rep)
     with pytest.raises(AuthorizationError):
-        PersonTargetService(repo, MagicMock()).set_target(_body(rep.id), current_user=_user("Area Manager"))
+        _service(repo).set_target(_body(rep.id, edan="20"), current_user=_user("Area Manager"))
     repo.create.assert_not_called()
 
 
@@ -309,37 +429,102 @@ def test_no_one_sets_their_own_target():
     gm = _user("General Manager", None)
     me = SimpleNamespace(id=gm.id, manager_id=None, sbu_id=SBU_ID)
     with pytest.raises(AuthorizationError):
-        PersonTargetService(_person_repo(me), MagicMock()).set_target(_body(gm.id), current_user=gm)
+        _service(_person_repo(me)).set_target(_body(gm.id, edan="20"), current_user=gm)
 
 
-def test_gm_corrects_an_existing_target():
+def _gm_with_top_person(existing_rows=()):
     gm = _user("General Manager", None)
-    am = SimpleNamespace(id=uuid.uuid4(), manager_id=uuid.uuid4(), sbu_id=SBU_ID)
-    repo = _person_repo(am)
-    existing = MagicMock(target_amount_lakhs=Decimal("10"))
-    repo.get_target.return_value = existing
-    PersonTargetService(repo, MagicMock()).set_target(_body(am.id), current_user=gm)
-    assert (existing.target_amount_lakhs, existing.set_by) == (Decimal("50"), gm.id)
+    am = SimpleNamespace(id=uuid.uuid4(), manager_id=gm.id, sbu_id=SBU_ID)
+    repo = _person_repo(
+        am,
+        manager=gm,
+        sbu_brands=[(EDAN, "EDAN", Decimal("100")), (MAQUET, "Maquet", Decimal("40"))],
+    )
+    if existing_rows:
+        existing = SimpleNamespace(
+            id=uuid.uuid4(),
+            target_amount_lakhs=sum((r.amount_lakhs for r in existing_rows), Decimal(0)),
+            brand_amounts=list(existing_rows),
+            set_by=None,
+            updated_by=None,
+        )
+        repo.get_target.side_effect = lambda uid, sbu, period: existing if uid == am.id else None
+    else:
+        existing = None
+    return gm, am, repo, existing
+
+
+def test_gm_gives_a_top_person_brands_from_the_sbu_brand_targets():
+    gm, am, repo, _ = _gm_with_top_person()
+    created = _service(repo).set_target(_body(am.id, edan="60", maquet="15"), current_user=gm)
+    assert created.target_amount_lakhs == Decimal("75")
+
+
+def test_gm_corrects_an_existing_target_by_brand():
+    edan_row, maquet_row = _held(EDAN, "60"), _held(MAQUET, "15")
+    gm, am, repo, existing = _gm_with_top_person([edan_row, maquet_row])
+    notifier = MagicMock()
+    _service(repo, notifier).set_target(_body(am.id, edan="70"), current_user=gm)
+    # EDAN changed in place, Maquet's row removed, total re-worked.
+    assert [(r.brand_id, r.amount_lakhs) for r in existing.brand_amounts] == [(EDAN, Decimal("70"))]
+    assert (existing.target_amount_lakhs, existing.set_by) == (Decimal("70"), gm.id)
     repo.create.assert_not_called()
+    assert notifier.notify_person_target.call_args.kwargs["change"] == "changed"
 
 
-def test_manager_removes_a_direct_reports_target():
+def test_saving_the_same_figures_again_changes_nothing_and_sends_no_bell():
+    gm, am, repo, existing = _gm_with_top_person([_held(EDAN, "60"), _held(MAQUET, "15")])
+    notifier = MagicMock()
+    _service(repo, notifier).set_target(_body(am.id, edan="60.00", maquet="15"), current_user=gm)
+    assert existing.set_by is None
+    repo.update.assert_not_called()
+    notifier.notify_person_target.assert_not_called()
+
+
+def test_a_brand_the_person_already_has_is_kept_even_if_no_longer_passed_down():
+    # Medion is in the person's older target but not among the SBU's brand
+    # targets any more: it can still be saved (D7).
+    gm, am, repo, existing = _gm_with_top_person([_held(MEDION, "10")])
+    repo.get_brands.return_value = {MEDION: _sbu_brand(MEDION, active=False), EDAN: _sbu_brand(EDAN)}
+    _service(repo).set_target(_body(am.id, edan="30", medion="12"), current_user=gm)
+    assert {r.brand_id: r.amount_lakhs for r in existing.brand_amounts} == {EDAN: Decimal("30"), MEDION: Decimal("12")}
+
+
+def test_older_total_only_target_gets_its_brand_rows_on_the_next_save():
+    gm, am, repo, existing = _gm_with_top_person()
+    existing = SimpleNamespace(
+        id=uuid.uuid4(), target_amount_lakhs=Decimal("40"), brand_amounts=[], set_by=None, updated_by=None
+    )
+    repo.get_target.side_effect = lambda uid, sbu, period: existing if uid == am.id else None
+    notifier = MagicMock()
+    _service(repo, notifier).set_target(_body(am.id, edan="40"), current_user=gm)
+    assert [r.brand_id for r in existing.brand_amounts] == [EDAN]
+    assert notifier.notify_person_target.call_args.kwargs["change"] == "changed"
+
+
+def test_manager_removes_a_direct_reports_target_and_the_person_is_told():
     am = _user("Area Manager")
     rep = SimpleNamespace(id=uuid.uuid4(), manager_id=am.id, sbu_id=SBU_ID)
     repo = _person_repo(rep)
     existing = MagicMock()
+    repo.get_target.side_effect = None
     repo.get_target.return_value = existing
-    PersonTargetService(repo, MagicMock()).remove_target(rep.id, "2026-Q3", current_user=am)
+    notifier = MagicMock()
+    _service(repo, notifier).remove_target(rep.id, "2026-Q3", current_user=am)
     repo.get_target.assert_called_once_with(rep.id, SBU_ID, "2026-Q3")
     repo.delete.assert_called_once_with(existing)
+    notifier.notify_person_target.assert_called_once_with(
+        recipient_user_id=rep.id, target_id=existing.id, actor_id=am.id, change="removed"
+    )
 
 
 def test_someone_elses_report_cant_be_removed():
     rep = SimpleNamespace(id=uuid.uuid4(), manager_id=uuid.uuid4(), sbu_id=SBU_ID)
     repo = _person_repo(rep)
+    repo.get_target.side_effect = None
     repo.get_target.return_value = MagicMock()
     with pytest.raises(AuthorizationError):
-        PersonTargetService(repo, MagicMock()).remove_target(rep.id, "2026-Q3", current_user=_user("Area Manager"))
+        _service(repo).remove_target(rep.id, "2026-Q3", current_user=_user("Area Manager"))
     repo.delete.assert_not_called()
 
 
@@ -348,18 +533,21 @@ def test_gm_removes_any_target():
     am = SimpleNamespace(id=uuid.uuid4(), manager_id=uuid.uuid4(), sbu_id=SBU_ID)
     repo = _person_repo(am)
     existing = MagicMock()
+    repo.get_target.side_effect = None
     repo.get_target.return_value = existing
-    PersonTargetService(repo, MagicMock()).remove_target(am.id, "2026-Q3", current_user=gm)
+    _service(repo).remove_target(am.id, "2026-Q3", current_user=gm)
     repo.delete.assert_called_once_with(existing)
 
 
-def test_removing_a_target_that_isnt_set_is_not_found():
+def test_removing_a_target_that_isnt_set_is_not_found_and_sends_no_bell():
     gm = _user("General Manager", None)
     am = SimpleNamespace(id=uuid.uuid4(), manager_id=uuid.uuid4(), sbu_id=SBU_ID)
     repo = _person_repo(am)
+    notifier = MagicMock()
     with pytest.raises(NotFoundError):
-        PersonTargetService(repo, MagicMock()).remove_target(am.id, "2026-Q3", current_user=gm)
+        _service(repo, notifier).remove_target(am.id, "2026-Q3", current_user=gm)
     repo.delete.assert_not_called()
+    notifier.notify_person_target.assert_not_called()
 
 
 def test_sbu_top_people_lists_only_sales_roles():
@@ -370,7 +558,7 @@ def test_sbu_top_people_lists_only_sales_roles():
     assert "IN ('SBU Manager', 'Area Manager', 'Sales Staff')" in sql
 
 
-def test_team_targets_for_gm_compare_to_the_sbu_target():
+def test_team_targets_for_gm_compare_to_the_sbu_target_and_its_brands():
     gm = _user("General Manager", None)
     a, b = uuid.uuid4(), uuid.uuid4()
     repo = _person_repo(None)
@@ -379,26 +567,45 @@ def test_team_targets_for_gm_compare_to_the_sbu_target():
         SimpleNamespace(id=b, display_name="Bina", role=SimpleNamespace(role_name="Area Manager")),
     ]
     repo.targets_for.return_value = {a: Decimal("60")}
+    repo.brand_amounts_for.return_value = {a: [(EDAN, "EDAN", Decimal("60"))]}
+    repo.sbu_brand_targets.return_value = [(EDAN, "EDAN", Decimal("120")), (MAQUET, "Maquet", Decimal("80"))]
     sbu_repo = MagicMock()
     sbu_repo.active_sbu_targets.return_value = {SBU_ID: Decimal("200")}
-    resp = PersonTargetService(repo, sbu_repo).get_team_targets(SBU_ID, "2026-Q3", current_user=gm)
+    resp = PersonTargetService(repo, sbu_repo, MagicMock()).get_team_targets(SBU_ID, "2026-Q3", current_user=gm)
     assert resp.own_target_lakhs is None
+    assert resp.own_brands == []
     assert [r.target_lakhs for r in resp.reports] == [Decimal("60"), None]
+    # Anil's brands come back; Bina (no target) has none; an older total-only
+    # target would also show none (D11).
+    assert [[x.brand_name for x in r.brands] for r in resp.reports] == [["EDAN"], []]
+    assert [(x.brand_name, x.amount_lakhs) for x in resp.compare_to_brands] == [
+        ("EDAN", Decimal("120")),
+        ("Maquet", Decimal("80")),
+    ]
     assert (resp.reports_total_lakhs, resp.compare_to_lakhs) == (Decimal("60"), Decimal("200"))
 
 
-def test_team_targets_for_area_manager_compare_to_their_own():
+def test_team_targets_for_area_manager_compare_to_their_own_brands():
     am = _user("Area Manager")
     rep = uuid.uuid4()
     repo = _person_repo(None)
+    repo.get_target.side_effect = None
     repo.get_target.return_value = SimpleNamespace(target_amount_lakhs=Decimal("150"))
     repo.direct_reports.return_value = [SimpleNamespace(id=rep, display_name="Asha", role=None)]
     repo.targets_for.return_value = {rep: Decimal("90")}
+    repo.brand_amounts_for.return_value = {
+        am.id: [(EDAN, "EDAN", Decimal("100")), (MAQUET, "Maquet", Decimal("50"))],
+        rep: [(EDAN, "EDAN", Decimal("90"))],
+    }
     sbu_repo = MagicMock()
-    resp = PersonTargetService(repo, sbu_repo).get_team_targets(SBU_ID, "2026-Q3", current_user=am)
+    resp = PersonTargetService(repo, sbu_repo, MagicMock()).get_team_targets(SBU_ID, "2026-Q3", current_user=am)
     assert (resp.own_target_lakhs, resp.compare_to_lakhs, resp.reports_total_lakhs) == (
         Decimal("150"),
         Decimal("150"),
         Decimal("90"),
     )
+    assert [x.brand_name for x in resp.own_brands] == ["EDAN", "Maquet"]
+    assert resp.compare_to_brands == resp.own_brands
+    assert [x.brand_name for x in resp.reports[0].brands] == ["EDAN"]
     sbu_repo.active_sbu_targets.assert_not_called()
+    repo.sbu_brand_targets.assert_not_called()
