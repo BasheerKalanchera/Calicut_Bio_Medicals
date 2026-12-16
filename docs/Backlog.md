@@ -600,6 +600,16 @@ Leftovers from the 15 Dec code reviews, all small, none changes what is saved:
 - Checked 15 Dec: Haroon's record has no SBU, so an SBU Manager never sees
   his row; the "nothing to plan" flag cannot differ between viewers.
 
+### Number boxes can change by accident, and one decimal hides it — not fixed; change if it is seen again (Basheer, 2026-12-16)
+
+Seen in Stage 1's E2E of Brand Targets per Person: Arun's EDAN figure was
+saved as ₹44.98 L where ₹45 L was meant, in the save that added Medion
+(Basheer did not type it). Team Targets showed the total as ₹60.0 L and said
+"₹0.0L isn't passed on yet". Likely cause, not proven: the mouse wheel or an
+arrow key over the box that has the cursor (step 0.01). If seen again:
+- stop the mouse wheel changing number boxes, across the app;
+- show the second decimal on Team Targets and My Targets when there is one.
+
 ### Target vs Actuals: a manager's "likely finish" leaves out the reps' expected — no screen shows it (2026-12-14)
 
 A manager's Won is their team's, but the "likely finish" the server works
@@ -1407,9 +1417,9 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D22). Remove this
   entry when Stage 2 of that plan ships.
 - **Bell notification when a target is set (Basheer, 11 Dec 2026; built
-  16 Dec 2026, E2E not run).** Part of Stage 1 of
+  16 Dec 2026, E2E passed; not yet on UAT).** Part of Stage 1 of
   `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D28). Remove this
-  entry when Stage 1 ships; until then, managers tell their reps to check
+  entry when Stage 1 reaches UAT; until then, managers tell their reps to check
   My Targets.
 
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no

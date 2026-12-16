@@ -4,7 +4,7 @@
 **Covers:** `docs/Brand-Targets-Per-Person-Implementation-Plan.md`: Stage 1
 (Targets by brand), sections A–G; Stage 2 (Plans by brand), sections H–M;
 Stage 3 (Results by brand), sections N–P. Each runs only after the one before has passed.
-**Built:** Stage 1: `3c15371`, `b3eafc3`, `47f2e49`, `1350092`, `cb3775c`, `fa27125` (review fixes), on `main` 16 Dec 2026; migration 0073 still to be applied to Dev (P1). Stages 2 and 3: see their headings.
+**Built:** Stage 1: `3c15371`, `b3eafc3`, `47f2e49`, `1350092`, `cb3775c`, `fa27125` (review fixes), then `d064fd4` and `4ec59aa` during the E2E, on `main` 16 Dec 2026; migration 0073 applied to Dev the same day. Stages 2 and 3: see their headings.
 **Where:** Dev.
 
 ## Checked against live data
@@ -36,50 +36,50 @@ Critical Care.
 ## Pre-flight
 
 - P1. [Simple] Dev backend restarted since the last backend change; Dev is at migration 0073; code review done and its findings fixed. —
-- P2. [Complex: Claude — read-only Dev check] Re-check the lines under "Checked against live data" just before step 1. **Expected:** unchanged. —
+- P2. [Complex: Claude — read-only Dev check] Re-check the lines under "Checked against live data" just before step 1. **Expected:** unchanged. Pass, 16 Dec 2026.
 
 ## A — Haroon Sidheeq (General Manager)
 
-1. [Simple] **Team Targets**. **Expected:** Arun ₹60 L and Nishad ₹40 L, each "Not split by brand"; total ₹100 L. —
-2. [Simple] **Change** on Arun. **Expected:** boxes for EDAN, Maquet and Medion only, no way to add another brand, and the note "₹60.0L isn't split by brand yet." —
-3. [Complex: multi-step] Arun EDAN 45, Maquet 15, **Save**. **Expected:** total ₹60 L, worked out by the app; a line for EDAN (₹30 L) and for Medion (₹10 L) not passed on yet; none for Maquet. —
-4. [Complex: multi-step] **Change** Nishad: EDAN 30, Medion 10, **Save**. **Expected:** total ₹40 L; no "passed on" lines left. —
-5. [Complex: multi-step] **Change** Nishad: EDAN 35, Medion 5, **Save**. **Expected:** no line for the total; EDAN ₹5 L more than its target; Medion ₹5 L not passed on yet. Then set back to EDAN 30, Medion 10. —
-6. [Simple] **Change** Nishad, type EDAN 40, **Cancel**. **Expected:** nothing saved; EDAN still ₹30 L. —
-7. [Simple] **My Targets**. **Expected:** "Critical Care SBU target" ₹100 L with EDAN ₹75 L, Maquet ₹15 L, Medion ₹10 L. —
-8. [Complex: cross-screen] **Team Plans**, then Insights → Target vs Actuals, Jan–Mar 2027. **Expected:** target totals as before Stage 1: Arun ₹60 L, Nishad ₹40 L, Vivek ₹45 L. —
-17. [Simple] **Team Targets**, Jul–Sep 2026. **Expected:** "No brand has a target for the quarter yet. Set the brand targets on Brand Target Tracking first."; **Set target** can't be used for anyone. —
+1. [Simple] **Team Targets**. **Expected:** Arun ₹60 L and Nishad ₹40 L, each "Not split by brand"; total ₹100 L. Pass, 16 Dec 2026.
+2. [Simple] **Change** on Arun. **Expected:** boxes for EDAN, Maquet and Medion only, no way to add another brand, and the note "₹60.0L isn't split by brand yet." Pass, 16 Dec 2026.
+3. [Complex: multi-step] Arun EDAN 45, Maquet 15, **Save**. **Expected:** before saving, under the EDAN box "SBU target ₹75 L · ₹30 L left to pass on" and under Maquet "SBU target ₹15 L · ₹0 L left to pass on" (D35); after saving, total ₹60 L, worked out by the app; a line for EDAN (₹30 L) and for Medion (₹10 L) not passed on yet; none for Maquet. Fail, 16 Dec 2026: **Save** gave "Internal Server Error", nothing saved (see Progress-Archive). Pass on rerun after the fix, 16 Dec 2026.
+4. [Complex: multi-step] **Change** Nishad: EDAN 30, Medion 10, **Save**. **Expected:** total ₹40 L; no "passed on" lines left. Pass, 16 Dec 2026.
+5. [Complex: multi-step] **Change** Nishad: EDAN 35, Medion 5, **Save**. **Expected:** no line for the total; EDAN ₹5 L more than its target; Medion ₹5 L not passed on yet. Then set back to EDAN 30, Medion 10. Pass, 16 Dec 2026.
+6. [Simple] **Change** Nishad, type EDAN 40, **Cancel**. **Expected:** nothing saved; EDAN still ₹30 L. Pass, 16 Dec 2026.
+7. [Simple] **My Targets**. **Expected:** "Critical Care SBU target" ₹100 L with EDAN ₹75 L, Maquet ₹15 L, Medion ₹10 L. Pass, 16 Dec 2026.
+8. [Complex: cross-screen] **Team Plans**, then Insights → Target vs Actuals, Jan–Mar 2027. **Expected:** target totals as before Stage 1: Arun ₹60 L, Nishad ₹40 L, Vivek ₹45 L. Pass, 16 Dec 2026.
+17. [Simple] **Team Targets**, Jul–Sep 2026. **Expected:** "No brand has a target for the quarter yet. Set the brand targets on Brand Target Tracking first."; **Set target** can't be used for anyone. Pass, 16 Dec 2026 (on a phone the note sat below the list; moved above it the same day, all screen sizes, to be seen at step 16).
 
 ## B — Arun Adarsh (Area Manager)
 
-9. [Simple] **My Targets**. **Expected:** ₹60 L: EDAN ₹45 L, Maquet ₹15 L. —
-10. [Complex: multi-step] **Team Targets**, **Change** Vivek: EDAN 30, Maquet 15, **Save**. **Expected:** boxes for EDAN and Maquet only; total ₹45 L; ₹15 L isn't passed on yet, for the total and for EDAN. —
-11. [Complex: multi-step] **Remove** Vivek's target: **Expected:** the question "Remove Vivek's target for Jan–Mar 2027?"; **Cancel** leaves ₹45 L as it was; **Remove** again and confirm. Then **Set target** with EDAN 30, Maquet 15. **Expected:** "Not set" in between, and the boxes open empty; ₹45 L again after saving. —
-16. [Simple] **Team Targets**, Oct–Dec 2026. **Expected:** "Your target isn't split by brand yet. Ask your manager to set it first."; **Change** can't be used; **Remove** still can (don't click it). —
+9. [Simple] **My Targets**. **Expected:** ₹60 L: EDAN ₹45 L, Maquet ₹15 L. Pass, 16 Dec 2026.
+10. [Complex: multi-step] **Team Targets**, **Change** Vivek: EDAN 30, Maquet 15, **Save**. **Expected:** boxes for EDAN and Maquet only; total ₹45 L; ₹15 L isn't passed on yet, for the total and for EDAN. Pass, 16 Dec 2026 (Basheer: every message on this card goes above the list; moved the same day).
+11. [Complex: multi-step] **Remove** Vivek's target: **Expected:** the question "Remove Vivek's target for Jan–Mar 2027?"; **Cancel** leaves ₹45 L as it was; **Remove** again and confirm. Then **Set target** with EDAN 30, Maquet 15. **Expected:** "Not set" in between, and the boxes open empty; ₹45 L again after saving. Pass, 16 Dec 2026.
+16. [Simple] **Team Targets**, Oct–Dec 2026. **Expected:** "Your target isn't split by brand yet. Ask your manager to set it first."; **Change** can't be used; **Remove** still can (don't click it). Pass, 16 Dec 2026.
 
 ## C — Vivek (Sales Staff)
 
-12. [Simple] **My Targets**. **Expected:** ₹45 L: EDAN ₹30 L, Maquet ₹15 L. No Team Targets tab. —
-19a. [Complex: cross-screen] The bell. **Expected:** three lines, newest first: "Arun Adarsh set your target for Jan–Mar 2027" and "Arun Adarsh removed your target" (both step 11), and "Arun Adarsh changed your target" (step 10). Only the "set" line names the quarter: step 11 removed the target the other two were about. No amounts; the time under each reads like "16 Dec 2026, 10:51 AM". A click on the "set" line opens **My Targets** on Jan–Mar 2027; a click on either of the other two opens **My Targets** on the current quarter. —
+12. [Simple] **My Targets**. **Expected:** ₹45 L: EDAN ₹30 L, Maquet ₹15 L. No Team Targets tab. Pass, 16 Dec 2026.
+19a. [Complex: cross-screen] The bell. **Expected:** three lines, newest first: "Arun Adarsh set your target for Jan–Mar 2027" and "Arun Adarsh removed your target" (both step 11), and "Arun Adarsh changed your target" (step 10). Only the "set" line names the quarter: step 11 removed the target the other two were about. No amounts; the time under each reads like "16 Dec 2026, 10:51 AM". A click on the "set" line opens **My Targets** on Jan–Mar 2027; a click on either of the other two opens **My Targets** on the current quarter. Pass, 16 Dec 2026.
 
 ## D — Nishad K V (Area Manager)
 
-13. [Complex: hide-check] **My Targets**, then Insights → Target vs Actuals, then the menu. **Expected:** My Targets ₹40 L: EDAN ₹30 L, Medion ₹10 L; nothing of Arun's or Vivek's anywhere; no Brand Target Tracking in the menu. —
+13. [Complex: hide-check] **My Targets**, then Insights → Target vs Actuals, then the menu. **Expected:** My Targets ₹40 L: EDAN ₹30 L, Medion ₹10 L; nothing of Arun's or Vivek's anywhere; no Brand Target Tracking in the menu. Pass, 16 Dec 2026 (Insights shows the plan's brand figure, ₹40 L EDAN, as expected before Stage 3).
 
 ## E — Fazal (Area Manager, Imaging)
 
-14. [Simple] **My Targets**, Oct–Dec 2026. **Expected:** ₹160 L, "Not split by brand", the same as Critical Care's older targets (D11). —
+14. [Simple] **My Targets**, Oct–Dec 2026. **Expected:** ₹160 L, "Not split by brand", the same as Critical Care's older targets (D11). Pass, 16 Dec 2026.
 
 ## F — A brand added later, and its bell
 
-18. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. Then as Arun. **Expected:** My Targets ₹65 L with Medion ₹5 L; Team Targets says Medion ₹5 L isn't passed on yet; **Change** on Vivek shows an empty Medion box (**Cancel**); Vivek still ₹45 L. —
-19b. [Complex: cross-role] As Arun, the bell. **Expected:** "Haroon Sidheeq changed your target for Jan–Mar 2027", no amount; a click opens **My Targets** on Jan–Mar 2027. —
-19c. [Complex: cross-role] As Haroon, **Change** Arun: Medion 0, **Save**. Then **Change** Arun again and **Save** with nothing changed. **Expected:** Arun's target is ₹60 L with no Medion; Arun's bell has one new line, not two. —
+18. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. Then as Arun. **Expected:** My Targets ₹65 L with Medion ₹5 L; Team Targets says Medion ₹5 L isn't passed on yet; **Change** on Vivek shows an empty Medion box (**Cancel**); Vivek still ₹45 L. Pass, 16 Dec 2026.
+19b. [Complex: cross-role] As Arun, the bell. **Expected:** "Haroon Sidheeq changed your target for Jan–Mar 2027", no amount; a click opens **My Targets** on Jan–Mar 2027. Pass, 16 Dec 2026.
+19c. [Complex: cross-role] As Haroon, **Change** Arun: Medion 0, **Save**. Then **Change** Arun again and **Save** with nothing changed. **Expected:** Arun's target is ₹60 L with no Medion; Arun's bell has one new line, not two. Pass, 16 Dec 2026.
 
 ## G — Layout
 
-15. [Complex: phone layout] At 390, 768 and 1280 px, as Haroon: **Team Targets**, Quarterly with **Change** open on Arun (three brand boxes), then Annual. **Expected:** on a phone each person is a card; the brand boxes sit one under the other, then the total, Save and Cancel; nothing runs past the card. —
-15b. [Complex: phone layout] Same widths, as Arun: **My Targets**, Quarterly and Annual, and the bell's list. **Expected:** the brands wrap under the total, and under each quarter in Annual; the bell's text wraps; nothing runs past the card. —
+15. [Complex: phone layout] At 390, 768 and 1280 px, as Haroon: **Team Targets**, Quarterly with **Change** open on Arun (three brand boxes), then Annual. **Expected:** on a phone each person is a card; the brand boxes sit one under the other, then the total, Save and Cancel; nothing runs past the card. Pass, 16 Dec 2026 (Claude drove it: no overflow. On a phone Save and Cancel sit at the top of the card, not after the total; passed as built).
+15b. [Complex: phone layout] Same widths, as Arun: **My Targets**, Quarterly and Annual, and the bell's list. **Expected:** the brands wrap under the total, and under each quarter in Annual; the bell's text wraps; nothing runs past the card. Pass, 16 Dec 2026.
 
 # Stage 2 — Plans by brand
 

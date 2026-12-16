@@ -60,6 +60,18 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
   const draftTotal = draftValues.reduce((sum, t) => sum + (invalidBox(t) ? 0 : draftAmount(t)), 0);
   const anyInvalid = draftValues.some(invalidBox);
   const canSave = editing !== null && !anyInvalid && draftTotal > 0;
+  // Under each open box: what is being divided for that brand, and what is
+  // left after the others' saved figures and the figure being typed.
+  const leftLine = (brandId: string) => {
+    const target = Number(data.compare_to_brands.find((b) => b.brand_id === brandId)?.amount_lakhs ?? 0);
+    const others = data.reports
+      .filter((r) => r.user_id !== editing?.userId)
+      .reduce((sum, r) => sum + Number(r.brands.find((b) => b.brand_id === brandId)?.amount_lakhs ?? 0), 0);
+    const text = editing?.drafts[brandId] ?? "";
+    const left = Math.round((target - others - (invalidBox(text) ? 0 : draftAmount(text))) * 100) / 100;
+    const rest = left < 0 ? `${formatLakhs(-left)} more than the target` : `${formatLakhs(left)} left to pass on`;
+    return `${isCompanyWide ? "SBU target" : "Your target"} ${formatLakhs(target)} · ${rest}`;
+  };
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["planning", "team-targets"] });
@@ -174,6 +186,17 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
           ? `Divide the SBU target for ${formatPlanningPeriod(period)} among the people at the top of this SBU.`
           : `Divide your target for ${formatPlanningPeriod(period)} among the people who report to you.`}
       </Typography>
+      {/* Every message sits above the list, so a long team doesn't bury it. */}
+      {blockedReason && <Alert severity="info" sx={{ mb: 1.5 }}>{blockedReason}</Alert>}
+      {notPassedOn && <Alert severity="info" sx={{ mb: 1.5 }}>{notPassedOn}</Alert>}
+      {difference && <Alert severity="info" sx={{ mb: 1.5 }}>{difference}</Alert>}
+      {brandLines.length > 0 && (
+        <Alert severity="info" sx={{ mb: 1.5 }}>
+          {brandLines.map((line) => <Box key={line}>{line}</Box>)}
+        </Alert>
+      )}
+      {warning && <Alert severity="warning" sx={{ mb: 1.5 }}>{warning}</Alert>}
+      {error && <Alert severity="error" sx={{ mb: 1.5 }}>{error}</Alert>}
       {/* On a phone each person is a card: name, target, buttons. */}
       <TableOrCards columns={[{ label: "Person" }, { label: "Target" }, { label: "Actions", align: "right" }]}>
           {data.reports.map((r) => {
@@ -194,19 +217,23 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
                         const text = editing.drafts[box.brandId] ?? "";
                         const bad = invalidBox(text);
                         return (
-                          <TextField
-                            key={box.brandId}
-                            size="small"
-                            type="number"
-                            label={`${box.name} (₹ Lakhs)`}
-                            value={text}
-                            onChange={(e) => setEditing({ userId: r.user_id, drafts: { ...editing.drafts, [box.brandId]: e.target.value } })}
-                            error={bad}
-                            helperText={bad ? "Enter 0 or more" : undefined}
-                            slotProps={{ htmlInput: { min: 0, step: "0.01" } }}
-                            sx={{ width: "12rem" }}
-                            autoFocus={i === 0}
-                          />
+                          <Box key={box.brandId}>
+                            <TextField
+                              size="small"
+                              type="number"
+                              label={`${box.name} (₹ Lakhs)`}
+                              value={text}
+                              onChange={(e) => setEditing({ userId: r.user_id, drafts: { ...editing.drafts, [box.brandId]: e.target.value } })}
+                              error={bad}
+                              helperText={bad ? "Enter 0 or more" : undefined}
+                              slotProps={{ htmlInput: { min: 0, step: "0.01" } }}
+                              sx={{ width: "12rem" }}
+                              autoFocus={i === 0}
+                            />
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                              {leftLine(box.brandId)}
+                            </Typography>
+                          </Box>
                         );
                       })}
                       {r.target_lakhs !== null && r.brands.length === 0 && (
@@ -274,16 +301,6 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
             </TocCell>
           </TocRow>
       </TableOrCards>
-      {blockedReason && <Alert severity="info" sx={{ mt: 1.5 }}>{blockedReason}</Alert>}
-      {notPassedOn && <Alert severity="info" sx={{ mt: 1.5 }}>{notPassedOn}</Alert>}
-      {difference && <Alert severity="info" sx={{ mt: 1.5 }}>{difference}</Alert>}
-      {brandLines.length > 0 && (
-        <Alert severity="info" sx={{ mt: 1.5 }}>
-          {brandLines.map((line) => <Box key={line}>{line}</Box>)}
-        </Alert>
-      )}
-      {warning && <Alert severity="warning" sx={{ mt: 1.5 }}>{warning}</Alert>}
-      {error && <Alert severity="error" sx={{ mt: 1.5 }}>{error}</Alert>}
       <ConfirmDialog
         open={removing !== null}
         title={`Remove ${removing?.name.split(" ")[0] ?? ""}'s target for ${formatPlanningPeriod(period)}?`}
