@@ -191,6 +191,8 @@ export interface TargetRosterPerson {
   // D9: their reps' plans (waiting or approved) added up, against the manager's
   // "My team" figure; null unless the manager's plan has one.
   reps_total_lakhs: string | null;
+  // D17: the same plans brand by brand; null when reps_total_lakhs is.
+  reps_brand_totals: PersonBrandAmount[] | null;
   previous_approved_total_lakhs: string | null;
   // null: no plan, or someone else's draft (status only).
   plan: TargetPlan | null;

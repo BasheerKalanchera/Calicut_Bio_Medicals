@@ -23,6 +23,7 @@ import TeamTargetsPanel, { AnnualTeamTargetsCard } from "../components/TeamTarge
 import { AnnualMyTargetsCard, MyTargetCard } from "../components/MyTargetsCard";
 import TargetPlanDetails from "../components/TargetPlanDetails";
 import TargetPlanDialog from "../components/TargetPlanDialog";
+import { repsBrandLines } from "../utils/brandPlan";
 import ChipTabs from "../components/ChipTabs";
 import { centerChip } from "../utils/centerChip";
 import { useAuth } from "../contexts/AuthContext";
@@ -415,6 +416,10 @@ export default function TargetPlanningScreen({
     myRosterRow && myRosterRow.reps_total_lakhs !== null
       ? repsCheckText("Your", myRosterRow.reps_total_lakhs, myRosterRow.plan?.team_amount_lakhs ?? null)
       : null;
+  // D17: the brands behind that line where they differ.
+  const myBrandLines = myRosterRow?.plan
+    ? repsBrandLines("your", myRosterRow.reps_brand_totals, myRosterRow.plan.brand_splits)
+    : [];
 
   // Annual rollup has no dedicated backend endpoint (Target-Planning-
   // Implementation-Plan.md's decision #3: "computed on read, not stored")
@@ -926,7 +931,11 @@ export default function TargetPlanningScreen({
                 )}
                 {/* D9: the manager's own check, one line above their reps' cards. */}
                 {myRepsCheck && (
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{myRepsCheck}</Typography>
+                  <Box sx={{ mb: 1.5 }}>
+                    {[myRepsCheck, ...myBrandLines].map((line) => (
+                      <Typography key={line} variant="body2" color="text.secondary">{line}</Typography>
+                    ))}
+                  </Box>
                 )}
                 {/* On a phone each person's card is pushed in under their manager. */}
                 <TableOrCards columns={[{ toggle: true }, { label: "Rep" }, { label: "Customers", align: "right" }, { label: "Amount" }, { label: "Target", align: "right" }, { label: "Status" }]}>
@@ -945,6 +954,8 @@ export default function TargetPlanningScreen({
                       p.reps_total_lakhs !== null && p.user_id !== userProfile?.id
                         ? repsCheckText(`${p.display_name}'s`, p.reps_total_lakhs, t?.team_amount_lakhs ?? null)
                         : null;
+                    const brandLines =
+                      repsCheck && t ? repsBrandLines(`${p.display_name}'s`, p.reps_brand_totals, t.brand_splits) : [];
                     // Former members come last; head their group once.
                     const firstFormer = !p.on_team && (i === 0 || rows[i - 1].person.on_team);
                     return (
@@ -978,11 +989,11 @@ export default function TargetPlanningScreen({
                                 {repsUnder.map(repLine).join(" · ")}
                               </Typography>
                             )}
-                            {repsCheck && (
-                              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
-                                {repsCheck}
+                            {repsCheck && [repsCheck, ...brandLines].map((line) => (
+                              <Typography key={line} variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                                {line}
                               </Typography>
-                            )}
+                            ))}
                           </TocCell>
                           <TocCell label="Customers" align="right">{t ? customerCount(t) : "—"}</TocCell>
                           <TocCell label="Amount">

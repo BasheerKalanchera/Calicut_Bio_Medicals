@@ -2,6 +2,7 @@ import { Alert, Box, Typography } from "@mui/material";
 import BusinessPotentialChip from "./BusinessPotentialChip";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
 import type { TargetPlan } from "../types/targetPlanning";
+import { planSplitLines } from "../utils/brandPlan";
 import { VISIT_FREQUENCY_LABEL } from "../utils/visitFrequency";
 
 function lakhs2(v: string | number) {
@@ -92,12 +93,11 @@ export default function TargetPlanDetails({ target }: { target: TargetPlan }) {
         </Box>
       )}
 
-      {target.brand_splits.length > 0 && (
-        <Typography variant="body2">
-          <strong>Brand split:</strong>{" "}
-          {target.brand_splits.map((s) => `${s.brand.name} ${lakhs2(s.split_amount_lakhs)}`).join(" · ")}
+      {planSplitLines(target.team_amount_lakhs, target.brand_splits).map((line) => (
+        <Typography key={line.label} variant="body2">
+          <strong>{line.label}:</strong> {line.brands}
         </Typography>
-      )}
+      ))}
     </Box>
   );
 }

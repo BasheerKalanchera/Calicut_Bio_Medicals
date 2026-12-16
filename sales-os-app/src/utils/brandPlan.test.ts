@@ -6,7 +6,9 @@ import {
   brandTargets,
   managerSplits,
   mergeSplits,
+  planSplitLines,
   planTopLine,
+  repsBrandLines,
   startingSplits,
   wholePlan,
 } from "./brandPlan";
@@ -97,6 +99,52 @@ describe("a manager's two splits", () => {
       { brand_id: "a", planned: 40, target: 45, short: 5 },
       { brand_id: "b", planned: 15, target: 15, short: 0 },
     ]);
+  });
+});
+
+const savedSplit = (name: string, total: string, team: string | null) => ({
+  brand_id: name,
+  brand: { name },
+  split_amount_lakhs: total,
+  team_split_amount_lakhs: team,
+});
+
+describe("planSplitLines", () => {
+  it("shows a manager's two splits apart", () => {
+    const splits = [savedSplit("EDAN", "45.00", "30.00"), savedSplit("Maquet", "15.00", "15.00")];
+    expect(planSplitLines("45.00", splits)).toEqual([
+      { label: "Own Plan", brands: "EDAN ₹15.00L" },
+      { label: "My Team", brands: "EDAN ₹30.00L · Maquet ₹15.00L" },
+    ]);
+  });
+
+  it("shows one split without \"My Team\" parts", () => {
+    expect(planSplitLines("45.00", [savedSplit("EDAN", "45.00", null)])).toEqual([
+      { label: "Brand split", brands: "EDAN ₹45.00L" },
+    ]);
+    expect(planSplitLines(null, [])).toEqual([]);
+  });
+});
+
+describe("repsBrandLines", () => {
+  const splits = [savedSplit("EDAN", "45.00", "30.00"), savedSplit("Maquet", "15.00", "15.00")];
+
+  it("lists only the brands where the reps differ", () => {
+    const reps = [brand("EDAN", "35.00"), brand("Maquet", "15.00")].map((b) => ({ ...b, brand_name: b.brand_id }));
+    expect(repsBrandLines("your", reps, splits)).toEqual(["EDAN: reps ₹35.00L, ₹5.00L above your ₹30.00L"]);
+  });
+
+  it("counts a brand missing on either side as ₹0", () => {
+    const reps = [{ brand_id: "Medion", brand_name: "Medion", amount_lakhs: "5.00" }];
+    expect(repsBrandLines("Arun's", reps, [savedSplit("EDAN", "30.00", "30.00")])).toEqual([
+      "EDAN: reps ₹0.00L, ₹30.00L below Arun's ₹30.00L",
+      "Medion: reps ₹5.00L, ₹5.00L above Arun's ₹0.00L",
+    ]);
+  });
+
+  it("shows nothing for a plan sent before Stage 2", () => {
+    expect(repsBrandLines("your", [], [savedSplit("EDAN", "30.00", null)])).toEqual([]);
+    expect(repsBrandLines("your", null, splits)).toEqual([]);
   });
 });
 

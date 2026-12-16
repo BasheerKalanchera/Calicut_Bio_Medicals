@@ -20,6 +20,59 @@ export interface BrandTarget {
   left: number;
 }
 
+// A saved plan's brand figure, as far as showing it needs.
+export interface SavedBrandSplit {
+  brand_id: string;
+  brand: { name: string };
+  split_amount_lakhs: string;
+  team_split_amount_lakhs: string | null;
+}
+
+// No "My Team" parts at all: sent before Stage 2, or a form without "My Team".
+const hasNoTeamParts = (splits: SavedBrandSplit[]) => splits.every((s) => s.team_split_amount_lakhs == null);
+
+// An opened plan's brand figures: a manager's "Own Plan" and "My Team" apart,
+// anyone else's as one line.
+export function planSplitLines(teamAmount: string | null, splits: SavedBrandSplit[]) {
+  if (splits.length === 0) return [];
+  const list = (rows: { name: string; amount: number }[]) =>
+    rows.map((r) => `${r.name} ${formatLakhs2(r.amount)}`).join(" · ") || "—";
+  if (!(Number(teamAmount ?? 0) > 0) || hasNoTeamParts(splits)) {
+    const all = splits.map((s) => ({ name: s.brand.name, amount: Number(s.split_amount_lakhs) }));
+    return [{ label: "Brand split", brands: list(all) }];
+  }
+  const parts = splits.map((s) => {
+    const team = Number(s.team_split_amount_lakhs ?? 0);
+    return { name: s.brand.name, own: roundToPrecision(Number(s.split_amount_lakhs) - team, 2), team };
+  });
+  return [
+    { label: "Own Plan", brands: list(parts.filter((p) => p.own > 0 || p.team === 0).map((p) => ({ name: p.name, amount: p.own }))) },
+    { label: "My Team", brands: list(parts.filter((p) => p.team > 0).map((p) => ({ name: p.name, amount: p.team }))) },
+  ];
+}
+
+// D17: one line for each brand where the reps' plans differ from the manager's
+// "My Team" figure. `who` is "your", or the manager's name with "'s".
+export function repsBrandLines(who: string, reps: PersonBrandAmount[] | null, splits: SavedBrandSplit[]): string[] {
+  if (!reps || hasNoTeamParts(splits)) return [];
+  const brands = new Map<string, { name: string; reps: number; team: number }>();
+  for (const s of splits) {
+    brands.set(s.brand_id, { name: s.brand.name, reps: 0, team: Number(s.team_split_amount_lakhs ?? 0) });
+  }
+  for (const r of reps) {
+    const line = brands.get(r.brand_id) ?? { name: r.brand_name, reps: 0, team: 0 };
+    brands.set(r.brand_id, { ...line, reps: Number(r.amount_lakhs) });
+  }
+  return [...brands.values()]
+    .map((b) => ({ ...b, gap: roundToPrecision(b.reps - b.team, 2) }))
+    .filter((b) => b.gap !== 0)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(
+      (b) =>
+        `${b.name}: reps ${formatLakhs2(b.reps)}, ${formatLakhs2(Math.abs(b.gap))} ${b.gap > 0 ? "above" : "below"} ${who} ${formatLakhs2(b.team)}`,
+    );
+}
+
 export interface SplitRow {
   brand_id: string;
   amount: string;
