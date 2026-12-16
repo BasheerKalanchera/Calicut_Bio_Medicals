@@ -2112,6 +2112,7 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - One point left from that reading, not checked: if a General Manager covers
   two SBUs, My Plans may still show the Plan button (D16) for the SBU not
   selected, while the server refuses the save. Not sent to Build & Test.
+
 ## 2026-12-15 — Brand Targets per Person: three stages, and a UAT date (Plan & Chore 2)
 - Target Plan Fixes: Basheer dropped D17 (brand check lines) and step 5a;
   its E2E is done except section J, the clean-up.
@@ -2194,6 +2195,12 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Basheer, 16 Dec: Build starts when Build & Test moves from building Stage 1 to
   its E2E; Basheer tells it to. Stage 3 is decided on separately from Stage 2,
   and stays in its own commits after Stage 2's.
+- Plan and test plan pushed (`3f23b9c`). Basheer passed the Stage 2 message to
+  Build himself. A matching message for Build & Test was shown, not sent;
+  Stage 1's E2E has since passed (`106b9c7`), so most of it is out of date.
+
+## 2026-12-16 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-16_0633.dump` (1,188,030 bytes, 537 entries), 2 Dec dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
 
 ## 2026-12-16 — Target Plan Fixes E2E: G8 passed after a pop-up fix (Build & Test)
 - G8 first run failed: Haroon's Plan pop-up (Critical Care, Jan–Mar 2027) showed a "My team" box pre-filled with ₹90 L and Save draft was refused ("Admin and General Manager don't set a "My team" amount"). Seen in the browser as Haroon.
@@ -2229,3 +2236,9 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Short low `/code-review` of the last three fixes in `9f3952c`: no bugs found (code changes only, tests not read).
 - Test plan step 31 reworded to match the screen (Basheer, 16 Dec): the "below target" wording is under "Whole plan by brand"; under "Own Plan" the screen says "below what is left for you".
 - Next: Basheer's go for the merge (Stage 1's E2E has passed), then migration 0074 on Dev; Build & Test runs P3–P5 and steps 20–32. Due 17 Dec; E2E to pass by the evening of 18 Dec (Plan & Chore 2's message, 16 Dec).
+
+## 2026-12-16 — December meetings: draft wording, and the UAT cutoff (Plan & Chore)
+- UAT move cutoff (Basheer, 14:27): done by 18 Dec if the Kozhikode meeting is on 19 Dec, otherwise by 20 Dec. The Kozhikode date is known on 17 Dec. Not yet in the Brand Targets per Person plan (aim, D3–D5, "Target days", "UAT move, 19 Dec") or `docs/Deployment-Topology.md` ("the 19 Dec 2026 move"): message to Plan & Chore 2 shown to Basheer, not answered, not sent.
+- Training plan: new decisions drafted in chat, not agreed, plan not edited. D17: two meetings by place, all Kerala teams in Kozhikode (19 or 21 Dec), Bangalore and Mangalore teams in Bangalore (22 or 23 Dec; 21 Dec only if Kozhikode is on the 19th). D18: each meeting in two parts, reps and Area Managers together: (1) Jan–Mar 2027 targets and plans, managers setting reps' targets first; (2) everyday work in the app with the overdue clean-up. D19: briefing call 16 Dec, and Target Plan Fixes on UAT before the meetings. These would replace D2, D3, D11 and D12 (managers setting targets first stays).
+- Asked, not answered: do these meetings replace D16's two Part A meetings (suggested yes); team review, Part C, in a short online session in January (suggested); each rep's own figures, D14, at the meeting (suggested yes; needs a read-only UAT run, asked separately).
+- The plan's "by brand" for a person's targets was wrong for the app as of 15 Dec. Brand Targets per Person Stage 1 (E2E passed on Dev, `106b9c7`) makes it right once on UAT, so correct it only if Stage 1 misses the move.
