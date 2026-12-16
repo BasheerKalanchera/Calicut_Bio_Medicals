@@ -19,6 +19,7 @@ from app.domains.planning.models import BrandAnnualTarget, BrandVendorTarget, Pe
 from app.domains.planning.repository import AnnualTargetRepository, PersonQuarterTargetRepository
 from app.domains.planning.schemas import (
     BrandAnnualTargetSet,
+    PersonQuarterTargetResponse,
     PersonQuarterTargetSet,
     SbuSeasonalPatternSet,
     SeasonalPattern,
@@ -340,6 +341,17 @@ def test_manager_sets_a_direct_reports_target_by_brand():
     notifier.notify_person_target.assert_called_once_with(
         recipient_user_id=rep.id, target_id=created.id, actor_id=am.id, change="set"
     )
+
+
+def test_a_saved_target_with_brands_can_be_sent_back():
+    """The save route builds its reply straight from the stored rows."""
+    am, rep, repo = _area_manager_with_report()
+    created = _service(repo).set_target(_body(rep.id, edan="20", maquet="10"), current_user=am)
+    reply = PersonQuarterTargetResponse.model_validate(created)
+    assert {(b.brand_name, b.amount_lakhs) for b in reply.brand_amounts} == {
+        ("EDAN", Decimal("20")),
+        ("Maquet", Decimal("10")),
+    }
 
 
 def test_a_brand_at_zero_stores_no_row():

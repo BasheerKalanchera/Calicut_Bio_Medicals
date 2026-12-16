@@ -547,6 +547,8 @@ class PersonBrandAmount(BaseModel):
 
 
 class PersonBrandAmountResponse(PersonBrandAmount):
+    model_config = ConfigDict(from_attributes=True)
+
     brand_name: str
 
 
