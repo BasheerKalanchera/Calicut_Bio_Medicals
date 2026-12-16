@@ -70,6 +70,10 @@ class TargetPlanBrandSplit(AuditMixin, Base):
     __table_args__ = (
         UniqueConstraint("target_plan_id", "brand_id", name="uq_target_plan_brand_split"),
         CheckConstraint("split_amount_lakhs >= 0", name="ck_target_plan_brand_split_nonneg"),
+        CheckConstraint(
+            "team_split_amount_lakhs >= 0 AND team_split_amount_lakhs <= split_amount_lakhs",
+            name="ck_target_plan_brand_split_team_range",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -78,6 +82,9 @@ class TargetPlanBrandSplit(AuditMixin, Base):
     )
     brand_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("brand.id"), nullable=False)
     split_amount_lakhs: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)
+    # Brand Targets per Person, Stage 2: the "My Team" part of the figure above;
+    # "Own Plan" is the rest. NULL = none saved.
+    team_split_amount_lakhs: Mapped[Decimal | None] = mapped_column(Numeric(15, 2), nullable=True)
 
     target_plan: Mapped["TargetPlan"] = relationship(back_populates="brand_splits", lazy="select")
     brand: Mapped["Brand"] = relationship(lazy="joined")
