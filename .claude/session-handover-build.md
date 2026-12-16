@@ -57,11 +57,15 @@ session edits this note._
   stored, unchanged re-save = no bell; bell types `PERSON_TARGET_SET/CHANGED/
   REMOVED`, entity `person_quarter_target`; Brand Target Tracking brands count
   only above ₹0. Screens: `TeamTargetsPanel.tsx`, `MyTargetsCard.tsx`.
-- **Step 5 (bell) built 16 Dec, NOT committed:** `notificationDescribe.ts`
+- **Step 5 (bell) committed `cb3775c` and pushed 16 Dec:** `notificationDescribe.ts`
   (wording), `NotificationBell.tsx` (click, marks read), `TargetPlanningScreen.tsx`
   (opens My Targets on a new focus kind "target"), `DemoApp.tsx`,
   `types/targetPlanning.ts` (`TargetPlanFocus`). tsc, eslint, npm test (79) pass.
-- **Next:** Basheer's yes to commit step 5, then step 6 (pytest, ruff, tsc,
-  lint, npm test, high `/code-review`, labels vs test plan), step 7. Daily retro
-  at wind-up.
+- **Step 6 (checks + review) done 16 Dec:** pytest 2012 passed, ruff, tsc,
+  eslint, npm test (79) pass; high `/code-review` gave 7 nits, 2 fixed (₹0 brand
+  ignored; GM card keeps SBU total) plus the "isn't split by brand yet" note
+  on Change; the rest left as agreed. Committed in the "step 6" commit.
+- **Next:** check in for step 7 (Basheer runs 0073 on Dev; then regenerate
+  `docs/Physical-Schema.sql`, record "applied to Dev, `alembic current` =
+  0073", then Dev look at the screens / E2E). Daily retro at wind-up.
 - Chrome: Basheer keeps Haroon in the normal window, others in a private one.

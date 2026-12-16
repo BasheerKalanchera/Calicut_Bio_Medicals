@@ -349,6 +349,13 @@ def test_a_brand_at_zero_stores_no_row():
     assert created.target_amount_lakhs == Decimal("20")
 
 
+def test_a_zero_for_a_brand_not_passed_down_is_ignored_not_refused():
+    am, rep, repo = _area_manager_with_report()
+    created = _service(repo).set_target(_body(rep.id, edan="20", medion="0"), current_user=am)
+    assert [r.brand_id for r in created.brand_amounts] == [EDAN]
+    assert created.target_amount_lakhs == Decimal("20")
+
+
 def test_all_zero_is_refused():
     am, rep, repo = _area_manager_with_report()
     with pytest.raises(ValidationError, match="at least one brand"):

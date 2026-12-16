@@ -34,7 +34,9 @@ function useMyTargetAmounts({ sbuId, periods, companyWide }: { sbuId: string; pe
       queryFn: () => getTeamTargets(sbuId, p),
     })),
   });
-  const active = companyWide ? [...sbuResults, ...ownResults] : ownResults;
+  // For the GM the brand line is optional: if that request fails or is slow,
+  // the SBU total still shows and only the brand line is left out.
+  const active = companyWide ? sbuResults : ownResults;
   const amounts = periods.map((_p, i): number | null => {
     const raw = companyWide
       ? sbuResults[i].data?.find((t) => t.sbu_id === sbuId)?.target_amount_lakhs
@@ -42,17 +44,21 @@ function useMyTargetAmounts({ sbuId, periods, companyWide }: { sbuId: string; pe
     return raw === undefined || raw === null ? null : Number(raw);
   });
   // The brand breakdown under each total: the person's own brands, or for the
-  // GM the SBU's brands. Empty = an older target "Not split by brand" (D11).
-  const brands = periods.map((_p, i): PersonBrandAmount[] =>
-    (companyWide ? ownResults[i].data?.compare_to_brands : ownResults[i].data?.own_brands) ?? []);
+  // GM the SBU's brands. Empty = an older target "Not split by brand" (D11);
+  // null = not known (still loading or failed), so no line is shown.
+  const brands = periods.map((_p, i): PersonBrandAmount[] | null => {
+    const data = ownResults[i].data;
+    if (!data) return null;
+    return (companyWide ? data.compare_to_brands : data.own_brands) ?? [];
+  });
   return { amounts, brands, isLoading: active.some((r) => r.isPending), isError: active.some((r) => r.isError) };
 }
 
 const headingSx = { fontWeight: 700 };
 
 // "EDAN ₹45.0L · Maquet ₹15.0L", or "Not split by brand" for an older target.
-function BrandBreakdown({ brands, hasTarget, component = "span" }: { brands: PersonBrandAmount[]; hasTarget: boolean; component?: "span" | "div" }) {
-  if (!hasTarget) return null;
+function BrandBreakdown({ brands, hasTarget, component = "span" }: { brands: PersonBrandAmount[] | null; hasTarget: boolean; component?: "span" | "div" }) {
+  if (!hasTarget || brands === null) return null;
   return (
     <Typography component={component} variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
       {brands.length > 0

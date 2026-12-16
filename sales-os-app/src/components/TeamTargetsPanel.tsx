@@ -209,6 +209,11 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
                           />
                         );
                       })}
+                      {r.target_lakhs !== null && r.brands.length === 0 && (
+                        <Typography variant="caption" color="text.secondary">
+                          {formatLakhs(Number(r.target_lakhs))} isn't split by brand yet.
+                        </Typography>
+                      )}
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>Total: {formatLakhs(draftTotal)}</Typography>
                     </Box>
                   ) : r.target_lakhs !== null ? (

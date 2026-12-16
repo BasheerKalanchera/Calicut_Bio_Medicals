@@ -1110,7 +1110,8 @@ class PersonTargetService:
             # active, of their SBU and one of the brands passed down.
             if brand is None or brand.sbu_id != person.sbu_id:
                 raise ValidationError("A brand isn't in this person's SBU. Refresh the screen and try again.")
-            if brand_id not in held and (not brand.is_active or brand_id not in allowed):
+            # A brand at 0 stores nothing, so it needs no check here.
+            if brand_id not in held and amounts[brand_id] > 0 and (not brand.is_active or brand_id not in allowed):
                 raise ValidationError(
                     f"{brand.name} isn't one of the brands passed down to this person. "
                     "Refresh the screen and try again."
