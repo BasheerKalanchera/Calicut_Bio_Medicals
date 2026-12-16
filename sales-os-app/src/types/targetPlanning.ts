@@ -22,6 +22,9 @@ export interface BrandNested {
 export interface BrandSplitEntry {
   brand_id: string;
   split_amount_lakhs: number;
+  // How much of the figure above is "My Team" (Brand Targets per Person D12);
+  // only a manager's form sends it.
+  team_split_amount_lakhs?: number;
 }
 
 export interface BrandSplitResponse {
@@ -29,6 +32,8 @@ export interface BrandSplitResponse {
   brand_id: string;
   brand: BrandNested;
   split_amount_lakhs: string;
+  // null: sent before Stage 2, or a form with no "My Team".
+  team_split_amount_lakhs: string | null;
 }
 
 // Fixed list (Hospital-Wise Target Planning plan, choice 2) -- matches the

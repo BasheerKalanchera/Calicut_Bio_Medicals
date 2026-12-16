@@ -4,7 +4,6 @@ import {
   Alert,
   Autocomplete,
   Box,
-  Button,
   IconButton,
   MenuItem,
   TextField,
@@ -36,8 +35,18 @@ import { VISIT_FREQUENCY_LABEL, VISIT_FREQUENCIES } from "../utils/visitFrequenc
 import { BUSINESS_POTENTIAL_LABEL, toBusinessPotential } from "../utils/businessPotential";
 import { formatPlanningPeriod } from "../utils/formatter";
 import { showsTeamAmountBox } from "../utils/teamAmountBox";
-import { brandHint, brandTargets, formatLakhs2, planTopLine, startingSplits } from "../utils/brandPlan";
-import type { BrandHint, SplitRow } from "../utils/brandPlan";
+import BrandSplitRows from "./BrandSplitRows";
+import {
+  brandHint,
+  brandTargets,
+  formatLakhs2,
+  managerSplits,
+  mergeSplits,
+  planTopLine,
+  startingSplits,
+  wholePlan,
+} from "../utils/brandPlan";
+import type { SplitRow } from "../utils/brandPlan";
 
 const DEFAULT_VISIT_FREQUENCY: VisitFrequency = "MONTHLY";
 
@@ -51,24 +60,6 @@ interface PlanRow {
 function isValidAmount(value: string) {
   const n = Number(value);
   return value.trim() !== "" && !Number.isNaN(n) && n >= 0;
-}
-
-// A brand's name with its target (or what is left) in grey under it, and the
-// below-target or left-for-you note when the planned figure differs.
-function BrandLabel({ name, hint }: { name: string; hint: BrandHint | null }) {
-  return (
-    <Box sx={{ flex: 1, minWidth: 0 }}>
-      <Typography variant="body2">{name}</Typography>
-      {hint && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{hint.under}</Typography>
-      )}
-      {hint?.note && (
-        <Typography variant="caption" color={hint.note.warning ? "warning.main" : "text.secondary"} sx={{ display: "block" }}>
-          {hint.note.text}
-        </Typography>
-      )}
-    </Box>
-  );
 }
 
 interface Props {
@@ -130,11 +121,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       objective: a.strategic_objective ?? "",
     })),
   );
-  // Null until the person touches the split: until then it follows the brand
+  // Null until the person touches a split: until then it follows the brand
   // targets, as "My team" above follows its total.
   const [typedSplits, setEditSplits] = useState<SplitRow[] | null>(null);
-  const [addBrandId, setAddBrandId] = useState("");
-  const [addBrandAmount, setAddBrandAmount] = useState("");
+  const [typedTeamSplits, setTeamSplits] = useState<SplitRow[] | null>(null);
   const [changeNote, setChangeNote] = useState("");
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebouncedValue(search);
@@ -145,7 +135,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const needsChangeNote = !!existing && !isDraft;
   const canSaveDraft = !existing || isDraft;
 
-  const { data: brands = [] } = useQuery({
+  const { data: brands = [], isPending: brandsPending } = useQuery({
     queryKey: ["brands", sbuId],
     queryFn: () => listBrands(sbuId) as Promise<BrandResponse[]>,
   });
@@ -174,9 +164,12 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const highAtZero = atZero.filter((r) => r.account.business_potential === "HIGH");
   const mediumLowAtZero = atZero.filter((r) => ["MEDIUM", "LOW"].includes(r.account.business_potential));
 
-  // Brand targets beside the split, for a form with no "My Team": a rep's (or a
-  // manager's with no reports) and the General Manager's (D13, D24, D25).
-  const usesBrandTargets = !showTeamAmount && roleName !== "Admin";
+  // A manager has two brand splits, "Own Plan" and "My Team", and the "My team"
+  // amount is the second one added up (D12, D23). Everyone else has one split,
+  // as does a manager in an SBU with no brands, who types the amount instead.
+  const splitsTeam = showTeamAmount && brands.length > 0;
+  // Brand targets beside the splits (D13, D24, D25). Admin has no target.
+  const usesBrandTargets = roleName !== "Admin";
   const passesOn = isGeneralManager || hasReports;
   const targets = usesBrandTargets
     ? brandTargets(teamTargets?.compare_to_brands ?? [], teamTargets?.reports ?? [])
@@ -186,7 +179,14 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     brand_id: s.brand_id,
     amount: s.split_amount_lakhs,
   }));
-  const editSplits = typedSplits ?? startingSplits(savedSplits, targets);
+  const starting = splitsTeam
+    ? managerSplits(existing, targets)
+    : { own: startingSplits(savedSplits, targets), team: [] };
+  // "Own Plan" for a manager; for everyone else the whole split.
+  const editSplits = typedSplits ?? starting.own;
+  const teamSplits = splitsTeam ? (typedTeamSplits ?? starting.team) : [];
+  const teamSplitTotal = roundToPrecision(sumAllocation(teamSplits.map((s) => Number(s.amount))), 2);
+  const byBrand = splitsTeam ? wholePlan(editSplits, teamSplits, targets) : [];
   const topLine = usesBrandTargets
     ? planTopLine(isGeneralManager, teamTargets?.compare_to_lakhs, givenToReps, passesOn)
     : [];
@@ -200,11 +200,15 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     .map((t) => ({ name: t.brand_name, note: brandHint(t, 0, passesOn, isGeneralManager).note }))
     .filter((t) => t.note !== null);
 
-  const teamAmountText = showTeamAmount ? String(teamAmount).trim() : "";
+  const teamAmountText = !showTeamAmount
+    ? ""
+    : splitsTeam
+      ? teamSplitTotal > 0 ? String(teamSplitTotal) : ""
+      : String(teamAmount).trim();
   const teamAmountValue = teamAmountText === "" ? 0 : Number(teamAmountText);
   const hospitalsTotal = roundToPrecision(sumAllocation(rows.map((r) => Number(r.amount))), 2);
-  // The plan total is the hospitals plus "My team" -- the one figure the
-  // brand split covers (Target Plan Fixes D4).
+  // The plan total is the hospitals plus "My team"; the brand figures, "My
+  // Team" ones included, add up to it.
   const total = roundToPrecision(hospitalsTotal + (Number.isNaN(teamAmountValue) ? 0 : teamAmountValue), 2);
   // BR-PL-05: an approved plan is its own benchmark; a revision still in
   // flight carries the last approved total. Drafts have none.
@@ -215,10 +219,12 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
         ? Number(existing.previous_approved_total_lakhs)
         : null;
   const splitTotal = sumAllocation(editSplits.map((s) => Number(s.amount)));
-  const splitBalanced = isAllocationBalanced(splitTotal, total, 2);
-  // Positive = brands still short of the plan total; negative = over it
-  // (e.g. hospital amounts were lowered after the brands were split).
-  const splitGap = total - splitTotal;
+  // A manager's "Own Plan" covers the customers; "My Team" is its own total.
+  const splitTarget = splitsTeam ? hospitalsTotal : total;
+  const splitBalanced = isAllocationBalanced(splitTotal, splitTarget, 2);
+  // Positive = brands still short; negative = over (e.g. hospital amounts were
+  // lowered after the brands were split).
+  const splitGap = splitTarget - splitTotal;
 
   const updateRow = (i: number, patch: Partial<PlanRow>) =>
     setRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
@@ -229,19 +235,16 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     setSearch("");
   };
 
-  const addBrandSplitRow = () => {
-    if (!addBrandId || !addBrandAmount) return;
-    if (editSplits.find((s) => s.brand_id === addBrandId)) return;
-    setEditSplits([...editSplits, { brand_id: addBrandId, amount: addBrandAmount }]);
-    setAddBrandId("");
-    setAddBrandAmount("");
-  };
-
   // Save draft (submit=false) is deliberately lenient -- blank amounts go
   // as ₹0, the total may be ₹0 and the brand split needn't balance yet. All
   // of that is enforced on Submit, here and server-side (Basheer, 2026-09-28).
   const save = async (submit: boolean) => {
     if (rows.length === 0) throw new Error("Add at least one customer to the plan.");
+    // The splits are filled from these; saving before they arrive would save
+    // them empty.
+    if (brandsPending || (usesBrandTargets && !teamTargets)) {
+      throw new Error("Your targets are still loading — try again in a moment.");
+    }
     // A number box holding something unreadable ("40-") reports itself as
     // blank, which would save without a word: as ₹0 for a customer, as no
     // amount for "My team".
@@ -256,23 +259,27 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       throw new Error("The \"My team\" amount must be a number of ₹0 or more.");
     }
     if (submit && total <= 0) throw new Error("The plan's total must be more than ₹0 — enter an amount for at least one customer.");
-    const badSplit = editSplits.find((s) => !isValidAmount(s.amount));
+    const badSplit = [...editSplits, ...teamSplits].find((s) => !isValidAmount(s.amount));
     if (badSplit) throw new Error("Each brand split amount must be a number of ₹0 or more.");
 
     let brand_splits: BrandSplitEntry[] | undefined;
     if (brands.length > 0) {
-      if (submit && (editSplits.length === 0 || !splitBalanced)) {
+      if (submit && (editSplits.length + teamSplits.length === 0 || !splitBalanced)) {
         throw new Error(
           splitGap < 0
             ? `Add customers for ${formatLakhs2(-splitGap)} more, or reduce the brand amounts`
-            : `Your brand amounts add up to ${formatLakhs2(splitTotal)}, but the plan total is now ${formatLakhs2(total)}. `
+            : (splitsTeam
+                ? `Your "Own Plan" brand amounts add up to ${formatLakhs2(splitTotal)}, but your customers add up to ${formatLakhs2(hospitalsTotal)}. `
+                : `Your brand amounts add up to ${formatLakhs2(splitTotal)}, but the plan total is now ${formatLakhs2(total)}. `)
               + `Add ${formatLakhs2(splitGap)} more before submitting.`,
         );
       }
-      brand_splits = editSplits.map((s) => ({
-        brand_id: s.brand_id,
-        split_amount_lakhs: roundToPrecision(Number(s.amount), 2),
-      }));
+      brand_splits = splitsTeam
+        ? mergeSplits(editSplits, teamSplits)
+        : editSplits.map((s) => ({
+            brand_id: s.brand_id,
+            split_amount_lakhs: roundToPrecision(Number(s.amount), 2),
+          }));
     }
 
     const trimmedNote = changeNote.trim();
@@ -348,8 +355,21 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
         </Box>
       )}
 
-      {/* My team: the manager's figure for their people, beside the hospital list (D2) */}
-      {showTeamAmount && (
+      {/* My Team: what the manager's people are expected to bring in, beside the
+          hospital list (D2), by brand (Brand Targets per Person D12, D23) */}
+      {splitsTeam && (
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My Team</Typography>
+          <Typography variant="caption" color="text.secondary">
+            What your people are expected to bring in, on top of the customers below. Optional.
+          </Typography>
+          <BrandSplitRows brands={brands} rows={teamSplits} onChange={setTeamSplits} hintFor={() => null} />
+          <Typography sx={{ fontWeight: 800, textAlign: "right" }}>
+            My Team total: {formatLakhs2(teamSplitTotal)}
+          </Typography>
+        </Box>
+      )}
+      {showTeamAmount && !brandsPending && brands.length === 0 && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My team</Typography>
           <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
@@ -512,13 +532,13 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       )}
 
       {/* Brand split -- mandatory whenever the SBU has an active brand
-          (Brand-Level Target Planning decision #1), now against the live
-          hospital total instead of a typed-in amount. */}
+          (Brand-Level Target Planning decision #1), against the live total of
+          the customers ("Own Plan" for a manager). */}
       {brands.length > 0 && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              {isGeneralManager ? "Own Plan" : "Split by Brand"} *
+              {isGeneralManager || splitsTeam ? "Own Plan" : "Split by Brand"} *
             </Typography>
             <Typography variant="caption" sx={{ fontWeight: 700, color: splitBalanced ? "success.main" : "warning.main" }}>
               {splitBalanced
@@ -529,62 +549,29 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
             </Typography>
           </Box>
 
-          {editSplits.map((s, i) => {
-            const brand = brands.find((b) => b.id === s.brand_id);
-            return (
-              <Box key={s.brand_id} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <BrandLabel name={brand?.name ?? s.brand_id} hint={hintFor(s.brand_id, Number(s.amount) || 0)} />
-                <TextField
-                  type="number"
-                  size="small"
-                  value={s.amount}
-                  onChange={(e) => setEditSplits(editSplits.map((sp, j) => (j === i ? { ...sp, amount: e.target.value } : sp)))}
-                  slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}
-                  sx={{ width: "7rem" }}
-                />
-                <IconButton size="small" onClick={() => setEditSplits(editSplits.filter((_, j) => j !== i))}>
-                  <Box component="span" sx={{ fontWeight: 900, lineHeight: 1 }}>×</Box>
-                </IconButton>
-              </Box>
-            );
-          })}
+          <BrandSplitRows brands={brands} rows={editSplits} onChange={setEditSplits} hintFor={hintFor}>
+            {leftOut.map((t) => (
+              <Typography key={t.name} variant="caption" color={t.note?.warning ? "warning.main" : "text.secondary"}>
+                {t.name}: {t.note?.text}
+              </Typography>
+            ))}
+          </BrandSplitRows>
+        </Box>
+      )}
 
-          {leftOut.map((t) => (
-            <Typography key={t.name} variant="caption" color={t.note?.warning ? "warning.main" : "text.secondary"}>
-              {t.name}: {t.note?.text}
-            </Typography>
-          ))}
-
-          {brands.filter((b) => !editSplits.find((s) => s.brand_id === b.id)).length > 0 && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <TextField
-                select
-                size="small"
-                value={addBrandId}
-                onChange={(e) => setAddBrandId(e.target.value)}
-                sx={{ flex: 1 }}
-                slotProps={{ select: { displayEmpty: true } }}
-              >
-                <MenuItem value="">Select brand</MenuItem>
-                {brands
-                  .filter((b) => !editSplits.find((s) => s.brand_id === b.id))
-                  .map((b) => (
-                    <MenuItem key={b.id} value={b.id}>{b.name}</MenuItem>
-                  ))}
-              </TextField>
-              <TextField
-                type="number"
-                size="small"
-                placeholder="Amount"
-                value={addBrandAmount}
-                onChange={(e) => setAddBrandAmount(e.target.value)}
-                sx={{ width: "7rem" }}
-              />
-              <Button size="small" onClick={addBrandSplitRow} disabled={!addBrandId || !addBrandAmount}>
-                Add
-              </Button>
+      {byBrand.length > 0 && (
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Whole plan by brand</Typography>
+          {byBrand.map((line) => (
+            <Box key={line.brand_id} sx={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", columnGap: 1 }}>
+              <Typography variant="body2">{brands.find((b) => b.id === line.brand_id)?.name ?? line.brand_id}</Typography>
+              <Typography variant="body2" color={line.short > 0 ? "warning.main" : "text.primary"}>
+                {formatLakhs2(line.planned)}
+                {line.target !== null && ` of ${formatLakhs2(line.target)}`}
+                {line.short > 0 && ` · ${formatLakhs2(line.short)} below target`}
+              </Typography>
             </Box>
-          )}
+          ))}
         </Box>
       )}
 

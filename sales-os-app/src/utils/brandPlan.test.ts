@@ -1,7 +1,15 @@
 // Plans by brand (Brand Targets per Person, Stage 2). Figures are made-up.
 import { describe, expect, it } from "vitest";
 
-import { brandHint, brandTargets, planTopLine, startingSplits } from "./brandPlan";
+import {
+  brandHint,
+  brandTargets,
+  managerSplits,
+  mergeSplits,
+  planTopLine,
+  startingSplits,
+  wholePlan,
+} from "./brandPlan";
 
 const brand = (id: string, amount: string) => ({ brand_id: id, brand_name: id, amount_lakhs: amount });
 
@@ -39,6 +47,56 @@ describe("startingSplits", () => {
   it("keeps a saved plan's figures and adds a new brand at ₹0", () => {
     const saved = [{ brand_id: "c", amount: "40.00" }];
     expect(startingSplits(saved, targets)).toEqual([...saved, { brand_id: "a", amount: "0" }]);
+  });
+});
+
+describe("a manager's two splits", () => {
+  // Target a 45, b 15; the reps were given a 30, b 15.
+  const targets = brandTargets(
+    [brand("a", "45.00"), brand("b", "15.00")],
+    [{ brands: [brand("a", "30.00"), brand("b", "15.00")] }],
+  );
+  const split = (id: string, total: string, team: string | null) => ({
+    brand_id: id,
+    split_amount_lakhs: total,
+    team_split_amount_lakhs: team,
+  });
+  const team = [{ brand_id: "a", amount: "30" }, { brand_id: "b", amount: "15" }];
+
+  it("opens a new plan with what the reps were given and what is left", () => {
+    expect(managerSplits(null, targets)).toEqual({ own: [{ brand_id: "a", amount: "15" }], team });
+  });
+
+  it("splits a saved plan's figures back into the two", () => {
+    const plan = { team_amount_lakhs: "35.00", brand_splits: [split("a", "45.00", "35.00")] };
+    expect(managerSplits(plan, targets)).toEqual({
+      own: [{ brand_id: "a", amount: "10" }],
+      team: [{ brand_id: "a", amount: "35" }, { brand_id: "b", amount: "0" }],
+    });
+  });
+
+  it("does not refill \"Own Plan\" when every saved figure is \"My Team\"", () => {
+    const plan = { team_amount_lakhs: "30.00", brand_splits: [split("a", "30.00", "30.00")] };
+    expect(managerSplits(plan, targets).own).toEqual([{ brand_id: "a", amount: "0" }]);
+  });
+
+  it("opens a plan sent before Stage 2 with the reps' figures taken out (D35)", () => {
+    const plan = { team_amount_lakhs: "50.00", brand_splits: [split("a", "50.00", null), split("b", "10.00", null)] };
+    expect(managerSplits(plan, targets)).toEqual({ own: [{ brand_id: "a", amount: "20" }], team });
+  });
+
+  it("saves each brand's whole figure and its \"My Team\" part", () => {
+    expect(mergeSplits([{ brand_id: "a", amount: "15" }], team)).toEqual([
+      { brand_id: "a", split_amount_lakhs: 45, team_split_amount_lakhs: 30 },
+      { brand_id: "b", split_amount_lakhs: 15, team_split_amount_lakhs: 15 },
+    ]);
+  });
+
+  it("compares the whole plan with the targets", () => {
+    expect(wholePlan([{ brand_id: "a", amount: "10" }], team, targets)).toEqual([
+      { brand_id: "a", planned: 40, target: 45, short: 5 },
+      { brand_id: "b", planned: 15, target: 15, short: 0 },
+    ]);
   });
 });
 

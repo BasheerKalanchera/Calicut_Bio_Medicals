@@ -50,13 +50,85 @@ export function brandTargets(
 // The split a plan opens with (D13, D27): the saved rows as they are, plus a
 // row for each brand that has something left to plan (or more passed on than
 // held, D30) and no saved row, starting at what is left, never below ₹0.
-export function startingSplits(saved: SplitRow[], targets: BrandTarget[]): SplitRow[] {
+export function startingSplits(
+  saved: SplitRow[],
+  targets: BrandTarget[],
+  keepsFigures: boolean = saved.length > 0,
+): SplitRow[] {
   const have = new Set(saved.map((s) => s.brand_id));
   const added = targets
     .filter((t) => !have.has(t.brand_id) && t.left !== 0)
     // A saved plan gets the new brand at ₹0 and keeps its own figures (D16).
-    .map((t) => ({ brand_id: t.brand_id, amount: saved.length > 0 ? "0" : String(Math.max(t.left, 0)) }));
+    .map((t) => ({ brand_id: t.brand_id, amount: keepsFigures ? "0" : String(Math.max(t.left, 0)) }));
   return [...saved, ...added];
+}
+
+// What a saved plan holds, as far as the two splits need it.
+export interface SavedPlanSplit {
+  team_amount_lakhs: string | null;
+  brand_splits: { brand_id: string; split_amount_lakhs: string; team_split_amount_lakhs?: string | null }[];
+}
+
+// The two splits a manager's form opens with (D12). "My Team" starts at what
+// the reps were given of each brand; "Own Plan" at what is left (D13). A saved
+// plan keeps its figures, the saved brand figure being the two together. A plan
+// with a "My team" amount but no brand parts was sent before Stage 2: its
+// "My Team" opens with what the reps were given (D35).
+export function managerSplits(
+  plan: SavedPlanSplit | null,
+  targets: BrandTarget[],
+): { own: SplitRow[]; team: SplitRow[] } {
+  const passed = targets.filter((t) => t.passedOn > 0);
+  if (!plan) {
+    return {
+      own: startingSplits([], targets),
+      team: passed.map((t) => ({ brand_id: t.brand_id, amount: String(t.passedOn) })),
+    };
+  }
+  const sentBefore =
+    Number(plan.team_amount_lakhs ?? 0) > 0 && plan.brand_splits.every((s) => s.team_split_amount_lakhs == null);
+  const parts = plan.brand_splits.map((s) => {
+    const team = sentBefore
+      ? (passed.find((t) => t.brand_id === s.brand_id)?.passedOn ?? 0)
+      : Number(s.team_split_amount_lakhs ?? 0);
+    const own = Math.max(roundToPrecision(Number(s.split_amount_lakhs) - team, 2), 0);
+    return { brand_id: s.brand_id, own, team };
+  });
+  const own = parts
+    .filter((p) => p.own > 0 || p.team === 0)
+    .map((p) => ({ brand_id: p.brand_id, amount: String(p.own) }));
+  const team = parts.filter((p) => p.team > 0).map((p) => ({ brand_id: p.brand_id, amount: String(p.team) }));
+  const added = passed
+    .filter((t) => !team.some((r) => r.brand_id === t.brand_id))
+    .map((t) => ({ brand_id: t.brand_id, amount: sentBefore ? String(t.passedOn) : "0" }));
+  return { own: startingSplits(own, targets, plan.brand_splits.length > 0), team: [...team, ...added] };
+}
+
+const amountOf = (rows: SplitRow[], brandId: string) =>
+  Number(rows.find((r) => r.brand_id === brandId)?.amount) || 0;
+
+const brandIds = (...lists: { brand_id: string }[][]) => [...new Set(lists.flat().map((r) => r.brand_id))];
+
+// What is saved for a manager: each brand's whole figure, and how much of it
+// is "My Team".
+export function mergeSplits(own: SplitRow[], team: SplitRow[]) {
+  return brandIds(own, team).map((id) => ({
+    brand_id: id,
+    split_amount_lakhs: roundToPrecision(amountOf(own, id) + amountOf(team, id), 2),
+    team_split_amount_lakhs: roundToPrecision(amountOf(team, id), 2),
+  }));
+}
+
+// "Whole plan by brand": both splits together against the person's targets.
+export function wholePlan(own: SplitRow[], team: SplitRow[], targets: BrandTarget[]) {
+  return brandIds(targets, own, team)
+    .map((id) => {
+      const target = targets.find((t) => t.brand_id === id)?.target ?? null;
+      const planned = roundToPrecision(amountOf(own, id) + amountOf(team, id), 2);
+      const short = target === null ? 0 : Math.max(roundToPrecision(target - planned, 2), 0);
+      return { brand_id: id, planned, target, short };
+    })
+    .filter((line) => line.planned > 0 || (line.target ?? 0) > 0);
 }
 
 // The line at the top of the pop-up (D25, D32), as the parts it wraps between.
