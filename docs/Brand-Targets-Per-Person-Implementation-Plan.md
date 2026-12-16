@@ -2,7 +2,7 @@
 
 **Status:** Approved — Basheer, 2026-12-16 (each stage under its own heading
 in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
-built on the Build branch, 16 Dec, not merged, E2E not run; Stage 3 not
+on `main` (`eca86b4`) and Dev, 16 Dec, E2E not run; Stage 3 not
 built. Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
 18 Dec. Backup: Target Plan Fixes alone.
@@ -179,7 +179,7 @@ no brand lines on Team Plans until revised.
 **E2E, Stage 2:** P3–P5 and steps 20–32 in
 `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
 
-**Built:** steps 1–6 of 7 on the Build branch (`worktree-build`), 16 Dec 2026: `8b51713` (migration 0074 and model), `33968df` (server), `b3ab0b3` (plan form, rep and General Manager), `bf92693` (manager's two splits), `c9663c9` (approver's view, Team Plans lines), `9f3952c` (fixes from the high code review); `5ed8abd` brought in `main`. Step 7: these documents. Still to come: the merge to `main` and migration 0074 on Dev, both on Basheer's go.
+**Built:** steps 1–6 of 7 on the Build branch (`worktree-build`), 16 Dec 2026: `8b51713` (migration 0074 and model), `33968df` (server), `b3ab0b3` (plan form, rep and General Manager), `bf92693` (manager's two splits), `c9663c9` (approver's view, Team Plans lines), `9f3952c` (fixes from the high code review); `5ed8abd` brought in `main`. Step 7: these documents. Merged to `main` (`eca86b4`) and migration 0074 applied to Dev, 16 Dec (`alembic current` = 0074).
 
 ### Stage 3 — Results by brand
 

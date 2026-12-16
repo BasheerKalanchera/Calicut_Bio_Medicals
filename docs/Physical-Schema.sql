@@ -12,7 +12,7 @@
 -- used as an `alembic stamp <rev>` checkpoint.
 --
 -- Regenerated 2026-12-16 from the Dev database, catching up migration
--- 0073: person_quarter_target_brand: a person's target, one figure per brand
+-- 0074: target_plan_brand_split: how much of each brand's figure is "My Team"
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict E5ZqeAYDSRGnf3D9wrYEAoM81lokbBerAkbDnzhh7thueMmgyQwKaqXP9y0bBbV
+\restrict DghBmVFgApVxrd4pA8VUrjxWWEzJ5dDdvFu9lcLPadMsUyBlmwP1grT701UC5yL
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -1149,7 +1149,9 @@ CREATE TABLE public.target_plan_brand_split (
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     created_by uuid,
     updated_by uuid,
-    CONSTRAINT ck_target_plan_brand_split_nonneg CHECK ((split_amount_lakhs >= (0)::numeric))
+    team_split_amount_lakhs numeric(15,2),
+    CONSTRAINT ck_target_plan_brand_split_nonneg CHECK ((split_amount_lakhs >= (0)::numeric)),
+    CONSTRAINT ck_target_plan_brand_split_team_range CHECK (((team_split_amount_lakhs >= (0)::numeric) AND (team_split_amount_lakhs <= split_amount_lakhs)))
 );
 
 
@@ -4326,5 +4328,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict E5ZqeAYDSRGnf3D9wrYEAoM81lokbBerAkbDnzhh7thueMmgyQwKaqXP9y0bBbV
+\unrestrict DghBmVFgApVxrd4pA8VUrjxWWEzJ5dDdvFu9lcLPadMsUyBlmwP1grT701UC5yL
 

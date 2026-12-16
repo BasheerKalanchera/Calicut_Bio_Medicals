@@ -83,7 +83,7 @@ Critical Care.
 
 # Stage 2 — Plans by brand
 
-**Built:** not built yet (16 Dec 2026).
+**Built:** `8b51713`, `33968df`, `b3ab0b3`, `bf92693`, `c9663c9`, `9f3952c`, on `main` (`eca86b4`) 16 Dec 2026; migration 0074 applied to Dev the same day.
 
 Checked read-only on Dev, 2026-12-16, as Haroon, all three RLS settings
 verified:
