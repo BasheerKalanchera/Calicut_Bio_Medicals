@@ -45,6 +45,30 @@ function Get-LatestMigration {
     return @{ Revision = $revision; Title = $title }
 }
 
+function Test-DockerReady {
+    # "Continue": Windows PowerShell 5.1 would turn docker's error text into a
+    # script-stopping error while the daemon is still starting.
+    $ErrorActionPreference = "Continue"
+    docker info *> $null
+    return $LASTEXITCODE -eq 0
+}
+
+function Start-DockerIfNeeded {
+    if (Test-DockerReady) { return }
+    $desktop = Join-Path $env:ProgramFiles "Docker\Docker\Docker Desktop.exe"
+    if (-not (Test-Path $desktop)) {
+        throw "Docker is not running and Docker Desktop was not found at $desktop"
+    }
+    Write-Host "Docker is not running. Starting Docker Desktop (waiting up to 3 minutes)..."
+    Start-Process $desktop
+    $deadline = (Get-Date).AddMinutes(3)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 5
+        if (Test-DockerReady) { return }
+    }
+    throw "Docker was not ready after 3 minutes. Check the Docker Desktop window, then run this again. $SchemaFile is unchanged."
+}
+
 if (-not (Test-Path $EnvFile)) {
     throw "Env file not found: $EnvFile"
 }
@@ -62,6 +86,8 @@ $tempDir = Join-Path $env:TEMP "cabio_schema_regen"
 New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 $dumpFileName = "schema_dump.sql"
 $dumpPath = Join-Path $tempDir $dumpFileName
+
+Start-DockerIfNeeded
 
 try {
     docker run --rm `

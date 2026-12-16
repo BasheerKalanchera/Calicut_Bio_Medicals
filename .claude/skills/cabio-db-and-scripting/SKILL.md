@@ -33,7 +33,7 @@ Origins of each rule: `docs/Process-Rules-History.md` (grep the date tag).
 A migration isn't done when the file is written. Right after `alembic upgrade`
 on Dev, before any other work:
 - Regenerate `docs/Physical-Schema.sql` with `scripts/regen_physical_schema.ps1`
-  (needs Docker Desktop running) — never a raw `pg_dump --schema-only`. Check
+  (the script starts Docker Desktop if it isn't running) — never a raw `pg_dump --schema-only`. Check
   the diff is only the new migration's objects.
 - Record the apply explicitly, with the real value: "applied to Dev,
   `alembic current` = `00NN (head)`" in the commit message or the handover
