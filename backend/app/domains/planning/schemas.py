@@ -237,6 +237,8 @@ class BrandRollupResponse(BaseModel):
     committed_total: Decimal
     vendor_target: Decimal | None
     gap: Decimal | None
+    # None for quarters before targets started (D33).
+    won_lakhs: Decimal | None
 
 
 class QuarterState(StrEnum):

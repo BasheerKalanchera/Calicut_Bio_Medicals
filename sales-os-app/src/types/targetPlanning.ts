@@ -157,6 +157,7 @@ export interface BrandRollup {
   committed_total: string;
   vendor_target: string | null;
   gap: string | null;
+  won_lakhs: string | null;
 }
 
 // Target vs Actuals (Insights Dashboard). Decimals arrive as strings.

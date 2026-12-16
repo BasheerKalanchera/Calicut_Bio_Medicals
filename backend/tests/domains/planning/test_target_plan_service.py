@@ -1,11 +1,12 @@
 import uuid
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
 from unittest.mock import MagicMock
 
 import pytest
 
 from app.core.exceptions import AuthorizationError, ConflictError, NotFoundError, ValidationError
+from app.core.periods import period_bounds
 from app.domains.notification.service import NotificationService
 from app.domains.organization.models import UserProfile
 from app.domains.planning.models import BrandVendorTarget, TargetPlan
@@ -759,6 +760,38 @@ class TestGetBrandRollups:
             service.get_brand_rollups([uuid.uuid4()], "2026-Q3", current_user=staff)
 
         repo.get_brand_rollups.assert_not_called()
+
+
+class TestGetBrandWon:
+    """D20, D33."""
+
+    def test_asks_for_the_quarter_by_its_indian_dates(self):
+        brand_id = uuid.uuid4()
+        repo = _make_repo(won_by_brand=MagicMock(return_value={brand_id: Decimal("120")}))
+        service = _make_service(repo)
+
+        totals = service.get_brand_won([brand_id], "2026-Q3", current_user=_make_user("General Manager"))
+
+        assert totals == {brand_id: Decimal("120")}
+        repo.won_by_brand.assert_called_once_with(
+            [brand_id], *period_bounds(date(2026, 10, 1), date(2026, 12, 31))
+        )
+
+    def test_no_figure_before_targets_started(self):
+        repo = _make_repo()
+        service = _make_service(repo)
+
+        assert service.get_brand_won([uuid.uuid4()], "2026-Q2", current_user=_make_user("Admin")) is None
+        repo.won_by_brand.assert_not_called()
+
+    def test_sales_staff_cannot_see_it(self):
+        repo = _make_repo()
+        service = _make_service(repo)
+
+        with pytest.raises(AuthorizationError, match="Admin/GM"):
+            service.get_brand_won([uuid.uuid4()], "2026-Q3", current_user=_make_user("Sales Staff"))
+
+        repo.won_by_brand.assert_not_called()
 
 
 class TestListTeamTargets:

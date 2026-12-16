@@ -3908,6 +3908,8 @@ export interface components {
             vendor_target: string | null;
             /** Gap */
             gap: string | null;
+            /** Won Lakhs */
+            won_lakhs: string | null;
         };
         /**
          * BrandSplitEntry

@@ -5,6 +5,7 @@ tests/domains/reporting/test_reporting_repository.py's pattern.
 """
 
 import uuid
+from datetime import datetime
 from decimal import Decimal
 from unittest.mock import MagicMock
 
@@ -216,6 +217,24 @@ class TestGetBrandRollups:
         totals = repo.get_brand_rollups([BRAND_ID], "2026-Q3")
 
         assert totals == {}
+
+
+class TestWonByBrand:
+    def test_one_query_by_closed_date_without_the_credit_split(self):
+        """A shared Opportunity counts once at full value (D20): the query
+        never joins the shares, so nothing can multiply or split its lines."""
+        repo = TargetPlanRepository(db=MagicMock())
+        repo.db.execute.return_value.all.return_value = [(BRAND_ID, Decimal("120"))]
+
+        totals = repo.won_by_brand([BRAND_ID], datetime(2026, 10, 1), datetime(2027, 1, 1))
+
+        sql = _compiled(repo.db.execute.call_args[0][0])
+        assert "split" not in sql
+        assert "opportunity_status.status_code = 'WON'" in sql
+        assert "opportunity.closed_at >= '2026-10-01 00:00:00'" in sql
+        assert "opportunity.closed_at < '2027-01-01 00:00:00'" in sql
+        assert "GROUP BY product.brand_id" in sql
+        assert totals == {BRAND_ID: Decimal("120")}
 
 
 class TestHasDirectReports:

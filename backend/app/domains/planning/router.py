@@ -283,6 +283,7 @@ def get_brand_rollups(
     call for every brand at once (/code-review 2026-09-23), not one round
     trip per brand -- Admin/GM only, enforced in the service layer."""
     committed_totals = service.get_brand_rollups(brand_ids, planning_period, current_user=current_user)
+    won_totals = service.get_brand_won(brand_ids, planning_period, current_user=current_user)
     vendor_targets_by_brand = {
         v.brand_id: v.vendor_target_amount_lakhs for v in vendor_service.list_by_period(planning_period)
     }
@@ -298,6 +299,7 @@ def get_brand_rollups(
                 committed_total=committed_total,
                 vendor_target=vendor_amount,
                 gap=gap,
+                won_lakhs=None if won_totals is None else won_totals.get(brand_id, Decimal("0")),
             )
         )
     return APIResponse(data=rollups)

@@ -11,6 +11,8 @@ import {
   TextField,
   MenuItem,
 } from "@mui/material";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import FormModal from "../components/FormModal";
@@ -194,7 +196,7 @@ function BrandQuarters({
             ? `Spread by the SBU's seasonal pattern for ${row.start_year}.`
             : `No seasonal pattern for ${row.start_year} yet.`}
       </Typography>
-      <TableOrCards columns={[{ label: "Quarter" }, { label: "Target" }, { label: "Brands Billing to Cabio" }, { label: "Team committed" }, { label: "Gap" }, {}]}>
+      <TableOrCards columns={[{ label: "Quarter" }, { label: "Target" }, { label: "Brands Billing to Cabio" }, { label: "Team committed" }, { label: "Gap" }, { label: "Won (paid)" }, {}]}>
         {row.quarters.map((q) => {
           const rollup = rollupFor(row.brand_id, q.planning_period);
           const gap = rollup?.gap ?? null;
@@ -214,6 +216,8 @@ function BrandQuarters({
               <TocCell label="Gap" sx={{ color: gap === null ? "text.secondary" : Number(gap) < 0 ? "success.main" : "warning.main" }}>
                 {gap !== null ? formatLakhs(Number(gap)) : "—"}
               </TocCell>
+              {/* A dash before Oct–Dec 2026 (D33). */}
+              <TocCell label="Won (paid)">{rollup?.won_lakhs != null ? formatLakhs(Number(rollup.won_lakhs)) : "—"}</TocCell>
               {/* Ended quarters, and those before Oct–Dec 2026, stay locked (D51, D70). */}
               <TocCell action align="right">
                 {!q.locked && <Button size="small" onClick={() => onChange(row, q.planning_period, q.saved_lakhs)}>Change</Button>}
@@ -381,11 +385,11 @@ export default function BrandTargetTrackingScreen() {
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, flexShrink: 0, px: 3, pt: 3, pb: 2 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <IconButton size="small" onClick={() => setYear((y) => y - 1)} title="Previous year">
-            <Box component="span">◀</Box>
+            <ChevronLeftIcon fontSize="small" />
           </IconButton>
           <Typography sx={{ fontWeight: 700, minWidth: "6rem", textAlign: "center" }}>{year}</Typography>
           <IconButton size="small" onClick={() => setYear((y) => y + 1)} title="Next year">
-            <Box component="span">▶</Box>
+            <ChevronRightIcon fontSize="small" />
           </IconButton>
         </Box>
         <TextField

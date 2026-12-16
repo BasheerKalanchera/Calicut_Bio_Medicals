@@ -259,6 +259,26 @@ class TargetPlanRepository(BaseRepository[TargetPlan]):
         )
         return {brand_id: Decimal(total) for brand_id, total in self.db.execute(stmt).all()}
 
+    def won_by_brand(
+        self, brand_ids: list[uuid.UUID], start: datetime, end: datetime
+    ) -> dict[uuid.UUID, Decimal]:
+        """Net won value per brand, by closed date (D20). Not through the
+        credit join, so a shared Opportunity counts once at full value
+        (BR-FIN-09). Lines with no product (BUYBACK) have no brand and are
+        left out. A brand with nothing Won is absent from the dict."""
+        stmt = (
+            select(Product.brand_id, func.sum(_NET_VALUE))
+            .select_from(Opportunity)
+            .join(OpportunityItem, OpportunityItem.opportunity_id == Opportunity.id)
+            .join(OpportunityStatus, OpportunityStatus.id == Opportunity.status_id)
+            .join(Product, Product.id == OpportunityItem.product_id)
+            .where(Product.brand_id.in_(brand_ids))
+            .where(OpportunityStatus.status_code == "WON")
+            .where(Opportunity.closed_at >= start)
+            .where(Opportunity.closed_at < end)
+            .group_by(Product.brand_id)
+        )
+        return {brand_id: Decimal(total) for brand_id, total in self.db.execute(stmt).all()}
 
     def replace_accounts(
         self,

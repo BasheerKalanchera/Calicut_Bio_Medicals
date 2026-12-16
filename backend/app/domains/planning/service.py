@@ -550,6 +550,18 @@ class TargetPlanService:
         _require_admin_or_gm(current_user)
         return self.repository.get_brand_rollups(brand_ids, planning_period)
 
+    def get_brand_won(
+        self, brand_ids: list[uuid.UUID], planning_period: str, *, current_user: UserProfile
+    ) -> dict[uuid.UUID, Decimal] | None:
+        """Everyone's Won per brand in the quarter (D20); Admin/GM only, as
+        get_brand_rollups. None before targets started (D33): ₹0 or a part
+        figure could be read as the brand's real sales."""
+        _require_admin_or_gm(current_user)
+        if planning_period < FIRST_SAVED_PERIOD:
+            return None
+        start_dt, end_dt = period_bounds(*quarter_dates(planning_period))
+        return self.repository.won_by_brand(brand_ids, start_dt, end_dt)
+
 
 class BrandVendorTargetService:
     def __init__(self, repository: BrandVendorTargetRepository):
