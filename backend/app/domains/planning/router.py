@@ -275,7 +275,7 @@ def delete_target_plan(
 @router.get("/brand-rollups")
 def get_brand_rollups(
     brand_ids: list[uuid.UUID] = Query(...),
-    planning_period: str = Query(...),
+    planning_period: str = Query(..., pattern=r"^\d{4}-Q[1-4]$"),
     current_user: UserProfile = Depends(get_current_user),
     service: TargetPlanService = Depends(_get_service),
     vendor_service: BrandVendorTargetService = Depends(_get_brand_vendor_service),
