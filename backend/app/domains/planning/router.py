@@ -78,7 +78,9 @@ def _get_brand_vendor_service(
 def _get_target_vs_actual_service(
     db: Session = Depends(get_db),
 ) -> TargetVsActualService:
-    return TargetVsActualService(repository=TargetVsActualRepository(db))
+    return TargetVsActualService(
+        repository=TargetVsActualRepository(db), target_repository=PersonQuarterTargetRepository(db)
+    )
 
 
 def _get_sbu_target_service(

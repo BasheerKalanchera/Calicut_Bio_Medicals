@@ -274,6 +274,10 @@ class TargetVsActualBrand(BaseModel):
     brand_name: str
     planned_lakhs: Decimal
     won_lakhs: Decimal
+    # A person's rows only (Brand Targets per Person D19): the brand's share of
+    # their quarterly target, or the SBU's brand target on the General
+    # Manager's (D34). None when there is none, and on the SBU-wide brand table.
+    target_lakhs: Decimal | None = None
 
 
 class TargetVsActualPerson(BaseModel):

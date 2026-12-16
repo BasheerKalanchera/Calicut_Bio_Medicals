@@ -6594,6 +6594,8 @@ export interface components {
             planned_lakhs: string;
             /** Won Lakhs */
             won_lakhs: string;
+            /** Target Lakhs */
+            target_lakhs?: string | null;
         };
         /**
          * TargetVsActualCustomer

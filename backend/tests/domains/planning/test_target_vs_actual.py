@@ -15,7 +15,7 @@ from app.core.exceptions import AuthorizationError
 from app.core.periods import IST, quarter_dates, quarter_of
 from app.domains.organization.models import UserProfile
 from app.domains.planning import service as service_module
-from app.domains.planning.repository import TargetVsActualRepository
+from app.domains.planning.repository import PersonQuarterTargetRepository, TargetVsActualRepository
 from app.domains.planning.schemas import QuarterState, RosterStatus, TargetPlanResponse
 from app.domains.planning.service import SbuTargetService, TargetVsActualService
 
@@ -119,10 +119,55 @@ def _repo(**overrides) -> MagicMock:
     return repo
 
 
-def _run(repo, today: date, monkeypatch, user=None):
+def _brand_repo(person_brands=None, sbu_brands=()) -> MagicMock:
+    """Brand targets: per person, and the SBU's own for the General Manager."""
+    brands = MagicMock(spec=PersonQuarterTargetRepository)
+    brands.brand_amounts_for.return_value = dict(person_brands or {})
+    brands.sbu_brand_targets.return_value = list(sbu_brands)
+    return brands
+
+
+def _service(repo, brand_repo=None) -> TargetVsActualService:
+    return TargetVsActualService(repo, brand_repo or _brand_repo())
+
+
+def _run(repo, today: date, monkeypatch, user=None, brand_repo=None):
     monkeypatch.setattr(service_module, "today_ist", lambda: today)
     user = user or _user_with_role("Sales Rep")
-    return TargetVsActualService(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
+    return _service(repo, brand_repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
+
+
+# --- a person's brand targets (Brand Targets per Person D19, D34) -----------
+
+
+def test_a_brand_with_only_a_target_still_gets_a_row(monkeypatch):
+    rep, sonoscape, edan = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    repo = _repo(
+        roster=[(rep, "Asha")],
+        list_plans=[_plan(rep, "Asha", [], [(sonoscape, "SonoScape", "40")], total="40")],
+    )
+    brands = _brand_repo({rep: [(edan, "EDAN", Decimal("25"))]})
+
+    resp = _run(repo, IN_QUARTER, monkeypatch, brand_repo=brands)
+
+    assert [(b.brand_name, b.target_lakhs, b.planned_lakhs, b.won_lakhs) for b in resp.people[0].brands] == [
+        ("EDAN", Decimal("25"), Decimal("0"), Decimal("0.00")),
+        ("SonoScape", None, Decimal("40"), Decimal("0.00")),
+    ]
+    assert [(b.brand_name, b.target_lakhs) for b in resp.brands] == [("SonoScape", None)]  # SBU table unchanged
+
+
+@pytest.mark.parametrize(("viewer", "shown"), [("General Manager", True), ("Admin", True), ("SBU Manager", False)])
+def test_the_general_managers_rows_carry_the_sbu_brand_targets(monkeypatch, viewer, shown):
+    gm, edan = uuid.uuid4(), uuid.uuid4()
+    repo = _repo(roster=[(gm, "Haroon", "General Manager")])
+    brands = _brand_repo(sbu_brands=[(edan, "EDAN", Decimal("120"))])
+
+    resp = _run(repo, IN_QUARTER, monkeypatch, user=_user_with_role(viewer), brand_repo=brands)
+
+    assert [(b.brand_name, b.target_lakhs) for b in resp.people[0].brands] == (
+        [("EDAN", Decimal("120"))] if shown else []
+    )
 
 
 def test_quarter_state_follows_today(monkeypatch):
@@ -202,9 +247,9 @@ def test_only_the_general_manager_row_is_flagged_for_the_same_as_sbu_target_word
     repo = _repo(roster=[(gm, "Haroon", "General Manager"), (rep, "Asha", "Area Manager")])
     monkeypatch.setattr(service_module, "today_ist", lambda: IN_QUARTER)
     user = _user_with_role("General Manager", sbu_id=None)
-    quarter = TargetVsActualService(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
+    quarter = _service(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
     assert {p.display_name: p.is_general_manager for p in quarter.people} == {"Haroon": True, "Asha": False}
-    year = TargetVsActualService(repo).get_target_vs_actual_year(SBU_ID, 2026, current_user=user)
+    year = _service(repo).get_target_vs_actual_year(SBU_ID, 2026, current_user=user)
     assert {p.display_name: p.is_general_manager for p in year.people} == {"Haroon": True, "Asha": False}
 
 
@@ -740,7 +785,7 @@ def _by_window(q3, q4):
 def _run_year(repo, today: date, monkeypatch, user=None, fiscal_year=2026):
     monkeypatch.setattr(service_module, "today_ist", lambda: today)
     user = user or _user_with_role("Sales Rep")
-    return TargetVsActualService(repo).get_target_vs_actual_year(SBU_ID, fiscal_year, current_user=user)
+    return _service(repo).get_target_vs_actual_year(SBU_ID, fiscal_year, current_user=user)
 
 
 def test_year_counts_fy_2026_27_from_oct_dec(monkeypatch):
@@ -982,7 +1027,7 @@ def _roster(repo, monkeypatch, user=None):
         SimpleNamespace(model_validate=lambda p: TargetPlanResponse.model_construct(id=p.id)),
     )
     user = user or _user_with_role("SBU Manager")
-    return TargetVsActualService(repo).get_roster(SBU_ID, PERIOD, current_user=user)
+    return _service(repo).get_roster(SBU_ID, PERIOD, current_user=user)
 
 
 def test_roster_lists_everyone_by_name_with_not_started_rows(monkeypatch):
@@ -1105,7 +1150,7 @@ def test_gm_who_passed_on_the_whole_target_has_nothing_to_plan_and_is_not_counte
     assert (haroon.nothing_to_plan, haroon.plan_status) == (True, RosterStatus.NOT_STARTED)
     assert (roster.roster_count, roster.not_submitted_count) == (2, 0)
     # Target vs Actuals card says the same.
-    card = TargetVsActualService(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
+    card = _service(repo).get_target_vs_actual(SBU_ID, PERIOD, current_user=user)
     assert (card.roster_count, card.not_submitted_count) == (2, 0)
     # He still has his row on the card.
     assert "Haroon" in [p.display_name for p in card.people]

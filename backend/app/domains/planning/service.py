@@ -1223,8 +1223,9 @@ class TargetVsActualService:
     depends on where the quarter sits relative to today (IST). The SBU and
     company rows count each Opportunity once, at full value."""
 
-    def __init__(self, repository: TargetVsActualRepository):
+    def __init__(self, repository: TargetVsActualRepository, target_repository: PersonQuarterTargetRepository):
         self.repository = repository
+        self.target_repository = target_repository
 
     def get_target_vs_actual(
         self, sbu_id: uuid.UUID, planning_period: str, *, current_user: UserProfile, detail: bool = True
@@ -1338,8 +1339,24 @@ class TargetVsActualService:
             boss = people.get(managers.get(p.user_id))
             if boss is not None and boss.counts and not boss.is_general_manager and not p.counts:
                 boss.team.append(p)
+        # Each person's target brand by brand (Brand Targets per Person D19);
+        # the Year view shows no brands. The General Manager has no target of
+        # their own, so theirs are the SBU's (D34), which only Admin and the
+        # General Manager may read (0062).
+        brand_targets = (
+            self.target_repository.brand_amounts_for([p.user_id for p in ordered], sbu_id, planning_period)
+            if detail
+            else {}
+        )
+        if detail and current_user.role.role_name in _OVERLAY_ROLES:
+            general_managers = [p.user_id for p in ordered if p.is_general_manager]
+            if general_managers:
+                sbu_brands = self.target_repository.sbu_brand_targets(sbu_id, planning_period)
+                brand_targets.update({user_id: sbu_brands for user_id in general_managers})
         rows = [
-            self._person_response(p, state, person_targets.get(p.user_id), managers.get(p.user_id))
+            self._person_response(
+                p, state, person_targets.get(p.user_id), managers.get(p.user_id), brand_targets.get(p.user_id, [])
+            )
             for p in ordered
         ]
         # Totals count every credited person, so real wins by someone outside
@@ -1638,7 +1655,11 @@ class TargetVsActualService:
 
     @staticmethod
     def _person_response(
-        p: _PersonAcc, state: QuarterState, target: Decimal | None, manager_id: uuid.UUID | None
+        p: _PersonAcc,
+        state: QuarterState,
+        target: Decimal | None,
+        manager_id: uuid.UUID | None,
+        brand_targets: list[tuple[uuid.UUID, str, Decimal]],
     ) -> TargetVsActualPerson:
         # D8: a manager's Won is their team's -- their reps' plus their own;
         # their own shows beside it. Their Plan is their one figure.
@@ -1687,6 +1708,10 @@ class TargetVsActualService:
                 # empty ₹0 / ₹0 line to the manager's row.
                 if b[2]:
                     brands.setdefault(bid, [b[0], _ZERO, _ZERO])[2] += b[2]
+        # D19: a brand with a target but no plan or Won still gets its row.
+        for bid, name, _ in brand_targets:
+            brands.setdefault(bid, [name, _ZERO, _ZERO])
+        target_by_brand = {bid: amount for bid, _, amount in brand_targets}
         return TargetVsActualPerson(
             user_id=p.user_id,
             display_name=p.display_name,
@@ -1706,7 +1731,13 @@ class TargetVsActualService:
             no_po_date_count=p.no_po_date,
             customers=customers,
             brands=[
-                TargetVsActualBrand(brand_id=bid, brand_name=b[0], planned_lakhs=b[1], won_lakhs=b[2].quantize(_CENT))
+                TargetVsActualBrand(
+                    brand_id=bid,
+                    brand_name=b[0],
+                    planned_lakhs=b[1],
+                    won_lakhs=b[2].quantize(_CENT),
+                    target_lakhs=target_by_brand.get(bid),
+                )
                 for bid, b in sorted(brands.items(), key=lambda kv: kv[1][0].lower())
             ],
         )

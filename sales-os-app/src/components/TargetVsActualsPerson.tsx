@@ -4,6 +4,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { StatTile } from "./ReportingUI";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
 import { NoPoDateNote, TileCell, TileGrid, WonBar } from "./TargetVsActualsParts";
+import { useAuth } from "../contexts/AuthContext";
 import type { TargetVsActualPerson } from "../types/targetPlanning";
 import { lakhs, noteSx, numCellSx, percent, personTarget, ratio, rejectedNote } from "../utils/targetVsActuals";
 
@@ -11,24 +12,39 @@ import { lakhs, noteSx, numCellSx, percent, personTarget, ratio, rejectedNote } 
 // D10; Simpler Table D7): their three boxes, By hospital and By brand
 // (Planned against Won), and the note on Opportunities with no PO date.
 
-// A name column plus Planned and Won, ending in a Total line.
-function PlannedWonTable({ heading, rows, totalPlanned, totalWon }: {
+// A name column, an optional target column, then Planned and Won, ending in a
+// Total line.
+function PlannedWonTable({ heading, rows, totalPlanned, totalWon, targetColumn }: {
   heading: string;
-  rows: { key: string; name: string; planned: string; won: string; italic?: boolean }[];
+  rows: { key: string; name: string; target?: string | null; planned: string | null; won: string | null; italic?: boolean }[];
   totalPlanned: number;
   totalWon: number;
+  targetColumn?: { label: string; total: string | null };
 }) {
   return (
-    <TableOrCards columns={[{ label: heading }, { label: "Planned", align: "right" }, { label: "Won", align: "right" }]}>
+    <TableOrCards
+      columns={[
+        { label: heading },
+        ...(targetColumn ? [{ label: targetColumn.label, align: "right" as const }] : []),
+        { label: "Planned", align: "right" },
+        { label: "Won", align: "right" },
+      ]}
+    >
       {rows.map((r) => (
         <TocRow key={r.key}>
           <TocCell title sx={r.italic ? { fontStyle: "italic" } : undefined}>{r.name}</TocCell>
+          {targetColumn && (
+            <TocCell label={targetColumn.label} align="right" sx={numCellSx}>{lakhs(r.target ?? null)}</TocCell>
+          )}
           <TocCell label="Planned" align="right" sx={numCellSx}>{lakhs(r.planned)}</TocCell>
           <TocCell label="Won" align="right" sx={numCellSx}>{lakhs(r.won)}</TocCell>
         </TocRow>
       ))}
       <TocRow total shaded>
         <TocCell title>Total</TocCell>
+        {targetColumn && (
+          <TocCell label={targetColumn.label} align="right" sx={numCellSx}>{lakhs(targetColumn.total)}</TocCell>
+        )}
         <TocCell label="Planned" align="right" sx={numCellSx}>{lakhs(String(totalPlanned))}</TocCell>
         <TocCell label="Won" align="right" sx={numCellSx}>{lakhs(String(totalWon))}</TocCell>
       </TocRow>
@@ -38,6 +54,43 @@ function PlannedWonTable({ heading, rows, totalPlanned, totalWon }: {
 
 function sum(values: string[]): number {
   return values.reduce((s, v) => s + parseFloat(v), 0);
+}
+
+// "By brand": each brand's target beside Planned and Won (Brand Targets per
+// Person D19). A target never split by brand is one line of its own.
+function BrandTable({ person }: { person: TargetVsActualPerson }) {
+  const { userProfile } = useAuth();
+  // The General Manager's column is the SBU's brand targets (D34), which only
+  // Admin and the General Manager may read: anyone else gets no column.
+  const showTarget = !person.is_general_manager || SBU_BRAND_TARGET_ROLES.has(userProfile?.role_name);
+  const targets = person.brands.flatMap((b) => (b.target_lakhs === null ? [] : [b.target_lakhs]));
+  const rows: Parameters<typeof PlannedWonTable>[0]["rows"] = person.brands.map((b) => ({
+    key: b.brand_id, name: b.brand_name, target: b.target_lakhs, planned: b.planned_lakhs, won: b.won_lakhs,
+  }));
+  if (notSplitByBrand(person)) {
+    rows.push({ key: "not-split", name: "Not split by brand", target: person.target_lakhs, planned: null, won: null, italic: true });
+  }
+  const total = notSplitByBrand(person) ? person.target_lakhs : targets.length ? String(sum(targets)) : null;
+
+  return (
+    <PlannedWonTable
+      heading="Brand"
+      rows={rows}
+      totalPlanned={sum(person.brands.map((b) => b.planned_lakhs))}
+      totalWon={sum(person.brands.map((b) => b.won_lakhs))}
+      targetColumn={showTarget ? { label: person.is_general_manager ? "SBU target" : "Target", total } : undefined}
+    />
+  );
+}
+
+const SBU_BRAND_TARGET_ROLES = new Set(["Admin", "General Manager"]);
+
+function notSplitByBrand(person: TargetVsActualPerson): boolean {
+  return (
+    !person.is_general_manager &&
+    parseFloat(person.target_lakhs ?? "0") > 0 &&
+    person.brands.every((b) => b.target_lakhs === null)
+  );
 }
 
 export default function TargetVsActualsPerson({
@@ -50,6 +103,7 @@ export default function TargetVsActualsPerson({
   onBack: () => void;
 }) {
   const wonPct = ratio(person.won_lakhs, person.target_lakhs);
+  const hasBrandRows = person.brands.length > 0 || notSplitByBrand(person);
   const rejected = rejectedNote(person);
   // A name sits on a line of its own so a long one wraps rather than pushing the button.
   const section = (title: string, body: ReactNode) => (
@@ -112,17 +166,8 @@ export default function TargetVsActualsPerson({
             totalWon={sum(person.customers.map((h) => h.won_lakhs))}
           />,
         )}
-      {person.brands.length > 0 &&
-        section(
-          "By brand",
-          <PlannedWonTable
-            heading="Brand"
-            rows={person.brands.map((b) => ({ key: b.brand_id, name: b.brand_name, planned: b.planned_lakhs, won: b.won_lakhs }))}
-            totalPlanned={sum(person.brands.map((b) => b.planned_lakhs))}
-            totalWon={sum(person.brands.map((b) => b.won_lakhs))}
-          />,
-        )}
-      {person.customers.length === 0 && person.brands.length === 0 && (
+      {hasBrandRows && section("By brand", <BrandTable person={person} />)}
+      {person.customers.length === 0 && !hasBrandRows && (
         <Box sx={noteSx}>No planned customers or brands to show for this quarter.</Box>
       )}
 

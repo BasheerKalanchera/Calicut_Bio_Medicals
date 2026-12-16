@@ -224,6 +224,9 @@ export interface TargetVsActualBrand {
   brand_name: string;
   planned_lakhs: string;
   won_lakhs: string;
+  // A person's rows only: their target for the brand (the SBU's, on the
+  // General Manager's page). Null when there is none.
+  target_lakhs: string | null;
 }
 
 export interface TargetVsActualPerson {
