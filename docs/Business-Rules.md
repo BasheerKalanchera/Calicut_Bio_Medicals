@@ -224,6 +224,13 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   their plan. In a manager's own row, Plan is their committed figure
   (BR-PL-13), Won is the whole team's (reps' and own) with their own beside it
   as "own ₹X L", and the % is team Won ÷ plan.
+* **Target vs Actuals, "By brand" (Quarter view):** a person's table shows
+  Target, Planned and Won for each brand, and a brand with only a target still
+  gets a row. A target with no brand split shows as one line, "Not split by
+  brand". On the General Manager's page the column is "SBU target" (the SBU's
+  brand targets), and only Admin and the General Manager see it, because only
+  they can read brand targets. *(Brand Targets per Person D19, D34; Basheer,
+  2026-12-16. Built on the Build branch, reaches Dev at the merge.)*
 * **Target vs Actuals, Year view:** it shows only Target so far, Won
   (paid) so far, PO received so far and Won % of target, for the Company, SBU or "Your team"
   row and each person, counted from the first quarter whose targets count
@@ -245,6 +252,11 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   people who report to the General Manager or Admin, or to no one, plus the
   General Manager's own. A rep's plan under a manager stays visible but isn't
   added. The same for every quarter.
+* **"Won (paid)" on Brand Target Tracking:** everyone's Won for that brand in
+  that quarter, reps included; a shared Opportunity counts once, at full value
+  (BR-FIN-09). Quarters before Oct–Dec 2026 show a dash. Gap stays target less
+  team committed. *(Brand Targets per Person D20, D33; Basheer, 2026-12-16.
+  Built on the Build branch, reaches Dev at the merge.)*
 * **Manager with no figure** (no plan, a draft, or rejected): their reps'
   plans still don't count. Team Plans shows "Figure: not sent yet" in the
   manager's row with the reps' plans and their status listed under it, and

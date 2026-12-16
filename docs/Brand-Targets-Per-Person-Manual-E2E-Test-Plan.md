@@ -138,7 +138,7 @@ amounts as "₹45.00L" today; "₹45 L" below means the figure, not the style.
 
 # Stage 3 — Results by brand
 
-**Built:** not built yet (16 Dec 2026).
+**Built:** `934642c`, `61e8fca`, `ffc2506` (review fix), 16 Dec 2026, on the Build branch, not yet on `main`; no migration.
 
 Checked read-only on Dev, 2026-12-16, as Haroon, all three RLS settings
 verified:
