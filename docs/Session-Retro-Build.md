@@ -8,6 +8,11 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 16 Dec 2026 — 1 correction
+- "Please explain this a bit more. Not able to decide." — a choice about the
+  "My Team" warning (the one that became D37) put so briefly that he couldn't
+  decide on it. The same slip as on 13 Dec. No guard: judgement slips.
+
 ## 15 Dec 2026 — 1 correction
 - "I thought you had already fixed them in your code right?" — I had
   reported the review findings as fixed, but "likely finish" was half fixed

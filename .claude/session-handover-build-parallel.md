@@ -9,8 +9,9 @@ the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
 ## NEXT — Stage 3 built; merge waits for Stage 2's E2E and Basheer's go
 - Steps 1–4 done: `934642c`, `61e8fca`, review fix `ffc2506` (pushed,
-  branch), then the docs commit (Basheer's yes, 16 Dec; hash in `git log`).
-  No migration. After the merge Build & Test runs P6, P7, steps 33–40.
+  branch), docs `34ae150` (pushed, branch). No migration.
+- Next: nothing to build. Wait for Stage 2's E2E to pass and Basheer's go,
+  then merge (`/build` "The merge"). After the merge Build & Test runs P6, P7, steps 33–40.
 - UAT cutoff moved (Progress-Archive 16 Dec, Plan & Chore): 18 Dec or 20
   Dec, by the Kozhikode meeting date; the plan doesn't say this yet.
 - Brand Targets per Person, Stage 2: on `main` (`eca86b4`) and Dev, 16 Dec;
