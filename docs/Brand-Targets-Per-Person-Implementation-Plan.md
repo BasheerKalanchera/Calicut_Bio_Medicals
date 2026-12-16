@@ -56,6 +56,7 @@ Stage 3
 - D20. Brand Target Tracking's quarter table gets a "Won (paid)" column after Gap: everyone's Won for that brand in that quarter, a shared Opportunity counted once at full value (BR-FIN-09). Gap stays target less team committed — Basheer, 2026-12-16
 - D33. The Won column on Brand Target Tracking (D20) shows a dash for quarters before Oct–Dec 2026, when targets start: ₹0 or a part figure could be read as the brand's real sales — Basheer, 2026-12-16
 - D34. The General Manager has no target of their own, so on their page in Target vs Actuals the "By brand" table shows the SBU's brand targets from Brand Target Tracking, as in Stage 1, in a column headed "SBU target" ("Target" on everyone else's). Planned and Won there stay their own. Matches the Target box above it, "Same as SBU target" — Basheer, 2026-12-16
+- D35. Team Targets, while a person's boxes are open: a line under each box, updating as typed: "SBU target ₹75.0L · ₹30.0L left to pass on" ("Your target" for a manager; "₹5.0L more than the target" when over). Left takes off the others' saved figures. Shown, never blocked (D8). Added during Stage 1's E2E — Basheer, 2026-12-16
 
 Other
 
@@ -140,7 +141,7 @@ These follow from the 18 Dec date; they are not estimates.
 
 **Stage 1: Approved — Basheer, 2026-12-16.** It doesn't depend on D18–D23.
 
-**Built:** steps 1–6 of 7 on `main`, 16 Dec 2026: `3c15371` (table), `b3eafc3` (server), `47f2e49` (Team Targets), `1350092` (My Targets), `cb3775c` (bell), `fa27125` (fixes from the high code review). Step 7 is still to come: migration 0073 on Dev. Until then Team Targets and My Targets are expected to fail on Dev (from the code, not tried).
+**Built:** steps 1–6 of 7 on `main`, 16 Dec 2026: `3c15371` (table), `b3eafc3` (server), `47f2e49` (Team Targets), `1350092` (My Targets), `cb3775c` (bell), `fa27125` (fixes from the high code review). Step 7: migration 0073 applied to Dev 16 Dec, `alembic current` = 0073 (Build & Test's handover note).
 
 Build:
 
