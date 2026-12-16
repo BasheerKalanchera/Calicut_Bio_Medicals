@@ -407,11 +407,20 @@ export interface BrandAnnualTargetSet {
 }
 
 // Target & Coverage Planning's "Your target" line and Team targets panel.
+// One brand's figure inside a person's target (Brand Targets per Person D1).
+export interface PersonBrandAmount {
+  brand_id: string;
+  brand_name: string;
+  amount_lakhs: string;
+}
+
 export interface TeamTargetPerson {
   user_id: string;
   display_name: string;
   role_name: string | null;
   target_lakhs: string | null;
+  // Empty for an older target saved as a total only (D11: "Not split by brand").
+  brands: PersonBrandAmount[];
 }
 
 export interface TeamTargetsResponse {
@@ -423,12 +432,18 @@ export interface TeamTargetsResponse {
   reports_total_lakhs: string;
   // The caller's own target; for Admin/GM the SBU target.
   compare_to_lakhs: string | null;
+  // The caller's own brand figures (empty if not split by brand, D26).
+  own_brands: PersonBrandAmount[];
+  // The brands to divide: Admin/GM the SBU's brand targets, others their own
+  // brands (D7).
+  compare_to_brands: PersonBrandAmount[];
 }
 
+// The total is worked out by the server from the brand figures (D1).
 export interface PersonQuarterTargetSet {
   user_id: string;
   planning_period: string;
-  target_amount_lakhs: number;
+  brand_amounts: { brand_id: string; amount_lakhs: number }[];
 }
 
 export interface PersonQuarterTarget {
@@ -436,4 +451,5 @@ export interface PersonQuarterTarget {
   sbu_id: string;
   planning_period: string;
   target_amount_lakhs: string;
+  brand_amounts: PersonBrandAmount[];
 }

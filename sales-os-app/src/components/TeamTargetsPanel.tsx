@@ -2,8 +2,17 @@ import { useState } from "react";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, TextField, Typography } from "@mui/material";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
+import ConfirmDialog from "./ConfirmDialog";
 import { getTeamTargets, removePersonTarget, setPersonTarget } from "../services/targetPlanning";
 import { formatLakhs, formatPlanningPeriod } from "../utils/formatter";
+import type { PersonBrandAmount } from "../types/targetPlanning";
+
+// "Critical Care: EDAN ₹45.0L · Maquet ₹15.0L" -- a person's brand figures on one line.
+function brandsText(brands: PersonBrandAmount[]) {
+  return brands.map((b) => `${b.brand_name} ${formatLakhs(Number(b.amount_lakhs))}`).join(" · ");
+}
+
+const NOT_SPLIT = "Not split by brand";
 
 // Annual Target Planning D30, D33, D45, D57, D62. The same request feeds the
 // Team targets panel and the My Targets tab (same key, fetched once).
@@ -22,8 +31,10 @@ function useTeamTargets(sbuId: string, period: string) {
 export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin }: { sbuId: string; period: string; isCompanyWide: boolean; isAdmin: boolean }) {
   const queryClient = useQueryClient();
   const { data, isError } = useTeamTargets(sbuId, period);
-  // The row being edited and its box's text.
-  const [editing, setEditing] = useState<{ userId: string; draft: string } | null>(null);
+  // The row being edited and the text of each brand's box (by brand id).
+  const [editing, setEditing] = useState<{ userId: string; drafts: Record<string, string> } | null>(null);
+  // The person whose Remove is waiting for a yes (D31).
+  const [removing, setRemoving] = useState<{ userId: string; name: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,10 +43,23 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
   }
   if (!data || data.reports.length === 0) return null;
 
-  const amount = editing ? Number(editing.draft) : NaN;
-  const empty = !editing || editing.draft.trim() === "";
-  const invalid = !empty && (!Number.isFinite(amount) || amount < 0);
-  const canSave = !empty && !invalid;
+  // One box per brand the setter has to divide (D7), then any brand the person
+  // already holds that was taken away above, so it can still be lowered.
+  const boxesFor = (userId: string): { brandId: string; name: string }[] => {
+    const boxes = data.compare_to_brands.map((b) => ({ brandId: b.brand_id, name: b.brand_name }));
+    const held = data.reports.find((r) => r.user_id === userId)?.brands ?? [];
+    for (const b of held) {
+      if (!boxes.some((x) => x.brandId === b.brand_id)) boxes.push({ brandId: b.brand_id, name: b.brand_name });
+    }
+    return boxes;
+  };
+  // Empty box = nothing for that brand. The total is worked out, never typed (D1).
+  const draftAmount = (text: string) => (text.trim() === "" ? 0 : Number(text));
+  const invalidBox = (text: string) => text.trim() !== "" && (!Number.isFinite(Number(text)) || Number(text) < 0);
+  const draftValues = editing ? Object.values(editing.drafts) : [];
+  const draftTotal = draftValues.reduce((sum, t) => sum + (invalidBox(t) ? 0 : draftAmount(t)), 0);
+  const anyInvalid = draftValues.some(invalidBox);
+  const canSave = editing !== null && !anyInvalid && draftTotal > 0;
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["planning", "team-targets"] });
@@ -50,7 +74,10 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
     setSaving(true);
     setError(null);
     try {
-      await setPersonTarget({ user_id: editing.userId, planning_period: period, target_amount_lakhs: amount });
+      const brand_amounts = Object.entries(editing.drafts)
+        .filter(([, text]) => text.trim() !== "")
+        .map(([brandId, text]) => ({ brand_id: brandId, amount_lakhs: Number(text) }));
+      await setPersonTarget({ user_id: editing.userId, planning_period: period, brand_amounts });
       setEditing(null);
       refresh();
     } catch (err) {
@@ -60,14 +87,18 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
     }
   };
 
-  // No confirmation: the audit trail keeps the removed figure (D74).
-  const handleRemove = async (userId: string) => {
+  // Asks first (Brand Targets per Person D31); the audit trail keeps the
+  // removed figure (D74).
+  const handleRemove = async () => {
+    if (!removing) return;
     setSaving(true);
     setError(null);
     try {
-      await removePersonTarget(userId, period);
+      await removePersonTarget(removing.userId, period);
+      setRemoving(null);
       refresh();
     } catch (err) {
+      setRemoving(null);
       setError(err instanceof Error ? err.message : "Couldn't remove the target.");
     } finally {
       setSaving(false);
@@ -85,13 +116,48 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
       ? `The SBU target of ${formatLakhs(compareTo)} hasn't been passed on to the team yet.`
       : `Your target of ${formatLakhs(compareTo)} hasn't been passed on to your team yet.`)
     : null;
+  // Nothing to divide: say why, and block Set target / Change (D26). Remove
+  // still works.
+  const blockedReason = isCompanyWide
+    ? (data.compare_to_brands.length === 0
+      ? "No brand has a target for the quarter yet. Set the brand targets on Brand Target Tracking first."
+      : null)
+    : compareTo === null
+      ? "Your target isn't set yet. Ask your manager to set it first."
+      : data.compare_to_brands.length === 0
+        ? "Your target isn't split by brand yet. Ask your manager to set it first."
+        : null;
+  // One line per brand whose figures don't match (D8; a brand added later is
+  // "isn't passed on yet", D27). Only once someone has brand figures.
+  const brandLines: string[] = [];
+  if (data.reports.some((r) => r.brands.length > 0)) {
+    const passed = new Map<string, { name: string; sum: number }>();
+    for (const r of data.reports) {
+      for (const b of r.brands) {
+        const row = passed.get(b.brand_id) ?? { name: b.brand_name, sum: 0 };
+        row.sum += Number(b.amount_lakhs);
+        passed.set(b.brand_id, row);
+      }
+    }
+    const brandIds = new Map<string, string>();
+    data.compare_to_brands.forEach((b) => brandIds.set(b.brand_id, b.brand_name));
+    passed.forEach((v, id) => { if (!brandIds.has(id)) brandIds.set(id, v.name); });
+    brandIds.forEach((name, id) => {
+      const target = Number(data.compare_to_brands.find((b) => b.brand_id === id)?.amount_lakhs ?? 0);
+      const given = passed.get(id)?.sum ?? 0;
+      if (Math.round(given * 100) === Math.round(target * 100)) return;
+      brandLines.push(given < target
+        ? `${name}: ${formatLakhs(target - given)} isn't passed on yet.`
+        : `${name}: ${formatLakhs(given - target)} more than its target.`);
+    });
+  }
   let warning: string | null = null;
   // A difference from the target is not a fault: a manager who sells, the GM
   // included, plans the rest themselves. Admin doesn't sell, so isn't asked
   // to (Target Plan Fixes D1, Basheer 2026-12-13).
   let difference: string | null = null;
   if (compareTo === null) {
-    if (anySet) warning = `${isCompanyWide ? "The SBU target" : "Your own target"} isn't set yet, so these can't be checked against it.`;
+    if (anySet && !blockedReason) warning = `${isCompanyWide ? "The SBU target" : "Your own target"} isn't set yet, so these can't be checked against it.`;
   } else if (anySet && Math.round(total * 100) !== Math.round(compareTo * 100)) {
     const diff = Math.abs(total - compareTo);
     const targetText = isCompanyWide ? `the SBU target of ${formatLakhs(compareTo)}` : `your ${formatLakhs(compareTo)} target`;
@@ -122,20 +188,36 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
                 </TocCell>
                 <TocCell label="Target" field={isEditing}>
                   {isEditing ? (
-                    <TextField
-                      size="small"
-                      type="number"
-                      label="₹ Lakhs"
-                      value={editing.draft}
-                      onChange={(e) => setEditing({ userId: r.user_id, draft: e.target.value })}
-                      error={invalid}
-                      helperText={invalid ? "Enter 0 or more" : undefined}
-                      slotProps={{ htmlInput: { min: 0, step: "0.01" } }}
-                      sx={{ width: "10rem" }}
-                      autoFocus
-                    />
+                    // One box per brand, one under the other, then the worked-out total.
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, py: 0.5 }}>
+                      {boxesFor(r.user_id).map((box, i) => {
+                        const text = editing.drafts[box.brandId] ?? "";
+                        const bad = invalidBox(text);
+                        return (
+                          <TextField
+                            key={box.brandId}
+                            size="small"
+                            type="number"
+                            label={`${box.name} (₹ Lakhs)`}
+                            value={text}
+                            onChange={(e) => setEditing({ userId: r.user_id, drafts: { ...editing.drafts, [box.brandId]: e.target.value } })}
+                            error={bad}
+                            helperText={bad ? "Enter 0 or more" : undefined}
+                            slotProps={{ htmlInput: { min: 0, step: "0.01" } }}
+                            sx={{ width: "12rem" }}
+                            autoFocus={i === 0}
+                          />
+                        );
+                      })}
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>Total: {formatLakhs(draftTotal)}</Typography>
+                    </Box>
                   ) : r.target_lakhs !== null ? (
-                    formatLakhs(Number(r.target_lakhs))
+                    <>
+                      {formatLakhs(Number(r.target_lakhs))}
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                        {r.brands.length > 0 ? brandsText(r.brands) : NOT_SPLIT}
+                      </Typography>
+                    </>
                   ) : (
                     <Typography component="span" variant="body2" color="text.secondary">Not set</Typography>
                   )}
@@ -154,13 +236,19 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
                     <>
                       <Button
                         size="small"
-                        onClick={() => { setError(null); setEditing({ userId: r.user_id, draft: r.target_lakhs !== null ? String(Number(r.target_lakhs)) : "" }); }}
-                        disabled={editing !== null || saving}
+                        onClick={() => {
+                          setError(null);
+                          const drafts: Record<string, string> = {};
+                          for (const box of boxesFor(r.user_id)) drafts[box.brandId] = "";
+                          for (const b of r.brands) drafts[b.brand_id] = String(Number(b.amount_lakhs));
+                          setEditing({ userId: r.user_id, drafts });
+                        }}
+                        disabled={editing !== null || saving || blockedReason !== null}
                       >
                         {r.target_lakhs !== null ? "Change" : "Set target"}
                       </Button>
                       {r.target_lakhs !== null && (
-                        <Button size="small" color="error" onClick={() => handleRemove(r.user_id)} disabled={editing !== null || saving}>
+                        <Button size="small" color="error" onClick={() => setRemoving({ userId: r.user_id, name: r.display_name })} disabled={editing !== null || saving}>
                           Remove
                         </Button>
                       )}
@@ -181,10 +269,25 @@ export default function TeamTargetsPanel({ sbuId, period, isCompanyWide, isAdmin
             </TocCell>
           </TocRow>
       </TableOrCards>
+      {blockedReason && <Alert severity="info" sx={{ mt: 1.5 }}>{blockedReason}</Alert>}
       {notPassedOn && <Alert severity="info" sx={{ mt: 1.5 }}>{notPassedOn}</Alert>}
       {difference && <Alert severity="info" sx={{ mt: 1.5 }}>{difference}</Alert>}
+      {brandLines.length > 0 && (
+        <Alert severity="info" sx={{ mt: 1.5 }}>
+          {brandLines.map((line) => <Box key={line}>{line}</Box>)}
+        </Alert>
+      )}
       {warning && <Alert severity="warning" sx={{ mt: 1.5 }}>{warning}</Alert>}
       {error && <Alert severity="error" sx={{ mt: 1.5 }}>{error}</Alert>}
+      <ConfirmDialog
+        open={removing !== null}
+        title={`Remove ${removing?.name.split(" ")[0] ?? ""}'s target for ${formatPlanningPeriod(period)}?`}
+        message={`${removing?.name ?? "They"} will get a notification that it was removed.`}
+        confirmLabel="Remove"
+        busy={saving}
+        onConfirm={handleRemove}
+        onCancel={() => setRemoving(null)}
+      />
     </Box>
   );
 }
@@ -214,11 +317,12 @@ export function AnnualTeamTargetsCard({ sbuId, quarters, yearLabel, isCompanyWid
 
   // One block per person who reported to the viewer in any quarter, in the
   // server's order; a quarter they weren't in shows "Not set".
-  const people = new Map<string, { name: string; role: string | null; byQuarter: Record<string, number | null> }>();
+  const people = new Map<string, { name: string; role: string | null; byQuarter: Record<string, number | null>; brandsByQuarter: Record<string, PersonBrandAmount[]> }>();
   results.forEach((r, i) => {
     for (const p of r.data!.reports) {
-      if (!people.has(p.user_id)) people.set(p.user_id, { name: p.display_name, role: p.role_name, byQuarter: {} });
+      if (!people.has(p.user_id)) people.set(p.user_id, { name: p.display_name, role: p.role_name, byQuarter: {}, brandsByQuarter: {} });
       people.get(p.user_id)!.byQuarter[quarters[i]] = p.target_lakhs === null ? null : Number(p.target_lakhs);
+      people.get(p.user_id)!.brandsByQuarter[quarters[i]] = p.brands;
     }
   });
   if (people.size === 0) return null;
@@ -251,7 +355,16 @@ export function AnnualTeamTargetsCard({ sbuId, quarters, yearLabel, isCompanyWid
                   return (
                     <TocRow key={`${userId}-${q}`}>
                       <TocCell title sx={{ pl: { sm: 3 }, color: "text.secondary", fontWeight: 400 }}>{formatPlanningPeriod(q)}</TocCell>
-                      <TocCell label="Target">{v != null ? formatLakhs(v) : notSet}</TocCell>
+                      <TocCell label="Target">
+                        {v != null ? (
+                          <>
+                            {formatLakhs(v)}
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+                              {(p.brandsByQuarter[q] ?? []).length > 0 ? brandsText(p.brandsByQuarter[q]) : NOT_SPLIT}
+                            </Typography>
+                          </>
+                        ) : notSet}
+                      </TocCell>
                     </TocRow>
                   );
                 })}

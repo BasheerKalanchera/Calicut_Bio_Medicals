@@ -19,40 +19,55 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — Target Plan Fixes E2E: 43 of 44 passed; only J left, deferred (16 Dec)
-- **G8 passed 16 Dec** (Haroon, then Arun's pop-up). It first failed: Haroon's
-  Plan pop-up showed a "My team" box and Save draft was refused. Fixed in
-  `c055236` (`fix:`): role checked first in `utils/teamAmountBox.ts`;
-  reviewed (medium, one gap fixed); 79 npm tests, tsc, lint clean; backend
-  untouched. D2 stays (Plan & Chore): no "My team" for the General Manager
-  or Admin. Pushed 16 Dec with docs commit `b9f49c8`; `main` = `origin/main`.
-  Plan/test-plan "Built" lines and the D16 note updated after the push
-  (post-commit checklist), **not committed yet**.
-- Earlier code on `main` and pushed: `6a571b4` (D15), `98450de` (D16 and
-  wording fixes), docs batch `d2c23a8`. Scorecard check OK 16 Dec (42 Done,
-  6 Partial, 1 Not started); no requirement closes with this fix.
-- **J WAITS (Basheer, 16 Dec; Brand Targets plan D6).** The Jan–Mar 2027 data
-  stays on Dev for the Brand Targets E2E (Stage 1 needs Arun, Nishad and
-  Vivek's targets without a brand split). J runs after the last Brand Targets
-  stage is tested, extended to the new brand figures. Dev now holds, for
-  Critical Care Jan–Mar 2027: Arun ₹60 L (plan Rejected ₹65 L), Nishad ₹40 L,
-  Vivek ₹45 L, and Haroon's G8 draft of ₹10 L (Needs Brand Split).
-  **J (Dev clean-up): dry run done 15 Dec, apply NOT done.** Needs his explicit
-  yes. Script `dev_remove_jan_mar_2027_e2e.py` in the 15 Dec scratchpad
-  (`.../claude/s/850526916017/scratchpad/`), `--apply` to write (rolls back
-  without it); expected 3 plans, 3 person targets, 1 seasonal pattern,
-  2 brand-annual, 8 brand-quarter rows, plus G8's draft. Read back as Haroon.
-  If the scratchpad is gone, rebuild from
-  `scripts/dev_remove_jan_mar_2027_test_plans.py`'s model. Keeps: 2026 data,
-  Medion ₹10 L, Fahad's Imaging plan, three Apr–Jun 2027 plans of 13 Oct.
-- **Next:** (1) Basheer's yes to a small docs commit for the post-push
-  paperwork (plan, test plan, this note). (2) Videos 14/14b wait for the last
-  Brand Targets stage (D12 / D6). (3) Brand Targets Stage 1 starts only when
-  Plan & Chore 2 says the plan is Approved. The "left for you" line is not
-  built here: it is Stage 2 (D25). (4) The daily retro is written at wind-up.
-- **Backlog, written 15 Dec:** "Cap the General Manager's plan at the part of
-  the target not passed on". The brand-targets-per-person plan is Plan & Chore
-  2's (`docs/Brand-Targets-Per-Person-Implementation-Plan.md`), not this session's.
+## NOW — Brand Targets per Person, Stage 1: step 1 committed and pushed (16 Dec)
+- **Approved by Basheer 16 Dec via Plan & Chore 2** (aim: E2E done today).
+  Plan `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D1–D11, D26–D28,
+  D31; Stage 1 in section 2; addendum in section 6). Test plan
+  `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md` (21 steps, 0 run).
+  Both are Plan & Chore 2's files, uncommitted; I edited the bell and Remove
+  lines, and section 6's total-only line (below). Building on `main`, no worktree.
+- **Build plan approved 16 Dec ("yes go ahead").** Step 1 committed `3c15371`
+  and pushed (0073 table, `PersonQuarterTargetBrand`, counts in
+  `test_persistence.py`; 0073 NOT applied to Dev; audit reader left alone).
+  Steps (check in before each): (1) done; (2) server, below; (3) Team Targets
+  screen; (4) My Targets screen; (5) bell wording/click + `api.ts`; (6) pytest,
+  ruff, tsc, lint, npm test, high `/code-review`, test-plan labels vs built
+  screens; (7) Basheer runs 0073 on Dev just before the merge (command in the
+  `cabio-db-and-scripting` skill), then regenerate `docs/Physical-Schema.sql`,
+  record "applied to Dev, `alembic current` = 0073". Each commit, the merge and
+  the push need his own yes, shown first. Stage only my own files.
+- **Decided 16 Dec (Basheer):** build on `main`, no worktree; no total-only
+  save (section 6 rewritten); D31 Remove asks first; D28 removed-target bell
+  "Haroon Sidheeq removed your target", no quarter, click opens current
+  quarter (all in the plan and test plan).
+- Bell fact: `notification` has no period or text column, so the quarter comes
+  from a live look-up of the target (a removed target has none).
+- **J is NOT to be run now (Basheer, 16 Dec):** Stage 2's E2E needs the Dev
+  plans. Dev holds, Critical Care Jan–Mar 2027: Arun ₹60 L (plan Rejected
+  ₹65 L), Nishad ₹40 L, Vivek ₹45 L, Haroon's G8 draft ₹10 L. Stage 1 uses them
+  (older targets with no brand split). Don't offer J again until Stage 2 is done.
+- Target Plan Fixes E2E: 43 of 44 (only J left). Code `c055236`, docs `b9f49c8`
+  and `fcadac9`, all pushed; `main` = `origin/main` at `fcadac9` (16 Dec).
+  Dev database at 0072 (checked 16 Dec); Stage 1 needs 0073.
+- **Not mine to build now:** Stage 2 ("left for you" line, D25) and Stage 3.
+  D18–D23 are Basheer's to decide. Videos 14/14b wait for the last stage.
+- **Step 2 (server) committed `b3eafc3` 16 Dec, NOT pushed (partial; 9 files
+  incl. regenerated api.ts; frontend tsc not yet run, expected to fail until
+  steps 3-4)** (352 planning/notification/
+  persistence tests pass, ruff clean, new queries compile offline; nothing run
+  against Dev). Files: planning `models/schemas/repository/service/router`,
+  notification `service/repository`, `tests/domains/planning/test_annual_targets.py`.
+  Save takes `brand_amounts`; total = sum; all-zero refused (my addition, text:
+  "Enter an amount for at least one brand. To clear the target, use Remove.");
+  ₹0 rows not stored; unchanged re-save = no bell, no set_by change; bell types
+  `PERSON_TARGET_SET/CHANGED/REMOVED`, entity `person_quarter_target`. Brand
+  Target Tracking brands count only above ₹0. The api.ts guard forces api.ts
+  into this commit, so the frontend won't compile until steps 3-4 (partial).
+- **Step 3 (Team Targets screen) built 16 Dec, NOT committed:** `TeamTargetsPanel.tsx`
+  + `types/targetPlanning.ts` (per-brand boxes, worked-out total, D26 messages,
+  D8 brand lines, D31 Remove question, "Not split by brand", Annual caption).
+  tsc, eslint, npm test (79) pass. Not seen in a browser yet.
+- **Next:** Basheer's yes to commit step 3 (shown first), then step 4 (My
+  Targets); push of `b3eafc3` needs its own yes. Daily retro at wind-up.
 - Chrome: Basheer keeps Haroon in the normal window, others in a private one.
-  Merged to main and Dev (`cdf2537`); Dev database at 0072 (checked 16 Dec).
-  My test tab is signed in as Arun Adarsh (16 Dec, after the Area Manager check).
+  My test tab is signed in as Arun Adarsh.
