@@ -64,8 +64,10 @@ session edits this note._
 - **Step 6 (checks + review) done 16 Dec:** pytest 2012 passed, ruff, tsc,
   eslint, npm test (79) pass; high `/code-review` gave 7 nits, 2 fixed (₹0 brand
   ignored; GM card keeps SBU total) plus the "isn't split by brand yet" note
-  on Change; the rest left as agreed. Committed in the "step 6" commit.
-- **Next:** check in for step 7 (Basheer runs 0073 on Dev; then regenerate
-  `docs/Physical-Schema.sql`, record "applied to Dev, `alembic current` =
-  0073", then Dev look at the screens / E2E). Daily retro at wind-up.
+  on Change; the rest left as agreed. Committed `fa27125`, pushed.
+- **Step 7 done 16 Dec:** 0073 applied to Dev, `alembic current` = `0073
+  (head)`; `docs/Physical-Schema.sql` regenerated. The regen script now starts
+  Docker Desktop if needed (that start path not yet seen running).
+- **Next:** check in for the manual E2E (21 steps, load `cabio-e2e-testing`).
+  Daily retro at wind-up.
 - Chrome: Basheer keeps Haroon in the normal window, others in a private one.

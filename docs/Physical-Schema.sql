@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-12-15 from the Dev database, catching up migration
--- 0072: target_plan: the manager's "My team" amount
+-- Regenerated 2026-12-16 from the Dev database, catching up migration
+-- 0073: person_quarter_target_brand: a person's target, one figure per brand
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict mDpaEGIICqxjG6A1jIhIEvuxdeGPa7q9NWdY4urOIEmrVOXFaK7rmnVBXXhhB3r
+\restrict E5ZqeAYDSRGnf3D9wrYEAoM81lokbBerAkbDnzhh7thueMmgyQwKaqXP9y0bBbV
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -915,6 +915,23 @@ CREATE TABLE public.person_quarter_target (
 
 
 --
+-- Name: person_quarter_target_brand; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.person_quarter_target_brand (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    target_id uuid NOT NULL,
+    brand_id uuid NOT NULL,
+    amount_lakhs numeric(15,2) NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    created_by uuid,
+    updated_by uuid,
+    CONSTRAINT ck_person_quarter_target_brand_nonneg CHECK ((amount_lakhs >= (0)::numeric))
+);
+
+
+--
 -- Name: product; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1511,6 +1528,14 @@ ALTER TABLE ONLY public.opportunity_status
 
 
 --
+-- Name: person_quarter_target_brand person_quarter_target_brand_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT person_quarter_target_brand_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: person_quarter_target person_quarter_target_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1700,6 +1725,14 @@ ALTER TABLE ONLY public.model
 
 ALTER TABLE ONLY public.person_quarter_target
     ADD CONSTRAINT uq_person_quarter_target UNIQUE (user_id, sbu_id, planning_period);
+
+
+--
+-- Name: person_quarter_target_brand uq_person_quarter_target_brand; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT uq_person_quarter_target_brand UNIQUE (target_id, brand_id);
 
 
 --
@@ -2090,6 +2123,13 @@ CREATE INDEX ix_model_sbu_id ON public.model USING btree (sbu_id);
 
 
 --
+-- Name: ix_person_quarter_target_brand_target_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_person_quarter_target_brand_target_id ON public.person_quarter_target_brand USING btree (target_id);
+
+
+--
 -- Name: ix_product_sbu_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2220,6 +2260,13 @@ CREATE TRIGGER trg_audit_opportunity_stakeholder AFTER INSERT OR DELETE OR UPDAT
 --
 
 CREATE TRIGGER trg_audit_person_quarter_target AFTER DELETE OR UPDATE ON public.person_quarter_target FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change();
+
+
+--
+-- Name: person_quarter_target_brand trg_audit_person_quarter_target_brand; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_audit_person_quarter_target_brand AFTER INSERT OR DELETE OR UPDATE ON public.person_quarter_target_brand FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change('person_quarter_target', 'target_id');
 
 
 --
@@ -2374,6 +2421,13 @@ CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.opportunity_stakeholder FO
 --
 
 CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.person_quarter_target FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+
+--
+-- Name: person_quarter_target_brand trg_updated_at; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.person_quarter_target_brand FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
 
 
 --
@@ -3011,6 +3065,38 @@ ALTER TABLE ONLY public.opportunity
 
 ALTER TABLE ONLY public.opportunity
     ADD CONSTRAINT opportunity_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_brand_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT person_quarter_target_brand_brand_id_fkey FOREIGN KEY (brand_id) REFERENCES public.brand(id);
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT person_quarter_target_brand_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_target_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT person_quarter_target_brand_target_id_fkey FOREIGN KEY (target_id) REFERENCES public.person_quarter_target(id) ON DELETE CASCADE;
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.person_quarter_target_brand
+    ADD CONSTRAINT person_quarter_target_brand_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.user_profile(id);
 
 
 --
@@ -3862,6 +3948,58 @@ CREATE POLICY opportunity_tier_visibility ON public.opportunity USING (((public.
 ALTER TABLE public.person_quarter_target ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: person_quarter_target_brand; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.person_quarter_target_brand ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_delete; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY person_quarter_target_brand_delete ON public.person_quarter_target_brand FOR DELETE USING ((EXISTS ( SELECT 1
+   FROM public.person_quarter_target p
+  WHERE ((p.id = person_quarter_target_brand.target_id) AND ((p.user_id IN ( SELECT user_profile.id
+           FROM public.user_profile
+          WHERE (user_profile.manager_id = public.cabio_app_uid()))) OR (public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])))))));
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_insert; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY person_quarter_target_brand_insert ON public.person_quarter_target_brand FOR INSERT WITH CHECK ((EXISTS ( SELECT 1
+   FROM public.person_quarter_target p
+  WHERE ((p.id = person_quarter_target_brand.target_id) AND ((p.user_id IN ( SELECT user_profile.id
+           FROM public.user_profile
+          WHERE (user_profile.manager_id = public.cabio_app_uid()))) OR (public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])))))));
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_read; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY person_quarter_target_brand_read ON public.person_quarter_target_brand FOR SELECT USING ((EXISTS ( SELECT 1
+   FROM public.person_quarter_target p
+  WHERE (p.id = person_quarter_target_brand.target_id))));
+
+
+--
+-- Name: person_quarter_target_brand person_quarter_target_brand_update; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY person_quarter_target_brand_update ON public.person_quarter_target_brand FOR UPDATE USING ((EXISTS ( SELECT 1
+   FROM public.person_quarter_target p
+  WHERE ((p.id = person_quarter_target_brand.target_id) AND ((p.user_id IN ( SELECT user_profile.id
+           FROM public.user_profile
+          WHERE (user_profile.manager_id = public.cabio_app_uid()))) OR (public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text]))))))) WITH CHECK ((EXISTS ( SELECT 1
+   FROM public.person_quarter_target p
+  WHERE ((p.id = person_quarter_target_brand.target_id) AND ((p.user_id IN ( SELECT user_profile.id
+           FROM public.user_profile
+          WHERE (user_profile.manager_id = public.cabio_app_uid()))) OR (public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])))))));
+
+
+--
 -- Name: person_quarter_target person_quarter_target_delete; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -4188,5 +4326,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict mDpaEGIICqxjG6A1jIhIEvuxdeGPa7q9NWdY4urOIEmrVOXFaK7rmnVBXXhhB3r
+\unrestrict E5ZqeAYDSRGnf3D9wrYEAoM81lokbBerAkbDnzhh7thueMmgyQwKaqXP9y0bBbV
 
