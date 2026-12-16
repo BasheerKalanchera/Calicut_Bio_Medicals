@@ -2112,6 +2112,7 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - One point left from that reading, not checked: if a General Manager covers
   two SBUs, My Plans may still show the Plan button (D16) for the SBU not
   selected, while the server refuses the save. Not sent to Build & Test.
+
 ## 2026-12-15 — Brand Targets per Person: three stages, and a UAT date (Plan & Chore 2)
 - Target Plan Fixes: Basheer dropped D17 (brand check lines) and step 5a;
   its E2E is done except section J, the clean-up.
@@ -2195,6 +2196,9 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
   its E2E; Basheer tells it to. Stage 3 is decided on separately from Stage 2,
   and stays in its own commits after Stage 2's.
 
+## 2026-12-16 — UAT backup (Plan & Chore)
+- UAT backup (Basheer's yes): `C:\Backups\CabioUAT\DB_Backups\cabio_uat_2026-12-16_0633.dump` (1,188,030 bytes, 537 entries), 2 Dec dump pruned; Docker Desktop force-closed after 30 s (harmless). Basheer copied it to Drive.
+
 ## 2026-12-16 — Target Plan Fixes E2E: G8 passed after a pop-up fix (Build & Test)
 - G8 first run failed: Haroon's Plan pop-up (Critical Care, Jan–Mar 2027) showed a "My team" box pre-filled with ₹90 L and Save draft was refused ("Admin and General Manager don't set a "My team" amount"). Seen in the browser as Haroon.
 - Cause: the pop-up switched its team-targets query off for Admin and General Manager, but the Team Targets tab runs the same query, and the pop-up read that stored answer, so it thought Haroon had reports. Role is now checked first (`utils/teamAmountBox.ts`, 8 tests). D2 unchanged (Plan & Chore: no "My team" for GM or Admin).
@@ -2221,3 +2225,8 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Basheer, 16 Dec: change nothing for this now; if it is seen again, fix it (Backlog "Number boxes can change by accident").
 - Stage 1 E2E: all 22 steps passed, 16 Dec.
 - Shipped to `main`, 16 Dec: `d064fd4` (Save on Team Targets), `4ec59aa` (D35 line under each box, messages above the list). No Traceability change: row 6.5 is extended, not closed. UAT: with the 19 Dec full move.
+## 2026-12-16 — December meetings: draft wording, and the UAT cutoff (Plan & Chore)
+- UAT move cutoff (Basheer, 14:27): done by 18 Dec if the Kozhikode meeting is on 19 Dec, otherwise by 20 Dec. The Kozhikode date is known on 17 Dec. Not yet in the Brand Targets per Person plan (aim, D3–D5, "Target days", "UAT move, 19 Dec") or `docs/Deployment-Topology.md` ("the 19 Dec 2026 move"): message to Plan & Chore 2 shown to Basheer, not answered, not sent.
+- Training plan: new decisions drafted in chat, not agreed, plan not edited. D17: two meetings by place, all Kerala teams in Kozhikode (19 or 21 Dec), Bangalore and Mangalore teams in Bangalore (22 or 23 Dec; 21 Dec only if Kozhikode is on the 19th). D18: each meeting in two parts, reps and Area Managers together: (1) Jan–Mar 2027 targets and plans, managers setting reps' targets first; (2) everyday work in the app with the overdue clean-up. D19: briefing call 16 Dec, and Target Plan Fixes on UAT before the meetings. These would replace D2, D3, D11 and D12 (managers setting targets first stays).
+- Asked, not answered: do these meetings replace D16's two Part A meetings (suggested yes); team review, Part C, in a short online session in January (suggested); each rep's own figures, D14, at the meeting (suggested yes; needs a read-only UAT run, asked separately).
+- The plan's "by brand" for a person's targets was wrong for the app as of 15 Dec. Brand Targets per Person Stage 1 (E2E passed on Dev, `106b9c7`) makes it right once on UAT, so correct it only if Stage 1 misses the move.

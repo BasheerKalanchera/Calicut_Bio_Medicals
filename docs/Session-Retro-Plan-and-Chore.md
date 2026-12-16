@@ -157,3 +157,11 @@ Counted from `day_messages.py plan 2026-12-15` (4 sessions, 66 messages). Writte
 No new guard: plain wording, and the 15:45 slip is already covered by CLAUDE.md ("before a doc describes what a screen does today, read that screen's code"). None touched live data or UAT. Done today: UAT backup and Drive copy; weekly usage check; rule cut-down steps 2–4, CLAUDE.md 43 → 41 (Plan & Chore 1); 14 Dec journal entry, meeting briefing page, Brand Targets per Person plan started (Plan & Chore 2).
 
 **Addendum, Plan & Chore 2 wind-up — 1 more correction** (70 messages now counted): "Didn't understand what you mean by 'Add Brand'" (22:13), a button named in a question without saying what it does. Not counted: 21:42, which added a separate E2E section per stage to the request; 22:13 "Explain how it is done", a question. No guard fits. Done since: Brand Targets per Person plan rewritten in three stages, 13 of its 23 decisions settled.
+
+## 16 Dec 2026 — 6 corrections
+
+Counted from `day_messages.py plan 2026-12-16` (3 sessions, 51 messages). Written by Plan & Chore 1; Plan & Chore 2 (winding up at the same time) adds an addendum if it sees more.
+- Plan & Chore 1 (1): he had to say yes to the UAT backup twice (06:31, 06:32), because my question didn't name the script and the UAT check stopped the run.
+- Plan & Chore 2 (5), Brand Targets per Person: managers adding brands themselves "will be difficult to control" — brands flow down from Brand Target Tracking instead (08:30); the opposite case, a brand added to a manager's target later, was not covered (08:39); message wording tied to one quarter, changed to "the quarter" (08:51); Stage 3 questions 2 and 3, "Didn't quite understand it" (12:02); Stage 3 question 3, "Why not use the same here as well?" — Haroon's brand targets already come from Brand Target Tracking (12:09).
+- Not counted: questions and decisions, including the UAT cutoff (14:27) and the build-order questions (14:35–14:46).
+No new guard: the UAT check worked as built, and the rest are design judgement and plain wording. Nothing on UAT was changed. Done today: UAT backup and Drive copy; December meeting wording drafted, not agreed (Plan & Chore 1); Brand Targets per Person, all three stages approved with a test plan, `3f23b9c` (Plan & Chore 2).
