@@ -46,33 +46,22 @@ session edits this note._
   plans. Dev holds, Critical Care Jan–Mar 2027: Arun ₹60 L (plan Rejected
   ₹65 L), Nishad ₹40 L, Vivek ₹45 L, Haroon's G8 draft ₹10 L. Stage 1 uses them
   (older targets with no brand split). Don't offer J again until Stage 2 is done.
-- Target Plan Fixes E2E: 43 of 44 (only J left). Code `c055236`, docs `b9f49c8`
-  and `fcadac9`, all pushed; `main` = `origin/main` at `fcadac9` (16 Dec).
-  Dev database at 0072 (checked 16 Dec); Stage 1 needs 0073.
+- Target Plan Fixes E2E: 43 of 44 (only J left). Dev database at 0072 (16 Dec);
+  Stage 1 needs 0073.
 - **Not mine to build now:** Stage 2 ("left for you" line, D25) and Stage 3.
   D18–D23 are Basheer's to decide. Videos 14/14b wait for the last stage.
-- **Step 2 (server) committed `b3eafc3` 16 Dec, NOT pushed (partial; 9 files
-  incl. regenerated api.ts; frontend tsc not yet run, expected to fail until
-  steps 3-4)** (352 planning/notification/
-  persistence tests pass, ruff clean, new queries compile offline; nothing run
-  against Dev). Files: planning `models/schemas/repository/service/router`,
-  notification `service/repository`, `tests/domains/planning/test_annual_targets.py`.
-  Save takes `brand_amounts`; total = sum; all-zero refused (my addition, text:
-  "Enter an amount for at least one brand. To clear the target, use Remove.");
-  ₹0 rows not stored; unchanged re-save = no bell, no set_by change; bell types
-  `PERSON_TARGET_SET/CHANGED/REMOVED`, entity `person_quarter_target`. Brand
-  Target Tracking brands count only above ₹0. The api.ts guard forces api.ts
-  into this commit, so the frontend won't compile until steps 3-4 (partial).
-- **Steps 2 and 3 pushed 16 Dec (`b3eafc3`, `47f2e49`; `main` = `origin/main`).**
-  **Step 3 (Team Targets screen) committed `47f2e49`:** `TeamTargetsPanel.tsx`
-  + `types/targetPlanning.ts` (per-brand boxes, worked-out total, D26 messages,
-  D8 brand lines, D31 Remove question, "Not split by brand", Annual caption).
-  tsc, eslint, npm test (79) pass. Not seen in a browser yet.
-- **Step 4 (My Targets) built 16 Dec, NOT committed:** `MyTargetsCard.tsx` only
-  (brand line under the total, quarter and annual; GM/Admin from the SBU's
-  brands; "Not split by brand"). tsc, eslint, npm test (79) pass. No browser look yet.
-- **Next:** Basheer's yes to commit step 4, then step 5 (bell wording and click).
-  Daily retro at wind-up.
-  This note's edit is uncommitted (goes in the next docs batch).
+- **Steps 2-4 committed and pushed 16 Dec** (`b3eafc3` server, `47f2e49` Team
+  Targets, `1350092` My Targets; `main` = `origin/main`). All partial; tsc,
+  eslint, npm test (79) pass; nothing seen in a browser; 0073 not on Dev.
+  Server: save takes `brand_amounts`, total = sum, all-zero refused, ₹0 rows not
+  stored, unchanged re-save = no bell; bell types `PERSON_TARGET_SET/CHANGED/
+  REMOVED`, entity `person_quarter_target`; Brand Target Tracking brands count
+  only above ₹0. Screens: `TeamTargetsPanel.tsx`, `MyTargetsCard.tsx`.
+- **Step 5 (bell) built 16 Dec, NOT committed:** `notificationDescribe.ts`
+  (wording), `NotificationBell.tsx` (click, marks read), `TargetPlanningScreen.tsx`
+  (opens My Targets on a new focus kind "target"), `DemoApp.tsx`,
+  `types/targetPlanning.ts` (`TargetPlanFocus`). tsc, eslint, npm test (79) pass.
+- **Next:** Basheer's yes to commit step 5, then step 6 (pytest, ruff, tsc,
+  lint, npm test, high `/code-review`, labels vs test plan), step 7. Daily retro
+  at wind-up.
 - Chrome: Basheer keeps Haroon in the normal window, others in a private one.
-  My test tab is signed in as Arun Adarsh.

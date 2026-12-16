@@ -47,7 +47,7 @@ import {
   formatLakhs,
   formatPlanningPeriod,
 } from "../utils/formatter";
-import type { RosterStatus, TargetPlan, TargetPlanSbu, TargetPlanStatus, TargetRosterPerson, TargetRosterResponse } from "../types/targetPlanning";
+import type { RosterStatus, TargetPlan, TargetPlanFocus, TargetPlanSbu, TargetPlanStatus, TargetRosterPerson, TargetRosterResponse } from "../types/targetPlanning";
 import type { BrandResponse } from "../types/api-aliases";
 import { asTree } from "../utils/reportingTree";
 import TableOrCards, { TocCell, TocMessage, TocRow } from "../components/TableOrCards";
@@ -260,7 +260,7 @@ export default function TargetPlanningScreen({
   // and SBU with its row open (Annual Target Planning D21), on the tab that
   // holds the plan (Tabs plan D5, D7). "submitted" is the manager's
   // notification; "decided" is the owner's approved/rejected one.
-  initialFocus?: { period: string; sbuId: string; planId: string; kind: "submitted" | "decided" } | null;
+  initialFocus?: TargetPlanFocus | null;
   // The screen stays mounted when another is open; the tab goes back to the
   // opening tab whenever it is left (Tabs plan D10).
   isActive?: boolean;
@@ -540,13 +540,15 @@ export default function TargetPlanningScreen({
   // A "plan submitted" click does not use the list in memory, which may be up
   // to 30 seconds old and not yet hold that plan: it waits for the refresh
   // below and opens by that answer instead.
-  const openingReady = focus?.kind === "submitted" ? stillWaiting !== null : approvalListReady;
+  const openingReady = focus?.kind === "target" ? true : focus?.kind === "submitted" ? stillWaiting !== null : approvalListReady;
   if (isActive && openingTab === null && (!showRollup || openingReady)) {
     let opening: PlanTabId;
     // Nothing waiting: My Plans, or Team Plans for Admin, who has no plans of
     // their own (D17).
     const quietTab: PlanTabId = showMyTarget ? "my-plans" : "team-plans";
-    if (!showRollup) opening = "my-plans";
+    // A "your target was set/changed/removed" click: My Targets (D28).
+    if (focus?.kind === "target" && showMyTarget) opening = "my-targets";
+    else if (!showRollup) opening = "my-plans";
     else if (focus?.kind === "decided") opening = quietTab;
     // Already approved or rejected by the time it is clicked: Team Plans, with
     // that plan opened up (D7).

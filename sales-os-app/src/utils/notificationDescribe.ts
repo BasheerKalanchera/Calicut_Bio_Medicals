@@ -50,6 +50,13 @@ export function describeNotification(n: NotificationResponse): string {
     if (n.type === "TARGET_PLAN_SUBMITTED") return `${who} submitted a plan${quarter}`;
     return `${who} ${n.type === "TARGET_PLAN_APPROVED" ? "approved" : "rejected"} your plan${quarter}`;
   }
+  if (n.type === "PERSON_TARGET_SET" || n.type === "PERSON_TARGET_CHANGED" || n.type === "PERSON_TARGET_REMOVED") {
+    // Brand Targets per Person D28: who and which quarter, never the amount.
+    // A removed target is deleted, so it has no quarter to name.
+    if (n.type === "PERSON_TARGET_REMOVED") return `${who} removed your target`;
+    const quarter = n.plan_period ? ` for ${formatPlanningPeriod(n.plan_period)}` : "";
+    return `${who} ${n.type === "PERSON_TARGET_SET" ? "set" : "changed"} your target${quarter}`;
+  }
   const what = n.opportunity_name ?? "an Opportunity";
   if (n.type === "GATE_OVERRIDE_NAMED") {
     return `${who} named you as approving manager for ${what}`;

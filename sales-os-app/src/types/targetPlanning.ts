@@ -407,6 +407,17 @@ export interface BrandAnnualTargetSet {
 }
 
 // Target & Coverage Planning's "Your target" line and Team targets panel.
+// Where a bell click opens Target & Coverage Planning. A plan bell names its
+// plan; a person-target bell ("target") opens My Targets, and a removed target
+// has no quarter or SBU to name, so the screen uses the current quarter and the
+// person's own SBU (Brand Targets per Person D28).
+export interface TargetPlanFocus {
+  period: string | null;
+  sbuId: string | null;
+  planId: string;
+  kind: "submitted" | "decided" | "target";
+}
+
 // One brand's figure inside a person's target (Brand Targets per Person D1).
 export interface PersonBrandAmount {
   brand_id: string;

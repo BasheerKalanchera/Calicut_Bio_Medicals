@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Badge, Box, IconButton, List, ListItemButton, ListItemText, Popover, Typography } from "@mui/material";
 import { getUnreadCount, listNotifications, markNotificationRead } from "../services/notifications";
 import type { NotificationResponse } from "../types/api-aliases";
+import type { TargetPlanFocus } from "../types/targetPlanning";
 import { describeNotification } from "../utils/notificationDescribe";
 import { shadows } from "../theme/shadows";
 import ReceivedHandoverDialog from "./ReceivedHandoverDialog";
@@ -33,7 +34,8 @@ export default function NotificationBell({
   onSelectMarketingLead: () => void;
   // Plan submitted / approved / rejected: opens Target & Coverage Planning
   // on that plan's quarter and SBU, its row open (Annual Target Planning D21).
-  onSelectTargetPlan: (focus: { period: string; sbuId: string; planId: string; kind: "submitted" | "decided" }) => void;
+  // Also a person's target set / changed / removed: opens My Targets (D28).
+  onSelectTargetPlan: (focus: TargetPlanFocus) => void;
 }) {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [handoverListOpen, setHandoverListOpen] = useState(false);
@@ -99,6 +101,24 @@ export default function NotificationBell({
           kind: n.type === "TARGET_PLAN_SUBMITTED" ? "submitted" : "decided",
         });
       }
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: ["notifications", "unread-count"] });
+        queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });
+      }, 500);
+      return;
+    }
+    if (n.entity_type === "person_quarter_target") {
+      // Brand Targets per Person D28: set / changed / removed. Opens My Targets
+      // on that quarter; a removed target is gone, so it has no quarter or SBU
+      // and the screen opens on the current quarter. No GET-by-id route to
+      // piggyback a read receipt on, so mark it explicitly.
+      markNotificationRead("person_quarter_target", n.entity_id);
+      onSelectTargetPlan({
+        period: n.plan_period ?? null,
+        sbuId: n.plan_sbu_id ?? null,
+        planId: n.entity_id,
+        kind: "target",
+      });
       setTimeout(() => {
         queryClient.invalidateQueries({ queryKey: ["notifications", "unread-count"] });
         queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });

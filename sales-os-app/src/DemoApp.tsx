@@ -42,6 +42,7 @@ import RateCustomersScreen from "./screens/RateCustomersScreen";
 import BrandTargetTrackingScreen from "./screens/BrandTargetTrackingScreen";
 import type { PipelineOpportunity } from "./types/api-aliases";
 import type { MyWorkRequest } from "./types/reporting";
+import type { TargetPlanFocus } from "./types/targetPlanning";
 import { shadows } from "./theme/shadows";
 
 const ADMIN_ROLES = new Set(["Admin", "General Manager"]);
@@ -156,7 +157,7 @@ export default function DemoApp() {
   const [view, setView] = useState(() => (isMarketingUser ? "marketingLeads" : "myWork"));
   // The plan a bell click asked to open; nonce re-mounts Target & Coverage
   // Planning even when the same plan is clicked twice.
-  const [targetPlanFocus, setTargetPlanFocus] = useState<{ period: string; sbuId: string; planId: string; kind: "submitted" | "decided"; nonce: number } | null>(null);
+  const [targetPlanFocus, setTargetPlanFocus] = useState<(TargetPlanFocus & { nonce: number }) | null>(null);
   const [isSidebarOpen, setIsSidebarOpen]       = useState(false);
   // Insights' Overdue tab opening My Work on one person's list.
   const [myWorkRequest, setMyWorkRequest]       = useState<MyWorkRequest | null>(null);
