@@ -175,8 +175,9 @@
   their E2E (`docs/Target-Plan-Fixes-Manual-E2E-Test-Plan.md`, reviewed
   12 Dec). Build & Test runs that E2E after it has finished building and
   testing the Date Format Sweep. The E2E's sections A and B follow the
-  storyboards, so it rehearses the recording; its section J removes the
-  test data before recording. After the E2E, and before recording, the
+  storyboards, so it rehearses the recording. The test data is removed
+  after the Brand Targets per Person E2E, before recording (that plan's D6,
+  16 Dec; was: in section J). After the E2E, and before recording, the
   storyboards are re-checked against the built screens: 14b scene 03
   (the warning about being short becomes the line "The other ₹15 L isn't
   passed on yet: include it in your target plan.", fix 1) and its voice

@@ -1402,26 +1402,15 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Area Manager's row shows no team figures. Dev has no such chain (read-only
   check, 12 Dec); UAT not queried. From the 12 Dec code review of the
   Target Plan Fixes (`planning/service.py`, team roll-up).
-- **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; not started,
-  waits on videos 14 and 14b).** If planning feels too complicated to start
-  with, Admin or the GM switches the brand split off for an SBU: the plan
-  form hides it and a plan can be sent without one; totals are counted the
-  same way. Turned back on when the team is comfortable. Decided: not built
-  with the target-plan fixes; Basheer looks at it after videos 14 and 14b
-  are recorded on the fixed app (`docs/Target-Plan-Fixes-Implementation-Plan.md`
-  D12). Open: when a change takes effect (suggested: at once, changed only
-  between planning cycles); what Brand Target Tracking shows for a plan
-  sent without a split (suggested: "not split").
-- **Bell notification when a target is set (Basheer, 11 Dec 2026; not
-  started, no design yet).** Today nobody is told when their quarterly
-  target is set: the bell rings only for a plan submitted, approved or
-  rejected. A rep or manager finds their target only by opening My Targets
-  on Target & Coverage Planning. Found while drafting explainer videos 14
-  and 14b (Explainer plan D23). Put in the Backlog, not added to the four
-  target-plan fixes before Sessions 2a and 2b (Basheer, 11 Dec); until it
-  is built, managers tell their reps to check My Targets. Open: does a
-  changed target also ring the bell (suggested: yes, with old and new
-  figure)?
+- **Brand-split on/off switch per SBU (Basheer, 12 Dec 2026; being dropped,
+  16 Dec 2026).** Not to be built: the split will arrive filled in
+  (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D22). Remove this
+  entry when Stage 2 of that plan ships.
+- **Bell notification when a target is set (Basheer, 11 Dec 2026; built
+  16 Dec 2026, E2E not run).** Part of Stage 1 of
+  `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D28). Remove this
+  entry when Stage 1 ships; until then, managers tell their reps to check
+  My Targets.
 
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
   design yet).** On the Customer 360 and Opportunity Activity tabs a Manager

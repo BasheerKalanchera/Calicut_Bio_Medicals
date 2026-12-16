@@ -2128,6 +2128,73 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
   strict chain; 121 commits on `main` were not on UAT.
 - Open, parked to 16 Dec morning: D7 ("Add brand", explained), D20 (Won
   column, explained), D8–D10, D18, D19, D21–D23.
+
+## 2026-12-16 — Brand Targets per Person: D24 and D25 (Plan & Chore 2)
+- Asked by Basheer while the Target Plan Fixes E2E was on hold: should the
+  General Manager plan like an Area Manager? No (D24): sets targets by brand
+  the same way, but no "My Team", because his managers' plans already count.
+  Checked in the code (`counting_owner_ids_stmt`, `summary_totals`).
+- Build & Test's idea, a "left for you" line in the plan pop-up: yes, in
+  Stage 2, for Area Managers too and per brand (D25).
+- An Area Manager who passes on everything still needs at least one customer
+  on the plan (₹0 allowed); unchanged, Target Plan Fixes D3.
+- Basheer passed the message to Build & Test himself: D2 stays, fix the
+  pop-up only, resume at G8, Stage 1 waits for the plan's approval.
+- Stage 1 decisions (Basheer): D7 changed, no "Add brand". Brands start on
+  Brand Target Tracking and only flow down, so managers can't add their
+  own. D8, D9, D10 yes. Haroon's G8 draft joins the Stage 2 clean-up (P4).
+- D26 (Basheer): a manager whose own target isn't split by brand can't set
+  team targets; the message says "Ask your manager", not a name. Today the
+  app lets a target be set with nothing above it
+  (`PersonTargetService.set_target`). Two E2E steps added (Stage 1, 16–17).
+- D27 (Basheer): a brand added to a manager's target later shows as not
+  passed on; plans keep their figures. One E2E step added in Stages 1 and 2.
+- Bell when a target is set (D28, Basheer: in Stage 1): code read, small. The plan bell's path is reused, no
+  migration; the bell row stores no amounts, so old and new figures (the
+  Backlog's suggestion) would need new columns.
+- Dev read-only check for the Stage 1 test plan: Imaging has two active
+  brands, not one: Sony (one printer) came with the November catalogue
+  sync. D11 changed (Basheer): no automatic filling for a one-brand SBU,
+  nothing hard-coded, Imaging works like Critical Care.
+- **Stage 1 approved (Basheer, 16 Dec)**; D18–D23 stay open for Stages 2
+  and 3. The save check refuses an Approved plan with open decisions, so
+  the approval is recorded under Stage 1's own heading and the plan's
+  Status stays Draft. Test plan written: 22 steps and 2 pre-flight checks.
+- Stage 2 decisions settled (Basheer): D18 (no Backlog entry for brand per
+  customer), D21, D22, D23 yes. Two gaps found reading the plan form, both
+  agreed: the "Over by" message before customers are added (D29) and a
+  manager who passed on more than they were given (D30). D19, D20 open.
+- **Stage 2 approved (Basheer, 16 Dec)**; its E2E steps moved into the test
+  plan (P3–P5, steps 20–32). Dev read-only check: Nishad already has an
+  approved Jan–Mar 2027 plan (₹40 L, all EDAN), so their step now tests
+  **Revise** on a plan made before Stage 2 instead of a new plan, and Team
+  committed expects EDAN ₹85 L. Arun's plan is rejected, Vivek's approved,
+  Haroon's a draft: those three are what P4 removes, on Basheer's yes.
+- Target Plan Fixes section J (the clean-up) isn't needed (Basheer): the
+  Jan–Mar 2027 targets and plans stay on Dev for the Brand Targets E2E, with
+  one clean-up after its last stage, before videos 14 and 14b (D6).
+- To save time (Basheer, a trial): the Build session builds Stage 2 in its
+  worktree during Stage 1's E2E, starting once Stage 1 is on `main`. The
+  merge and migration 0074 wait for that E2E and Basheer's go. Known risk:
+  E2E fixes in files both stages change.
+- Stage 3 decisions settled (Basheer, 16 Dec): D19 (Target column in "By
+  brand"), D20 (Won column on Brand Target Tracking), D33 (a dash before
+  Oct–Dec 2026), D34. On D34 Claude first proposed no Target column on
+  Haroon's page, as Planned and Won there are Haroon's own; Basheer pointed to
+  Stage 1, where Haroon divides the SBU's brand targets, so the page shows
+  those, headed "SBU target". Stage 3 test steps in the plan updated (8).
+- **Stage 3 approved (Basheer, 16 Dec)**; its 8 steps moved into the test
+  plan (P6, P7, steps 33–40). Dev read-only check: no Critical Care brand has
+  any Won, so the Won step uses SonoScape (Imaging, Oct–Dec 2026, ₹120 L from
+  6 Opportunities). No Won Opportunity on Dev is shared, so "counted once" is
+  left to an automated test, added to the plan. One SonoScape Won of ₹4 L has
+  no closed date, so it is in no quarter.
+- D32 (Basheer, 16 Dec): the plan form's top line when a manager passed on
+  more than their whole target; added to the plan and step 22b.
+- Basheer, 16 Dec: Build starts when Build & Test moves from building Stage 1 to
+  its E2E; Basheer tells it to. Stage 3 is decided on separately from Stage 2,
+  and stays in its own commits after Stage 2's.
+
 ## 2026-12-16 — Target Plan Fixes E2E: G8 passed after a pop-up fix (Build & Test)
 - G8 first run failed: Haroon's Plan pop-up (Critical Care, Jan–Mar 2027) showed a "My team" box pre-filled with ₹90 L and Save draft was refused ("Admin and General Manager don't set a "My team" amount"). Seen in the browser as Haroon.
 - Cause: the pop-up switched its team-targets query off for Admin and General Manager, but the Team Targets tab runs the same query, and the pop-up read that stored answer, so it thought Haroon had reports. Role is now checked first (`utils/teamAmountBox.ts`, 8 tests). D2 unchanged (Plan & Chore: no "My team" for GM or Admin).

@@ -5,7 +5,7 @@
 **Built:** `af2af2b`, `5e24b0c`, `e5c4fef`, `c031968`, `473bc89`, `b40767c` (on `main` and Dev since 15 Dec), `f3d9e27` (15 Dec), `6a571b4` (D15), `98450de` (D16 and the wording fixes), `c055236` (16 Dec, pop-up fix found at G8).
 **Who runs it:** Build & Test, after it has finished building and testing
 the Date Format Sweep (Basheer, 12 Dec). Videos 14 and 14b are recorded
-after this E2E and its clean-up (Explainer plan D27).
+after the Brand Targets per Person E2E and its clean-up (that plan's D6).
 **Where:** Dev, quarter Jan–Mar 2027 (2026-Q4), Critical Care.
 **Status:** Reviewed by Basheer (12 Dec), written before the build. New lines
 re-checked against the built code and corrected 15 Dec (Basheer's yes).
@@ -17,8 +17,9 @@ checked inside G4 and I1.
 (Explainer plan D25, D26), so the E2E is also a rehearsal of the recording.
 Critical Care has several brands, so the brand split cases can be tested
 (Basheer, 2026-12-12). Sections A and B follow the storyboards scene by
-scene; C onwards test the fixes. Everything the E2E saves for Jan–Mar 2027 is
-removed in section J, before the videos are recorded.
+scene; C onwards test the fixes. What the E2E saves for Jan–Mar 2027 stays on
+Dev for the Brand Targets per Person E2E and is removed after that, before the
+videos are recorded (see section J).
 
 ## Checked against live data
 
@@ -166,4 +167,4 @@ then goes back to the exception so G and H run as written. Run it after F, befor
 
 ## J — Clean-up (after the E2E, before videos 14 and 14b)
 
-1. [Complex: Claude — Dev data clean-up] Claude adapts `dev_remove_jan_mar_2027_test_plans.py` to remove everything this E2E saved for Critical Care: Jan–Mar 2027 plans (with their hospitals and brand splits) and bell notifications about them, the people's targets for Jan–Mar 2027, the 2027 seasonal pattern, and EDAN's and Maquet's 2027 year targets with their quarter rows. Kept: the 2026 page (pattern, EDAN, Maquet, Medion and Medion's ₹10 L) and Fahad's Imaging plan. Dry run shown to Basheer first; applied only on his yes; read back as Haroon. —
+1. [Complex: Claude — Dev data clean-up] Claude adapts `dev_remove_jan_mar_2027_test_plans.py` to remove everything this E2E saved for Critical Care: Jan–Mar 2027 plans (with their hospitals and brand splits) and bell notifications about them, the people's targets for Jan–Mar 2027, the 2027 seasonal pattern, and EDAN's and Maquet's 2027 year targets with their quarter rows. Kept: the 2026 page (pattern, EDAN, Maquet, Medion and Medion's ₹10 L) and Fahad's Imaging plan. Dry run shown to Basheer first; applied only on his yes; read back as Haroon. — **Not needed** (16 Dec, Basheer): this data stays on Dev for the Brand Targets per Person E2E; one clean-up follows its last stage (that plan's D6).
