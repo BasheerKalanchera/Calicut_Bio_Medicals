@@ -2128,3 +2128,10 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
   strict chain; 121 commits on `main` were not on UAT.
 - Open, parked to 16 Dec morning: D7 ("Add brand", explained), D20 (Won
   column, explained), D8–D10, D18, D19, D21–D23.
+## 2026-12-16 — Target Plan Fixes E2E: G8 passed after a pop-up fix (Build & Test)
+- G8 first run failed: Haroon's Plan pop-up (Critical Care, Jan–Mar 2027) showed a "My team" box pre-filled with ₹90 L and Save draft was refused ("Admin and General Manager don't set a "My team" amount"). Seen in the browser as Haroon.
+- Cause: the pop-up switched its team-targets query off for Admin and General Manager, but the Team Targets tab runs the same query, and the pop-up read that stored answer, so it thought Haroon had reports. Role is now checked first (`utils/teamAmountBox.ts`, 8 tests). D2 unchanged (Plan & Chore: no "My team" for GM or Admin).
+- Review (medium) found one gap: with the role still loading, a saved "My team" figure was hidden, so a save could drop it. Fixed (hide only for a known Admin/GM); 79 tests pass, tsc and lint clean.
+- G8 re-run: no box; draft ₹10 L saved; Arun back to ₹60 L; amber line shows on Continue, Submit enabled; Team Plans reads "2 of 4 haven't submitted", not the "1 of 4" the plan said, because Arun's plan is still Rejected from H and a rejected plan doesn't count as sent (`_not_submitted`, `SUBMITTED_PLAN_STATUSES`). Plan wording corrected. 390 px: nothing past the edge.
+- Area Manager check (Basheer logged in as Arun, Claude watched): Revise on his rejected plan still shows the "My team" box, ₹50.00 L, total ₹65.00 L; cancelled, nothing saved. Covers the saved-figure case; a new plan for a manager with reps is unit-tested only.
+- Fix committed locally as `c055236` (not pushed).
