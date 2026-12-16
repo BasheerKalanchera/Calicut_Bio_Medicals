@@ -35,7 +35,9 @@ import { sumAllocation, isAllocationBalanced, roundToPrecision } from "../utils/
 import { VISIT_FREQUENCY_LABEL, VISIT_FREQUENCIES } from "../utils/visitFrequency";
 import { BUSINESS_POTENTIAL_LABEL, toBusinessPotential } from "../utils/businessPotential";
 import { formatPlanningPeriod } from "../utils/formatter";
-import { NO_TEAM_AMOUNT_ROLES, showsTeamAmountBox } from "../utils/teamAmountBox";
+import { showsTeamAmountBox } from "../utils/teamAmountBox";
+import { brandHint, brandTargets, formatLakhs2, planTopLine, startingSplits } from "../utils/brandPlan";
+import type { BrandHint, SplitRow } from "../utils/brandPlan";
 
 const DEFAULT_VISIT_FREQUENCY: VisitFrequency = "MONTHLY";
 
@@ -46,17 +48,27 @@ interface PlanRow {
   objective: string;
 }
 
-interface EditSplitRow { brand_id: string; amount: string }
-
-// Split editor figures show 2 decimals, matching the paisa-level
-// isAllocationBalanced(..., 2) rule (E2E 2026-09-23).
-function formatLakhs2(v: number) {
-  return `₹${v.toFixed(2)}L`;
-}
-
 function isValidAmount(value: string) {
   const n = Number(value);
   return value.trim() !== "" && !Number.isNaN(n) && n >= 0;
+}
+
+// A brand's name with its target (or what is left) in grey under it, and the
+// below-target or left-for-you note when the planned figure differs.
+function BrandLabel({ name, hint }: { name: string; hint: BrandHint | null }) {
+  return (
+    <Box sx={{ flex: 1, minWidth: 0 }}>
+      <Typography variant="body2">{name}</Typography>
+      {hint && (
+        <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{hint.under}</Typography>
+      )}
+      {hint?.note && (
+        <Typography variant="caption" color={hint.note.warning ? "warning.main" : "text.secondary"} sx={{ display: "block" }}>
+          {hint.note.text}
+        </Typography>
+      )}
+    </Box>
+  );
 }
 
 interface Props {
@@ -75,13 +87,14 @@ interface Props {
 export default function TargetPlanDialog({ sbuId, period, existing, onClose, onSaved }: Props) {
   const { userProfile } = useAuth();
   const roleName: string | undefined = userProfile?.role_name;
-  // "My team" is offered only to someone with people reporting to them in this
-  // SBU (same request, same cache entry as the Team Targets card), never to
-  // Admin or General Manager.
+  // The same request and cache entry as the Team Targets card. It decides who
+  // is offered "My team" (someone with people reporting to them in this SBU,
+  // never Admin or General Manager) and gives the brand targets the split opens
+  // with. Admin has no target, so asks for nothing.
   const { data: teamTargets } = useQuery({
     queryKey: ["planning", "team-targets", sbuId, period],
     queryFn: () => getTeamTargets(sbuId, period),
-    enabled: !!roleName && !NO_TEAM_AMOUNT_ROLES.has(roleName),
+    enabled: !!roleName && roleName !== "Admin",
   });
   const hasReports = (teamTargets?.reports.length ?? 0) > 0;
   // D16: a General Manager who has passed the whole SBU target on can still send
@@ -117,9 +130,9 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       objective: a.strategic_objective ?? "",
     })),
   );
-  const [editSplits, setEditSplits] = useState<EditSplitRow[]>(() =>
-    (existing?.brand_splits ?? []).map((s) => ({ brand_id: s.brand_id, amount: s.split_amount_lakhs })),
-  );
+  // Null until the person touches the split: until then it follows the brand
+  // targets, as "My team" above follows its total.
+  const [typedSplits, setEditSplits] = useState<SplitRow[] | null>(null);
   const [addBrandId, setAddBrandId] = useState("");
   const [addBrandAmount, setAddBrandAmount] = useState("");
   const [changeNote, setChangeNote] = useState("");
@@ -160,6 +173,32 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const atZero = rows.filter((r) => isValidAmount(r.amount) && Number(r.amount) === 0);
   const highAtZero = atZero.filter((r) => r.account.business_potential === "HIGH");
   const mediumLowAtZero = atZero.filter((r) => ["MEDIUM", "LOW"].includes(r.account.business_potential));
+
+  // Brand targets beside the split, for a form with no "My Team": a rep's (or a
+  // manager's with no reports) and the General Manager's (D13, D24, D25).
+  const usesBrandTargets = !showTeamAmount && roleName !== "Admin";
+  const passesOn = isGeneralManager || hasReports;
+  const targets = usesBrandTargets
+    ? brandTargets(teamTargets?.compare_to_brands ?? [], teamTargets?.reports ?? [])
+        .filter((t) => brands.some((b) => b.id === t.brand_id))
+    : [];
+  const savedSplits: SplitRow[] = (existing?.brand_splits ?? []).map((s) => ({
+    brand_id: s.brand_id,
+    amount: s.split_amount_lakhs,
+  }));
+  const editSplits = typedSplits ?? startingSplits(savedSplits, targets);
+  const topLine = usesBrandTargets
+    ? planTopLine(isGeneralManager, teamTargets?.compare_to_lakhs, givenToReps, passesOn)
+    : [];
+  const hintFor = (brandId: string, planned: number) => {
+    const target = targets.find((t) => t.brand_id === brandId);
+    return target ? brandHint(target, planned, passesOn, isGeneralManager) : null;
+  };
+  // A brand with a target whose row was removed counts as ₹0 planned.
+  const leftOut = targets
+    .filter((t) => !editSplits.some((s) => s.brand_id === t.brand_id))
+    .map((t) => ({ name: t.brand_name, note: brandHint(t, 0, passesOn, isGeneralManager).note }))
+    .filter((t) => t.note !== null);
 
   const teamAmountText = showTeamAmount ? String(teamAmount).trim() : "";
   const teamAmountValue = teamAmountText === "" ? 0 : Number(teamAmountText);
@@ -224,10 +263,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     if (brands.length > 0) {
       if (submit && (editSplits.length === 0 || !splitBalanced)) {
         throw new Error(
-          `Your brand amounts add up to ${formatLakhs2(splitTotal)}, but the plan total is now ${formatLakhs2(total)}. `
-            + (splitGap < 0
-              ? `Reduce them by ${formatLakhs2(-splitGap)} before submitting.`
-              : `Add ${formatLakhs2(splitGap)} more before submitting.`),
+          splitGap < 0
+            ? `Add customers for ${formatLakhs2(-splitGap)} more, or reduce the brand amounts`
+            : `Your brand amounts add up to ${formatLakhs2(splitTotal)}, but the plan total is now ${formatLakhs2(total)}. `
+              + `Add ${formatLakhs2(splitGap)} more before submitting.`,
         );
       }
       brand_splits = editSplits.map((s) => ({
@@ -297,6 +336,16 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
         <Alert severity="warning">
           You have passed the whole target on. Submitting this plan takes the total above the SBU target; the approver can reject it.
         </Alert>
+      )}
+
+      {topLine.length > 0 && (
+        <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 0.75 }}>
+          {topLine.map((part, i) => (
+            <Typography key={part} variant="body2" sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
+              {i > 0 && "· "}{part}
+            </Typography>
+          ))}
+        </Box>
       )}
 
       {/* My team: the manager's figure for their people, beside the hospital list (D2) */}
@@ -468,12 +517,14 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       {brands.length > 0 && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Split by Brand *</Typography>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              {isGeneralManager ? "Own Plan" : "Split by Brand"} *
+            </Typography>
             <Typography variant="caption" sx={{ fontWeight: 700, color: splitBalanced ? "success.main" : "warning.main" }}>
               {splitBalanced
                 ? "Fully allocated"
                 : splitGap < 0
-                  ? `Over by ${formatLakhs2(-splitGap)} — reduce brand amounts`
+                  ? `Add customers for ${formatLakhs2(-splitGap)} more, or reduce the brand amounts`
                   : `${formatLakhs2(splitGap)} still to allocate`}
             </Typography>
           </Box>
@@ -482,7 +533,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
             const brand = brands.find((b) => b.id === s.brand_id);
             return (
               <Box key={s.brand_id} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <Typography variant="body2" sx={{ flex: 1 }}>{brand?.name ?? s.brand_id}</Typography>
+                <BrandLabel name={brand?.name ?? s.brand_id} hint={hintFor(s.brand_id, Number(s.amount) || 0)} />
                 <TextField
                   type="number"
                   size="small"
@@ -497,6 +548,12 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
               </Box>
             );
           })}
+
+          {leftOut.map((t) => (
+            <Typography key={t.name} variant="caption" color={t.note?.warning ? "warning.main" : "text.secondary"}>
+              {t.name}: {t.note?.text}
+            </Typography>
+          ))}
 
           {brands.filter((b) => !editSplits.find((s) => s.brand_id === b.id)).length > 0 && (
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
