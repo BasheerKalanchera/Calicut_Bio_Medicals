@@ -188,6 +188,35 @@ class PersonQuarterTarget(AuditMixin, Base):
     target_amount_lakhs: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)
     set_by: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("user_profile.id"), nullable=False)
 
+    # Brand Targets per Person (migration 0073): the figures behind the total.
+    # target_amount_lakhs equals their sum; no rows = "Not split by brand".
+    brand_amounts: Mapped[list["PersonQuarterTargetBrand"]] = relationship(
+        back_populates="target", lazy="select", cascade="all, delete-orphan"
+    )
+
+
+class PersonQuarterTargetBrand(AuditMixin, Base):
+    """One brand's figure inside a PersonQuarterTarget (docs/Brand-Targets-Per-
+    Person-Implementation-Plan.md, D1). Same access as the target itself;
+    removed with it. Saved by diff, like TargetPlanBrandSplit, so the audit
+    trail shows real changes only."""
+
+    __tablename__ = "person_quarter_target_brand"
+    __table_args__ = (
+        UniqueConstraint("target_id", "brand_id", name="uq_person_quarter_target_brand"),
+        CheckConstraint("amount_lakhs >= 0", name="ck_person_quarter_target_brand_nonneg"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    target_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("person_quarter_target.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    brand_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("brand.id"), nullable=False)
+    amount_lakhs: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)
+
+    target: Mapped["PersonQuarterTarget"] = relationship(back_populates="brand_amounts", lazy="select")
+    brand: Mapped["Brand"] = relationship(lazy="joined")
+
 
 class BrandVendorTarget(AuditMixin, Base):
     """The number a brand/vendor actually promised Cabio for a quarter --

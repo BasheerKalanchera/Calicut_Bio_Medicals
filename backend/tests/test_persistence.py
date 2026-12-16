@@ -80,8 +80,10 @@ def test_all_28_tables_registered():
     # 41, not 40: Activity Type table added activity_type_ref
     # (0070_activity_type_ref.py). No relationship().
     # 42, not 41: Hand Over Work added work_handover (0071_work_handover.py).
+    # 43, not 42: Brand Targets per Person added person_quarter_target_brand
+    # (0073_person_quarter_target_brand.py).
     table_count = len(Base.metadata.tables)
-    assert table_count == 42, f"Expected 42 tables, found {table_count}"
+    assert table_count == 43, f"Expected 43 tables, found {table_count}"
 
 
 def test_mapper_configuration_succeeds():
@@ -158,7 +160,10 @@ def test_all_relationships_resolve():
     # 117, not 116: Marketing Lead "Converted by / Discarded by" (2026-11-14)
     # added MarketingLead.reviewed_by_user -- one-directional onto UserProfile,
     # like MarketingLead.assigned_to_user; no migration (reviewed_by existed).
-    assert rel_count == 117, f"Expected 117 relationships, found {rel_count}"
+    # 120, not 117: Brand Targets per Person (0073) added
+    # PersonQuarterTarget.brand_amounts, PersonQuarterTargetBrand.target and
+    # PersonQuarterTargetBrand.brand (one-directional onto Brand, as above).
+    assert rel_count == 120, f"Expected 120 relationships, found {rel_count}"
 
 
 def test_reference_models_importable():
