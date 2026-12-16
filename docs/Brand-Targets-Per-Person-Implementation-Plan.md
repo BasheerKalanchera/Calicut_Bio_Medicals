@@ -1,7 +1,8 @@
 # Brand Targets per Person — Implementation Plan
 
 **Status:** Approved — Basheer, 2026-12-16 (each stage under its own heading
-in section 2). Three stages (Basheer, 15 Dec,
+in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stages 2
+and 3 not built. Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
 18 Dec. Backup: Target Plan Fixes alone.
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
@@ -141,7 +142,7 @@ These follow from the 18 Dec date; they are not estimates.
 
 **Stage 1: Approved — Basheer, 2026-12-16.** It doesn't depend on D18–D23.
 
-**Built:** steps 1–6 of 7 on `main`, 16 Dec 2026: `3c15371` (table), `b3eafc3` (server), `47f2e49` (Team Targets), `1350092` (My Targets), `cb3775c` (bell), `fa27125` (fixes from the high code review). Step 7: migration 0073 applied to Dev 16 Dec, `alembic current` = 0073 (Build & Test's handover note).
+**Built:** steps 1–6 of 7 on `main`, 16 Dec 2026: `3c15371` (table), `b3eafc3` (server), `47f2e49` (Team Targets), `1350092` (My Targets), `cb3775c` (bell), `fa27125` (fixes from the high code review); `d064fd4`, `4ec59aa` (during the E2E). Step 7: migration 0073 applied to Dev 16 Dec, `alembic current` = 0073 (Build & Test's handover note).
 
 Build:
 

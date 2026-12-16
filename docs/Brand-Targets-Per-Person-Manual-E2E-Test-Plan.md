@@ -4,7 +4,7 @@
 **Covers:** `docs/Brand-Targets-Per-Person-Implementation-Plan.md`: Stage 1
 (Targets by brand), sections A–G; Stage 2 (Plans by brand), sections H–M;
 Stage 3 (Results by brand), sections N–P. Each runs only after the one before has passed.
-**Built:** Stage 1: `3c15371`, `b3eafc3`, `47f2e49`, `1350092`, `cb3775c`, `fa27125` (review fixes), on `main` 16 Dec 2026; migration 0073 applied to Dev the same day. Stages 2 and 3: see their headings.
+**Built:** Stage 1: `3c15371`, `b3eafc3`, `47f2e49`, `1350092`, `cb3775c`, `fa27125` (review fixes), then `d064fd4` and `4ec59aa` during the E2E, on `main` 16 Dec 2026; migration 0073 applied to Dev the same day. Stages 2 and 3: see their headings.
 **Where:** Dev.
 
 ## Checked against live data

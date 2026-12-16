@@ -2220,3 +2220,4 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Audit log (Dev, read-only, 16 Dec, asked by Basheer): EDAN 45 → 44.98 was saved at 16:17:17 IST under Haroon's login, in the same save that added Medion ₹5 L (step 18, run by Basheer; Claude's first browser action was 16:22:11). Put back to 45 at 16:28:37.
 - Basheer, 16 Dec: change nothing for this now; if it is seen again, fix it (Backlog "Number boxes can change by accident").
 - Stage 1 E2E: all 22 steps passed, 16 Dec.
+- Shipped to `main`, 16 Dec: `d064fd4` (Save on Team Targets), `4ec59aa` (D35 line under each box, messages above the list). No Traceability change: row 6.5 is extended, not closed. UAT: with the 19 Dec full move.

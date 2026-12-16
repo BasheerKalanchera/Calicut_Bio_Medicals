@@ -1417,9 +1417,9 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D22). Remove this
   entry when Stage 2 of that plan ships.
 - **Bell notification when a target is set (Basheer, 11 Dec 2026; built
-  16 Dec 2026, E2E not run).** Part of Stage 1 of
+  16 Dec 2026, E2E passed; not yet on UAT).** Part of Stage 1 of
   `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D28). Remove this
-  entry when Stage 1 ships; until then, managers tell their reps to check
+  entry when Stage 1 reaches UAT; until then, managers tell their reps to check
   My Targets.
 
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
