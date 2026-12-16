@@ -339,6 +339,9 @@ class TargetPlanService:
             )
         team_total = sum((s.team_split_amount_lakhs or _ZERO for s in splits), start=_ZERO)
         team_amount = target_plan.team_amount_lakhs or _ZERO
+        # Only an app loaded before Stage 2 sends "My team" with no brand part.
+        if team_amount and all(s.team_split_amount_lakhs is None for s in splits):
+            raise ValidationError("Refresh the app to split your \"My team\" amount by brand, then submit again.")
         if team_total != team_amount:
             raise ValidationError(
                 f"\"My Team\" brand figures must add up to the \"My team\" amount: "

@@ -2,7 +2,7 @@
 // pop-up fills in from the brand targets, and what it says beside each figure.
 // Kept apart from the pop-up so the rules can be checked on their own.
 import type { PersonBrandAmount } from "../types/targetPlanning";
-import { roundToPrecision } from "./allocationSplit";
+import { roundToPrecision, sumAllocation } from "./allocationSplit";
 
 // Plan figures show 2 decimals, matching the paisa-level
 // isAllocationBalanced(..., 2) rule (E2E 2026-09-23).
@@ -100,6 +100,16 @@ export function brandTargets(
   return [...byBrand.values()].map((t) => ({ ...t, left: roundToPrecision(t.target - t.passedOn, 2) }));
 }
 
+// What the reports were given of each brand, whether or not the person's own
+// target is split by brand.
+export function passedOnByBrand(reports: { brands: PersonBrandAmount[] }[]) {
+  const byBrand = new Map<string, number>();
+  for (const r of reports) {
+    for (const b of r.brands) byBrand.set(b.brand_id, (byBrand.get(b.brand_id) ?? 0) + Number(b.amount_lakhs));
+  }
+  return [...byBrand].map(([brand_id, amount]) => ({ brand_id, passedOn: roundToPrecision(amount, 2) }));
+}
+
 // The split a plan opens with (D13, D27): the saved rows as they are, plus a
 // row for each brand that has something left to plan (or more passed on than
 // held, D30) and no saved row, starting at what is left, never below ₹0.
@@ -122,6 +132,23 @@ export interface SavedPlanSplit {
   brand_splits: { brand_id: string; split_amount_lakhs: string; team_split_amount_lakhs?: string | null }[];
 }
 
+const sentBeforeStage2 = (plan: SavedPlanSplit) =>
+  Number(plan.team_amount_lakhs ?? 0) > 0 && plan.brand_splits.every((s) => s.team_split_amount_lakhs == null);
+
+// D37: money for "My Team" that no brand figure accounts for, because targets
+// were set before they were split by brand -- less what has been typed in. An
+// older plan expects its saved "My team", otherwise what the reps were given.
+export function unsplitTeamAmount(
+  plan: SavedPlanSplit | null,
+  givenToReps: number,
+  reps: { passedOn: number }[],
+  entered: number,
+): number {
+  const expected = plan && sentBeforeStage2(plan) ? Number(plan.team_amount_lakhs) : givenToReps;
+  const byBrand = sumAllocation(reps.map((t) => t.passedOn));
+  return Math.max(roundToPrecision(Math.min(expected - byBrand, expected - entered), 2), 0);
+}
+
 // The two splits a manager's form opens with (D12). "My Team" starts at what
 // the reps were given of each brand; "Own Plan" at what is left (D13). A saved
 // plan keeps its figures, the saved brand figure being the two together. A plan
@@ -130,16 +157,16 @@ export interface SavedPlanSplit {
 export function managerSplits(
   plan: SavedPlanSplit | null,
   targets: BrandTarget[],
+  reps: { brand_id: string; passedOn: number }[] = targets,
 ): { own: SplitRow[]; team: SplitRow[] } {
-  const passed = targets.filter((t) => t.passedOn > 0);
+  const passed = reps.filter((t) => t.passedOn > 0);
   if (!plan) {
     return {
       own: startingSplits([], targets),
       team: passed.map((t) => ({ brand_id: t.brand_id, amount: String(t.passedOn) })),
     };
   }
-  const sentBefore =
-    Number(plan.team_amount_lakhs ?? 0) > 0 && plan.brand_splits.every((s) => s.team_split_amount_lakhs == null);
+  const sentBefore = sentBeforeStage2(plan);
   const parts = plan.brand_splits.map((s) => {
     const team = sentBefore
       ? (passed.find((t) => t.brand_id === s.brand_id)?.passedOn ?? 0)
@@ -157,8 +184,9 @@ export function managerSplits(
   return { own: startingSplits(own, targets, plan.brand_splits.length > 0), team: [...team, ...added] };
 }
 
+// Rounded as it is saved, so that own plus team is the sum the server checks.
 const amountOf = (rows: SplitRow[], brandId: string) =>
-  Number(rows.find((r) => r.brand_id === brandId)?.amount) || 0;
+  roundToPrecision(Number(rows.find((r) => r.brand_id === brandId)?.amount) || 0, 2);
 
 const brandIds = (...lists: { brand_id: string }[][]) => [...new Set(lists.flat().map((r) => r.brand_id))];
 

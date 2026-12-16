@@ -42,8 +42,10 @@ import {
   formatLakhs2,
   managerSplits,
   mergeSplits,
+  passedOnByBrand,
   planTopLine,
   startingSplits,
+  unsplitTeamAmount,
   wholePlan,
 } from "../utils/brandPlan";
 import type { SplitRow } from "../utils/brandPlan";
@@ -82,7 +84,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   // is offered "My team" (someone with people reporting to them in this SBU,
   // never Admin or General Manager) and gives the brand targets the split opens
   // with. Admin has no target, so asks for nothing.
-  const { data: teamTargets } = useQuery({
+  const { data: teamTargets, isLoadingError: teamTargetsFailed } = useQuery({
     queryKey: ["planning", "team-targets", sbuId, period],
     queryFn: () => getTeamTargets(sbuId, period),
     enabled: !!roleName && roleName !== "Admin",
@@ -135,7 +137,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const needsChangeNote = !!existing && !isDraft;
   const canSaveDraft = !existing || isDraft;
 
-  const { data: brands = [], isPending: brandsPending } = useQuery({
+  const { data: brands = [], isPending: brandsPending, isLoadingError: brandsFailed } = useQuery({
     queryKey: ["brands", sbuId],
     queryFn: () => listBrands(sbuId) as Promise<BrandResponse[]>,
   });
@@ -175,18 +177,27 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     ? brandTargets(teamTargets?.compare_to_brands ?? [], teamTargets?.reports ?? [])
         .filter((t) => brands.some((b) => b.id === t.brand_id))
     : [];
+  const repsByBrand = usesBrandTargets
+    ? passedOnByBrand(teamTargets?.reports ?? []).filter((p) => brands.some((b) => b.id === p.brand_id))
+    : [];
+  // Until the targets arrive, a row typed by hand would stop the rest from
+  // being filled in.
+  const splitsReady = !usesBrandTargets || !!teamTargets;
   const savedSplits: SplitRow[] = (existing?.brand_splits ?? []).map((s) => ({
     brand_id: s.brand_id,
     amount: s.split_amount_lakhs,
   }));
   const starting = splitsTeam
-    ? managerSplits(existing, targets)
+    ? managerSplits(existing, targets, repsByBrand)
     : { own: startingSplits(savedSplits, targets), team: [] };
   // "Own Plan" for a manager; for everyone else the whole split.
   const editSplits = typedSplits ?? starting.own;
   const teamSplits = splitsTeam ? (typedTeamSplits ?? starting.team) : [];
-  const teamSplitTotal = roundToPrecision(sumAllocation(teamSplits.map((s) => Number(s.amount))), 2);
+  // Each brand rounded first, as it is saved, so the server's sum matches.
+  const teamSplitTotal = roundToPrecision(sumAllocation(teamSplits.map((s) => roundToPrecision(Number(s.amount), 2))), 2);
   const byBrand = splitsTeam ? wholePlan(editSplits, teamSplits, targets) : [];
+  const unsplitTeam =
+    splitsTeam && teamTargets ? unsplitTeamAmount(existing, givenToReps, repsByBrand, teamSplitTotal) : 0;
   const topLine = usesBrandTargets
     ? planTopLine(isGeneralManager, teamTargets?.compare_to_lakhs, givenToReps, passesOn)
     : [];
@@ -218,7 +229,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       : existing?.previous_approved_total_lakhs != null
         ? Number(existing.previous_approved_total_lakhs)
         : null;
-  const splitTotal = sumAllocation(editSplits.map((s) => Number(s.amount)));
+  const splitTotal = sumAllocation(editSplits.map((s) => roundToPrecision(Number(s.amount), 2)));
   // A manager's "Own Plan" covers the customers; "My Team" is its own total.
   const splitTarget = splitsTeam ? hospitalsTotal : total;
   const splitBalanced = isAllocationBalanced(splitTotal, splitTarget, 2);
@@ -240,8 +251,11 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   // of that is enforced on Submit, here and server-side (Basheer, 2026-09-28).
   const save = async (submit: boolean) => {
     if (rows.length === 0) throw new Error("Add at least one customer to the plan.");
-    // The splits are filled from these; saving before they arrive would save
-    // them empty.
+    // The splits are filled from these; saving without them would save them
+    // empty.
+    if (brandsFailed || (usesBrandTargets && teamTargetsFailed)) {
+      throw new Error("Your brands and targets couldn't be loaded — close this and open it again.");
+    }
     if (brandsPending || (usesBrandTargets && !teamTargets)) {
       throw new Error("Your targets are still loading — try again in a moment.");
     }
@@ -357,7 +371,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
 
       {/* My Team: what the manager's people are expected to bring in, beside the
           hospital list (D2), by brand (Brand Targets per Person D12, D23) */}
-      {splitsTeam && (
+      {splitsTeam && splitsReady && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My Team</Typography>
           <Typography variant="caption" color="text.secondary">
@@ -367,6 +381,11 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           <Typography sx={{ fontWeight: 800, textAlign: "right" }}>
             My Team total: {formatLakhs2(teamSplitTotal)}
           </Typography>
+          {unsplitTeam > 0 && (
+            <Typography variant="body2" color="warning.main">
+              {formatLakhs2(unsplitTeam)} for your team is not split by brand yet — add it here by brand.
+            </Typography>
+          )}
         </Box>
       )}
       {showTeamAmount && !brandsPending && brands.length === 0 && (
@@ -534,7 +553,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
       {/* Brand split -- mandatory whenever the SBU has an active brand
           (Brand-Level Target Planning decision #1), against the live total of
           the customers ("Own Plan" for a manager). */}
-      {brands.length > 0 && (
+      {brands.length > 0 && splitsReady && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>

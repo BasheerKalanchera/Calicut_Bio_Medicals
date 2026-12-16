@@ -357,12 +357,20 @@ class TestMyTeamBrandSplit:
             (Decimal("40"), Decimal("5")),
         ]
 
-    @pytest.mark.parametrize("parts", [("25", "0"), ("40", "5"), (None, None)])
+    @pytest.mark.parametrize("parts", [("25", "0"), ("40", "5")])
     def test_submit_refuses_team_parts_that_dont_add_up(self, parts):
         repo, service = self._service()
 
         with pytest.raises(ValidationError, match="My Team"):
             service.create_target_plan(self._plan(*parts), current_user=_make_user("Area Manager"))
+
+        repo.replace_brand_splits.assert_not_called()
+
+    def test_an_app_loaded_before_stage_2_is_told_to_refresh(self):
+        repo, service = self._service()
+
+        with pytest.raises(ValidationError, match="Refresh the app"):
+            service.create_target_plan(self._plan(None, None), current_user=_make_user("Area Manager"))
 
         repo.replace_brand_splits.assert_not_called()
 

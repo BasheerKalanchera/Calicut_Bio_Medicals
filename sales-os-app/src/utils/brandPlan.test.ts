@@ -6,10 +6,12 @@ import {
   brandTargets,
   managerSplits,
   mergeSplits,
+  passedOnByBrand,
   planSplitLines,
   planTopLine,
   repsBrandLines,
   startingSplits,
+  unsplitTeamAmount,
   wholePlan,
 } from "./brandPlan";
 
@@ -145,6 +147,49 @@ describe("repsBrandLines", () => {
   it("shows nothing for a plan sent before Stage 2", () => {
     expect(repsBrandLines("your", [], [savedSplit("EDAN", "30.00", null)])).toEqual([]);
     expect(repsBrandLines("your", null, splits)).toEqual([]);
+  });
+});
+
+describe("a manager whose own target isn't split by brand", () => {
+  const reps = passedOnByBrand([{ brands: [brand("a", "20.00")] }, { brands: [brand("a", "25.00")] }]);
+
+  it("still opens \"My Team\" with what the reps were given", () => {
+    expect(managerSplits(null, [], reps)).toEqual({ own: [], team: [{ brand_id: "a", amount: "45" }] });
+    expect(unsplitTeamAmount(null, 45, reps, 45)).toBe(0);
+  });
+});
+
+describe("amounts with more than two decimals", () => {
+  it("saves own plus team as the two are saved on their own", () => {
+    expect(mergeSplits([{ brand_id: "a", amount: "10.004" }], [{ brand_id: "a", amount: "5.004" }])).toEqual([
+      { brand_id: "a", split_amount_lakhs: 15, team_split_amount_lakhs: 5 },
+    ]);
+  });
+});
+
+describe("unsplitTeamAmount", () => {
+  const olderPlan = {
+    team_amount_lakhs: "50.00",
+    brand_splits: [{ brand_id: "a", split_amount_lakhs: "60.00", team_split_amount_lakhs: null }],
+  };
+  const passed = brandTargets([brand("a", "60.00")], [{ brands: [brand("a", "45.00")] }]);
+
+  it("is an older plan's \"My team\" when the reps have no brand figures", () => {
+    expect(unsplitTeamAmount(olderPlan, 50, [], 0)).toBe(50);
+  });
+
+  it("is what the reps were given outside any brand, for a new plan", () => {
+    expect(unsplitTeamAmount(null, 45, [], 0)).toBe(45);
+    expect(unsplitTeamAmount(null, 45, passed, 45)).toBe(0);
+  });
+
+  it("goes down as it is typed in", () => {
+    expect(unsplitTeamAmount(null, 45, [], 40)).toBe(5);
+    expect(unsplitTeamAmount(null, 45, [], 45)).toBe(0);
+  });
+
+  it("says nothing when the manager lowers a figure the reps' brands account for", () => {
+    expect(unsplitTeamAmount(null, 45, passed, 30)).toBe(0);
   });
 });
 
