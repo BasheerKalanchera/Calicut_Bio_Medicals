@@ -63,11 +63,16 @@ session edits this note._
   `PERSON_TARGET_SET/CHANGED/REMOVED`, entity `person_quarter_target`. Brand
   Target Tracking brands count only above ₹0. The api.ts guard forces api.ts
   into this commit, so the frontend won't compile until steps 3-4 (partial).
-- **Step 3 (Team Targets screen) built 16 Dec, NOT committed:** `TeamTargetsPanel.tsx`
+- **Steps 2 and 3 pushed 16 Dec (`b3eafc3`, `47f2e49`; `main` = `origin/main`).**
+  **Step 3 (Team Targets screen) committed `47f2e49`:** `TeamTargetsPanel.tsx`
   + `types/targetPlanning.ts` (per-brand boxes, worked-out total, D26 messages,
   D8 brand lines, D31 Remove question, "Not split by brand", Annual caption).
   tsc, eslint, npm test (79) pass. Not seen in a browser yet.
-- **Next:** Basheer's yes to commit step 3 (shown first), then step 4 (My
-  Targets); push of `b3eafc3` needs its own yes. Daily retro at wind-up.
+- **Step 4 (My Targets) built 16 Dec, NOT committed:** `MyTargetsCard.tsx` only
+  (brand line under the total, quarter and annual; GM/Admin from the SBU's
+  brands; "Not split by brand"). tsc, eslint, npm test (79) pass. No browser look yet.
+- **Next:** Basheer's yes to commit step 4, then step 5 (bell wording and click).
+  Daily retro at wind-up.
+  This note's edit is uncommitted (goes in the next docs batch).
 - Chrome: Basheer keeps Haroon in the normal window, others in a private one.
   My test tab is signed in as Arun Adarsh.

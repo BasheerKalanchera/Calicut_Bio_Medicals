@@ -3,6 +3,7 @@ import { Alert, Box, Typography } from "@mui/material";
 import TableOrCards, { TocCell, TocRow } from "./TableOrCards";
 import { getTeamTargets, listSbuTargets } from "../services/targetPlanning";
 import { formatLakhs, formatPlanningPeriod } from "../utils/formatter";
+import type { PersonBrandAmount } from "../types/targetPlanning";
 
 // Target & Coverage Planning > My Targets tab (Tabs plan D17). The content of
 // the card only -- the screen supplies the card around it, as for its other
@@ -25,24 +26,41 @@ function useMyTargetAmounts({ sbuId, periods, companyWide }: { sbuId: string; pe
       enabled: companyWide,
     })),
   });
+  // Also read for the GM: its compare-to brands are the SBU's brand targets
+  // (Brand Targets per Person D10).
   const ownResults = useQueries({
     queries: periods.map((p) => ({
       queryKey: ["planning", "team-targets", sbuId, p],
       queryFn: () => getTeamTargets(sbuId, p),
-      enabled: !companyWide,
     })),
   });
-  const active = companyWide ? sbuResults : ownResults;
+  const active = companyWide ? [...sbuResults, ...ownResults] : ownResults;
   const amounts = periods.map((_p, i): number | null => {
     const raw = companyWide
       ? sbuResults[i].data?.find((t) => t.sbu_id === sbuId)?.target_amount_lakhs
       : ownResults[i].data?.own_target_lakhs;
     return raw === undefined || raw === null ? null : Number(raw);
   });
-  return { amounts, isLoading: active.some((r) => r.isPending), isError: active.some((r) => r.isError) };
+  // The brand breakdown under each total: the person's own brands, or for the
+  // GM the SBU's brands. Empty = an older target "Not split by brand" (D11).
+  const brands = periods.map((_p, i): PersonBrandAmount[] =>
+    (companyWide ? ownResults[i].data?.compare_to_brands : ownResults[i].data?.own_brands) ?? []);
+  return { amounts, brands, isLoading: active.some((r) => r.isPending), isError: active.some((r) => r.isError) };
 }
 
 const headingSx = { fontWeight: 700 };
+
+// "EDAN ₹45.0L · Maquet ₹15.0L", or "Not split by brand" for an older target.
+function BrandBreakdown({ brands, hasTarget, component = "span" }: { brands: PersonBrandAmount[]; hasTarget: boolean; component?: "span" | "div" }) {
+  if (!hasTarget) return null;
+  return (
+    <Typography component={component} variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 400 }}>
+      {brands.length > 0
+        ? brands.map((b) => `${b.brand_name} ${formatLakhs(Number(b.amount_lakhs))}`).join(" · ")
+        : "Not split by brand"}
+    </Typography>
+  );
+}
 
 function notSet() {
   return <Typography component="span" color="text.secondary">Not set yet</Typography>;
@@ -55,7 +73,7 @@ export function MyTargetCard({ sbuId, sbuName, period, companyWide }: {
   period: string;
   companyWide: boolean;
 }) {
-  const { amounts, isLoading, isError } = useMyTargetAmounts({ sbuId, periods: [period], companyWide });
+  const { amounts, brands, isLoading, isError } = useMyTargetAmounts({ sbuId, periods: [period], companyWide });
   const heading = companyWide ? `${sbuName ?? "SBU"} SBU target` : "My Target";
   const label = formatPlanningPeriod(period);
   if (isError) {
@@ -74,6 +92,7 @@ export function MyTargetCard({ sbuId, sbuName, period, companyWide }: {
           notSet()
         )}
       </Box>
+      {!isLoading && <Box sx={{ mb: 0.5 }}><BrandBreakdown brands={brands[0]} hasTarget={amount !== null} component="div" /></Box>}
       <Typography variant="caption" color="text.secondary">
         {companyWide
           ? `The total of this SBU's brand targets for ${label}, set on Brand Target Tracking. You have no target of your own.`
@@ -91,7 +110,7 @@ export function AnnualMyTargetsCard({ sbuId, sbuName, quarters, yearLabel, compa
   yearLabel: string;
   companyWide: boolean;
 }) {
-  const { amounts, isLoading, isError } = useMyTargetAmounts({ sbuId, periods: quarters, companyWide });
+  const { amounts, brands, isLoading, isError } = useMyTargetAmounts({ sbuId, periods: quarters, companyWide });
   const heading = companyWide ? `${sbuName ?? "SBU"} SBU target` : "My Targets";
   if (isError) {
     return <Alert severity="error">Couldn't load the targets. Refresh to try again.</Alert>;
@@ -114,7 +133,10 @@ export function AnnualMyTargetsCard({ sbuId, sbuName, quarters, yearLabel, compa
           subRows={quarters.map((q, i) => (
             <TocRow key={q}>
               <TocCell title sx={{ pl: { sm: 3 }, color: "text.secondary" }}>{formatPlanningPeriod(q)}</TocCell>
-              <TocCell label="Target">{show(amounts[i])}</TocCell>
+              <TocCell label="Target">
+                {show(amounts[i])}
+                {!isLoading && <BrandBreakdown brands={brands[i]} hasTarget={amounts[i] !== null} />}
+              </TocCell>
             </TocRow>
           ))}
         >
