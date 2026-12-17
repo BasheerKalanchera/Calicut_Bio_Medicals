@@ -8,8 +8,12 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
-## 17 Dec 2026 — 0 corrections
-- One session: merged Stage 3 into `main` and recorded it. No tracker line.
+## 17 Dec 2026 — 1 correction
+- First session: merged Stage 3 into `main` and recorded it. No tracker line.
+- Second session (My Work redesign): "What is this Total amount field you
+  keep bringing up?" — I spoke of a "₹ total" without saying it was the sum
+  shown at the top of the list, so he couldn't tell what I was asking him to
+  decide. No guard: judgement slips.
 
 ## 16 Dec 2026 — 1 correction
 - "Please explain this a bit more. Not able to decide." — a choice about the

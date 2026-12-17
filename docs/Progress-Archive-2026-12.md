@@ -2504,3 +2504,8 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - Basheer decided two points from the review: the "All" total keeps the On Hold Opportunities (D18); the customers box counts a next action due today as overdue (D19).
 - Noted: under D10 a Quarterly customer with no visit at all is never "Behind plan", as at most 91 days are counted inside a quarter.
 - Next: merge on Basheer's go, then Build & Test runs the E2E. To go to UAT on 20 Dec, every step must pass by the evening of 19 Dec (D16).
+
+## 2026-12-17 — My Work redesign merged to main (Build)
+- On Basheer's go: `main` brought into the Build branch (`eb79b7a`; only this file clashed, both sides kept), 2044 server tests passed (10 skipped), 118 screen tests passed, type check clean, lint 0 errors. Both My Work Backlog entries closed (`640ab2e`). Merged to `main` and pushed. No database change.
+- Three unsaved blank lines in this file on the main copy blocked the merge; removed on Basheer's yes.
+- Next: Build & Test restarts the Dev server and runs the E2E; all steps passed by the evening of 19 Dec, or it misses the 20 Dec UAT move (D16).
