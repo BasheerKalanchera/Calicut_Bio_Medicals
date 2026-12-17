@@ -4,7 +4,7 @@
 in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
 on `main` and Dev, E2E passed 16 Dec (`e468501`); Stage 3 built
 16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`), on
-`main` 17 Dec (`0b5da3f`), E2E not run. Three stages (Basheer, 15 Dec,
+`main` 17 Dec (`0b5da3f`), E2E passed 17 Dec (`79f4ee9`). Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
 18 Dec. Backup: Target Plan Fixes alone.
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
@@ -64,6 +64,7 @@ Stage 3
 - D33. The Won column on Brand Target Tracking (D20) shows a dash for quarters before Oct–Dec 2026, when targets start: ₹0 or a part figure could be read as the brand's real sales — Basheer, 2026-12-16
 - D34. The General Manager has no target of their own, so on their page in Target vs Actuals the "By brand" table shows the SBU's brand targets from Brand Target Tracking, as in Stage 1, in a column headed "SBU target" ("Target" on everyone else's). Planned and Won there stay their own. Matches the Target box above it, "Same as SBU target" — Basheer, 2026-12-16. Only Admin and the General Manager see the "SBU target" column, because only they can read brand targets; for anyone else it is left out (Basheer, 2026-12-16, agreed while building)
 - D35. Team Targets, while a person's boxes are open: a line under each box, updating as typed: "SBU target ₹75.0L · ₹30.0L left to pass on" ("Your target" for a manager; "₹5.0L more than the target" when over). Left takes off the others' saved figures. Shown, never blocked (D8). Added during Stage 1's E2E — Basheer, 2026-12-16
+- D40. Target vs Actuals: the General Manager's Target shows the SBU's target amount, with "Same as SBU target" in small text under it, in the list of people, on their own page and in the Year view ("Target so far"). A dash with the same text where no SBU target is set. Won % is unchanged. It replaces the words alone (4 Nov) — Basheer, 2026-12-17, during Stage 3's E2E
 
 Other
 
@@ -197,7 +198,7 @@ Stops working on Dev meanwhile: nothing.
 **E2E, Stage 3:** P6, P7 and steps 33–40 in
 `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
 
-**Built:** `934642c` ("Won (paid)"), `61e8fca` (Target column), `ffc2506` (review fix), 16 Dec 2026, on the Build branch; merged to `main` (`0b5da3f`) 17 Dec. No migration.
+**Built:** `934642c` ("Won (paid)"), `61e8fca` (Target column), `ffc2506` (review fix), 16 Dec 2026, on the Build branch; merged to `main` (`0b5da3f`) 17 Dec. No migration. E2E change (D40): `79f4ee9`, 17 Dec.
 
 ### UAT move, 19 Dec
 

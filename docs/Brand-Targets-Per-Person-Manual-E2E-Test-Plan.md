@@ -138,7 +138,7 @@ amounts as "₹45.00L" today; "₹45 L" below means the figure, not the style.
 
 # Stage 3 — Results by brand
 
-**Built:** `934642c`, `61e8fca`, `ffc2506` (review fix), 16 Dec 2026, on `main` (`0b5da3f`) 17 Dec 2026; no migration.
+**Built:** `934642c`, `61e8fca`, `ffc2506` (review fix), 16 Dec 2026, on `main` (`0b5da3f`) 17 Dec 2026; no migration. Change found in the E2E (D40): `79f4ee9`, 17 Dec 2026.
 
 Checked read-only on Dev, 2026-12-16, as Haroon, all three RLS settings
 verified:
@@ -154,22 +154,22 @@ before step 33.
 
 ## Pre-flight, Stage 3
 
-- P6. [Complex: Claude — read-only Dev check] Re-check the lines above just before step 33. **Expected:** unchanged; if SonoScape's Won has moved, step 33 uses the new figure. —
-- P7. [Simple] Dev backend restarted since the last backend change; code review done and its findings fixed; the automated test for a shared Won Opportunity passes. No migration in this stage. —
+- P6. [Complex: Claude — read-only Dev check] Re-check the lines above just before step 33. **Expected:** unchanged; if SonoScape's Won has moved, step 33 uses the new figure. — Pass, 17 Dec 2026 (unchanged).
+- P7. [Simple] Dev backend restarted since the last backend change; code review done and its findings fixed; the automated test for a shared Won Opportunity passes. No migration in this stage. — Pass, 17 Dec 2026 (Dev backend started 06:40, after the merge).
 
 ## N — Haroon Sidheeq (General Manager)
 
-33. [Complex: cross-screen] **Brand Target Tracking**, 2026, SBU Imaging, open SonoScape. **Expected:** a "Won (paid)" column after Gap: Oct–Dec 2026 ₹120 L; the three quarters before it show a dash (D33). —
-34. [Simple] Same screen, 2027, SBU Critical Care, open EDAN. **Expected:** Jan–Mar 2027 Won ₹0; Target ₹75 L and Team committed ₹85 L as in step 28, and the same Gap as before. —
-35. [Complex: cross-screen] Insights → **Target vs Actuals**, Critical Care, Jan–Mar 2027, then Arun, "By brand". **Expected:** EDAN Target ₹45 L, Planned ₹45 L; Maquet Target ₹15 L, Planned ₹15 L. The line at the top reads "as of" and the day's date, written like 15 Dec 2026. —
-36. [Simple] Back, then Nishad, "By brand". **Expected:** EDAN Target ₹30 L, Planned ₹40 L; Medion Target ₹10 L, Planned ₹0. —
-37. [Simple] Oct–Dec 2026, Arun, then Nishad. **Expected:** Arun: a line "Not split by brand" ₹100 L with dashes under Planned and Won; EDAN and Magnamed still Planned ₹25 L each. Nishad: only the line "Not split by brand" ₹85 L, with the same dashes. —
-38. [Simple] Jan–Mar 2027, Haroon's own page, "By brand". **Expected:** the column is headed "SBU target": EDAN ₹75 L, Maquet ₹15 L, Medion ₹10 L; the Target box above still says "Same as SBU target" (D34). —
+33. [Complex: cross-screen] **Brand Target Tracking**, 2026, SBU Imaging, open SonoScape. **Expected:** a "Won (paid)" column after Gap: Oct–Dec 2026 ₹120 L; the three quarters before it show a dash (D33). — Pass, 17 Dec 2026.
+34. [Simple] Same screen, 2027, SBU Critical Care, open EDAN. **Expected:** Jan–Mar 2027 Won ₹0; Target ₹75 L and Team committed ₹85 L as in step 28, and the same Gap as before. — Pass, 17 Dec 2026.
+35. [Complex: cross-screen] Insights → **Target vs Actuals**, Critical Care, Jan–Mar 2027, then Arun, "By brand". **Expected:** EDAN Target ₹45 L, Planned ₹45 L; Maquet Target ₹15 L, Planned ₹15 L. The line at the top reads "as of" and the day's date, written like 15 Dec 2026. — Pass, 17 Dec 2026.
+36. [Simple] Back, then Nishad, "By brand". **Expected:** EDAN Target ₹30 L, Planned ₹40 L; Medion Target ₹10 L, Planned ₹0. — Pass, 17 Dec 2026.
+37. [Simple] Oct–Dec 2026, Arun, then Nishad. **Expected:** Arun: a line "Not split by brand" ₹100 L with dashes under Planned and Won; EDAN and Magnamed still Planned ₹25 L each. Nishad: only the line "Not split by brand" ₹85 L, with the same dashes. — Pass, 17 Dec 2026.
+38. [Simple] Jan–Mar 2027, Haroon's own page, "By brand". **Expected:** the column is headed "SBU target": EDAN ₹75 L, Maquet ₹15 L, Medion ₹10 L; the Target box above still says "Same as SBU target" (D34). — Pass, 17 Dec 2026. Basheer then asked for the amount above those words (D40); changed during the run and checked by Basheer in the list, the own page and the Year view — Pass, 17 Dec 2026.
 
 ## O — Nishad K V (Area Manager)
 
-39. [Complex: hide-check] Insights → **Target vs Actuals**, Jan–Mar 2027. **Expected:** own brand targets only (EDAN ₹30 L, Medion ₹10 L), nothing of Arun's or Vivek's; the column is headed "Target". —
+39. [Complex: hide-check] Insights → **Target vs Actuals**, Jan–Mar 2027. **Expected:** own brand targets only (EDAN ₹30 L, Medion ₹10 L), nothing of Arun's or Vivek's; the column is headed "Target". — Pass, 17 Dec 2026.
 
 ## P — Layout
 
-40. [Complex: phone layout] At 390, 768 and 1280 px, as Haroon: **Target vs Actuals**, "By brand" for Arun in Jan–Mar 2027 and in Oct–Dec 2026, and for Haroon; then **Brand Target Tracking**, 2026, Imaging, SonoScape opened. **Expected:** on a phone each brand and each quarter is a card with its own labels, Target and Won included; nothing runs past the card. —
+40. [Complex: phone layout] At 390, 768 and 1280 px, as Haroon: **Target vs Actuals**, "By brand" for Arun in Jan–Mar 2027 and in Oct–Dec 2026, and for Haroon; then **Brand Target Tracking**, 2026, Imaging, SonoScape opened. **Expected:** on a phone each brand and each quarter is a card with its own labels, Target and Won included; nothing runs past the card. Haroon's Target (the list, his own page and the Year view) shows the amount with "Same as SBU target" under it (D40). — Pass, 17 Dec 2026 (run by Claude in the browser at Basheer's request: 390, 768 and 1280 px in a page frame; nothing past a card or the screen).
