@@ -9,7 +9,7 @@
     780,
     1688
   ],
-  "audience_note": "Managers and reps. Shows only what they see in the app: their own target and, for a manager, their reps' targets. No brands, stretch or SBU target (Annual Target plan D26; Explainer plan D23).",
+  "audience_note": "Managers and reps. Shows only what they see in the app: their own target by brand and, for a manager, their reps' targets by brand. Never the brands' own figures, the stretch or the SBU target (Annual Target plan D26; Explainer plan D23).",
   "scenes": [
     {
       "id": "00_intro",
@@ -17,7 +17,7 @@
       "kicker": "Cabio Sales OS",
       "title": "Your target for the quarter",
       "body": "For Managers and Reps",
-      "voiceover": "Before a quarter starts, everyone needs a target. Let's see where you find yours, and how a manager passes it on to the reps.",
+      "voiceover": "In Cabio Sales OS, targets go down and plans come up. This video shows where you can find your target for the quarter, and how a manager passes it on to their team members.",
       "pad_after": 0.25
     },
     {
@@ -30,55 +30,649 @@
         "Managers divide theirs among the reps",
         "Then everyone plans to reach it"
       ],
-      "voiceover": "Your target for the quarter is set by the person you report to. Each manager divides their own target among the reps who report to them. So everyone knows their number before they make their plan.",
-      "pad_after": 0.3
+      "voiceover": "Your target for the quarter is set by the person you report to, brand by brand. Each manager divides their own target among the reps who report to them. So everyone knows their number before they make their plan.",
+      "pad_after": 0.3,
+      "bullet_fracs": [
+        0.05,
+        0.378,
+        0.705
+      ]
     },
     {
-      "id": "02_arun_my_targets",
+      "id": "02a_arun_home",
       "kind": "app",
-      "kicker": "1 · MANAGER · MY TARGETS",
+      "kicker": "1 · MANAGER · NOTIFICATIONS",
+      "title": "Your target has been set",
+      "screenshot": "00_arun_home.png",
+      "voiceover": "When Haroon Sidheeq sets Arun Adarsh's target, Arun gets a notification. He taps the bell,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.39,
+          "end_frac": 0.69,
+          "boxes": [
+            [
+              472,
+              20,
+              556,
+              108
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.7,
+          "end_frac": 1,
+          "boxes": [
+            [
+              472,
+              20,
+              556,
+              108
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          430,
+          260
+        ],
+        "end_pt": [
+          514,
+          66
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02_arun_bell",
+      "kind": "app",
+      "kicker": "1 · MANAGER · NOTIFICATIONS",
+      "title": "Your target has been set",
+      "screenshot": "01_arun_bell.png",
+      "voiceover": "then the notification.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              40,
+              206,
+              740,
+              312
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.6,
+      "tap": {
+        "start_pt": [
+          470,
+          480
+        ],
+        "end_pt": [
+          390,
+          258
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_arun_my_targets",
+      "kind": "app",
+      "kicker": "2 · MANAGER · MY TARGETS",
       "title": "The manager's own target",
-      "screenshot": "01_arun_my_targets.png",
-      "voiceover": "Arun Adarsh opens Target and Coverage Planning, January to March 2027. My Targets shows his target, sixty lakh rupees, set by the person he reports to.",
-      "timed_boxes": [],
+      "screenshot": "02_arun_my_targets.png",
+      "voiceover": "It opens My Targets, on Target and Coverage Planning. His target for January to March 2027 is sixty lakh rupees: forty five for EDAN and fifteen for Maquet.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.12,
+          "boxes": [
+            [
+              222,
+              510,
+              492,
+              602
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.138,
+          "end_frac": 0.32,
+          "boxes": [
+            [
+              20,
+              150,
+              684,
+              230
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.387,
+          "end_frac": 0.585,
+          "boxes": [
+            [
+              112,
+              286,
+              346,
+              358
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.604,
+          "end_frac": 0.7,
+          "boxes": [
+            [
+              36,
+              646,
+              390,
+              718
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.709,
+          "end_frac": 0.805,
+          "boxes": [
+            [
+              36,
+              712,
+              198,
+              772
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.823,
+          "end_frac": 1,
+          "boxes": [
+            [
+              196,
+              712,
+              378,
+              772
+            ]
+          ]
+        }
+      ],
       "pad_after": 0.22
     },
     {
-      "id": "03_arun_team_targets",
+      "id": "04a_arun_team_targets",
       "kind": "app",
-      "kicker": "2 · MANAGER · TEAM TARGETS",
+      "kicker": "3 · MANAGER · TEAM TARGETS",
       "title": "Divide it among the reps",
-      "screenshot": "02_arun_team_targets.png",
-      "voiceover": "On the Team Targets tab, he taps Set target next to each rep who reports to him, Vivek forty five lakh rupees, and Save. If the figures don't add up to his own target, a warning shows how far short they are. He can still save.",
-      "timed_boxes": [],
-      "pad_after": 0.22
+      "screenshot": "06_arun_team_targets.png",
+      "voiceover": "On the Team Targets tab, he taps Set target next to Vivek.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.33,
+          "boxes": [
+            [
+              358,
+              506,
+              664,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.36,
+          "end_frac": 1,
+          "boxes": [
+            [
+              517,
+              1034,
+              702,
+              1106
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          480,
+          1280
+        ],
+        "end_pt": [
+          609,
+          1071
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
-      "id": "04_vivek_my_targets",
+      "id": "04_arun_set_vivek",
       "kind": "app",
-      "kicker": "3 · REP · MY TARGETS",
-      "title": "The rep's target",
-      "screenshot": "03_vivek_my_targets.png",
-      "voiceover": "Vivek opens Target and Coverage Planning. My Targets shows forty five lakh rupees for January to March 2027, set by the person he reports to. That is the number his plan works towards.",
-      "timed_boxes": [],
+      "kicker": "3 · MANAGER · TEAM TARGETS",
+      "title": "Divide it among the reps",
+      "screenshot": "03_arun_set_vivek.png",
+      "voiceover": "There is a box for each brand. He can enter the amount of his target he wants to pass to Vivek. In this case, he enters EDAN thirty and Maquet fifteen. The app adds up the total, forty five lakh rupees. He taps Save,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.016,
+          "end_frac": 0.365,
+          "boxes": [
+            [
+              76,
+              1165,
+              546,
+              1298
+            ],
+            [
+              76,
+              1309,
+              546,
+              1446
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.447,
+          "end_frac": 0.52,
+          "boxes": [
+            [
+              76,
+              1165,
+              546,
+              1298
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.53,
+          "end_frac": 0.625,
+          "boxes": [
+            [
+              76,
+              1309,
+              546,
+              1446
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.647,
+          "end_frac": 0.86,
+          "boxes": [
+            [
+              74,
+              1458,
+              270,
+              1516
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.871,
+          "end_frac": 1,
+          "boxes": [
+            [
+              422,
+              1026,
+              574,
+              1116
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          610,
+          1250
+        ],
+        "end_pt": [
+          498,
+          1071
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04b_vivek_notified",
+      "kind": "app",
+      "kicker": "3 · VIVEK'S NOTIFICATIONS",
+      "title": "Vivek gets a notification",
+      "screenshot": "08_vivek_bell.png",
+      "voiceover": "and Vivek gets a notification.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.06,
+          "end_frac": 1,
+          "boxes": [
+            [
+              40,
+              206,
+              740,
+              312
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35
+    },
+    {
+      "id": "05_arun_not_passed_on",
+      "kind": "app",
+      "kicker": "4 · MANAGER · TEAM TARGETS",
+      "title": "What isn't passed on yet",
+      "screenshot": "04_arun_not_passed_on.png",
+      "voiceover": "The other fifteen lakh rupees for EDAN, isn't passed on yet. That is the part Arun will sell himself, so he includes it in his own target plan.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.148,
+          "boxes": [
+            [
+              64,
+              842,
+              716,
+              1018
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.152,
+          "end_frac": 0.4,
+          "boxes": [
+            [
+              64,
+              1042,
+              716,
+              1138
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.421,
+          "end_frac": 0.64,
+          "boxes": [
+            [
+              64,
+              842,
+              716,
+              1018
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.655,
+          "end_frac": 1,
+          "boxes": [
+            [
+              150,
+              947,
+              584,
+              996
+            ]
+          ]
+        }
+      ],
       "pad_after": 0.22
     },
     {
-      "id": "05_outcome",
+      "id": "06a_vivek_home",
+      "kind": "app",
+      "kicker": "5 · REP · NOTIFICATIONS",
+      "title": "The rep opens it the same way",
+      "screenshot": "07_vivek_home.png",
+      "voiceover": "Vivek opens the notifications list by pressing the Notification bell.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.36,
+          "end_frac": 1,
+          "boxes": [
+            [
+              514,
+              18,
+              602,
+              110
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          470,
+          260
+        ],
+        "end_pt": [
+          558,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06b_vivek_bell",
+      "kind": "app",
+      "kicker": "5 · REP · NOTIFICATIONS",
+      "title": "The rep opens it the same way",
+      "screenshot": "08_vivek_bell.png",
+      "voiceover": "He can press the notification to get to his My Targets screen to see his Target. He taps the notification.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              40,
+              206,
+              740,
+              312
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          470,
+          480
+        ],
+        "end_pt": [
+          390,
+          258
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_vivek_my_targets",
+      "kind": "app",
+      "kicker": "5 · REP · MY TARGETS",
+      "title": "The rep's target",
+      "screenshot": "05_vivek_my_targets.png",
+      "voiceover": "His target is forty five lakh rupees for January to March 2027 quarter: EDAN thirty and Maquet fifteen. That is the number he will prepare his plan for.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.175,
+          "boxes": [
+            [
+              36,
+              646,
+              390,
+              718
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.19,
+          "end_frac": 0.455,
+          "boxes": [
+            [
+              112,
+              286,
+              346,
+              358
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.467,
+          "end_frac": 0.535,
+          "boxes": [
+            [
+              36,
+              712,
+              198,
+              772
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.545,
+          "end_frac": 0.69,
+          "boxes": [
+            [
+              196,
+              712,
+              378,
+              772
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.706,
+          "end_frac": 1,
+          "boxes": [
+            [
+              36,
+              646,
+              390,
+              718
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06c_open_menu",
+      "kind": "app",
+      "kicker": "5 · REP · MENU",
+      "title": "Check your target any time",
+      "screenshot": "08_vivek_home_menu.png",
+      "voiceover": "You can check your target any time. Open the menu,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.56,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06d_menu_planning",
+      "kind": "app",
+      "kicker": "5 · REP · MENU",
+      "title": "Check your target any time",
+      "screenshot": "09_vivek_menu.png",
+      "voiceover": "tap Target and Coverage Planning,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.1,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              820,
+              536,
+              921
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          400,
+          1020
+        ],
+        "end_pt": [
+          290,
+          870
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06e_check_my_targets",
+      "kind": "app",
+      "kicker": "5 · REP · MY TARGETS",
+      "title": "Check your target any time",
+      "screenshot": "05_vivek_my_targets.png",
+      "voiceover": "then pick the quarter and the My Targets tab.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.17,
+          "end_frac": 0.37,
+          "boxes": [
+            [
+              52,
+              280,
+              408,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.39,
+          "end_frac": 1,
+          "boxes": [
+            [
+              20,
+              506,
+              298,
+              606
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4
+    },
+    {
+      "id": "07_outcome",
       "kind": "outcome",
       "kicker": "BEFORE EACH QUARTER",
       "title": "Things to remember",
       "bullets": [
-        "Managers: divide your target early.",
-        "Reps: check My Targets first.",
-        "Then make your plan."
+        "Managers: divide the target among your team, brand by brand.",
+        "Team members: check your target on My Targets."
       ],
       "bullet_fracs": [
-        0.2,
-        0.45,
-        0.72
+        0.25,
+        0.6
       ],
-      "voiceover": "Things to remember before each quarter. Managers, divide your target among your reps early. Reps, check My Targets first. Then make your plan. The next video shows how the plans come up.",
+      "voiceover": "Things to remember before each quarter. Managers can divide target among their team members, brand by brand. Team members can check their target on their My Targets screen.",
       "pad_after": 0.55
     }
   ]

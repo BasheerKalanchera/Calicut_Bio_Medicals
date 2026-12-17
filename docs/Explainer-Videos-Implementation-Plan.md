@@ -185,10 +185,24 @@
   wait for the fixes. Made-up figures: Maquet ₹100 L for 2027, no
   stretch (Jan–Mar ₹15 L); Critical Care Jan–Mar ₹100 L; Arun Adarsh
   ₹60 L, Nishad K V ₹40 L, Vivek ₹45 L — Basheer, 2026-12-12
+- D28. Step 15 is split into 15 "Plan your quarter" (the rep's plan and its
+  approval; managers and reps) and 15b "The manager's own plan" (managers
+  only, as a rep can't see it in the app; Haroon's screen is not shown).
+  The intros of 14, 14b, 15 and 15b all open on "targets go down and plans
+  come up". The scripts of 14 and 14b were re-checked against the built
+  screens (D27) and now set and show targets brand by brand — Basheer,
+  2026-12-17
+- D29. A short video 15c, "Your own plan", shows Haroon how to plan the part
+  of the SBU target he sells himself, and how Latheef Bhai approves it. For
+  Haroon only, so 15b still leaves his screen out. New scripts say "Sales
+  Staff", not "Reps" — Basheer, 2026-12-17
+- D30. Step 16 is split into 16 "Review your team's quarter" (managers) and
+  16b "Review your quarter" (Sales Staff), as Sales Staff can't see the
+  team's figures in the app — Basheer, 2026-12-17
 
 ## Figures and sources
 
-- 17 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day)
+- 20 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day; 18 with 15b, D28, 17 Dec; 19 with 15c, D29, 17 Dec; 20 with 16b, D30, 17 Dec)
 - 8 workflows — Basheer, 3 Dec 2026
 - 88 next actions closed or changed vs 31 activities logged directly, one
   week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
@@ -236,8 +250,11 @@ real customer appears.
 | 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
 | 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team; recorded after the Target Plan Fixes E2E, D27) | Haroon |
 | 14b | Your target for the quarter: the manager's My Targets and Team Targets, the rep's My Targets (D23; recorded after the Target Plan Fixes E2E, D27) | Managers, Reps |
-| 15 | Plans come up: the rep builds and submits the plan, the manager approves or rejects it, the reply in the bell (D23) | Managers, Reps |
-| 16 | Quarter-end review → next quarter's plan (D23, D24) | Managers, Reps |
+| 15 | Plan your quarter: the rep builds and submits the plan, the manager approves or rejects it, the reply in the bell (D23, D28) | Managers, Reps |
+| 15b | The manager's own plan: Own Plan, My Team and the whole plan, submitted and approved; Team Plans (D28) | Managers |
+| 15c | The General Manager's own plan: the part Haroon keeps and sells himself, approved by Latheef Bhai (D29; not shared with the team) | Haroon |
+| 16 | Review your team's quarter, then check next quarter's targets and plans (D23, D24, D30) | Managers |
+| 16b | Review your quarter, then revise the next plan (D24, D30) | Sales Staff |
 
 **The trial video (My Work, Rep):** what the screen shows when a Rep signs
 in — the summary tiles (my customers this quarter, high priority, closing

@@ -10,39 +10,50 @@ them up, or session 1 is offered to merge them._
 ## In progress
 - **NOW — Brand Targets per Person plan (archive 15 Dec, Plan & Chore 2).**
   `docs/Brand-Targets-Per-Person-Implementation-Plan.md`: **all three stages
-  approved 16 Dec.** Test plan: Stage 1 run, 2 and 3 not run (Stage 3: P6,
-  P7, steps 33–40; its Won step uses SonoScape, as Critical Care has no Won on Dev):
+  approved 16 Dec and on `main`** (Stage 3 merged 17 Dec, `0b5da3f`). E2E: Stages 1
+  and 2 passed; Stage 3's last steps, 39 and 40, passed 17 Dec:
   `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
-  **Stage 1:** E2E passed and pushed 16 Dec (`106b9c7`). **Stage 2:** Build is on it
-  (step 5 of 7, `c9663c9`, per Build & Test's note); its E2E is Build & Test's, after the merge.
   **Next, in order:**
-  (1) Basheer's go on Stage 3, when he chooses; it starts after Stage 2's last commit.
-  (2) Kozhikode date (19 or 21 Dec), known 17 Dec. UAT cutoff: 18 Dec if it is on
-  19 Dec, else 20 Dec (Basheer, 16 Dec). The plan's "UAT move, 19 Dec" section and the
-  message Build has both assume 18/19 Dec: update the plan, tell Build, once known.
+  (1) Videos, see "Target and plan videos" below.
+  (2) UAT move is Sunday 20 Dec (plan already updated, 17 Dec). Kozhikode probably
+  after Christmas, Bangalore perhaps 22 or 23 Dec (Basheer, 17 Dec); not fixed.
   (3) Yes to a read-only UAT check that Jan–Mar 2027 brand figures exist there.
 - **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
   https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (slug
   `d3919f2d-d3fa-44f7-8706-fb64566f7a2c`, private). Page not changed as of
   16 Dec wind-up; ask whether the call happened. **Fixes proposed, not yet agreed:** item 3 drop "Brand(s)"; 5 best estimate by brand;
   9, 10, 12 add the split by brand; 13 have the split ready; 14 SBU brand targets set on
-  Brand Target Tracking before 13. Kozhikode on 21 Dec suggested (update reaches UAT 19 Dec).
+  Brand Target Tracking before 13.
   Call time needed for the WhatsApp date poll. Meeting decisions (archive
   15 Dec) still to go into `docs/Team-Training-December-Implementation-Plan.md`
   (Plan & Chore 1's file; check who owns it).
-- **Target Plan Fixes and videos 14/14b** (Explainer D23–D27). E2E
-  complete 16 Dec; section J not needed (Basheer): one clean-up after the last
-  Brand Targets stage, then the videos (D6). Build & Test's note has this.
+- **NOW — Target and plan videos 14, 14b, 15, 15b** (Explainer D23–D28; archive
+  17 Dec). 14 (draft 5, Haroon only) and 14b (draft 3) approved 17 Dec and copied
+  up to `Desktop\Cabio\Explainers`. **15b draft 2** (1 min 56 s) and **15 draft 2**
+  (2 min 18 s), built after his reviews, are with Basheer, NOT approved. Both stay in `Desktop\Cabio\Explainers\drafts\` until he says
+  "approved" ("looks good" is not approval). **Next:** his tweaks to both, later
+  (17 Dec: "good as first cut").
+  **Videos 15c (Haroon only), 16 (managers), 16b (Sales Staff; his word, not "Reps"):** started 17 Dec. Dev read
+  (read-only); draft 1 scripts in `docs/explainer-storyboards/15c-…`, `16-…`, `16b-…`,
+  readable copy `Desktop\Cabio\Explainers\drafts\Scripts-15c-16-16b-draft-1.txt`.
+  **15c (script agreed):** draft 1 (1 min 52 s) built 17 Dec, with Basheer, NOT approved; D29. Highlights:
+  `rings15c.py` (helper folder below), capture steps in its `v15c\`.
+  **16, 16b (scripts agreed 17 Dec, with the new Kottayam line in 16 scene 8; split is D30):** all Dev
+  records saved and both plans approved; log under "Progress" in `PLAN-video-16-records.md` (helper folder below; read it first).
+  16 draft 1 (2 min 23 s) built, with Basheer, NOT approved. **Next:** (a) his answer on the KIMS line (16 scene 6,
+  16b scene 5: voice says "did well", screen shows 13 of 20; suggested: "Kollam did well. KIMS Hospital Trivandrum is
+  seven lakh rupees short."); (b) capture tool is stopped: `start` again, he clicks Allow and signs in as Vivek,
+  capture 16b (pattern `rings16.py`, steps in `v16\`).
+  Helper steps: `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`
+  (`rings15_draft2.py`, `rings15b_draft2.py`: the draft 2 changes). Dev records for 14–15c stay until
+  all seven videos are recorded and approved; then clean up (dry run, his yes). The earlier clean-up is done.
+- **17 Dec docs batch** (`stage_docs.py plan2`): shown to him at wind-up; `git log` says whether it was committed.
 - **Duplicate Opportunity warning:** plan Approved, pushed `244cf75`.
   **Next:** Basheer reviews the 22-step test plan; message Build when he
-  says. Fahad's answer (did they know the old Hitha one existed?) awaited:
-  decides an anonymised "Case C" (archive 13 and 14 Dec).
+  says. Fahad's answer received 17 Dec (archive, Plan & Chore 1): no "Case C".
 - **Parked until after the Target Plan Fixes E2E** (Basheer, 12 Dec): (1) the manual rewrite
   (A2–A4, "Target & Coverage Planning"), re-drafted from the screen code;
-  its "warning still calls it short" line changes with fix 1; (2) 14b
-  scene 03 voice line (Arun's ₹15 L own share); (3) EDAN/Maquet voice
-  sample; made-up figures removed afterwards? Videos 15/16 wait for the
-  fixes.
+  its "warning still calls it short" line changes with fix 1.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
   Activities and Opportunities empty boxes with buttons; Opportunity page
   Stakeholders empty box; "Watch the video" in Account Management help).
@@ -60,6 +71,5 @@ them up, or session 1 is offered to merge them._
 - Onboarding research paper and leadership strategy: committed `4283ac3`.
   Open: was the paper's shift to a leadership proposal intended? Next: more
   reviewers' comments, then a formal PDF.
-- Offered, unanswered: builder fix for a draft locked by the player (the
-  stale "ACTIVITY (n)" count: fixed by Build & Test, `77fa45a`).
-  Detail: archive 9 Dec "explainer videos 4 and 5".
+- Offered, unanswered: builder fix for a draft locked by the player
+  (archive 9 Dec "explainer videos 4 and 5").

@@ -1,0 +1,606 @@
+{
+  "id": "15b-managers-own-plan",
+  "title": "The manager's own plan",
+  "footer_label": "Quarter cycle: The manager's own plan",
+  "output_filename": "15b-Managers-Own-Plan-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Managers only: a rep can't see the manager's own plan in the app (Explainer plan D23). Haroon's screen is not shown; the voice says he approves.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "The manager's own plan",
+      "body": "For Managers",
+      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once managers have passed their targets on to their reps, they can start planning too. In this video, we will see how a manager makes their own plan in the app, with their team's figure in it, and sends it up for approval.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Your plan covers your team",
+      "bullets": [
+        "My Team: passed on to your reps",
+        "Own Plan: what you sell yourself",
+        "Together, your target"
+      ],
+      "voiceover": "A manager's plan has two parts. My Team is the part you passed on to your reps. Own Plan is the part you will sell yourself. Together, they should reach your target.",
+      "pad_after": 0.3,
+      "bullet_fracs": [
+        0.21,
+        0.47,
+        0.725
+      ]
+    },
+    {
+      "id": "02a_open_menu",
+      "kind": "app",
+      "kicker": "1 · MANAGER · MENU",
+      "title": "Open the planning screen",
+      "screenshot": "00_arun_home.png",
+      "voiceover": "Arun Adarsh opens the menu,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02b_menu_planning",
+      "kind": "app",
+      "kicker": "1 · MANAGER · MENU",
+      "title": "Open the planning screen",
+      "screenshot": "01_arun_menu.png",
+      "voiceover": "and taps Target and Coverage Planning.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              820,
+              536,
+              921
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          400,
+          1020
+        ],
+        "end_pt": [
+          290,
+          870
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02c_my_plans",
+      "kind": "app",
+      "kicker": "1 · MANAGER · MY PLANS",
+      "title": "Start your plan",
+      "screenshot": "02_arun_my_plans.png",
+      "voiceover": "He picks January to March 2027 and the My Plans tab. Then he taps Plan.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.07,
+          "end_frac": 0.4,
+          "boxes": [
+            [
+              52,
+              280,
+              408,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.44,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              231,
+              506,
+              482,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.74,
+          "end_frac": 1,
+          "boxes": [
+            [
+              566,
+              752,
+              718,
+              837
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          500,
+          960
+        ],
+        "end_pt": [
+          642,
+          794
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02_plan_opens",
+      "kind": "app",
+      "kicker": "1 · PLAN & COVERAGE",
+      "title": "What is left for you",
+      "screenshot": "01_arun_plan_open.png",
+      "voiceover": "The line at the top adds it up: his target is sixty lakh rupees, forty five is passed on, and fifteen is left for him.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.24,
+          "end_frac": 0.47,
+          "boxes": [
+            [
+              36,
+              140,
+              312,
+              196
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.484,
+          "end_frac": 0.67,
+          "boxes": [
+            [
+              312,
+              140,
+              586,
+              196
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.7,
+          "end_frac": 1,
+          "boxes": [
+            [
+              36,
+              188,
+              334,
+              244
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "03a_find_customer",
+      "kind": "app",
+      "kicker": "2 · OWN PLAN",
+      "title": "Your own customers",
+      "screenshot": "02b_arun_customer_search.png",
+      "voiceover": "Under Own Plan, he adds his own customer, Aster Medicity,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.09,
+          "end_frac": 0.3,
+          "boxes": [
+            [
+              52,
+              266,
+              250,
+              346
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.31,
+          "end_frac": 0.59,
+          "boxes": [
+            [
+              70,
+              476,
+              710,
+              580
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.6,
+          "end_frac": 1,
+          "boxes": [
+            [
+              70,
+              590,
+              710,
+              704
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          560,
+          800
+        ],
+        "end_pt": [
+          300,
+          644
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_own_plan",
+      "kind": "app",
+      "kicker": "2 · OWN PLAN",
+      "title": "Your own customers",
+      "screenshot": "02_arun_own_plan.png",
+      "voiceover": "for fifteen lakh rupees. The brand amount, EDAN fifteen, is already filled in, from what is left for him.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.26,
+          "boxes": [
+            [
+              386,
+              704,
+              688,
+              838
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.285,
+          "end_frac": 0.69,
+          "boxes": [
+            [
+              70,
+              1124,
+              706,
+              1230
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.7,
+          "end_frac": 1,
+          "boxes": [
+            [
+              36,
+              188,
+              334,
+              244
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_my_team",
+      "kind": "app",
+      "kicker": "3 · MY TEAM",
+      "title": "Your team's figure",
+      "screenshot": "03_arun_my_team.png",
+      "voiceover": "My Team is filled in too, from the targets he gave his reps: EDAN thirty and Maquet fifteen, forty five lakh rupees.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.43,
+          "boxes": [
+            [
+              48,
+              452,
+              732,
+              630
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.44,
+          "end_frac": 0.53,
+          "boxes": [
+            [
+              52,
+              628,
+              728,
+              736
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.555,
+          "end_frac": 0.69,
+          "boxes": [
+            [
+              52,
+              738,
+              728,
+              840
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.7,
+          "end_frac": 1,
+          "boxes": [
+            [
+              330,
+              942,
+              728,
+              1014
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_whole_plan",
+      "kind": "app",
+      "kicker": "4 · WHOLE PLAN",
+      "title": "Both parts added up",
+      "screenshot": "04_arun_whole_plan.png",
+      "voiceover": "Whole plan adds the two up: sixty lakh rupees, the same as his target. He taps Submit for approval.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.21,
+          "boxes": [
+            [
+              52,
+              1186,
+              728,
+              1314
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.22,
+          "end_frac": 0.64,
+          "boxes": [
+            [
+              108,
+              1340,
+              728,
+              1446
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.675,
+          "end_frac": 1,
+          "boxes": [
+            [
+              395,
+              1522,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          420,
+          1380
+        ],
+        "end_pt": [
+          570,
+          1595
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06a_submitted",
+      "kind": "app",
+      "kicker": "5 · MY PLANS",
+      "title": "It goes for approval",
+      "screenshot": "04b_arun_submitted.png",
+      "voiceover": "It goes to Haroon Sidheeq, the person he reports to.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 1,
+          "boxes": [
+            [
+              60,
+              874,
+              412,
+              938
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06b_bell",
+      "kind": "app",
+      "kicker": "5 · NOTIFICATIONS",
+      "title": "Your plan is approved",
+      "screenshot": "05a_arun_bell.png",
+      "voiceover": "When Haroon approves it, Arun gets a notification,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.37,
+          "end_frac": 1,
+          "boxes": [
+            [
+              46,
+              198,
+              734,
+              354
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          560,
+          520
+        ],
+        "end_pt": [
+          390,
+          270
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_approved",
+      "kind": "app",
+      "kicker": "5 · MY PLANS",
+      "title": "Your plan is approved",
+      "screenshot": "05_arun_approved.png",
+      "voiceover": "and My Plans shows sixty lakh rupees, Approved.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.06,
+          "end_frac": 0.26,
+          "boxes": [
+            [
+              400,
+              506,
+              652,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.275,
+          "end_frac": 0.57,
+          "boxes": [
+            [
+              60,
+              822,
+              282,
+              882
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.58,
+          "end_frac": 1,
+          "boxes": [
+            [
+              60,
+              874,
+              322,
+              938
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "07_team_plans",
+      "kind": "app",
+      "kicker": "6 · TEAM PLANS",
+      "title": "Check your reps' plans",
+      "screenshot": "06b_arun_team_plans_reps.png",
+      "voiceover": "On the Team Plans tab, he can check his reps. Their plans add up to forty five lakh rupees, matching his team figure.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 0.19,
+          "boxes": [
+            [
+              348,
+              506,
+              626,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.2,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              94,
+              1296,
+              720,
+              1682
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.43,
+          "end_frac": 1,
+          "boxes": [
+            [
+              28,
+              794,
+              752,
+              900
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "08_outcome",
+      "kind": "outcome",
+      "kicker": "BEFORE EACH QUARTER",
+      "title": "Things to remember",
+      "bullets": [
+        "Pass your target on first.",
+        "Plan your own customers for the rest.",
+        "Check Team Plans."
+      ],
+      "bullet_fracs": [
+        0.14,
+        0.365,
+        0.625
+      ],
+      "voiceover": "Things to remember. Pass your target on to your reps first. Then plan your own customers for what is left. And check Team Plans, so your reps' plans match your team figure.",
+      "pad_after": 0.55
+    }
+  ]
+}
