@@ -11,10 +11,15 @@ export function lakhs(v: string | null): string {
   return v === null ? DASH : formatLakhs(parseFloat(v));
 }
 // A person's Target cell. The General Manager has no personal target (BR-PL-12),
-// so theirs reads "Same as SBU target" instead of a dash (Basheer, 4 Nov).
-export const SAME_AS_SBU_TARGET = "Same as SBU target";
-export function personTarget(p: { target_lakhs: string | null; is_general_manager: boolean }): string {
-  return p.target_lakhs === null && p.is_general_manager ? SAME_AS_SBU_TARGET : lakhs(p.target_lakhs);
+// so theirs shows the SBU's target with "Same as SBU target" under it (Basheer,
+// 2026-12-17; the words alone from 4 Nov).
+export function personTarget(
+  p: { target_lakhs: string | null; is_general_manager: boolean },
+  sbuTarget: string | null,
+): { value: string; note?: string } {
+  return p.target_lakhs === null && p.is_general_manager
+    ? { value: lakhs(sbuTarget), note: "Same as SBU target" }
+    : { value: lakhs(p.target_lakhs) };
 }
 // A rejected plan counts nothing; an earlier approved total is shown as text
 // only (Target Plan Fixes D10). Null when there is nothing to say.

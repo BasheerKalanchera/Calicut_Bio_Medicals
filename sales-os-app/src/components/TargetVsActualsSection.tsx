@@ -179,7 +179,7 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
       />
       {yearData && <TargetVsActualsYear data={yearData} isTeamView={isTeamView} sbuName={sbuName} />}
       {data && openPerson && (
-        <TargetVsActualsPerson person={openPerson} periodLabel={formatPlanningPeriod(period)} onBack={() => setPersonId(null)} />
+        <TargetVsActualsPerson person={openPerson} sbuTarget={data.sbu_row?.target_lakhs ?? null} periodLabel={formatPlanningPeriod(period)} onBack={() => setPersonId(null)} />
       )}
       {data && !openPerson && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
@@ -210,7 +210,9 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
                   <TocCell label="Won %"><WonBar wonPct={row.percent_of_target} basis="of target" /></TocCell>
                 </TocRow>
               ))}
-              {tree.map(({ person: p, depth, managerName }) => (
+              {tree.map(({ person: p, depth, managerName }) => {
+                const target = personTarget(p, data.sbu_row?.target_lakhs ?? null);
+                return (
                 <TocRow key={p.user_id} indent={depth}>
                   <TocCell title>
                     <ButtonBase
@@ -221,7 +223,10 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
                     </ButtonBase>
                     {managerName && <Box sx={{ ...noteSx, fontWeight: 400 }}>reports to {managerName}</Box>}
                   </TocCell>
-                  <TocCell label="Target" align="right" sx={numCellSx}>{personTarget(p)}</TocCell>
+                  <TocCell label="Target" align="right" sx={numCellSx}>
+                    {target.value}
+                    {target.note && <Box sx={{ ...noteSx, fontWeight: 400 }}>{target.note}</Box>}
+                  </TocCell>
                   <TocCell label="Won (paid)" align="right" sx={numCellSx}>
                     {lakhs(p.won_lakhs)}
                     {/* A manager's Won is their team's; their own part sits beside it (D8). */}
@@ -233,7 +238,8 @@ export default function TargetVsActualsSection({ onPersonOpenChange }: Props) {
                     <WonBar wonPct={p.percent_of_target} basis={`of plan ${lakhs(p.planned_lakhs)}`} emptyText={rejectedNote(p) ?? "No approved plan"} />
                   </TocCell>
                 </TocRow>
-              ))}
+                );
+              })}
             </TableOrCards>
           </Box>
           <NoPoDateNote count={data.no_po_date_count} />

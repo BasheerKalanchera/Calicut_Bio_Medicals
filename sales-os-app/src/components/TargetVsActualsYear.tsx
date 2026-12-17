@@ -60,13 +60,18 @@ export default function TargetVsActualsYear({ data, isTeamView, sbuName }: { dat
               <TocCell label="Won % of target"><WonBar wonPct={row.percent_of_target} /></TocCell>
             </TocRow>
           ))}
-          {tree.map(({ person: p, depth, managerName }) => (
+          {tree.map(({ person: p, depth, managerName }) => {
+            const target = personTarget(p, data.sbu_row?.target_lakhs ?? null);
+            return (
             <TocRow key={p.user_id} indent={depth}>
               <TocCell title>
                 {p.display_name}
                 {managerName && <Box sx={{ ...noteSx, fontWeight: 400 }}>reports to {managerName}</Box>}
               </TocCell>
-              <TocCell label="Target so far" align="right" sx={numCellSx}>{personTarget(p)}</TocCell>
+              <TocCell label="Target so far" align="right" sx={numCellSx}>
+                {target.value}
+                {target.note && <Box sx={{ ...noteSx, fontWeight: 400 }}>{target.note}</Box>}
+              </TocCell>
               <TocCell label="Won (paid) so far" align="right" sx={numCellSx}>
                 {lakhs(p.won_lakhs)}
                 {/* A manager's Won is their team's; their own part sits beside it (D8). */}
@@ -75,7 +80,8 @@ export default function TargetVsActualsYear({ data, isTeamView, sbuName }: { dat
               <TocCell label="PO received so far" align="right" sx={numCellSx}>{lakhs(p.po_received_lakhs)}</TocCell>
               <TocCell label="Won % of target"><WonBar wonPct={p.percent_of_target} /></TocCell>
             </TocRow>
-          ))}
+            );
+          })}
         </TableOrCards>
       </Box>
     </Box>

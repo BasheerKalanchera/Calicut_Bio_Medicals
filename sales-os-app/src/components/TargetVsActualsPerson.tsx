@@ -95,13 +95,16 @@ function notSplitByBrand(person: TargetVsActualPerson): boolean {
 
 export default function TargetVsActualsPerson({
   person,
+  sbuTarget,
   periodLabel,
   onBack,
 }: {
   person: TargetVsActualPerson;
+  sbuTarget: string | null;
   periodLabel: string;
   onBack: () => void;
 }) {
+  const target = personTarget(person, sbuTarget);
   const wonPct = ratio(person.won_lakhs, person.target_lakhs);
   const hasBrandRows = person.brands.length > 0 || notSplitByBrand(person);
   const rejected = rejectedNote(person);
@@ -137,7 +140,7 @@ export default function TargetVsActualsPerson({
       </Box>
 
       <TileGrid columns={3}>
-        <TileCell><StatTile inGrid label="Target" value={personTarget(person)} /></TileCell>
+        <TileCell><StatTile inGrid label="Target" value={target.value} sublabel={target.note} /></TileCell>
         <TileCell>
           <StatTile inGrid label="Won (paid)" value={lakhs(person.won_lakhs)} sublabel={`${person.own_won_lakhs !== null ? `own ${lakhs(person.own_won_lakhs)} · ` : ""}PO received ${lakhs(person.po_received_lakhs)}`} />
         </TileCell>
