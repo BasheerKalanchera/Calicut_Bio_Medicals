@@ -1,6 +1,9 @@
 # Team Training, December 2026 — Implementation Plan
 
-**Status:** Approved, 2026-12-08 (Basheer).
+**Status:** Approved, 2026-12-08 (Basheer). The December meetings (D17–D22
+and "Tentative: the December meetings" in section 1) are tentative until
+Haroon agrees (Basheer, 2026-12-17). Until then D2, D3, D11, D12, D14 and
+D16 stand as written.
 **Traceability rows:** none; training, no app change in this plan.
 **Design / discussion:** chat with Basheer, 8 Dec 2026; Backlog "Adoption
 first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
@@ -67,6 +70,30 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
   Videos 1, 2 and 3 are made after the Target Plan Fixes E2E (15 Dec).
   The best-practice note (D8) is not sent yet: Target and Plan setting
   best practices are added to it first — Basheer, 2026-12-15
+- D17 (tentative, for Haroon). One meeting per person, by place, reps and
+  Area Managers together: the Bangalore and Mangalore teams in Bangalore,
+  all Kerala teams in Kozhikode. They replace D16's two Part A meetings,
+  D11's two sittings and the separate sessions of D2, D3 and D12 —
+  Basheer, 2026-12-17
+- D18 (tentative, for Haroon). A managers-only online call comes first, for
+  all Area Managers with Haroon: setting reps' targets, making their own
+  plan, approving or returning a plan. Managers set their reps' real
+  targets on UAT after the call, before the meeting — Basheer, 2026-12-17
+- D19 (tentative, for Haroon). Order of the meeting: (1) targets and plans,
+  (2) everyday work in the app with the overdue clean-up, (3) Part C,
+  reviewing the team, for managers only, after the reps leave —
+  Basheer, 2026-12-17
+- D20 (tentative, for Haroon). Targets and plans stay private: only made-up
+  figures on the shared screen, shown on Dev; real figures only on each
+  person's own phone; no figures read out; help and approvals one to one —
+  Basheer, 2026-12-17
+- D21 (tentative, for Haroon). Each rep's own figures (D14) are not shown
+  in the meeting; Basheer shares them with each rep privately. The UAT read
+  for the list is asked for separately — Basheer, 2026-12-17
+- D22 (tentative, for Haroon). Dates: managers' call Monday 21 Dec;
+  Bangalore Wednesday 23 Dec; Kozhikode after Christmas, if possible by
+  31 Dec, so Kerala starts the quarter with targets and plans. All depend
+  on the UAT move of Sunday 20 Dec — Basheer, 2026-12-17
 
 ## Figures and sources
 
@@ -155,6 +182,35 @@ Step 5 gets the most time: open next actions are the largest problem
 
 Part A on UAT with each person's own data, including a real customer a
 rep wants to add (D10). Parts B and C as planned for Sessions 2a and 2b.
+
+### Tentative: the December meetings (D17–D22, for Haroon to agree)
+
+1. **Sunday 20 Dec:** UAT move, which brings the new targets and plans
+   screens.
+2. **By Monday 21 Dec, before the call:** Haroon enters each manager's
+   January–March 2027 target on UAT, so each sees it privately.
+3. **Monday 21 Dec, managers' call, online:** about an hour (estimate).
+   Basheer shares the screen, with made-up figures on Dev.
+4. **By Tuesday 22 Dec evening:** managers set their reps' targets on UAT;
+   Haroon checks that every rep has one. The Kerala managers have until
+   the Kozhikode meeting. A late manager sets them at the start of the
+   meeting, on their own phone.
+5. **A day or two before each meeting:** Basheer sends each rep their own
+   figures privately.
+6. **Wednesday 23 Dec, Bangalore; Kozhikode after Christmas:**
+   - Everyone: targets and plans, then each rep builds their own plan on
+     their own phone.
+   - Everyone: everyday work in the app (Part A) and the overdue clean-up.
+     There isn't time for all 11 steps in full; the videos cover the rest.
+   - Managers only, after the reps leave: Part C, about 45 minutes
+     (estimate).
+
+**Risks:** if the UAT move slips, the call and the Bangalore meeting move
+too. If Kozhikode slips into January, Kerala starts the quarter without
+plans.
+
+**For Haroon to settle:** whether he agrees to the order and the dates; the
+Kozhikode date; whether he can enter the managers' targets by Monday.
 
 ### On a phone
 

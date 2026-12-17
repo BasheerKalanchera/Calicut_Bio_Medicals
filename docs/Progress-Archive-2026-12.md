@@ -2242,6 +2242,7 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Training plan: new decisions drafted in chat, not agreed, plan not edited. D17: two meetings by place, all Kerala teams in Kozhikode (19 or 21 Dec), Bangalore and Mangalore teams in Bangalore (22 or 23 Dec; 21 Dec only if Kozhikode is on the 19th). D18: each meeting in two parts, reps and Area Managers together: (1) Jan–Mar 2027 targets and plans, managers setting reps' targets first; (2) everyday work in the app with the overdue clean-up. D19: briefing call 16 Dec, and Target Plan Fixes on UAT before the meetings. These would replace D2, D3, D11 and D12 (managers setting targets first stays).
 - Asked, not answered: do these meetings replace D16's two Part A meetings (suggested yes); team review, Part C, in a short online session in January (suggested); each rep's own figures, D14, at the meeting (suggested yes; needs a read-only UAT run, asked separately).
 - The plan's "by brand" for a person's targets was wrong for the app as of 15 Dec. Brand Targets per Person Stage 1 (E2E passed on Dev, `106b9c7`) makes it right once on UAT, so correct it only if Stage 1 misses the move.
+
 ## 2026-12-16 — Brand Targets per Person, Stage 2 on `main` and Dev (Build)
 - Basheer approved merge, push and migration. `main` at `eca86b4`; on it 2021 server tests passed, 10 skipped, type check clean, 108 screen tests passed.
 - Migration 0074 applied to Dev by Basheer; `alembic current` = `0074 (head)`. `Physical-Schema.sql` regenerated: one new column and its check.
@@ -2287,6 +2288,23 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
   rows) and 29 bell notifications. All other rows checked unchanged; Fahad's
   Imaging Jan–Mar 2027 plan and Medion's ₹10 L stay. Read back after. UAT not
   touched. Videos 14 and 14b (Explainer plan D27) no longer wait on this.
+## 2026-12-17 — UAT backup and weekly documentation tidy-up (Plan & Chore 1)
+- UAT backup `cabio_uat_2026-12-17_0557.dump` (1,193,052 bytes, 537 entries,
+  readable); oldest, `cabio_uat_2026-12-03_0615.dump`, removed by the
+  keep-14 rule. Drive copy done (Basheer).
+- Documentation tidy-up: 19 found, 10 fixed on Basheer's yes, 9 left; broken
+  links 33 → 32. Details: `docs/Doc-Integrity-Sweep-Log.md`, 17 Dec line. Six
+  "waiting on people" questions put to Basheer, not answered yet.
+- The Kozhikode meeting date is still undecided (Basheer, 17 Dec).
+- **Fahad's answer on the second Hitha Opportunity (via Basheer, 17 Dec):**
+  Fahad entered the new Opportunity without looking at the customer's
+  Opportunities first to check whether one was already there. This answers
+  the question sent 14 Dec ("Waiting for his answers", Plan & Chore 2 entry).
+  Lesson goes to the team as one line in Haroon's best-practice note (step 3,
+  "Add an Opportunity"; no names), in place of a separate "Case C" (Basheer,
+  17 Dec). Note not sent yet. Plan & Chore 2 not messaged (Basheer: busy
+  recording videos); its note still says the answer is awaited.
+
 ## 2026-12-17 — Explainer Videos 14, 14b, 15, 15b: scripts, and Video 14 drafts (Plan & Chore 2)
 - Scripts for all four agreed with Basheer and written (not yet committed).
   14: General Manager sets the targets; 14b: managers and reps find theirs;
@@ -2463,3 +2481,17 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - Target vs Actuals then showed the expected figures: team 33 of 50 (66%), Vivek 24 of 40 (60%), EDAN 11 of 25, Maquet 13 of 15.
 - These records change the starting values for Vivek and Arun in the My Work redesign test plan (section F). Basheer, told: "no worries", My Work E2E will be done before any re-recording; no message sent. The plan's step P4 re-checks the counts.
 - 16 draft 1: 2 min 23 s, 43 frames checked by eye, sound not listened to. With Basheer, not approved.
+## 2026-12-17 — My Work goes to Build; December meetings, tentative plan (Plan & Chore)
+- My Work redesign: E2E test plan written (40 steps, none run). "All" in My
+  Opportunities: highest chance first, then highest value, On Hold last
+  (plan D17, Basheer). Build builds and merges it, Build & Test runs the E2E
+  (Basheer). Both files pushed (`0c60827`). Basheer passed the message to
+  Build himself; it has started building. It first said "Friday 19 Dec";
+  Friday is 18 Dec, and Basheer was told.
+- December meetings: Basheer asked how targets and plans stay confidential
+  in a joint meeting, wanted the team review in the same meeting, and will
+  share each rep's figures privately. The managers' session online before
+  the meeting was also Basheer's idea. Written as tentative D17–D22 in
+  `docs/Team-Training-December-Implementation-Plan.md`; they replace the
+  16 Dec drafts. A message to Haroon with four questions was shown for
+  Basheer to send; not known to be sent.

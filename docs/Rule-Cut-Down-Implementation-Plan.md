@@ -1,6 +1,7 @@
 # Rule Cut-Down — Implementation Plan
 
-**Status:** Draft, 2026-12-14.
+**Status:** In progress; paused 15 Dec 2026 until next week (Basheer).
+Progress: `docs/Process-Improvements.md` "For the next review" item 2.
 **Traceability rows:** none (harness work, not a product feature).
 **Design / discussion:** `docs/Process-Improvements.md` "For the next
 review" item 2 (13 Dec); Basheer 14 Dec: "There are too many written rules

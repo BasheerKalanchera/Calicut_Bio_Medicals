@@ -137,8 +137,8 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
 * **A rejected plan counts ₹0** on every screen until it is sent again. If an
   earlier version was approved, its total shows as text only ("Rejected — last
   approved ₹160 L", made-up figure); it isn't counted and no old brand split
-  is kept. *(Target Plan Fixes D10, Basheer, 2026-12-12. Built on the Build
-  branch, reaches Dev at the merge.)*
+  is kept. *(Target Plan Fixes D10, Basheer, 2026-12-12. On `main`
+  and Dev since 15 Dec 2026.)*
 * **A rejected plan counts as not submitted** (the "N of M haven't
   submitted" line), including a rejected revision, until it is sent again.
   *(Basheer, 2026-12-14)*
@@ -230,7 +230,7 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   brand". On the General Manager's page the column is "SBU target" (the SBU's
   brand targets), and only Admin and the General Manager see it, because only
   they can read brand targets. *(Brand Targets per Person D19, D34; Basheer,
-  2026-12-16. Built on the Build branch, reaches Dev at the merge.)*
+  2026-12-16. On `main` since 17 Dec 2026 (`0b5da3f`).)*
 * **Target vs Actuals, Year view:** it shows only Target so far, Won
   (paid) so far, PO received so far and Won % of target, for the Company, SBU or "Your team"
   row and each person, counted from the first quarter whose targets count
@@ -240,8 +240,8 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   (labelled "of plan"); the Company, SBU and team rows use Won ÷ target
   Likely finish is not shown anywhere on Target vs Actuals.
   (Target vs Actuals Redesign D2, D3, D6; Basheer, 2026-10-29. Simpler
-  table D2–D7, D10; Basheer, 2026-10-31. Built on the Build branch,
-  reaches Dev at the merge.)
+  table D2–D7, D10; Basheer, 2026-10-31. On UAT since
+  10 Nov 2026.)
 * **Origin:** Annual Target Planning D30, D33, D35, D45, D49, D57, D61, D62
   (Basheer, 2026-10-19 to 2026-10-21). Build: same plan.
 
@@ -256,7 +256,7 @@ the matrix; for an edit that changes no rule (e.g. a typo), add
   that quarter, reps included; a shared Opportunity counts once, at full value
   (BR-FIN-09). Quarters before Oct–Dec 2026 show a dash. Gap stays target less
   team committed. *(Brand Targets per Person D20, D33; Basheer, 2026-12-16.
-  Built on the Build branch, reaches Dev at the merge.)*
+  On `main` since 17 Dec 2026 (`0b5da3f`).)*
 * **Manager with no figure** (no plan, a draft, or rejected): their reps'
   plans still don't count. Team Plans shows "Figure: not sent yet" in the
   manager's row with the reps' plans and their status listed under it, and
@@ -1060,7 +1060,7 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
 
 # 9. Reporting Rules
 
-### BR-REP-01: Sales Loss Report (built 2026-11-26 on the Build branch; manual E2E pending)
+### BR-REP-01: Sales Loss Report (built 2026-11-26; manual E2E passed on Dev 2026-11-28, 38 of 38)
 * **Lists:** every Lost Opportunity, with or without a product line.
 * **Who sees what:** as on the other reports — a rep sees their own, an Area Manager their own and their team's, SBU Manager, General Manager and Admin everyone's in their reach.
 * **Period:** by closed date: This Month, This Quarter (shown first) or All Time. A Lost Opportunity with no closed date shows only under All Time.

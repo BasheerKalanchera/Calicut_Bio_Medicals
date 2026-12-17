@@ -135,7 +135,11 @@ Jul or Oct (line 555). Open: does SonoScape want monthly targets and plans
 (large change), or only a monthly review of Won against target (a
 reporting change)? Ask Pranav, alongside his checklist.
 
-### My Work as the rep's daily cockpit — three tabs with drop-downs — parked until Haroon agrees (Basheer, 2026-12-10)
+### My Work as the rep's daily cockpit — three tabs with drop-downs — being built (Basheer, 2026-12-10)
+
+**17 Dec 2026:** Haroon agreed; plan approved and with the Build session:
+`docs/My-Work-Redesign-Implementation-Plan.md`. The text below is the
+original idea; the plan wins.
 
 Today My Work's Next Actions tab shows only next actions that are overdue or
 due by Sunday, so a rep can't see later work there; the Opportunities tab
@@ -150,7 +154,10 @@ in-app help change with it (Explainer Videos plan D6). Found while
 planning explainer video 3 (Plan & Chore 2, 10 Dec). Week end: Sunday
 (`backend/app/domains/reporting/service.py:448`).
 
-### Visit compliance on My Customers — with the My Work cockpit, after adoption (Basheer, 2026-12-10)
+### Visit compliance on My Customers — with the My Work cockpit, being built (Basheer, 2026-12-10)
+
+**17 Dec 2026:** the "Behind plan" mark is part of
+`docs/My-Work-Redesign-Implementation-Plan.md`.
 
 Each hospital on an approved plan has a planned visit frequency (Weekly,
 Bi-weekly, Monthly, Quarterly, As needed), but no screen compares it with
