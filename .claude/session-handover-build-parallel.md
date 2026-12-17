@@ -7,19 +7,13 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT — Stage 3 built; merge waits for Stage 2's E2E and Basheer's go
-- Steps 1–4 done: `934642c`, `61e8fca`, review fix `ffc2506` (pushed,
-  branch), docs `34ae150` (pushed, branch). No migration.
-- Next: nothing to build. Wait for Stage 2's E2E to pass and Basheer's go,
-  then merge (`/build` "The merge"). After the merge Build & Test runs P6, P7, steps 33–40.
+## NEXT — Stage 3 merged; nothing to build
+- Brand Targets per Person, Stage 3: on `main` (`0b5da3f`) and pushed, 17
+  Dec, on Basheer's go. No migration. Records: the docs commit after it.
+- Its E2E (P6, P7, steps 33–40) is Build & Test's, not started. Build & Test
+  has not been told of the merge.
 - UAT cutoff moved (Progress-Archive 16 Dec, Plan & Chore): 18 Dec or 20
   Dec, by the Kozhikode meeting date; the plan doesn't say this yet.
-- Brand Targets per Person, Stage 2: on `main` (`eca86b4`) and Dev, 16 Dec;
-  0074 applied to Dev (`alembic current` = 0074). Its E2E (P3–P5, steps
-  20–32) is Build & Test's; due by the evening of 18 Dec. Records and
-  schema committed and pushed, `ce4c0e3`. Basheer is sending Build & Test
-  the E2E message themselves; don't send one.
-- Don't remove plans on Dev (test plan P4 needs their yes).
 - Target Plan Fixes: merged 15 Dec, now Build & Test's.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".

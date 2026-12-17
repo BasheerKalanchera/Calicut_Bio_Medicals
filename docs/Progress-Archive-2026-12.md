@@ -2265,3 +2265,8 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 
 ## 2026-12-17 — Brand Targets per Person, Stage 2 pop-up changes pushed (Build & Test)
 - `e468501` on `main`: the D39 layout and the phone fix. Checks before it: 2021 server tests passed, 10 skipped; 108 screen tests passed; type check clean; lint 0 errors.
+## 2026-12-17 — Brand Targets per Person, Stage 3 on `main` (Build)
+- On Basheer's go, after Stage 2's E2E passed: `main` brought into the Build branch (`0b5da3f`), then `main` moved to it and pushed. No migration.
+- On the merged code: 2031 server tests passed, 10 skipped; 108 screen tests passed; type check clean; lint 0 errors.
+- Text clashes in the plan's Status line and this file settled keeping both sides. Another session's two unsaved blank lines here were set aside for the merge and put back (one was already in the merged copy).
+- Next: Build & Test runs P6, P7 and steps 33–40. Nothing of Stage 3 seen on screen yet.

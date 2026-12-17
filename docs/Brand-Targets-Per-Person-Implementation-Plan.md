@@ -3,8 +3,8 @@
 **Status:** Approved — Basheer, 2026-12-16 (each stage under its own heading
 in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
 on `main` and Dev, E2E passed 16 Dec (`e468501`); Stage 3 built
-16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`) on the
-Build branch, not on `main`, E2E not run. Three stages (Basheer, 15 Dec,
+16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`), on
+`main` 17 Dec (`0b5da3f`), E2E not run. Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
 18 Dec. Backup: Target Plan Fixes alone.
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
@@ -196,6 +196,8 @@ Stops working on Dev meanwhile: nothing.
 
 **E2E, Stage 3:** P6, P7 and steps 33–40 in
 `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
+
+**Built:** `934642c` ("Won (paid)"), `61e8fca` (Target column), `ffc2506` (review fix), 16 Dec 2026, on the Build branch; merged to `main` (`0b5da3f`) 17 Dec. No migration.
 
 ### UAT move, 19 Dec
 
