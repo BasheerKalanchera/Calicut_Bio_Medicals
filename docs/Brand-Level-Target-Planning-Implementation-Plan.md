@@ -38,7 +38,8 @@ numbers can be checked against what each brand actually gave.
    Implementation-Plan.md` decision #1). Each person keeps typing in their own
    number and now also tags it by brand; the system adds those up. Haroon
    compares the total against the brand's own number himself — the system
-   doesn't allocate or push anything down.
+   doesn't allocate or push anything down. Replaced 16 Dec 2026: brands now
+   flow down (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D7).
 
 ## Decision — resolved 2026-09-20 (was "still open")
 

@@ -175,7 +175,8 @@ this replan: D8, D12, D12a, D14.
   hand, with a warning while they don't add up to the SBU's quarter. The
   same for reps under D30: one total per rep per quarter, with a warning
   while they don't add up to the Area Manager's target — Basheer,
-  2026-10-19.
+  2026-10-19. "Not per brand" replaced 15 Dec 2026
+  (`docs/Brand-Targets-Per-Person-Implementation-Plan.md` D1).
 - D34. Area Managers no longer see the SBU target, only their own (D26);
   they have seen it since 16 Oct (migration 0061) — Basheer, 2026-10-19.
 - D35. Reps see their own quarterly target (D30) only, not their Area

@@ -29,6 +29,8 @@ session edits this note._
 - Dev DB session pool hit its 15-connection limit (16 Dec); watch for errors.
 - No UAT connection without Basheer's yes.
 - Dev Jan–Mar 2027 clean-up done 17 Dec (Target Plan Fixes J; that E2E is
-  now 44 of 44). Docs not committed yet. Videos 14/14b can be recorded.
-- D18–D23 are Basheer's to decide.
+  now 44 of 44). Docs pushed (`9cf10b3`). Videos 14/14b can be recorded.
+  Basheer relays that to Plan & Chore 2 (17 Dec); nothing for us to send.
+- Brand Targets plan section 5: Brand-Level plan decision 3 and Annual plan
+  D33 marked replaced 17 Dec (Basheer's yes); not committed yet.
 - Chrome: Claude's tab group closed (17 Dec).
