@@ -122,6 +122,16 @@ describe("My Work", () => {
     expect(screen.queryByRole("combobox")).toBeNull();
   });
 
+  it("counts a customer's next action due today as overdue", async () => {
+    const [row] = response.planned_customers.rows;
+    vi.mocked(getWeeklyFollowup).mockResolvedValue({
+      ...response,
+      planned_customers: { count: 1, rows: [{ ...row, next_action_due: "2026-12-17T10:00:00+05:30" }] },
+    });
+    open();
+    expect(await screen.findByText("1 never visited · 1 behind plan · 1 overdue next action")).toBeInTheDocument();
+  });
+
   it("opens My Opportunities on All and counts every choice", async () => {
     open();
     await screen.findByText(/never visited/);

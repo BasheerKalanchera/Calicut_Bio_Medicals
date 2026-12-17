@@ -223,7 +223,7 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
   const neverVisited = customerRows.filter((r) => !r.last_visit_date).length;
   const behindPlan = customerRows.filter((r) => r.behind_plan).length;
   const overdueCustomers = data
-    ? customerRows.filter((r) => r.next_action_due && dayjs(data.today).diff(dayjs(r.next_action_due).format("YYYY-MM-DD"), "day") > 0).length
+    ? customerRows.filter((r) => r.next_action_due && dayjs(data.today).diff(dayjs(r.next_action_due).format("YYYY-MM-DD"), "day") >= 0).length
     : 0;
 
   return (
