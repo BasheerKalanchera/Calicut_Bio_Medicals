@@ -21,16 +21,14 @@ session edits this note._
 
 ## NOW — Brand Targets per Person: all three stages passed E2E (17 Dec)
 - Stage 3's D40 fix pushed (`79f4ee9`). Stage 3 paperwork (plan, test plan,
-  Archive, this note) edited; docs commit proposed, waiting for Basheer's yes.
-- Next: nothing left to build or test here; J (below) may now be offered.
+  Archive, this note) committed and pushed (`62fbbde`, 17 Dec).
+- Next: nothing left to build or test here.
 - UAT: with the 19 Dec full move (0073, 0074 on Dev). Then UAT-User-Manual
   "Make your quarterly plan" step 3, "Customers" → "Split by Customers".
 - Asked Basheer to glance at the pop-up on a real phone (not a condition).
 - Dev DB session pool hit its 15-connection limit (16 Dec); watch for errors.
 - No UAT connection without Basheer's yes.
-- **Clean-up now due** (Brand Targets per Person D6): one clean-up of the
-  Jan–Mar 2027 test targets and plans on Dev, then videos 14 and 14b. It
-  stands in for Target Plan Fixes J (E2E 43 of 44). Removes data: Basheer's
-  yes first.
+- Dev Jan–Mar 2027 clean-up done 17 Dec (Target Plan Fixes J; that E2E is
+  now 44 of 44). Docs not committed yet. Videos 14/14b can be recorded.
 - D18–D23 are Basheer's to decide.
 - Chrome: Claude's tab group closed (17 Dec).

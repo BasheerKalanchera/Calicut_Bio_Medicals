@@ -2279,3 +2279,11 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - P6, P7 and steps 33–40 passed (step 40, phone and wider layouts, run by
   Claude in the browser). D40 shipped as `79f4ee9`. With Stages 1 and 2, all
   three stages have passed their E2E on Dev; UAT is the 19 Dec full move.
+
+## 2026-12-17 — Dev clean-up of the Jan–Mar 2027 test figures (Build & Test)
+- On Basheer's yes, after a rolled-back rehearsal. Removed for Critical Care:
+  3 plans (3 hospital rows, 5 brand rows), 3 people's targets (6 brand rows),
+  the 2027 seasonal pattern, EDAN's and Maquet's 2027 year targets (8 quarter
+  rows) and 29 bell notifications. All other rows checked unchanged; Fahad's
+  Imaging Jan–Mar 2027 plan and Medion's ₹10 L stay. Read back after. UAT not
+  touched. Videos 14 and 14b (Explainer plan D27) no longer wait on this.
