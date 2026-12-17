@@ -1,0 +1,588 @@
+{
+  "id": "16-quarter-review-manager",
+  "title": "Review your team's quarter",
+  "footer_label": "Quarter cycle: Review your team's quarter",
+  "output_filename": "16-Quarter-Review-Manager-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Managers. The Sales Staff version is 16b. DRAFT script, 17 Dec 2026: not yet agreed, nothing captured.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Review your team's quarter",
+      "body": "For Managers",
+      "voiceover": "In Cabio Sales OS, every quarter starts with a target and a plan. As the quarter ends, it is time to see how it went. In this video, we will see how a manager reviews their team's quarter, and uses it to check the next one.",
+      "pad_after": 0.4
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Look back, then plan ahead",
+      "bullets": [
+        "How much did the team win?",
+        "Which customers, which brands?",
+        "What changes next quarter?"
+      ],
+      "voiceover": "Before the next quarter starts, ask three questions. How much did the team win? Which customers and brands did it come from, and which fell short? And what should change next quarter?",
+      "pad_after": 0.4,
+      "bullet_fracs": [
+        0.287,
+        0.452,
+        0.77
+      ]
+    },
+    {
+      "id": "02a_open_menu",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Insights Dashboard",
+      "screenshot": "00_arun_home.png",
+      "voiceover": "Arun Adarsh opens the menu,",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.029,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02b_menu_insights",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Insights Dashboard",
+      "screenshot": "01_arun_menu.png",
+      "voiceover": "and taps Insights Dashboard.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.028,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              724,
+              536,
+              826
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          400,
+          930
+        ],
+        "end_pt": [
+          290,
+          775
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_your_team",
+      "kind": "app",
+      "kicker": "1 · TARGET VS ACTUALS",
+      "title": "Your team's quarter",
+      "screenshot": "02_your_team.png",
+      "voiceover": "On the Target vs Actuals tab, he sees October to December 2026. Your team shows a target of fifty lakh rupees, and thirty three won, which is sixty six percent. Won means fully paid. PO received is higher, because one order is still to be paid.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.114,
+          "boxes": [
+            [
+              20,
+              264,
+              375,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.139,
+          "end_frac": 0.308,
+          "boxes": [
+            [
+              290,
+              556,
+              490,
+              622
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.32,
+          "end_frac": 0.451,
+          "boxes": [
+            [
+              80,
+              888,
+              276,
+              937
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.458,
+          "end_frac": 0.526,
+          "boxes": [
+            [
+              80,
+              936,
+              336,
+              985
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.536,
+          "end_frac": 0.635,
+          "boxes": [
+            [
+              342,
+              1030,
+              470,
+              1118
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.645,
+          "end_frac": 0.744,
+          "boxes": [
+            [
+              80,
+              936,
+              336,
+              985
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.754,
+          "end_frac": 1,
+          "boxes": [
+            [
+              80,
+              984,
+              348,
+              1033
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04_own_row",
+      "kind": "app",
+      "kicker": "2 · TARGET VS ACTUALS",
+      "title": "Your own line",
+      "screenshot": "03_vivek_row.png",
+      "voiceover": "His own line shows the same thirty three, because a manager's Won includes the team's. What he sold himself, nine lakh rupees, is shown below it.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.103,
+          "boxes": [
+            [
+              56,
+              844,
+              724,
+              1240
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.108,
+          "end_frac": 0.503,
+          "boxes": [
+            [
+              80,
+              984,
+              336,
+              1033
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.522,
+          "end_frac": 1,
+          "boxes": [
+            [
+              228,
+              1026,
+              364,
+              1073
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_vivek_row",
+      "kind": "app",
+      "kicker": "3 · TARGET VS ACTUALS",
+      "title": "Your Sales Staff",
+      "screenshot": "03_vivek_row.png",
+      "voiceover": "Then his Sales Staff, one by one. Vivek has won twenty four lakh rupees, sixty percent of his plan. Arun taps his name.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.296,
+          "boxes": [
+            [
+              88,
+              1236,
+              724,
+              1630
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.305,
+          "end_frac": 0.522,
+          "boxes": [
+            [
+              112,
+              1416,
+              368,
+              1465
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.529,
+          "end_frac": 0.749,
+          "boxes": [
+            [
+              324,
+              1508,
+              502,
+              1602
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.759,
+          "end_frac": 1,
+          "boxes": [
+            [
+              110,
+              1266,
+              222,
+              1330
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          380,
+          1420
+        ],
+        "end_pt": [
+          166,
+          1300
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_by_customer",
+      "kind": "app",
+      "kicker": "4 · VIVEK · BY CUSTOMER",
+      "title": "Planned against won",
+      "screenshot": "04_vivek_by_customer.png",
+      "voiceover": "By customer puts what Vivek planned beside what he won. KIMS Hospital Trivandrum and Kollam did well. At Kottayam, eight lakh rupees was planned. The order is in, but it isn't paid yet, so it doesn't count as Won.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.233,
+          "boxes": [
+            [
+              54,
+              884,
+              726,
+              1572
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.241,
+          "end_frac": 0.33,
+          "boxes": [
+            [
+              54,
+              1354,
+              726,
+              1574
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.335,
+          "end_frac": 0.446,
+          "boxes": [
+            [
+              54,
+              930,
+              726,
+              1150
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.454,
+          "end_frac": 0.659,
+          "boxes": [
+            [
+              54,
+              1142,
+              726,
+              1362
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.666,
+          "end_frac": 1,
+          "boxes": [
+            [
+              80,
+              1280,
+              244,
+              1329
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_by_brand",
+      "kind": "app",
+      "kicker": "4 · VIVEK · BY BRAND",
+      "title": "Which brand fell short?",
+      "screenshot": "05_vivek_by_brand.png",
+      "voiceover": "By brand does the same for each brand, with the target beside it. Maquet is close: thirteen of fifteen. EDAN is behind: eleven of twenty five. That is what to talk to Vivek about.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.307,
+          "boxes": [
+            [
+              54,
+              800,
+              726,
+              1374
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.314,
+          "end_frac": 0.521,
+          "boxes": [
+            [
+              54,
+              1106,
+              726,
+              1374
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.529,
+          "end_frac": 1,
+          "boxes": [
+            [
+              54,
+              846,
+              726,
+              1114
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_next_targets",
+      "kind": "app",
+      "kicker": "5 · TEAM TARGETS",
+      "title": "Check next quarter's targets",
+      "screenshot": "06_team_targets_next.png",
+      "voiceover": "Now he opens Target and Coverage Planning, and picks January to March 2027. On Team Targets, Vivek's EDAN target is thirty lakh rupees, more than this quarter.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.193,
+          "boxes": [
+            [
+              20,
+              154,
+              680,
+              226
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.212,
+          "end_frac": 0.494,
+          "boxes": [
+            [
+              36,
+              280,
+              422,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.501,
+          "end_frac": 0.595,
+          "boxes": [
+            [
+              204,
+              506,
+              510,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.603,
+          "end_frac": 1,
+          "boxes": [
+            [
+              170,
+              1318,
+              328,
+              1370
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09_next_plans",
+      "kind": "app",
+      "kicker": "5 · TEAM PLANS",
+      "title": "Check next quarter's plans",
+      "screenshot": "07_team_plans_next.png",
+      "voiceover": "On Team Plans, he opens Vivek's plan. All of it is with one customer. So he asks Vivek to revise it, and add the customers where EDAN can grow.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.007,
+          "end_frac": 0.099,
+          "boxes": [
+            [
+              218,
+              506,
+              496,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.109,
+          "end_frac": 0.296,
+          "boxes": [
+            [
+              92,
+              764,
+              432,
+              850
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.301,
+          "end_frac": 0.503,
+          "boxes": [
+            [
+              94,
+              1192,
+              718,
+              1250
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.511,
+          "end_frac": 0.785,
+          "boxes": [
+            [
+              94,
+              1456,
+              718,
+              1518
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.792,
+          "end_frac": 1,
+          "boxes": [
+            [
+              94,
+              1526,
+              672,
+              1584
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10_outcome",
+      "kind": "outcome",
+      "kicker": "AT EACH QUARTER'S END",
+      "title": "Things to remember",
+      "bullets": [
+        "Open Target vs Actuals with your Sales Staff.",
+        "Look for what was planned but not won.",
+        "Check next quarter's plan against it."
+      ],
+      "voiceover": "Things to remember. Open Target vs Actuals with your Sales Staff, one by one. Look for customers and brands that were planned, but not won. And check next quarter's plan against what you found.",
+      "pad_after": 0.4,
+      "bullet_fracs": [
+        0.13,
+        0.448,
+        0.728
+      ]
+    }
+  ]
+}

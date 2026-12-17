@@ -1,0 +1,630 @@
+{
+  "id": "15-plan-your-quarter",
+  "title": "Plan your quarter",
+  "footer_label": "Quarter cycle: Plan your quarter",
+  "output_filename": "15-Plan-Your-Quarter-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Managers and reps. Shows a rep's plan and the manager's approval of it. The manager's own plan is in 15b, because a rep can't see it in the app (Explainer plan D23).",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Plan your quarter",
+      "body": "For Managers and Reps",
+      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once reps know their targets for the quarter, they can start planning how to reach them. In this video, we will see how a rep makes their plan in the app, and how their manager approves it.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "A plan to reach your target",
+      "bullets": [
+        "Which customers, and how much",
+        "Split by brand",
+        "Approved by your manager"
+      ],
+      "voiceover": "Your target says how much. Your plan says how you will reach it: which customers, how often you will visit them, how much from each, and which brands. Then your manager approves it.",
+      "pad_after": 0.3,
+      "bullet_fracs": [
+        0.35,
+        0.67,
+        0.81
+      ]
+    },
+    {
+      "id": "02a_open_menu",
+      "kind": "app",
+      "kicker": "1 · REP · MENU",
+      "title": "Open the planning screen",
+      "screenshot": "00_vivek_home.png",
+      "voiceover": "Vivek opens the menu,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02b_menu_planning",
+      "kind": "app",
+      "kicker": "1 · REP · MENU",
+      "title": "Open the planning screen",
+      "screenshot": "01_vivek_menu.png",
+      "voiceover": "and taps Target and Coverage Planning.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              820,
+              536,
+              921
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          400,
+          1020
+        ],
+        "end_pt": [
+          290,
+          870
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02_my_plans",
+      "kind": "app",
+      "kicker": "1 · REP · MY PLANS",
+      "title": "Start your plan",
+      "screenshot": "02_vivek_my_plans.png",
+      "voiceover": "He picks January to March 2027 and the My Plans tab. Then he taps Plan.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.029,
+          "end_frac": 0.39,
+          "boxes": [
+            [
+              52,
+              280,
+              408,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.429,
+          "end_frac": 0.654,
+          "boxes": [
+            [
+              231,
+              506,
+              482,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.722,
+          "end_frac": 1,
+          "boxes": [
+            [
+              566,
+              752,
+              718,
+              837
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          500,
+          960
+        ],
+        "end_pt": [
+          642,
+          794
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_plan_opens",
+      "kind": "app",
+      "kicker": "2 · REP · PLAN & COVERAGE",
+      "title": "Your target is at the top",
+      "screenshot": "03_vivek_plan_open.png",
+      "voiceover": "His target, forty five lakh rupees, is at the top. The brand amounts are already filled in from it: EDAN thirty and Maquet fifteen.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.41,
+          "boxes": [
+            [
+              36,
+              140,
+              318,
+              204
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.44,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              74,
+              822,
+              650,
+              1018
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.69,
+          "end_frac": 0.775,
+          "boxes": [
+            [
+              74,
+              822,
+              650,
+              918
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.784,
+          "end_frac": 1,
+          "boxes": [
+            [
+              74,
+              920,
+              650,
+              1018
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_find_customer",
+      "kind": "app",
+      "kicker": "3 · REP · PLAN & COVERAGE",
+      "title": "Add your customers",
+      "screenshot": "04_vivek_customer_search.png",
+      "voiceover": "Now he adds his customers. He types a few letters, and picks KIMS Hospital Trivandrum from the list. Only customers from his own area show here.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.246,
+          "end_frac": 0.379,
+          "boxes": [
+            [
+              70,
+              436,
+              710,
+              540
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.389,
+          "end_frac": 1,
+          "boxes": [
+            [
+              70,
+              544,
+              710,
+              676
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          560,
+          820
+        ],
+        "end_pt": [
+          300,
+          604
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_customer_amount",
+      "kind": "app",
+      "kicker": "4 · REP · PLAN & COVERAGE",
+      "title": "Visits and amount",
+      "screenshot": "05_vivek_customer_filled.png",
+      "voiceover": "He sets how often he will visit, and the amount, forty five lakh rupees. He can also write an objective. Add as many customers as you need, the same way.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.165,
+          "boxes": [
+            [
+              94,
+              670,
+              392,
+              786
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.183,
+          "end_frac": 0.41,
+          "boxes": [
+            [
+              388,
+              670,
+              686,
+              786
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.433,
+          "end_frac": 0.62,
+          "boxes": [
+            [
+              94,
+              778,
+              686,
+              882
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.65,
+          "end_frac": 1,
+          "boxes": [
+            [
+              70,
+              436,
+              710,
+              540
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "06_submit",
+      "kind": "app",
+      "kicker": "5 · REP · PLAN & COVERAGE",
+      "title": "Submit for approval",
+      "screenshot": "05_vivek_customer_filled.png",
+      "voiceover": "When the customers add up to the brand amounts, it says Fully allocated. Not finished? Tap Save draft, and only you can see it. When it is ready, tap Submit for approval.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.025,
+          "end_frac": 0.107,
+          "boxes": [
+            [
+              388,
+              916,
+              708,
+              988
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.11,
+          "end_frac": 0.197,
+          "boxes": [
+            [
+              74,
+              1084,
+              650,
+              1284
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.202,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              521,
+              1026,
+              708,
+              1088
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.477,
+          "end_frac": 0.691,
+          "boxes": [
+            [
+              180,
+              1522,
+              399,
+              1668
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.803,
+          "end_frac": 1,
+          "boxes": [
+            [
+              395,
+              1522,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          420,
+          1380
+        ],
+        "end_pt": [
+          570,
+          1595
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07_arun_bell",
+      "kind": "app",
+      "kicker": "6 · MANAGER · NOTIFICATIONS",
+      "title": "A plan has come in",
+      "screenshot": "07_arun_bell.png",
+      "voiceover": "Arun Adarsh, his manager, gets a notification that Vivek submitted a plan. He taps it.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.264,
+          "end_frac": 1,
+          "boxes": [
+            [
+              46,
+              204,
+              734,
+              314
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          560,
+          520
+        ],
+        "end_pt": [
+          390,
+          262
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08_approve",
+      "kind": "app",
+      "kicker": "7 · MANAGER · APPROVAL",
+      "title": "Approve or reject",
+      "screenshot": "08_arun_needs_approval.png",
+      "voiceover": "It opens the Needs Your Approval tab, with the plan's customers and brands. He checks them, then taps Approve. If something needs to change, he taps Reject, and can add a note saying what.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.054,
+          "end_frac": 0.165,
+          "boxes": [
+            [
+              22,
+              506,
+              474,
+              606
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.18,
+          "end_frac": 0.258,
+          "boxes": [
+            [
+              58,
+              1086,
+              722,
+              1350
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.265,
+          "end_frac": 0.36,
+          "boxes": [
+            [
+              58,
+              1434,
+              722,
+              1494
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.366,
+          "end_frac": 0.44,
+          "boxes": [
+            [
+              58,
+              1086,
+              722,
+              1494
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.46,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              116,
+              972,
+              268,
+              1042
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.726,
+          "end_frac": 1,
+          "boxes": [
+            [
+              264,
+              972,
+              398,
+              1042
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "09a_bell",
+      "kind": "app",
+      "kicker": "8 · REP · NOTIFICATIONS",
+      "title": "Your plan is approved",
+      "screenshot": "09a_vivek_bell.png",
+      "voiceover": "Vivek gets a notification that his plan is approved. He taps it,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.084,
+          "end_frac": 1,
+          "boxes": [
+            [
+              46,
+              204,
+              734,
+              314
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          560,
+          520
+        ],
+        "end_pt": [
+          390,
+          262
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "09_approved",
+      "kind": "app",
+      "kicker": "8 · REP · MY PLANS",
+      "title": "Your plan is approved",
+      "screenshot": "09_vivek_approved.png",
+      "voiceover": "and My Plans shows forty five lakh rupees, Approved. If things change later, he taps Revise, says why, and it goes for approval again.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.077,
+          "end_frac": 0.245,
+          "boxes": [
+            [
+              60,
+              822,
+              282,
+              882
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.254,
+          "end_frac": 0.38,
+          "boxes": [
+            [
+              60,
+              874,
+              322,
+              938
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.553,
+          "end_frac": 1,
+          "boxes": [
+            [
+              566,
+              752,
+              718,
+              837
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22
+    },
+    {
+      "id": "10_outcome",
+      "kind": "outcome",
+      "kicker": "BEFORE EACH QUARTER",
+      "title": "Things to remember",
+      "bullets": [
+        "Check your target before you plan.",
+        "Add customers until it's fully allocated.",
+        "Submit early."
+      ],
+      "bullet_fracs": [
+        0.155,
+        0.355,
+        0.64
+      ],
+      "voiceover": "Things to remember. Check your target before you plan. Add customers until it says Fully allocated. And submit it early, so your manager has time to look at it.",
+      "pad_after": 0.55
+    }
+  ]
+}

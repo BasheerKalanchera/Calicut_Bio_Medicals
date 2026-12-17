@@ -339,3 +339,21 @@ asked whose files they were and brought Plan & Chore 1's answer.
   (15 of 15) two days ahead of the 18 Dec date; plan pop-up rearranged and fixed
   for phones mid-run.
 - No tool check proposed; no tracker change.
+
+## 17 Dec 2026 — 4 corrections
+- Sessions: 1 (05:54 to wind-up), 31 typed messages (`day_messages.py build`).
+  Counted by judgement from those messages.
+- Addendum, second session (1 correction): I planned a separate copy of the
+  code for the My Work build as a settled step; Basheer had to question it
+  and point out that no other session was using that screen (1). The build
+  then went to the Build session.
+- Had to ask for the next E2E step ("show me step 34"): after 33 passed I
+  said I was waiting for 34 without showing it (1).
+- Did not understand me and had to ask again (2): the D40 change explained
+  by its four code files, not by what shows on screen.
+- Not counted: showing Haroon's target amount (D40), an improvement found
+  in the E2E.
+- What worked: Stage 3 E2E passed (8 of 8) a day ahead of 18 Dec, so all
+  three stages of Brand Targets per Person have passed; the one Dev clean-up
+  was rehearsed, applied and read back.
+- No tool check proposed; no tracker change.

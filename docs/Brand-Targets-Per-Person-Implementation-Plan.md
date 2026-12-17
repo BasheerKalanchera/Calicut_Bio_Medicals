@@ -5,8 +5,8 @@ in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
 on `main` and Dev, E2E passed 16 Dec (`e468501`); Stage 3 built
 16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`), on
 `main` 17 Dec (`0b5da3f`), E2E passed 17 Dec (`79f4ee9`). Three stages (Basheer, 15 Dec,
-Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
-18 Dec. Backup: Target Plan Fixes alone.
+Plan & Chore 2). All three stages go to UAT on 20 Dec (was 19 Dec; Basheer,
+2026-12-17). Backup: Target Plan Fixes alone.
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
 target splitting) — extends it; no new row.
 **Design / discussion:** Progress-Archive 2026-12, 15 Dec (Plan & Chore 2).
@@ -22,7 +22,7 @@ Scope and timing
 - D2. Three stages, built and tested one by one, each with its own E2E section: 1 Targets by brand, 2 Plans by brand, 3 Results by brand — Basheer, 2026-12-15
 - D3. Build on Dev now. Whatever is ready by 18 Dec goes to UAT on 19 Dec and is used for the Target and Plan meetings; otherwise Target Plan Fixes is the backup (replaces "not in the first quarter" of earlier on 15 Dec) — Basheer, 2026-12-15
 - D4. "Ready" means: built, code-reviewed, and every E2E step of that stage passed on Dev by the evening of 18 Dec. A stage that isn't ready stays off `main`, so it can't hold back the ones that are — Basheer, 2026-12-15
-- D5. The UAT move on 19 Dec is a full move: it also takes Activity Types, Hand Over Work, Marketing User access and the Date Format Sweep, an exception to "UAT moves wait for adoption" (Deployment-Topology) — Basheer, 2026-12-15
+- D5. The UAT move on 19 Dec is a full move: it also takes Activity Types, Hand Over Work, Marketing User access and the Date Format Sweep, an exception to "UAT moves wait for adoption" (Deployment-Topology) — Basheer, 2026-12-15. Moved to Sunday 20 Dec — Basheer, 2026-12-17
 - D6. The Jan–Mar 2027 targets and plans stay on Dev for this plan's E2E, so section J of the Target Plan Fixes E2E (its clean-up) isn't needed (Basheer, 2026-12-16). All three stages use them: Stage 1 the targets, Stage 2 the targets and Nishad's approved plan (its step P4 still removes three others), Stage 3 the targets and the new plans. One clean-up after the last stage that will make 19 Dec, then videos 14 and 14b — Basheer, 2026-12-15
 
 Stage 1
@@ -200,9 +200,9 @@ Stops working on Dev meanwhile: nothing.
 
 **Built:** `934642c` ("Won (paid)"), `61e8fca` (Target column), `ffc2506` (review fix), 16 Dec 2026, on the Build branch; merged to `main` (`0b5da3f`) 17 Dec. No migration. E2E change (D40): `79f4ee9`, 17 Dec.
 
-### UAT move, 19 Dec
+### UAT move, 20 Dec
 
-1. 18 Dec evening: list the stages that are ready (D4); Basheer says go or falls back to Target Plan Fixes.
+1. 19 Dec evening: all three stages are ready; Basheer says go, with or without the My Work redesign.
 2. UAT backup, the fresh-install check, then the move (`docs/Deployment-Topology.md`), each with its own approval.
 3. Haroon checks on UAT that Jan–Mar 2027 brand figures are set on Brand Target Tracking. Without them there are no brands to divide. Not checked yet: needs Basheer's yes to read UAT.
 4. User Manual sections for the changed screens, the last step of every UAT move.

@@ -1,0 +1,551 @@
+{
+  "id": "15c-general-managers-own-plan",
+  "title": "Your own plan",
+  "footer_label": "Quarter cycle: Your own plan",
+  "output_filename": "15c-General-Managers-Own-Plan-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Haroon only, not shared with the team: it shows the SBU target. Script agreed by Basheer, 17 Dec 2026; video not yet built.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Your own plan",
+      "body": "For Haroon",
+      "voiceover": "In Cabio Sales OS, targets go down and plans come up. You pass the SBU's target on to your managers, and you sell too. In this video, we will see how you plan your own part, and how it gets approved.",
+      "pad_after": 0.4
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "What you keep, you plan",
+      "bullets": [
+        "Pass on your managers' part",
+        "Keep what you will sell yourself",
+        "Plan it, customer by customer"
+      ],
+      "voiceover": "Pass on to your managers what their teams will sell. Keep back what you will sell yourself. Then plan that part, customer by customer, like everyone else.",
+      "pad_after": 0.4,
+      "bullet_fracs": [
+        0.01,
+        0.31,
+        0.55
+      ]
+    },
+    {
+      "id": "02_team_targets",
+      "kind": "app",
+      "kicker": "1 · TEAM TARGETS",
+      "title": "Keep your own part",
+      "screenshot": "01_haroon_team_targets.png",
+      "voiceover": "On Target and Coverage Planning, pick January to March 2027, Critical Care, and the Team Targets tab. Here, ninety lakh rupees of the one hundred is passed on. The other ten, all EDAN, is yours to plan.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.12,
+          "end_frac": 0.29,
+          "boxes": [
+            [
+              36,
+              280,
+              422,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.3,
+          "end_frac": 0.355,
+          "boxes": [
+            [
+              36,
+              350,
+              444,
+              468
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.365,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              204,
+              610,
+              509,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.494,
+          "end_frac": 0.73,
+          "boxes": [
+            [
+              52,
+              1292,
+              728,
+              1532
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.74,
+          "end_frac": 1,
+          "boxes": [
+            [
+              52,
+              1532,
+              728,
+              1652
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_my_plans",
+      "kind": "app",
+      "kicker": "2 · MY PLANS",
+      "title": "Start your plan",
+      "screenshot": "02_haroon_my_plans.png",
+      "voiceover": "Now tap the My Plans tab, and then Plan.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.17,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              168,
+              610,
+              416,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.515,
+          "end_frac": 1,
+          "boxes": [
+            [
+              566,
+              856,
+              718,
+              941
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          500,
+          1060
+        ],
+        "end_pt": [
+          642,
+          898
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04_plan_opens",
+      "kind": "app",
+      "kicker": "2 · PLAN & COVERAGE",
+      "title": "What is left for you",
+      "screenshot": "03_haroon_plan_open.png",
+      "voiceover": "The line at the top adds it up: the SBU target, what you passed on, and the ten lakh rupees left for you. EDAN ten is already filled in.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.19,
+          "end_frac": 0.3,
+          "boxes": [
+            [
+              36,
+              140,
+              325,
+              196
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.31,
+          "end_frac": 0.43,
+          "boxes": [
+            [
+              325,
+              140,
+              598,
+              196
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.445,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              36,
+              188,
+              334,
+              244
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.695,
+          "end_frac": 1,
+          "boxes": [
+            [
+              70,
+              858,
+              646,
+              962
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05a_find_customer",
+      "kind": "app",
+      "kicker": "3 · PLAN & COVERAGE",
+      "title": "Add your customers",
+      "screenshot": "04_haroon_customer_search.png",
+      "voiceover": "Add your own customer. Type a few letters, and pick it from the list.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.575,
+          "boxes": [
+            [
+              70,
+              476,
+              710,
+              580
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.585,
+          "end_frac": 1,
+          "boxes": [
+            [
+              70,
+              576,
+              710,
+              716
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          560,
+          860
+        ],
+        "end_pt": [
+          300,
+          644
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05b_customer_amount",
+      "kind": "app",
+      "kicker": "3 · PLAN & COVERAGE",
+      "title": "Visits and amount",
+      "screenshot": "05_haroon_customer_filled.png",
+      "voiceover": "Set how often you will visit, and the amount, ten lakh rupees. When it says Fully allocated, tap Submit for approval.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.215,
+          "boxes": [
+            [
+              94,
+              710,
+              392,
+              826
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.225,
+          "end_frac": 0.5,
+          "boxes": [
+            [
+              388,
+              710,
+              686,
+              826
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.525,
+          "end_frac": 0.7,
+          "boxes": [
+            [
+              519,
+              1064,
+              710,
+              1130
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.71,
+          "end_frac": 1,
+          "boxes": [
+            [
+              394,
+              1522,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          1400
+        ],
+        "end_pt": [
+          570,
+          1595
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_approval",
+      "kind": "app",
+      "kicker": "4 · LATHEEF BHAI · APPROVAL",
+      "title": "Latheef Bhai approves it",
+      "screenshot": "06_latheef_needs_approval.png",
+      "voiceover": "Latheef Bhai picks January to March 2027 and Critical Care, and opens the Needs Your Approval tab. He checks your plan, and taps Approve. He doesn't get a notification for it, so let him know you have sent it.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.07,
+          "end_frac": 0.235,
+          "boxes": [
+            [
+              36,
+              280,
+              422,
+              364
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.247,
+          "end_frac": 0.305,
+          "boxes": [
+            [
+              36,
+              350,
+              444,
+              468
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.32,
+          "end_frac": 0.47,
+          "boxes": [
+            [
+              20,
+              610,
+              474,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.49,
+          "end_frac": 0.565,
+          "boxes": [
+            [
+              60,
+              1196,
+              720,
+              1604
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.575,
+          "end_frac": 0.675,
+          "boxes": [
+            [
+              114,
+              1066,
+              272,
+              1155
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07a_bell",
+      "kind": "app",
+      "kicker": "5 · NOTIFICATIONS",
+      "title": "Your plan is approved",
+      "screenshot": "07_haroon_bell.png",
+      "voiceover": "You get a notification when he approves it,",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.06,
+          "end_frac": 1,
+          "boxes": [
+            [
+              44,
+              206,
+              736,
+              350
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          560,
+          520
+        ],
+        "end_pt": [
+          390,
+          270
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07b_approved",
+      "kind": "app",
+      "kicker": "5 · MY PLANS",
+      "title": "Your plan is approved",
+      "screenshot": "08_haroon_my_plans_approved.png",
+      "voiceover": "and My Plans shows ten lakh rupees, Approved.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.06,
+          "end_frac": 0.185,
+          "boxes": [
+            [
+              231,
+              610,
+              482,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.193,
+          "end_frac": 1,
+          "boxes": [
+            [
+              60,
+              924,
+              322,
+              1046
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_team_plans",
+      "kind": "app",
+      "kicker": "6 · TEAM PLANS",
+      "title": "Everyone's plans together",
+      "screenshot": "09_haroon_team_plans.png",
+      "voiceover": "On the Team Plans tab, your plan sits with your managers' plans, so you can see how much of the SBU target is planned.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 0.185,
+          "boxes": [
+            [
+              218,
+              610,
+              496,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.195,
+          "end_frac": 0.31,
+          "boxes": [
+            [
+              36,
+              902,
+              744,
+              1238
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.318,
+          "end_frac": 0.485,
+          "boxes": [
+            [
+              68,
+              1230,
+              744,
+              1680
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.5,
+          "end_frac": 1,
+          "boxes": [
+            [
+              36,
+              834,
+              612,
+              900
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09_outcome",
+      "kind": "outcome",
+      "kicker": "BEFORE EACH QUARTER",
+      "title": "Things to remember",
+      "bullets": [
+        "Keep your own part when you set targets.",
+        "Plan your own customers for it.",
+        "Tell Latheef Bhai you've sent it."
+      ],
+      "voiceover": "Things to remember. Keep back your own part when you set your managers' targets. Plan your own customers for it. And tell Latheef Bhai once you have sent it.",
+      "pad_after": 0.4,
+      "bullet_fracs": [
+        0.165,
+        0.485,
+        0.7
+      ]
+    }
+  ]
+}

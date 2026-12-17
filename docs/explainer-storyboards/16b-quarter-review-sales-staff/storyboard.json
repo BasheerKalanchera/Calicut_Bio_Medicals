@@ -1,0 +1,111 @@
+{
+  "id": "16b-quarter-review-sales-staff",
+  "title": "Review your quarter",
+  "footer_label": "Quarter cycle: Review your quarter",
+  "output_filename": "16b-Quarter-Review-Sales-Staff-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Sales Staff. The manager's version is 16. DRAFT script, 17 Dec 2026: not yet agreed, nothing captured.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Review your quarter",
+      "body": "For Sales Staff",
+      "voiceover": "In Cabio Sales OS, every quarter starts with a target and a plan. As the quarter ends, it is time to see how yours went. In this video, we will see how Sales Staff review their quarter, and use it to improve the next plan."
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Look back, then plan ahead",
+      "bullets": [
+        "How much did I win?",
+        "Which customers, which brands?",
+        "What do I change next quarter?"
+      ],
+      "voiceover": "Before the next quarter starts, ask yourself three questions. How much did I win? Which customers and brands did it come from, and which fell short? And what do I change next quarter?"
+    },
+    {
+      "id": "02a_open_menu",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Insights Dashboard",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "Vivek opens the menu,"
+    },
+    {
+      "id": "02b_menu_insights",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Insights Dashboard",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "and taps Insights Dashboard."
+    },
+    {
+      "id": "03_own_row",
+      "kind": "app",
+      "kicker": "1 · TARGET VS ACTUALS",
+      "title": "Your quarter in one line",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "On the Target vs Actuals tab, he sees his October to December 2026. His target was forty lakh rupees, and he has won twenty four. He taps his name."
+    },
+    {
+      "id": "04_boxes",
+      "kind": "app",
+      "kicker": "2 · YOUR QUARTER",
+      "title": "Won means fully paid",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "Only fully paid Opportunities count as Won. PO received is thirty point six lakh rupees, so there is still a payment to collect before the quarter ends."
+    },
+    {
+      "id": "05_by_customer",
+      "kind": "app",
+      "kicker": "3 · BY CUSTOMER",
+      "title": "Planned against won",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "By customer puts what he planned beside what he won. KIMS Hospital Trivandrum and Kollam did well. At Kottayam, he planned eight lakh rupees, and nothing is won yet. That is the payment to collect."
+    },
+    {
+      "id": "06_by_brand",
+      "kind": "app",
+      "kicker": "3 · BY BRAND",
+      "title": "Which brand fell short?",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "By brand shows the target too. Maquet is close: thirteen of fifteen. EDAN is behind: eleven of twenty five."
+    },
+    {
+      "id": "07_next_plan",
+      "kind": "app",
+      "kicker": "4 · MY PLANS",
+      "title": "Now look at your next plan",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "Now he opens Target and Coverage Planning, January to March 2027, and the My Plans tab. EDAN is thirty lakh rupees, and the whole plan is with one customer."
+    },
+    {
+      "id": "08_revise",
+      "kind": "app",
+      "kicker": "4 · MY PLANS",
+      "title": "Revise it if you need to",
+      "screenshot": "TO CAPTURE",
+      "voiceover": "So he taps Revise, adds the customers where EDAN can grow, and says why the plan changed. It goes to his manager for approval again."
+    },
+    {
+      "id": "09_outcome",
+      "kind": "outcome",
+      "kicker": "AT EACH QUARTER'S END",
+      "title": "Things to remember",
+      "bullets": [
+        "Collect payment on POs received.",
+        "Look for what you planned but didn't win.",
+        "Revise your next plan early."
+      ],
+      "voiceover": "Things to remember. Collect the payment on every PO you have received. Look for what you planned, but didn't win. And revise your next plan early, so your manager has time to look at it."
+    }
+  ]
+}

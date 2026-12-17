@@ -213,7 +213,7 @@ pickers fixed at the top; only the content below scrolls. Reference:
     weekday in front ("Fri 11 Dec 2026") for one due within 7 days.
   - Show dates only through `utils/dates.ts`. `npm run lint` refuses a
     screen's own date format or date box, and a `_date`/`_at`/`as_of` field
-    shown as stored (`scripts/eslint-date-rules.js`). It goes by names, so a
+    shown as stored (`sales-os-app/scripts/eslint-date-rules.js`). It goes by names, so a
     date held under another name gets past it.
   - Use `DateBox` or `DateTimeBox` (`components/DateBox.tsx`), never a
     `type="date"` field or a raw MUI picker. Calendar weeks start on Monday.

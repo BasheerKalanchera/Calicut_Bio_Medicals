@@ -1,6 +1,6 @@
 # Demo Qualification — Implementation Plan
 
-**Status:** Approved 2026-11-30 (Basheer; N1–N12, with D1–D16 from the paper); replanned 2026-12-05 (N17–N22, Build's four step-1 gaps, Q-H1 and Adoption first; Basheer). Next migration number 0072.
+**Status:** Approved 2026-11-30 (Basheer; N1–N12, with D1–D16 from the paper); replanned 2026-12-05 (N17–N22, Build's four step-1 gaps, Q-H1 and Adoption first; Basheer). Migration number: next free one when built (0075 as of 17 Dec).
 **Traceability rows:** 6.1 "Demo outcome tracking + demo-to-sale
 conversion" (Partial; signed, the outcome half). The demo-to-sale
 conversion report (6.1, Not started) is its own plan (N8). The checklist, the manager's

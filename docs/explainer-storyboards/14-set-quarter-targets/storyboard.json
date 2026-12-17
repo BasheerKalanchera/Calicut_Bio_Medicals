@@ -17,7 +17,7 @@
       "kicker": "Cabio Sales OS",
       "title": "Set the quarter's targets",
       "body": "For the General Manager",
-      "voiceover": "Before a quarter starts, the managers need their targets. Let's see how you set the brand targets for the year, and divide the SBU's target among your managers.",
+      "voiceover": "In Cabio Sales OS, targets go down and plans come up. It starts with you. In this video, we will see how you set the brand targets for the year, and divide the SBU's target among your managers.",
       "pad_after": 0.25
     },
     {
@@ -30,8 +30,115 @@
         "Spread across the quarters",
         "Divided among your managers"
       ],
-      "voiceover": "The SBU's target for a quarter is the total of its brand targets. You enter each brand's own figure with your stretch, the app spreads it across the quarters, and you divide the quarter's total among your managers. They see only their own figure, never the brands or the stretch.",
-      "pad_after": 0.3
+      "voiceover": "The SBU's target for a quarter is the total of its brand targets. You enter each brand's own figure with your stretch, the app spreads it across the quarters, and you divide each brand's target among your managers. They see their own target, brand by brand, but never the brands' own figures or your stretch.",
+      "pad_after": 0.3,
+      "bullet_fracs": [
+        0.23,
+        0.38,
+        0.5
+      ]
+    },
+    {
+      "id": "02a_open_menu",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Brand Target Tracking",
+      "screenshot": "12_home.png",
+      "voiceover": "Open the menu,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02b_menu_admin",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Brand Target Tracking",
+      "screenshot": "13_menu_administration.png",
+      "voiceover": "and tap Administration,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              20,
+              1050,
+              548,
+              1126
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          300,
+          1260
+        ],
+        "end_pt": [
+          200,
+          1088
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "02c_menu_brand",
+      "kind": "app",
+      "kicker": "1 · MENU",
+      "title": "Open Brand Target Tracking",
+      "screenshot": "14_menu_brand_target_tracking.png",
+      "voiceover": "then Brand Target Tracking.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              1367,
+              536,
+              1463
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          400,
+          1290
+        ],
+        "end_pt": [
+          290,
+          1415
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
       "id": "02_seasonal_pattern",
@@ -39,9 +146,187 @@
       "kicker": "1 · BRAND TARGET TRACKING",
       "title": "Seasonal pattern for 2027",
       "screenshot": "01_seasonal_pattern.png",
-      "voiceover": "Open Brand Target Tracking, pick the year 2027 and the Critical Care SBU. First, the seasonal pattern: how the year is shared across the four quarters. Here, fifteen percent in January to March, twenty, thirty and thirty five. The total must be one hundred. Tap Save pattern.",
-      "timed_boxes": [],
-      "pad_after": 0.22
+      "voiceover": "Pick the year and the SBU, in this case year 2027 and the Critical Care SBU. First, enter the seasonal pattern: how the year is shared across the four quarters. Here, fifteen percent in January to March Quarter, twenty for April to June, thirty for july to september and thirty five for October to December. The total must be one hundred. Tap Save pattern.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.01,
+          "end_frac": 0.155,
+          "boxes": [
+            [
+              60,
+              284,
+              392,
+              360
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.237,
+          "boxes": [
+            [
+              36,
+              352,
+              444,
+              468
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.28,
+          "end_frac": 0.335,
+          "boxes": [
+            [
+              76,
+              530,
+              586,
+              600
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.34,
+          "end_frac": 0.455,
+          "boxes": [
+            [
+              76,
+              680,
+              596,
+              892
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.478,
+          "end_frac": 0.577,
+          "boxes": [
+            [
+              78,
+              680,
+              334,
+              788
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.581,
+          "end_frac": 0.64,
+          "boxes": [
+            [
+              338,
+              680,
+              594,
+              788
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.644,
+          "end_frac": 0.705,
+          "boxes": [
+            [
+              78,
+              784,
+              334,
+              892
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.71,
+          "end_frac": 0.815,
+          "boxes": [
+            [
+              338,
+              784,
+              594,
+              892
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.822,
+          "end_frac": 0.905,
+          "boxes": [
+            [
+              76,
+              892,
+              236,
+              944
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.912,
+          "end_frac": 1,
+          "boxes": [
+            [
+              76,
+              948,
+              316,
+              1034
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          330,
+          1120
+        ],
+        "end_pt": [
+          196,
+          991
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03a_brand_list",
+      "kind": "app",
+      "kicker": "2 · BRAND TARGET",
+      "title": "Set target for a brand",
+      "screenshot": "09_brand_list_set_target.png",
+      "voiceover": "Next to a brand, tap Set target.",
+      "pad_after": 0.6,
+      "timed_boxes": [
+        {
+          "start_frac": 0.146,
+          "end_frac": 0.33,
+          "boxes": [
+            [
+              118,
+              544,
+              496,
+              604
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.349,
+          "end_frac": 1,
+          "boxes": [
+            [
+              503,
+              534,
+              668,
+              616
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          470,
+          690
+        ],
+        "end_pt": [
+          586,
+          575
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
       "id": "03_set_brand_target",
@@ -49,9 +334,151 @@
       "kicker": "2 · BRAND TARGET",
       "title": "Set target for a brand",
       "screenshot": "02_set_target_edan.png",
-      "voiceover": "Next to a brand, tap Set target. EDAN's year starts in January. Enter the brand's own yearly figure, four hundred lakh rupees, and a stretch of twenty five percent. The stretched target, five hundred lakh rupees, shows below. Tap Save.",
-      "timed_boxes": [],
-      "pad_after": 0.22
+      "voiceover": "EDAN's year starts in January. Enter the brand's own yearly figure, four hundred lakh rupees, and a stretch of twenty five percent. The stretched target, five hundred lakh rupees, shows below. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.006,
+          "end_frac": 0.175,
+          "boxes": [
+            [
+              36,
+              128,
+              744,
+              244
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.199,
+          "end_frac": 0.41,
+          "boxes": [
+            [
+              36,
+              328,
+              744,
+              444
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.427,
+          "end_frac": 0.585,
+          "boxes": [
+            [
+              36,
+              440,
+              744,
+              556
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.591,
+          "end_frac": 0.872,
+          "boxes": [
+            [
+              60,
+              550,
+              360,
+              598
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.88,
+          "end_frac": 1,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          668,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04a_set_maquet",
+      "kind": "app",
+      "kicker": "3 · BRAND TARGET",
+      "title": "Set target for Maquet",
+      "screenshot": "08_set_target_maquet.png",
+      "voiceover": "Do the same for Maquet: one hundred lakh rupees, with no stretch.",
+      "pad_after": 0.6,
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 0.285,
+          "boxes": [
+            [
+              36,
+              36,
+              562,
+              98
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.29,
+          "end_frac": 0.565,
+          "boxes": [
+            [
+              36,
+              296,
+              744,
+              402
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.572,
+          "end_frac": 0.745,
+          "boxes": [
+            [
+              36,
+              406,
+              744,
+              514
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.75,
+          "end_frac": 1,
+          "boxes": [
+            [
+              591,
+              1571,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          668,
+          1620
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
       "id": "04_brand_quarters",
@@ -59,36 +486,559 @@
       "kicker": "3 · BRAND TARGET",
       "title": "Each brand's quarters",
       "screenshot": "03_brand_quarters.png",
-      "voiceover": "Do the same for Maquet. Open a brand to see its quarters. The stretched target is spread by the seasonal pattern, so EDAN's January to March target is seventy five lakh rupees. Medion's year starts in April, so its January to March target is on the 2026 page.",
-      "timed_boxes": [],
+      "voiceover": "Open a brand to see its quarters. The stretched target is spread by the seasonal pattern, so EDAN's January to March target is seventy five lakh rupees. Brands Billing to Cabio is the brand's own yearly figure, split equally across the four quarters: one hundred lakh rupees each.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.019,
+          "end_frac": 0.148,
+          "boxes": [
+            [
+              120,
+              571,
+              504,
+              627
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.156,
+          "end_frac": 0.208,
+          "boxes": [
+            [
+              170,
+              730,
+              510,
+              780
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.211,
+          "end_frac": 0.306,
+          "boxes": [
+            [
+              102,
+              796,
+              622,
+              842
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.326,
+          "end_frac": 0.545,
+          "boxes": [
+            [
+              102,
+              878,
+              340,
+              990
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.555,
+          "end_frac": 1,
+          "boxes": [
+            [
+              102,
+              986,
+              514,
+              1034
+            ]
+          ]
+        }
+      ],
       "pad_after": 0.22
     },
     {
-      "id": "05_team_targets",
+      "id": "04b_medion_card",
+      "kind": "app",
+      "kicker": "3 · BRAND TARGET",
+      "title": "Medion's quarters",
+      "screenshot": "11a_medion_card_2026.png",
+      "voiceover": "Medion's year starts in April,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              170,
+              1030,
+              534,
+              1146
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.0
+    },
+    {
+      "id": "04c_medion_quarter",
+      "kind": "app",
+      "kicker": "3 · BRAND TARGET",
+      "title": "Medion's quarters",
+      "screenshot": "11_medion_2026_page.png",
+      "voiceover": "so its January to March target is on the 2026 page.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.05,
+          "end_frac": 0.415,
+          "boxes": [
+            [
+              102,
+              1050,
+              404,
+              1211
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.42,
+          "end_frac": 1,
+          "boxes": [
+            [
+              102,
+              1050,
+              404,
+              1211
+            ],
+            [
+              170,
+              284,
+              276,
+              360
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.6
+    },
+    {
+      "id": "05_menu_again",
+      "kind": "app",
+      "kicker": "4 · MENU",
+      "title": "Target & Coverage Planning",
+      "screenshot": "11_medion_2026_page.png",
+      "voiceover": "Now open the menu again,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              16,
+              120,
+              112
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.35,
+      "tap": {
+        "start_pt": [
+          200,
+          220
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_menu_planning",
+      "kind": "app",
+      "kicker": "4 · MENU",
+      "title": "Target & Coverage Planning",
+      "screenshot": "15_menu_target_planning.png",
+      "voiceover": "and tap Target and Coverage Planning.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 1,
+          "boxes": [
+            [
+              24,
+              587,
+              536,
+              687
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          400,
+          800
+        ],
+        "end_pt": [
+          290,
+          637
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05a_team_targets_tab",
       "kind": "app",
       "kicker": "4 · TEAM TARGETS",
-      "title": "Divide the SBU target",
-      "screenshot": "04_haroon_team_targets.png",
-      "voiceover": "Now open Target and Coverage Planning, January to March 2027, Critical Care, and the Team Targets tab. The SBU target is the brands' total, one hundred lakh rupees. Tap Set target next to each manager: Arun Adarsh sixty, Nishad K V forty. They add up to the SBU target, so there is no warning.",
-      "timed_boxes": [],
+      "title": "Set each manager's target",
+      "screenshot": "07_team_targets_first.png",
+      "voiceover": "Pick January to March 2027, Critical Care, and the Team Targets tab. Tap Set target next to Arun Adarsh.",
+      "pad_after": 0.22,
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.305,
+          "boxes": [
+            [
+              52,
+              284,
+              404,
+              360
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.315,
+          "end_frac": 0.405,
+          "boxes": [
+            [
+              36,
+              352,
+              444,
+              468
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.435,
+          "end_frac": 0.63,
+          "boxes": [
+            [
+              204,
+              610,
+              510,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.65,
+          "end_frac": 0.785,
+          "boxes": [
+            [
+              517,
+              1491,
+              702,
+              1576
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.79,
+          "end_frac": 1,
+          "boxes": [
+            [
+              78,
+              1490,
+              290,
+              1576
+            ],
+            [
+              517,
+              1491,
+              702,
+              1576
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          470,
+          1640
+        ],
+        "end_pt": [
+          609,
+          1533
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_set_manager_target",
+      "kind": "app",
+      "kicker": "4 · TEAM TARGETS",
+      "title": "Set each manager's target",
+      "screenshot": "04_set_arun_target.png",
+      "voiceover": "There is a box for each brand: enter EDAN forty five and Maquet fifteen. The line under each box shows what is left to pass on, and the app adds up the total, sixty lakh rupees. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.13,
+          "boxes": [
+            [
+              78,
+              872,
+              534,
+              1332
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.222,
+          "boxes": [
+            [
+              78,
+              872,
+              486,
+              1005
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.234,
+          "end_frac": 0.35,
+          "boxes": [
+            [
+              78,
+              1046,
+              486,
+              1149
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.364,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              78,
+              1002,
+              534,
+              1044
+            ],
+            [
+              78,
+              1146,
+              522,
+              1188
+            ],
+            [
+              78,
+              1288,
+              534,
+              1330
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.598,
+          "end_frac": 0.845,
+          "boxes": [
+            [
+              78,
+              1350,
+              262,
+              1396
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.855,
+          "end_frac": 1,
+          "boxes": [
+            [
+              422,
+              771,
+              574,
+              856
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          610,
+          950
+        ],
+        "end_pt": [
+          498,
+          813
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05b_arun_notified",
+      "kind": "app",
+      "kicker": "4 · ARUN'S NOTIFICATIONS",
+      "title": "Arun gets a notification",
+      "screenshot": "10_arun_bell.png",
+      "voiceover": "And he gets a notification.",
+      "pad_after": 0.35,
+      "timed_boxes": [
+        {
+          "start_frac": 0.07,
+          "end_frac": 1,
+          "boxes": [
+            [
+              40,
+              206,
+              740,
+              312
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06a_set_nishad_target",
+      "kind": "app",
+      "kicker": "5 · TEAM TARGETS",
+      "title": "Set Nishad's target",
+      "screenshot": "06_set_nishad_target.png",
+      "voiceover": "Do the same for Nishad K V: EDAN thirty and Medion ten, forty lakh rupees.",
+      "pad_after": 0.5,
+      "timed_boxes": [
+        {
+          "start_frac": 0.13,
+          "end_frac": 0.3,
+          "boxes": [
+            [
+              78,
+              780,
+              268,
+              870
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.31,
+          "end_frac": 0.43,
+          "boxes": [
+            [
+              78,
+              882,
+              486,
+              1015
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.45,
+          "end_frac": 0.595,
+          "boxes": [
+            [
+              78,
+              1192,
+              486,
+              1302
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.605,
+          "end_frac": 0.84,
+          "boxes": [
+            [
+              78,
+              1360,
+              262,
+              1406
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.85,
+          "end_frac": 1,
+          "boxes": [
+            [
+              422,
+              780,
+              574,
+              866
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          610,
+          950
+        ],
+        "end_pt": [
+          498,
+          823
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_all_passed_on",
+      "kind": "app",
+      "kicker": "5 · TEAM TARGETS",
+      "title": "SBU target fully passed on",
+      "screenshot": "05_team_targets_done.png",
+      "voiceover": "The total is now one hundred lakh rupees, the same as the SBU target, so every brand is fully passed on.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.57,
+          "boxes": [
+            [
+              52,
+              1438,
+              728,
+              1610
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.585,
+          "end_frac": 1,
+          "boxes": [
+            [
+              169,
+              1126,
+              504,
+              1166
+            ],
+            [
+              169,
+              1370,
+              504,
+              1410
+            ]
+          ]
+        }
+      ],
       "pad_after": 0.22
     },
     {
-      "id": "06_outcome",
+      "id": "07_outcome",
       "kind": "outcome",
       "kicker": "BEFORE EACH QUARTER",
       "title": "Things to remember",
       "bullets": [
         "Seasonal pattern first, then brand targets.",
-        "Divide the SBU target among the managers.",
+        "Divide each brand's target among the managers.",
         "Do it before the managers plan."
       ],
       "bullet_fracs": [
-        0.2,
-        0.45,
-        0.72
+        0.17,
+        0.41,
+        0.63
       ],
-      "voiceover": "Things to remember before each quarter. Set the seasonal pattern first, then the brand targets. Divide the SBU target among your managers. And do it early, so the managers can pass their targets on before the team starts planning.",
+      "voiceover": "Things to remember before each quarter. Set the seasonal pattern first, then the brand targets. Divide each brand's target among your managers. And do it early, so the managers can pass their targets on before the team starts planning.",
       "pad_after": 0.55
     }
   ]

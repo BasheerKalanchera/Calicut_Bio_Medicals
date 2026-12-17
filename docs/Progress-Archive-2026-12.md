@@ -2242,6 +2242,7 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Training plan: new decisions drafted in chat, not agreed, plan not edited. D17: two meetings by place, all Kerala teams in Kozhikode (19 or 21 Dec), Bangalore and Mangalore teams in Bangalore (22 or 23 Dec; 21 Dec only if Kozhikode is on the 19th). D18: each meeting in two parts, reps and Area Managers together: (1) Jan–Mar 2027 targets and plans, managers setting reps' targets first; (2) everyday work in the app with the overdue clean-up. D19: briefing call 16 Dec, and Target Plan Fixes on UAT before the meetings. These would replace D2, D3, D11 and D12 (managers setting targets first stays).
 - Asked, not answered: do these meetings replace D16's two Part A meetings (suggested yes); team review, Part C, in a short online session in January (suggested); each rep's own figures, D14, at the meeting (suggested yes; needs a read-only UAT run, asked separately).
 - The plan's "by brand" for a person's targets was wrong for the app as of 15 Dec. Brand Targets per Person Stage 1 (E2E passed on Dev, `106b9c7`) makes it right once on UAT, so correct it only if Stage 1 misses the move.
+
 ## 2026-12-16 — Brand Targets per Person, Stage 2 on `main` and Dev (Build)
 - Basheer approved merge, push and migration. `main` at `eca86b4`; on it 2021 server tests passed, 10 skipped, type check clean, 108 screen tests passed.
 - Migration 0074 applied to Dev by Basheer; `alembic current` = `0074 (head)`. `Physical-Schema.sql` regenerated: one new column and its check.
@@ -2287,6 +2288,214 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
   rows) and 29 bell notifications. All other rows checked unchanged; Fahad's
   Imaging Jan–Mar 2027 plan and Medion's ₹10 L stay. Read back after. UAT not
   touched. Videos 14 and 14b (Explainer plan D27) no longer wait on this.
+
+## 2026-12-17 — UAT backup and weekly documentation tidy-up (Plan & Chore 1)
+- UAT backup `cabio_uat_2026-12-17_0557.dump` (1,193,052 bytes, 537 entries,
+  readable); oldest, `cabio_uat_2026-12-03_0615.dump`, removed by the
+  keep-14 rule. Drive copy done (Basheer).
+- Documentation tidy-up: 19 found, 10 fixed on Basheer's yes, 9 left; broken
+  links 33 → 32. Details: `docs/Doc-Integrity-Sweep-Log.md`, 17 Dec line. Six
+  "waiting on people" questions put to Basheer, not answered yet.
+- The Kozhikode meeting date is still undecided (Basheer, 17 Dec).
+- **Fahad's answer on the second Hitha Opportunity (via Basheer, 17 Dec):**
+  Fahad entered the new Opportunity without looking at the customer's
+  Opportunities first to check whether one was already there. This answers
+  the question sent 14 Dec ("Waiting for his answers", Plan & Chore 2 entry).
+  Lesson goes to the team as one line in Haroon's best-practice note (step 3,
+  "Add an Opportunity"; no names), in place of a separate "Case C" (Basheer,
+  17 Dec). Note not sent yet. Plan & Chore 2 not messaged (Basheer: busy
+  recording videos); its note still says the answer is awaited.
+
+## 2026-12-17 — Explainer Videos 14, 14b, 15, 15b: scripts, and Video 14 drafts (Plan & Chore 2)
+- Scripts for all four agreed with Basheer and written (not yet committed).
+  14: General Manager sets the targets; 14b: managers and reps find theirs;
+  15: a rep's plan and its approval; 15b: a manager's own plan.
+- Dev records saved for the recording (Basheer's yes, 17 Dec), Critical Care:
+  2027 seasonal pattern 15/20/30/35; EDAN 400 + 25%; Maquet 100 + 0%;
+  Jan–Mar 2027 targets Arun ₹60 L, Nishad ₹40 L, Vivek ₹45 L. To be removed
+  once Basheer is happy with all four videos (dry run first, his yes).
+- Video 14: draft 1 reviewed by Basheer; every step the voice mentions must be
+  seen on screen. Draft 3 (159 s, 13 scenes) adds the brand list with Set target,
+  Maquet's form, the Team Targets tab as first opened, Arun's notification and
+  Nishad's card. Brand list, Maquet, Team Targets and Nishad's card were taken
+  with the browser showing them as not set yet; nothing changed on Dev for that.
+  Approved by Basheer 17 Dec and copied up to `Desktop\Cabio\Explainers`;
+  for Haroon only, never the team (Explainer plan D23), once its screens reach
+  UAT.
+- Video 14 script restored the same day: closing the file in the editor had
+  saved an older 8-scene copy over it (10:24). Rebuilt to 13 scenes from the
+  session records; all 13 spoken lines match the approved video's clips.
+  Reopened after an outside review. Two
+  pictures of Medion's 2026 page taken as Haroon, nothing saved on Dev.
+- Video 14 draft 4 built (169 s, 15 scenes), changes approved by Basheer 17 Dec:
+  new lines for Maquet ("one hundred lakh rupees, with no stretch") and Brands
+  Billing to Cabio (the brand's yearly figure, split equally); Medion's 2026
+  page shown; 2027 and Critical Care highlighted once each; tighter seasonal
+  boxes; shorter pause on Arun's notification.
+- Video 14 draft 5 built the same day (177 s, 20 scenes): Basheer found draft 4
+  much better but missing how to reach Brand Target Tracking. Menu steps added
+  before it and before Target & Coverage Planning (menu pictures taken as
+  Haroon, nothing saved on Dev). Whether 15 and 15b get the same step: to be
+  decided after 14. Approved by Basheer 17 Dec and copied up to
+  `Desktop\Cabio\Explainers`, replacing draft 3.
+- Video 14b draft 2 built (119 s, 13 scenes) from Basheer's corrected wording;
+  shorter pauses after Vivek's notifications; closing card's points rewritten
+  to match his spoken lines. Approved by Basheer 17 Dec and copied up.
+- Videos 15 and 15b: menu steps added to both scripts, as Basheer agreed
+  17 Dec. Video 15's screens captured as Vivek; his Jan–Mar 2027 plan (KIMS
+  Hospital Trivandrum ₹45 L, monthly, EDAN 30, Maquet 15) submitted on Dev,
+  now Pending Approval.
+- As Arun, the two saves agreed 17 Dec, done on Dev: Vivek's plan approved (no
+  note); Arun's own Jan–Mar 2027 plan (Aster Medicity ₹15 L, monthly, EDAN 15;
+  My Team ₹45 L) submitted, ₹60.0L; approved as Haroon the same day, no note.
+- Agreed 17 Dec: 15's approval line now says the plan opens with its customers
+  and brands showing; "aster medicity" stays in small letters as on Dev.
+- Video 14b draft 3 built (130 s, 16 scenes): three scenes before the closing
+  card show how to check the target from the menu (words agreed 17 Dec).
+  Approved by Basheer 17 Dec and copied up, replacing draft 2.
+- Video 15b draft 1 built (15 scenes, just under 2 minutes), waiting for
+  Basheer's review. All screens captured as Arun; scenes split, one screen
+  each, words unchanged. Haroon's notifications list not used: old test
+  entries show in it.
+- Video 14b: Arun's and Vivek's screens captured; draft 1 built (112 s, 13
+  scenes: split as in 14, words unchanged), waiting for Basheer's review. In
+  Vivek's notifications the leftover line "Haroon Sidheeq handed Fazal's work
+  over to you" was hidden in the browser for the picture only; not changed on Dev.
+- **Kozhikode meeting will not be on 19 Dec (Haroon, via Basheer, 17 Dec):**
+  they have a conference on 19 and 20 Dec. New date not given yet. By
+  Basheer's 16 Dec rule, the UAT move is now to be done by 20 Dec.
+- Video 15 draft 1 built (138 s, 14 scenes), waiting for Basheer's review. Last
+  two pictures taken as Vivek, no plan or target changed on Dev; the Fazal
+  hand-over line hidden in the browser for the picture only, as in 14b. Scene 09
+  split in two, words unchanged. The small note box that opens after Approve is
+  not shown (the voice doesn't mention it).
+- Video 15b: Claude took "looks good" as approval and copied draft 1 up to
+  `Desktop\Cabio\Explainers`; Basheer had not approved it (his review is still
+  going on). Copy removed the same day; the draft was not touched.
+- Videos 15 and 15b draft 2 built after Basheer's reviews, waiting for his
+  approval; words unchanged in both. 15 (138 s): three highlight changes; the
+  review's "Plan total 10.00L" was a misreading (picture and video show
+  ₹0.00L); the box on "He checks them" kept. 15b (116 s): Team Plans picture
+  retaken as Arun with his own card closed, so Vivek's card shows and is
+  highlighted on "check his reps"; four highlight changes. Nothing saved on Dev.
+- **Meeting order may change (Basheer, 17 Dec; likely, not confirmed):**
+  Bangalore first, on 22 or 23 Dec; Kozhikode after the Christmas holidays,
+  no date yet. Training plan not edited.
+- Videos 15c (Haroon's own plan; Basheer: Haroon sells, so plans his own part;
+  for Haroon only) and 16 (quarter-end review) started. Read-only look at Dev:
+  Critical Care has no Won sale in Oct–Dec 2026; Arun's and Vivek's targets for
+  that quarter (₹100 L, ₹90 L) have no brand split; Vivek's plan names "Test
+  hospital 2" and "3", and KIMS is his only properly named customer. Haroon
+  reports to nobody in the app, so Latheef Bhai gets no notification when
+  Haroon submits a plan. Draft 1 scripts written for 15c, 16 (managers) and 16b
+  (Sales Staff: Basheer's word, not "Reps"; split proposed, not yet agreed). Made-up figures proposed for Oct–Dec
+  2026: Arun ₹50 L (EDAN 35, Maquet 15), Vivek ₹40 L (EDAN 25, Maquet 15);
+  Won ₹33 L for the team, ₹24 L of it Vivek's. Nothing saved on Dev for 16 or 16b.
+- Video 15c: script agreed by Basheer. Saved on Dev for Jan–Mar 2027, Critical
+  Care: Nishad's target ₹40 L → ₹30 L (EDAN 20, Medion 10); Haroon's plan
+  ₹10 L (EDAN; Demo Hospital, Mangaluru; monthly visits), submitted, and
+  approved as Latheef Bhai. Arun's target had been changed to ₹50 L; Basheer
+  put it back to ₹60 L before these saves. Haroon's older Oct–Dec 2026 plan
+  (₹20 L) is still waiting for Latheef Bhai; left alone. Latheef Bhai's screen
+  opened on Oct–Dec 2026, Imaging, with nothing waiting, so scene 8 now says he
+  picks the quarter and SBU first (Basheer agreed). Draft 1 built (1 min 52 s,
+  12 scenes) and the highlights checked on still frames; with Basheer for
+  review. An old test notification ("zz First-activity keep E2E") was hidden
+  in the notification picture only.
+- **My Work three tabs: draft plan written (17 Dec):**
+  `docs/My-Work-Redesign-Implementation-Plan.md`. Basheer's four answers of
+  today are its D2–D6; D7–D13 are proposed. Not to be built until Haroon
+  agrees.
+- **My Work redesign (17 Dec, later):** Haroon agrees to the change (via
+  Basheer). Basheer: keep the Summary tab, build before the training; D9–D12
+  agreed. Plan renamed to `docs/My-Work-Redesign-Implementation-Plan.md`.
+  Open: D8 (High Priority badge at 70%+), D14–D16.
+- **My Work redesign, answers (Basheer, 17 Dec):** High Priority rule and
+  badge stay as they are (D8); Summary boxes (D14) and UAT move on Sunday
+  20 Dec with a Saturday evening cut-off (D16) agreed. Open: D15, the count in
+  each drop-down choice.
+- **My Work redesign approved (Basheer, 17 Dec):** D15 agreed, so every
+  decision is settled. Not built yet; next is the message to Build & Test.
+- **Move date changed to Sunday 20 Dec (Basheer, 17 Dec)** in
+  Deployment-Topology and the Brand Targets per Person plan. Basheer passes
+  the My Work build message to Build & Test himself.
+- **My Work redesign: "behind plan" rule wording, parked by Basheer (17 Dec,
+  Plan & Chore 1).** Shown and its two unclear lines explained; not approved,
+  not in Business-Rules. Latest wording:
+  "BR-PL-14: Customer Behind Plan (agreed 2026-12-17, not built).
+  Rule: a customer on a person's approved plan for the quarter is 'behind
+  plan' when more days have passed since that person's last visit than the
+  planned visit frequency allows: Weekly 7, Bi-weekly 14, Monthly 31,
+  Quarterly 92. 'As needed' is never behind plan.
+  What counts as a visit: the same activity types as 'Not visited'
+  (BR-OP-20), today visits, calls, meetings and emails. Only the person's
+  own count.
+  Never visited by that person: days are counted from the first day of the
+  quarter. An earlier visit, even from before the quarter, counts as the
+  last visit.
+  On two approved plans in one quarter: the more frequent one applies.
+  Effect: a mark and a count only. It changes nothing on the customer or the
+  plan, and sends no notification.
+  Who sees it: each person for their own plan; a manager by choosing one
+  team member under 'Showing'.
+  Where shown: My Work, the My Customers tab and its Summary box."
+- **Dev check for the My Work E2E plan (read-only, 17 Dec, as General
+  Manager, settings verified).** Oct–Dec 2026 approved plans with customers:
+  Fahad ("new customer", never visited), Haroon (Imaging, "new customer",
+  never visited), Vivek (KIMS Hospital Trivandrum and Test hospital 3, 4
+  days; Test hospital 2, 49 days). All Monthly, so the other frequencies need
+  automatic tests. Active Opportunities / High Priority including 70%+ / 70%+
+  / closing date passed / not visited 30 days: Fahad 6/5/5/1/6, Fazal
+  8/2/2/2/8, Basheer K 25/1/1/4/22, Nishad K V 8/1/0/0/8. On Hold: "Imaging
+  department refresh" (Baby Memorial Hospital, Basheer K), "New ICU Monitor
+  deal" (Aster DM, Nishad K V). Good cases: "New Cath Lab Equipment" (Aster
+  MIMS Calicut, Basheer K) is Lead at 75%; "Test demo lead" (Aster MIMS
+  Calicut, Nishad K V) is 55% and High Priority. No open next action is due on
+  or after 17 Dec, so the test must create one for this week and one for
+  later. E2E plan not started.
+- **Haroon's best-practice note: lines shown 17 Dec, not saved to the Desktop
+  file** (`haroon-best-practices-note.txt`; only its step 3 is changed so
+  far). Saved here so the wording isn't lost.
+  Opening: "For the training meetings this month, we will teach a good habit
+  with each step, in the order a rep works. Please check these lines and add
+  your own before the first meeting."
+  Question 3: "Can you send these at least a day before the first meeting?"
+  After "*11. My Work*" (the Managers block replaces the one-line Managers
+  section):
+  *12. Your quarterly target and plan*
+  Make your plan before the quarter starts, not after.
+  Look at your target for each brand first, then plan the customers who can bring it.
+  Put a realistic amount and visit frequency for each customer. Don't just fill numbers to match the target.
+  If your plan is below your target, talk to your manager before you send it.
+  If something big changes, revise the plan the same week and say why.
+  *Managers*
+  Set your team's targets first, brand by brand, so they can plan.
+  Then make your own plan: your own customers under "Own Plan", your team's promise under "My Team".
+  Approve or reject each plan within 2 days. If you reject, say what to change.
+  Check that your team's plans add up to your "My Team" figure.
+  Every Monday, go through the Overdue tab with your team.
+
+## 2026-12-17 — Videos 16 and 16b: scripts agreed, Dev records saved, 16 draft 1 built (Plan & Chore 2)
+
+- Basheer agreed both scripts ("16 & 16b scripts are fine") and the made-up records; split into 16 (managers) and 16b (Sales Staff) is D30.
+- Saved on Dev, Critical Care, Oct–Dec 2026: targets Arun ₹50 L and Vivek ₹40 L; Demo Hospital, Kollam and Demo Hospital, Kottayam; four Opportunities (three Won, the Kottayam one at Payment Pending); both plans revised and approved. Full list, including Vivek's replaced ₹66 L plan: `PLAN-video-16-records.md` in `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`.
+- Target vs Actuals then showed the expected figures: team 33 of 50 (66%), Vivek 24 of 40 (60%), EDAN 11 of 25, Maquet 13 of 15.
+- These records change the starting values for Vivek and Arun in the My Work redesign test plan (section F). Basheer, told: "no worries", My Work E2E will be done before any re-recording; no message sent. The plan's step P4 re-checks the counts.
+- 16 draft 1: 2 min 23 s, 43 frames checked by eye, sound not listened to. With Basheer, not approved.
+## 2026-12-17 — My Work goes to Build; December meetings, tentative plan (Plan & Chore)
+- My Work redesign: E2E test plan written (40 steps, none run). "All" in My
+  Opportunities: highest chance first, then highest value, On Hold last
+  (plan D17, Basheer). Build builds and merges it, Build & Test runs the E2E
+  (Basheer). Both files pushed (`0c60827`). Basheer passed the message to
+  Build himself; it has started building. It first said "Friday 19 Dec";
+  Friday is 18 Dec, and Basheer was told.
+- December meetings: Basheer asked how targets and plans stay confidential
+  in a joint meeting, wanted the team review in the same meeting, and will
+  share each rep's figures privately. The managers' session online before
+  the meeting was also Basheer's idea. Written as tentative D17–D22 in
+  `docs/Team-Training-December-Implementation-Plan.md`; they replace the
+  16 Dec drafts. A message to Haroon with four questions was shown for
+  Basheer to send; not known to be sent.
 
 ## 2026-12-17 — My Work redesign built and reviewed (Build)
 - On the Build branch, pushed, not merged: server `02b2566`, screen `50242ba`, review follow-up `0e1e258`. No database change.
