@@ -2287,3 +2287,11 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
   rows) and 29 bell notifications. All other rows checked unchanged; Fahad's
   Imaging Jan–Mar 2027 plan and Medion's ₹10 L stay. Read back after. UAT not
   touched. Videos 14 and 14b (Explainer plan D27) no longer wait on this.
+
+## 2026-12-17 — My Work redesign built and reviewed (Build)
+- On the Build branch, pushed, not merged: server `02b2566`, screen `50242ba`, review follow-up `0e1e258`. No database change.
+- Checks: 2044 server tests passed, 10 skipped (after step 1; no server change since); 118 screen tests passed, type check clean, lint 0 errors. Not seen in a browser; no E2E yet.
+- Review of steps 1 and 2 (medium) found no bug to fix first; a short review of `0e1e258` found nothing.
+- Basheer decided two points from the review: the "All" total keeps the On Hold Opportunities (D18); the customers box counts a next action due today as overdue (D19).
+- Noted: under D10 a Quarterly customer with no visit at all is never "Behind plan", as at most 91 days are counted inside a quarter.
+- Next: merge on Basheer's go, then Build & Test runs the E2E. To go to UAT on 20 Dec, every step must pass by the evening of 19 Dec (D16).

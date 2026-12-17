@@ -7,14 +7,19 @@ and Build & Test keep their own notes (`.claude/session-handover-plan.md`,
 note. While a `/build` worktree exists, the live copy is the one in it, on
 the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 
-## NEXT — Stage 3 merged; nothing to build
-- Brand Targets per Person, Stage 3: on `main` (`0b5da3f`) and pushed, 17
-  Dec, on Basheer's go. No migration. Records: the docs commit after it.
-- Its E2E (P6, P7, steps 33–40) is Build & Test's, not started. Build & Test
-  has not been told of the merge.
-- UAT cutoff moved (Progress-Archive 16 Dec, Plan & Chore): 18 Dec or 20
-  Dec, by the Kozhikode meeting date; the plan doesn't say this yet.
-- Target Plan Fixes: merged 15 Dec, now Build & Test's.
+## NEXT — My Work redesign: built and reviewed; merge on Basheer's go
+- `02b2566`, `50242ba`, `0e1e258` pushed to `origin/worktree-build`; reviewed
+  up to `0e1e258`. 2044 server tests passed, 10 skipped; 118 screen tests
+  passed; type check clean; lint 0 errors. Not seen in a browser. No migration.
+- Docs batch made 17 Dec, commit waiting for Basheer's yes.
+- At the merge: bring `main` in (it has newer Backlog and Progress-Archive
+  text: keep both sides), close the two My Work Backlog entries, re-run tests,
+  push, merge to `main`, then `cabio-post-commit`. Build & Test runs the E2E.
+- E2E all passed by Sat 19 Dec evening, or it misses the Sun 20 Dec UAT move
+  (D16).
+- "Behind plan" and BR-OP-20 wording for Business-Rules: Basheer's to decide.
+- Don't merge without Basheer's go; no E2E, no UAT.
+- Brand Targets per Person: done, nothing left here.
 - Open, not asked for: the "nothing passed on yet" line on Team Targets
   doesn't say "include it in your target plan".
 - Year view `own_won_lakhs` has no backend test.

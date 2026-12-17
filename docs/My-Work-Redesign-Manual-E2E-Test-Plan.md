@@ -2,7 +2,7 @@
 # My Work Redesign and Visit Compliance — Manual E2E Test Plan
 
 **Covers:** `docs/My-Work-Redesign-Implementation-Plan.md`.
-**Built:** not yet; the Build session fills in the commits.
+**Built:** `02b2566`, `50242ba`, `0e1e258` (17 Dec, Build branch; merge pending).
 **Where:** Dev.
 
 **Written ahead of the build (17 Dec).** The new labels below come from the

@@ -8,6 +8,9 @@ worktree's copy of this file, until the merge. A missed day is written
 first by the next Build session. Retros before 29 Nov 2026 are in
 Progress-Archive.
 
+## 17 Dec 2026 — 0 corrections
+- One session: merged Stage 3 into `main` and recorded it. No tracker line.
+
 ## 16 Dec 2026 — 1 correction
 - "Please explain this a bit more. Not able to decide." — a choice about the
   "My Team" warning (the one that became D37) put so briefly that he couldn't

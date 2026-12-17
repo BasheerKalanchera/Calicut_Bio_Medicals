@@ -1,7 +1,8 @@
 # My Work Redesign and Visit Compliance — Implementation Plan
 
 **Status:** Approved 2026-12-17 (Basheer). Haroon agrees to the change (via
-Basheer, 2026-12-17). Not built yet.
+Basheer, 2026-12-17). Built 17 Dec on the Build branch (`02b2566`, `50242ba`,
+`0e1e258`); reviewed up to `0e1e258`; not merged, E2E not run.
 **Traceability rows:** 11.1 Weekly Follow-up Report
 **Design / discussion:** Backlog "My Work as the rep's daily cockpit" and
 "Visit compliance on My Customers"; changes decisions in
@@ -27,6 +28,8 @@ D34, D38).
 - D15. Each drop-down choice shows its count, e.g. "Overdue (4)" — Basheer, 2026-12-17
 - D16. The full UAT move is on Sunday 20 Dec instead of Saturday 19 Dec. This redesign goes with it only if its code review and every E2E step have passed on Dev by the evening of Saturday 19 Dec; otherwise its commits are taken back off `main` and the move goes without it (same rule as Brand Targets per Person) — Basheer, 2026-12-17
 - D17. "All" in My Opportunities is sorted by highest chance first, then highest value, with the On Hold ones at the end — Basheer, 2026-12-17
+- D18. The ₹ total on "All" includes the On Hold Opportunities — Basheer, 2026-12-17
+- D19. The Summary customers box counts a next action due today as overdue, as the Overdue box does — Basheer, 2026-12-17
 
 ## Figures and sources
 
@@ -107,6 +110,11 @@ The E2E test plan, written by Plan & Chore on 17 Dec ahead of the build:
 - UI Inventory, Traceability 11.1, User Manual, in-app help.
 - Explainer videos that show My Work: 1, 2 and 3 (Explainer Videos plan D6, D20).
 - Backlog: both entries point here, and close when built.
+
+Done 17 Dec: Weekly Follow-up plan, UI Inventory. UAT date: moved on `main`
+by Plan & Chore. Backlog entries close at the merge. Business Rules wording
+waits for Basheer. User Manual and in-app help have no My Work section today.
+Videos: not started.
 
 ## 6. Technical addendum
 
