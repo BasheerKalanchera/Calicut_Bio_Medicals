@@ -11,7 +11,9 @@ the build branch, and reaches `main` at the merge (Basheer, 2026-10-17)._
 - `02b2566`, `50242ba`, `0e1e258` pushed to `origin/worktree-build`; reviewed
   up to `0e1e258`. 2044 server tests passed, 10 skipped; 118 screen tests
   passed; type check clean; lint 0 errors. Not seen in a browser. No migration.
-- Docs batch made 17 Dec, commit waiting for Basheer's yes.
+- Docs batch `a2bf6ad` pushed 17 Dec. Merge under way (Basheer's go, 17 Dec):
+  `main` brought in as `eb79b7a`, pushed, all tests passed again; the two
+  Backlog entries closed. Next: merge to `main`, push, `cabio-post-commit`.
 - At the merge: bring `main` in (it has newer Backlog and Progress-Archive
   text: keep both sides), close the two My Work Backlog entries, re-run tests,
   push, merge to `main`, then `cabio-post-commit`. Build & Test runs the E2E.

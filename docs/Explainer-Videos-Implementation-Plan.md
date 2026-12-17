@@ -126,7 +126,8 @@
   Support, Manager Note, logging for a colleague), built later; it does
   not depend on video 3 (Basheer, 10 Dec, with D20) — Basheer, 2026-12-10
 - D20. Video 3 waits for Haroon's answer on the My Work screen changes
-  (Backlog "My Work as the rep's daily cockpit"), because it closes a next
+  (since built: `docs/My-Work-Redesign-Implementation-Plan.md`, 17 Dec; videos
+  1–3 are to be taken from the new screen), because it closes a next
   action from My Work and would need redoing if the screen changes. The
   other videos go ahead in the D10 order — Basheer, 2026-12-10
 - D21. The current set of explainer videos are just trial runs of each

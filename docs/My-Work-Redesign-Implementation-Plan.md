@@ -4,7 +4,7 @@
 Basheer, 2026-12-17). Built 17 Dec on the Build branch (`02b2566`, `50242ba`,
 `0e1e258`); reviewed up to `0e1e258`; not merged, E2E not run.
 **Traceability rows:** 11.1 Weekly Follow-up Report
-**Design / discussion:** Backlog "My Work as the rep's daily cockpit" and
+**Design / discussion:** Backlog (closed 17 Dec) "My Work as the rep's daily cockpit" and
 "Visit compliance on My Customers"; changes decisions in
 `docs/Weekly-Follow-up-Daily-Hub-Implementation-Plan.md` (its D3, D30–D32,
 D34, D38).
@@ -109,10 +109,11 @@ The E2E test plan, written by Plan & Chore on 17 Dec ahead of the build:
 - Brand Targets per Person plan and Deployment-Topology: the UAT move date (D16).
 - UI Inventory, Traceability 11.1, User Manual, in-app help.
 - Explainer videos that show My Work: 1, 2 and 3 (Explainer Videos plan D6, D20).
-- Backlog: both entries point here, and close when built.
+- Backlog: both entries closed 17 Dec, at the merge.
 
 Done 17 Dec: Weekly Follow-up plan, UI Inventory. UAT date: moved on `main`
-by Plan & Chore. Backlog entries close at the merge. Business Rules wording
+by Plan & Chore. Backlog
+entries closed. Business Rules wording
 waits for Basheer. User Manual and in-app help have no My Work section today.
 Videos: not started.
 

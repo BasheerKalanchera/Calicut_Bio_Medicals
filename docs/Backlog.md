@@ -29,14 +29,16 @@ Approved). Training content includes clearing each person's
 overdue next actions (Basheer, 2026-12-02): the overdue paper's questions
 (`docs/Discussion-Overdue-Next-Actions-2026-11.md`) were taken up with the
 training, not ahead of it — Q1–Q3 and Q5 settled 10 Dec (paper section 6),
-Q4 moved to "Visit compliance on My Customers" below.
+Q4 (visit
+compliance) is built: `docs/My-Work-Redesign-Implementation-Plan.md`.
 
 ## Due today is not overdue (Basheer, 2026-12-08)
 
 Decided (Basheer, 2026-12-08, overdue paper Q5): a next action due today
 is not overdue; it must be done that day, or it becomes overdue the next
 day. The app today counts it as overdue (due on or before the end of
-today, India time): My Work's "Overdue next actions", the Insights
+today, India time): My Work's Overdue list and customers box (My Work
+redesign D19), the Insights
 Overdue tab and Hand Over Work's count (checked 8 Dec; the UAT
 data-quality check doesn't count overdue) (`backend/app/domains/reporting/service.py:480`,
 `backend/app/domains/organization/service.py:36`); My Work shows such an
@@ -134,44 +136,6 @@ quarter boxes (line 1033) and a brand's year can start only in Jan, Apr,
 Jul or Oct (line 555). Open: does SonoScape want monthly targets and plans
 (large change), or only a monthly review of Won against target (a
 reporting change)? Ask Pranav, alongside his checklist.
-
-### My Work as the rep's daily cockpit — three tabs with drop-downs — being built (Basheer, 2026-12-10)
-
-**17 Dec 2026:** Haroon agreed; plan approved and with the Build session:
-`docs/My-Work-Redesign-Implementation-Plan.md`. The text below is the
-original idea; the plan wins.
-
-Today My Work's Next Actions tab shows only next actions that are overdue or
-due by Sunday, so a rep can't see later work there; the Opportunities tab
-shows only three lists (High priority or 70 %+, Closing date passed, Not
-visited), never all their Opportunities. Basheer's idea: the main tabs
-become **My Customers**, **My Opportunities** and **My Next Actions**. My
-Opportunities gets a drop-down: All, High Priority, 70 %+, Closing date
-passed, Not visited in 30 days. My Next Actions gets a drop-down: Overdue,
-Due this week, Due later. Needs Haroon's buy-in first; then a plan. When
-built, videos 1, 2 and 3 (they show My Work), the User Manual and the
-in-app help change with it (Explainer Videos plan D6). Found while
-planning explainer video 3 (Plan & Chore 2, 10 Dec). Week end: Sunday
-(`backend/app/domains/reporting/service.py:448`).
-
-### Visit compliance on My Customers — with the My Work cockpit, being built (Basheer, 2026-12-10)
-
-**17 Dec 2026:** the "Behind plan" mark is part of
-`docs/My-Work-Redesign-Implementation-Plan.md`.
-
-Each hospital on an approved plan has a planned visit frequency (Weekly,
-Bi-weekly, Monthly, Quarterly, As needed), but no screen compares it with
-the visits logged: My Work's "My hospitals this quarter" shows the last
-visit date the same way whether the hospital was planned weekly or
-quarterly. Visit compliance adds a "behind plan" mark or count there, and
-a team view for managers. Relevant only once hospital-wise planning is
-done properly; low priority under "Adoption first". Build it into the My
-Customers tab together with "My Work as the rep's daily cockpit" above
-(Basheer). Was Q4 of `docs/Discussion-Overdue-Next-Actions-2026-11.md`
-(out of Phase 1 scope, Basheer 28 Sep). Code: `visit_frequency` is on
-`target_plan_account` (`backend/app/domains/planning/models.py:105`) and
-read only by the planning screens; My Work's list comes from
-`weekly_followup_planned_customers` (`reporting/repository.py:637`).
 
 ### Selling to a set margin, with incentives tied to it — Phase 2 (Basheer, 2026-12-02)
 
