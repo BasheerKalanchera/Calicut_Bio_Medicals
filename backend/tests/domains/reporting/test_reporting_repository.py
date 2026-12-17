@@ -288,10 +288,10 @@ class TestPastClosingByOwner:
 
 
 class TestWeeklyFollowupOpportunities:
-    def test_active_and_owner_only(self):
+    def test_active_or_on_hold_and_owner_only(self):
         # D16/D22: owner only -- split partners don't get a shared one.
         sql = _run("weekly_followup_opportunities", _make_current_user("Admin"), uuid.uuid4())
-        assert "opportunity_status.status_code = 'ACTIVE'" in sql
+        assert "opportunity_status.status_code IN ('ACTIVE', 'ON_HOLD')" in sql
         assert "JOIN user_profile ON opportunity.owner_id = user_profile.id" in sql
         assert "split" not in sql.lower()
 
@@ -359,28 +359,29 @@ def _run_next_actions(current_user: MagicMock, *args) -> str:
 
 
 class TestWeeklyFollowupNextActions:
-    def test_open_and_due_by_cutoff_in_next_actions_order(self):
-        sql = _run_next_actions(_make_current_user("Admin"), uuid.uuid4(), END_OF_TODAY)
+    def test_every_open_one_in_next_actions_order(self):
+        sql = _run_next_actions(_make_current_user("Admin"), uuid.uuid4())
         assert "reminder.is_completed = false" in sql
-        assert "reminder.due_date <=" in sql
+        # No cut-off: "Due later" lists what is due after this week.
+        assert "reminder.due_date <=" not in sql
         assert "ORDER BY reminder.due_date ASC, reminder.created_at ASC, reminder.id ASC" in sql
 
     def test_scoped_on_assignee(self):
         target = uuid.uuid4()
-        sql = _run_next_actions(_make_current_user("Admin"), target, END_OF_TODAY)
+        sql = _run_next_actions(_make_current_user("Admin"), target)
         assert "JOIN user_profile ON reminder.assigned_to_user_id = user_profile.id" in sql
         assert f"user_profile.id = '{_uuid_literal(target)}'" in sql
 
     def test_hospital_and_opportunity_are_optional(self):
         # A Sales Development activity has no hospital (BR-ACT-09), so the
         # close form's details load through outer joins.
-        sql = _run_next_actions(_make_current_user("Admin"), uuid.uuid4(), END_OF_TODAY)
+        sql = _run_next_actions(_make_current_user("Admin"), uuid.uuid4())
         assert "LEFT OUTER JOIN account" in sql
         assert "LEFT OUTER JOIN opportunity" in sql
 
     def test_area_manager_scoped_to_team_and_self(self):
         current_user = _make_current_user("Area Manager")
-        sql = _run_next_actions(current_user, uuid.uuid4(), END_OF_TODAY)
+        sql = _run_next_actions(current_user, uuid.uuid4())
         assert "user_zone" in sql
         assert _uuid_literal(current_user.id) in sql
 
@@ -414,6 +415,10 @@ class TestWeeklyFollowupPlannedHospitals:
         assert "min(reminder.due_date)" in sql
         assert "reminder.is_completed = false" in sql
         assert f"reminder.assigned_to_user_id = '{_uuid_literal(target)}'" in sql
+
+    def test_carries_the_planned_visit_frequency(self):
+        sql = _run("weekly_followup_planned_customers", _make_current_user("Admin"), uuid.uuid4(), "2026-Q3")
+        assert "target_plan_account.visit_frequency" in sql
 
     def test_hospital_with_no_activity_still_listed(self):
         sql = _run("weekly_followup_planned_customers", _make_current_user("Admin"), uuid.uuid4(), "2026-Q3")

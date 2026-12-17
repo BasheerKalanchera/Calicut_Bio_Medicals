@@ -116,6 +116,8 @@ class WeeklyFollowupOpportunityRow(BaseModel):
     days_since_contact: int
     # "Closing date passed" only: whole days since the expected closing date.
     days_past_closing: int | None = None
+    # ON_HOLD ones are listed under "All" only (D9 of the My Work redesign).
+    status_code: Literal["ACTIVE", "ON_HOLD"]
 
 
 class WeeklyFollowupOpportunityList(BaseModel):
@@ -142,6 +144,11 @@ class WeeklyFollowupCustomerRow(BaseModel):
     last_visit_date: datetime | None
     # Earliest open next action assigned to them there, Opportunities' included (D29).
     next_action_due: datetime | None
+    # From the approved plan; the more frequent one when on two plans (D12 of
+    # the My Work redesign).
+    visit_frequency: Literal["WEEKLY", "BI_WEEKLY", "MONTHLY", "QUARTERLY", "AS_NEEDED"]
+    # More days since the last visit than the frequency allows (D10).
+    behind_plan: bool = False
 
 
 class WeeklyFollowupCustomerList(BaseModel):
@@ -157,11 +164,15 @@ class WeeklyFollowupResponse(BaseModel):
     idle_days: int
     today: date
     week_end: date
+    # Active and On Hold; the three lists below are Active only.
+    all_opportunities: WeeklyFollowupOpportunityList
     high_priority: WeeklyFollowupOpportunityList
     closing_date_passed: WeeklyFollowupOpportunityList
     not_visited: WeeklyFollowupOpportunityList
     overdue_next_actions: WeeklyFollowupNextActionList
     next_actions_this_week: WeeklyFollowupNextActionList
+    # Due after week_end.
+    next_actions_later: WeeklyFollowupNextActionList
     # Step 5: the hospitals on their approved plan for the quarter `today` falls in.
     planning_period: str
     planned_customers: WeeklyFollowupCustomerList

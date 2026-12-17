@@ -574,9 +574,10 @@ class ReportingRepository:
         return list(self.db.execute(stmt).all())
 
     def weekly_followup_opportunities(self, current_user: UserProfile, user_id: uuid.UUID) -> list[Row]:
-        """My Work: every ACTIVE Opportunity `user_id` owns (D16/D22 -- owner
-        only, no split partners), with what the service needs to sort each
-        into its lists. Empty when `user_id` is outside the viewer's team."""
+        """My Work: every ACTIVE or ON_HOLD Opportunity `user_id` owns (D16/D22
+        -- owner only, no split partners), with what the service needs to sort
+        each into its lists (only "All" takes the On Hold ones). Empty when
+        `user_id` is outside the viewer's team."""
         value_subq = (
             select(OpportunityItem.opportunity_id, func.sum(_NET_VALUE).label("value_lakhs"))
             .where(OpportunityItem.opportunity_id.in_(select(Opportunity.id).where(Opportunity.owner_id == user_id)))
@@ -604,6 +605,7 @@ class ReportingRepository:
                 Opportunity.expected_closure_date.label("expected_closure_date"),
                 last_contact_date.label("last_contact_date"),
                 days_since.label("days_since_contact"),
+                OpportunityStatus.status_code.label("status_code"),
             )
             .select_from(Opportunity)
             .join(OpportunityStatus, Opportunity.status_id == OpportunityStatus.id)
@@ -612,23 +614,21 @@ class ReportingRepository:
             .join(Account, Opportunity.account_id == Account.id)
             .outerjoin(value_subq, value_subq.c.opportunity_id == Opportunity.id)
             .outerjoin(last_contact_subq, last_contact_subq.c.opportunity_id == Opportunity.id)
-            .where(OpportunityStatus.status_code == "ACTIVE")
+            .where(OpportunityStatus.status_code.in_(("ACTIVE", "ON_HOLD")))
         )
         stmt = self._apply_owner_scope(stmt, current_user, user_id)
         return list(self.db.execute(stmt).all())
 
-    def weekly_followup_next_actions(
-        self, current_user: UserProfile, user_id: uuid.UUID, due_by: datetime
-    ) -> list[Reminder]:
-        """My Work: open next actions assigned to `user_id`, due by `due_by`
-        (overdue ones included), in the Next Actions screen's order. Loaded
-        the same way as that screen's list, so each row is a full
-        ReminderResponse the close form can take as-is (D26)."""
+    def weekly_followup_next_actions(self, current_user: UserProfile, user_id: uuid.UUID) -> list[Reminder]:
+        """My Work: every open next action assigned to `user_id`, in the Next
+        Actions screen's order. Loaded the same way as that screen's list, so
+        each row is a full ReminderResponse the close form can take as-is
+        (D26)."""
         stmt = (
             select(Reminder)
             .options(*_reminder_display_options(include_completed=False))
             .join(UserProfile, Reminder.assigned_to_user_id == UserProfile.id)
-            .where(Reminder.is_completed == False, Reminder.due_date <= due_by)  # noqa: E712
+            .where(Reminder.is_completed == False)  # noqa: E712
         )
         stmt = self._apply_owner_scope(stmt, current_user, user_id)
         stmt = stmt.order_by(*_REMINDER_ORDER)
@@ -667,6 +667,7 @@ class ReportingRepository:
                 Account.name.label("account_name"),
                 last_visit_subq.c.last_visit_date.label("last_visit_date"),
                 next_action_subq.c.next_action_due.label("next_action_due"),
+                TargetPlanAccount.visit_frequency.label("visit_frequency"),
             )
             .select_from(TargetPlanAccount)
             .join(TargetPlan, TargetPlanAccount.target_plan_id == TargetPlan.id)

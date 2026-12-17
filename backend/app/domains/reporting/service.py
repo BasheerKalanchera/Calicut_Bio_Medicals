@@ -5,7 +5,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
 from app.core.exceptions import AuthorizationError
-from app.core.periods import ist_midnight, quarter_of, today_ist
+from app.core.periods import ist_midnight, quarter_dates, quarter_of, today_ist
 from app.domains.activity.schemas import ReminderResponse
 from app.domains.organization.models import UserProfile
 from app.domains.organization.repository import TEAM_SCOPE_BUILDERS, UNRESTRICTED_ROLES
@@ -55,8 +55,14 @@ _IST = ZoneInfo("Asia/Kolkata")
 # last visit, call, meeting or email -- fixed, no picker (D6).
 NO_ACTIVITY_DAYS = 90
 
-# My Work's "High priority or 70 %+" list (D3).
+# My Work's High Priority and 70%+ lists (D3; D4, D8 of the My Work redesign).
 _HIGH_CHANCE = Decimal(70)
+
+# My Work "Behind plan" (D10): days allowed since the last visit. AS_NEEDED has
+# no limit. Listed most frequent first, which is also how two plans are
+# compared (D12).
+_VISIT_DAYS_ALLOWED = {"WEEKLY": 7, "BI_WEEKLY": 14, "MONTHLY": 31, "QUARTERLY": 92, "AS_NEEDED": None}
+_VISIT_FREQUENCY_ORDER = list(_VISIT_DAYS_ALLOWED)
 
 
 def _opportunity_list(rows: list[WeeklyFollowupOpportunityRow]) -> WeeklyFollowupOpportunityList:
@@ -449,12 +455,17 @@ class ReportingService:
         end_of_today = ist_midnight(today + timedelta(days=1)) - timedelta(microseconds=1)
         end_of_week = ist_midnight(week_end + timedelta(days=1)) - timedelta(microseconds=1)
 
-        opportunities = [
+        owned = [
             WeeklyFollowupOpportunityRow.model_validate(r)
             for r in self.repository.weekly_followup_opportunities(current_user, target_id)
         ]
+        # My Work redesign D17: highest chance, then highest value, On Hold last.
+        all_opportunities = sorted(
+            owned, key=lambda o: (o.status_code == "ON_HOLD", -o.win_probability, -o.value_lakhs)
+        )
+        opportunities = [o for o in owned if o.status_code == "ACTIVE"]
         # D3: high priority (BR-OP-15) or 70 %+ chance; the screen's
-        # "70 %+ only" tick box filters on win_probability.
+        # "70 %+" choice filters on win_probability.
         high_priority = sorted(
             (o for o in opportunities if o.is_high_priority or o.win_probability >= _HIGH_CHANCE),
             key=lambda o: (-o.win_probability, -o.value_lakhs),
@@ -475,22 +486,39 @@ class ReportingService:
 
         actions = [
             ReminderResponse.model_validate(r)
-            for r in self.repository.weekly_followup_next_actions(current_user, target_id, end_of_week)
+            for r in self.repository.weekly_followup_next_actions(current_user, target_id)
         ]
         overdue = [a for a in actions if a.due_date <= end_of_today]
-        this_week = [a for a in actions if a.due_date > end_of_today]
+        this_week = [a for a in actions if end_of_today < a.due_date <= end_of_week]
+        later = [a for a in actions if a.due_date > end_of_week]
 
         # Step 5. Folded by hospital: a person on two plans this quarter (one
-        # per SBU) can have the same hospital on both. Never-visited first,
-        # then longest since the last visit -- who to go and see.
+        # per SBU) can have the same hospital on both -- the more frequent
+        # plan counts. Behind plan first, then never-visited, then longest
+        # since the last visit -- who to go and see.
         planning_period = quarter_of(today)
-        hospitals = {
-            r.account_id: WeeklyFollowupCustomerRow.model_validate(r)
-            for r in self.repository.weekly_followup_planned_customers(current_user, target_id, planning_period)
-        }.values()
+        hospitals: dict[uuid.UUID, WeeklyFollowupCustomerRow] = {}
+        for r in self.repository.weekly_followup_planned_customers(current_user, target_id, planning_period):
+            row = WeeklyFollowupCustomerRow.model_validate(r)
+            kept = hospitals.get(row.account_id)
+            if kept is None or _VISIT_FREQUENCY_ORDER.index(row.visit_frequency) < _VISIT_FREQUENCY_ORDER.index(
+                kept.visit_frequency
+            ):
+                hospitals[row.account_id] = row
+        quarter_start = quarter_dates(planning_period)[0]
+        for h in hospitals.values():
+            # With no visit yet, days count from the start of the quarter.
+            since = h.last_visit_date.astimezone(_IST).date() if h.last_visit_date else quarter_start
+            allowed = _VISIT_DAYS_ALLOWED[h.visit_frequency]
+            h.behind_plan = allowed is not None and (today - since).days > allowed
         customer_rows = sorted(
-            hospitals,
-            key=lambda h: (h.last_visit_date is not None, h.last_visit_date or datetime.min, h.account_name),
+            hospitals.values(),
+            key=lambda h: (
+                not h.behind_plan,
+                h.last_visit_date is not None,
+                h.last_visit_date or datetime.min,
+                h.account_name,
+            ),
         )
 
         return WeeklyFollowupResponse(
@@ -498,11 +526,13 @@ class ReportingService:
             idle_days=idle_days,
             today=today,
             week_end=week_end,
+            all_opportunities=_opportunity_list(all_opportunities),
             high_priority=_opportunity_list(high_priority),
             closing_date_passed=_opportunity_list(closing_date_passed),
             not_visited=_opportunity_list(not_visited),
             overdue_next_actions=WeeklyFollowupNextActionList(count=len(overdue), rows=overdue),
             next_actions_this_week=WeeklyFollowupNextActionList(count=len(this_week), rows=this_week),
+            next_actions_later=WeeklyFollowupNextActionList(count=len(later), rows=later),
             planning_period=planning_period,
             planned_customers=WeeklyFollowupCustomerList(count=len(customer_rows), rows=customer_rows),
         )

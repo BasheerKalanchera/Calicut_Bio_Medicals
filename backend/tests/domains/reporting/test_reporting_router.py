@@ -37,8 +37,8 @@ def _empty_response(user_id: uuid.UUID, idle_days: int) -> WeeklyFollowupRespons
     no_actions = WeeklyFollowupNextActionList(count=0, rows=[])
     return WeeklyFollowupResponse(
         user_id=user_id, idle_days=idle_days, today=date(2026, 10, 28), week_end=date(2026, 11, 1),
-        high_priority=no_opps, closing_date_passed=no_opps, not_visited=no_opps,
-        overdue_next_actions=no_actions, next_actions_this_week=no_actions,
+        all_opportunities=no_opps, high_priority=no_opps, closing_date_passed=no_opps, not_visited=no_opps,
+        overdue_next_actions=no_actions, next_actions_this_week=no_actions, next_actions_later=no_actions,
         planning_period="2026-Q3", planned_customers=WeeklyFollowupCustomerList(count=0, rows=[]),
     )
 

@@ -7052,6 +7052,16 @@ export interface components {
             last_visit_date: string | null;
             /** Next Action Due */
             next_action_due: string | null;
+            /**
+             * Visit Frequency
+             * @enum {string}
+             */
+            visit_frequency: "WEEKLY" | "BI_WEEKLY" | "MONTHLY" | "QUARTERLY" | "AS_NEEDED";
+            /**
+             * Behind Plan
+             * @default false
+             */
+            behind_plan: boolean;
         };
         /** WeeklyFollowupNextActionList */
         WeeklyFollowupNextActionList: {
@@ -7111,6 +7121,11 @@ export interface components {
             days_since_contact: number;
             /** Days Past Closing */
             days_past_closing?: number | null;
+            /**
+             * Status Code
+             * @enum {string}
+             */
+            status_code: "ACTIVE" | "ON_HOLD";
         };
         /**
          * WeeklyFollowupResponse
@@ -7135,11 +7150,13 @@ export interface components {
              * Format: date
              */
             week_end: string;
+            all_opportunities: components["schemas"]["WeeklyFollowupOpportunityList"];
             high_priority: components["schemas"]["WeeklyFollowupOpportunityList"];
             closing_date_passed: components["schemas"]["WeeklyFollowupOpportunityList"];
             not_visited: components["schemas"]["WeeklyFollowupOpportunityList"];
             overdue_next_actions: components["schemas"]["WeeklyFollowupNextActionList"];
             next_actions_this_week: components["schemas"]["WeeklyFollowupNextActionList"];
+            next_actions_later: components["schemas"]["WeeklyFollowupNextActionList"];
             /** Planning Period */
             planning_period: string;
             planned_customers: components["schemas"]["WeeklyFollowupCustomerList"];

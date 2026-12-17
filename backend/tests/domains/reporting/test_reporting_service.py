@@ -9,10 +9,12 @@ not a 403, just nothing to add.
 """
 
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import MagicMock
+
+import pytest
 
 from app.core.periods import IST
 from app.domains.organization.models import UserProfile
@@ -342,7 +344,7 @@ def _opp(**overrides):
         account_name="Baby Memorial Hospital", owner_id=uuid.uuid4(), owner_name="Rep One",
         stage_name="Demo", win_probability=Decimal(40), value_lakhs=Decimal(10), is_high_priority=False,
         expected_closure_date=None, last_contact_date=datetime(2026, 10, 20, 10, tzinfo=UTC),
-        days_since_contact=8,
+        days_since_contact=8, status_code="ACTIVE",
     )
     row.update(overrides)
     return SimpleNamespace(**row)
@@ -365,10 +367,11 @@ def _action(due: datetime, **overrides):
     return SimpleNamespace(**row)
 
 
-def _hospital(name="Baby Memorial Hospital", last_visit=None, next_action=None, account_id=None):
+def _hospital(name="Baby Memorial Hospital", last_visit=None, next_action=None, account_id=None,
+              frequency="MONTHLY"):
     return SimpleNamespace(
         account_id=account_id or uuid.uuid4(), account_name=name, last_visit_date=last_visit,
-        next_action_due=next_action,
+        next_action_due=next_action, visit_frequency=frequency,
     )
 
 
@@ -396,10 +399,35 @@ class TestWeeklyFollowup:
         repo.weekly_followup_opportunities.assert_called_once_with(manager, rep_id)
 
     def test_week_runs_to_sunday_end_india_time(self):
-        result, repo = _followup()
+        sunday_night = _action(datetime(2026, 11, 1, 23, 59, tzinfo=IST))
+        monday = _action(datetime(2026, 11, 2, 0, 0, tzinfo=IST))
+        result, _ = _followup(actions=[sunday_night, monday])
         assert result.week_end == date(2026, 11, 1)
-        due_by = repo.weekly_followup_next_actions.call_args.args[2]
-        assert due_by == datetime(2026, 11, 1, 23, 59, 59, 999999, tzinfo=IST)
+        assert [a.id for a in result.next_actions_this_week.rows] == [sunday_night.id]
+        assert [a.id for a in result.next_actions_later.rows] == [monday.id]
+        assert result.next_actions_later.count == 1
+
+    def test_all_is_highest_chance_then_value_with_on_hold_last(self):
+        held = _opp(win_probability=Decimal(90), status_code="ON_HOLD")
+        held_low = _opp(win_probability=Decimal(20), status_code="ON_HOLD")
+        small = _opp(win_probability=Decimal(60), value_lakhs=Decimal(5))
+        big = _opp(win_probability=Decimal(60), value_lakhs=Decimal(50))
+        low = _opp(win_probability=Decimal(10))
+        result, _ = _followup([held_low, low, held, small, big])
+        assert [r.opportunity_id for r in result.all_opportunities.rows] == [
+            o.opportunity_id for o in (big, small, low, held, held_low)
+        ]
+        assert result.all_opportunities.count == 5
+        assert result.all_opportunities.rows[-1].status_code == "ON_HOLD"
+
+    def test_on_hold_is_in_no_other_list(self):
+        held = _opp(
+            status_code="ON_HOLD", is_high_priority=True, win_probability=Decimal(90),
+            expected_closure_date=date(2026, 10, 1), days_since_contact=60,
+        )
+        result, _ = _followup([held])
+        assert result.all_opportunities.count == 1
+        assert result.high_priority.count == result.closing_date_passed.count == result.not_visited.count == 0
 
     def test_sunday_is_its_own_week_end(self):
         result, _ = _followup(today=date(2026, 11, 1))
@@ -495,8 +523,9 @@ class TestWeeklyFollowupPlannedHospitals:
         repo.weekly_followup_planned_customers.assert_called_once_with(manager, rep_id, "2026-Q3")
 
     def test_never_visited_first_then_longest_since_visit(self):
+        # None of the three is behind plan, so only the visit dates order them.
         recent = _hospital("Aster Medcity", last_visit=datetime(2026, 10, 25, 10, tzinfo=UTC))
-        older = _hospital("Baby Memorial Hospital", last_visit=datetime(2026, 9, 2, 10, tzinfo=UTC))
+        older = _hospital("Baby Memorial Hospital", last_visit=datetime(2026, 10, 2, 10, tzinfo=UTC))
         never = _hospital("Meitra Hospital")
         result, _ = _followup(hospitals=[recent, older, never])
         assert [r.account_name for r in result.planned_customers.rows] == [
@@ -522,3 +551,55 @@ class TestWeeklyFollowupPlannedHospitals:
         result, _ = _followup()
         assert result.planned_customers.count == 0
         assert result.planned_customers.rows == []
+
+
+def _behind(frequency, days_ago):
+    visit = datetime(2026, 10, 28, 10, tzinfo=IST) - timedelta(days=days_ago)
+    result, _ = _followup(hospitals=[_hospital(frequency=frequency, last_visit=visit)])
+    return result.planned_customers.rows[0].behind_plan
+
+
+class TestWeeklyFollowupBehindPlan:
+    @pytest.mark.parametrize(
+        ("frequency", "allowed"), [("WEEKLY", 7), ("BI_WEEKLY", 14), ("MONTHLY", 31), ("QUARTERLY", 92)]
+    )
+    def test_behind_only_after_the_last_allowed_day(self, frequency, allowed):
+        assert _behind(frequency, allowed) is False
+        assert _behind(frequency, allowed + 1) is True
+
+    def test_as_needed_is_never_behind(self):
+        assert _behind("AS_NEEDED", 1000) is False
+        result, _ = _followup(hospitals=[_hospital(frequency="AS_NEEDED")])
+        assert result.planned_customers.rows[0].behind_plan is False
+
+    def test_never_visited_counts_from_the_first_day_of_the_quarter(self):
+        # 1 Oct + 31 days = 1 Nov (still in plan); 2 Nov is one day over.
+        for day, expected in ((date(2026, 11, 1), False), (date(2026, 11, 2), True)):
+            result, _ = _followup(today=day, hospitals=[_hospital()])
+            assert result.planned_customers.rows[0].behind_plan is expected
+
+    def test_days_are_counted_by_the_india_date_of_the_visit(self):
+        # 20 Oct 20:00 UTC is 21 Oct in India: 7 days before Wed 28 Oct.
+        visit = datetime(2026, 10, 20, 20, tzinfo=UTC)
+        result, _ = _followup(hospitals=[_hospital(frequency="WEEKLY", last_visit=visit)])
+        assert result.planned_customers.rows[0].behind_plan is False
+
+    @pytest.mark.parametrize("weekly_first", [True, False])
+    def test_two_plans_use_the_more_frequent(self, weekly_first):
+        shared_id = uuid.uuid4()
+        visit = datetime(2026, 10, 18, 10, tzinfo=IST)  # 10 days before
+        plans = [
+            _hospital(account_id=shared_id, frequency=f, last_visit=visit) for f in ("WEEKLY", "MONTHLY")
+        ]
+        result, _ = _followup(hospitals=plans if weekly_first else plans[::-1])
+        row = result.planned_customers.rows[0]
+        assert (result.planned_customers.count, row.visit_frequency, row.behind_plan) == (1, "WEEKLY", True)
+
+    def test_behind_plan_customers_come_first(self):
+        behind = _hospital("Meitra Hospital", frequency="WEEKLY", last_visit=datetime(2026, 10, 18, tzinfo=IST))
+        older_in_plan = _hospital("Aster Medcity", last_visit=datetime(2026, 10, 1, 10, tzinfo=IST))
+        never_as_needed = _hospital("Baby Memorial Hospital", frequency="AS_NEEDED")
+        result, _ = _followup(hospitals=[older_in_plan, never_as_needed, behind])
+        assert [r.account_name for r in result.planned_customers.rows] == [
+            "Meitra Hospital", "Baby Memorial Hospital", "Aster Medcity",
+        ]
