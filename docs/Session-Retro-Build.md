@@ -14,6 +14,7 @@ Progress-Archive.
   keep bringing up?" — I spoke of a "₹ total" without saying it was the sum
   shown at the top of the list, so he couldn't tell what I was asking him to
   decide. No guard: judgement slips.
+- Addendum at wind-up: no further corrections.
 
 ## 16 Dec 2026 — 1 correction
 - "Please explain this a bit more. Not able to decide." — a choice about the
