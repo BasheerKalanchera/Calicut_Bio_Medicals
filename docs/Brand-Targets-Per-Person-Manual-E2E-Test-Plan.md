@@ -99,42 +99,42 @@ amounts as "₹45.00L" today; "₹45 L" below means the figure, not the style.
 
 ## Pre-flight, Stage 2
 
-- P3. [Simple] Dev backend restarted since the last backend change; Dev is at migration 0074; code review done and its findings fixed. —
-- P4. [Complex: Claude — Dev data] The Jan–Mar 2027 plans of Arun and Vivek, and Haroon's draft, are removed, so new plans can be started. Shown first; only on Basheer's yes. Nishad's approved plan stays: step 30 needs it. —
-- P5. [Complex: Claude — read-only Dev check] The targets listed above are in place. **Expected:** unchanged since step 19c. —
+- P3. [Simple] Dev backend restarted since the last backend change; Dev is at migration 0074; code review done and its findings fixed. Pass, 16 Dec 2026 (the backend reloaded itself at 19:01, after the 18:59 merge).
+- P4. [Complex: Claude — Dev data] The Jan–Mar 2027 plans of Arun and Vivek, and Haroon's draft, are removed, so new plans can be started. Shown first; only on Basheer's yes. Nishad's approved plan stays: step 30 needs it. — Pass, 16 Dec 2026 (Basheer's yes; 3 plans and 7 bell notifications removed; Nishad's plan and the three targets unchanged).
+- P5. [Complex: Claude — read-only Dev check] The targets listed above are in place. **Expected:** unchanged since step 19c. Pass, 16 Dec 2026 (targets and the four plans as listed).
 
 ## H — Vivek (Sales Staff)
 
-20. [Simple] **My Plans**, **Plan**. **Expected:** the top line says only "Your target ₹45 L"; "Split by Brand" already has EDAN ₹30 L and Maquet ₹15 L, each with its target beside it; no "My Team"; the split says "Add customers for ₹45 L more, or reduce the brand amounts" (D29). —
-21. [Complex: multi-step] **Submit for approval** with no customers. **Expected:** refused, "Add at least one customer to the plan." Add KIMS Hospital Trivandrum ₹40 L and submit. **Expected:** refused, with "Add customers for ₹5 L more, or reduce the brand amounts". Change it to ₹45 L, EDAN to ₹35 L and Maquet to ₹10 L. **Expected:** "Fully allocated"; a warning that Maquet is ₹5 L below its target. **Submit for approval** works. —
+20. [Simple] **My Plans**, **Plan**. **Expected:** the top line says only "Your target ₹45 L"; "Split by Brand" already has EDAN ₹30 L and Maquet ₹15 L, each with its target under its name; no "My Team"; the split says "Add customers for ₹45 L more, or reduce the brand amounts" (D29). — Pass, 16 Dec 2026.
+21. [Complex: multi-step] **Submit for approval** with no customers. **Expected:** refused, "Add at least one customer to the plan." Add KIMS Hospital Trivandrum ₹40 L and submit. **Expected:** refused, with "Add customers for ₹5 L more, or reduce the brand amounts". Change it to ₹45 L, EDAN to ₹35 L and Maquet to ₹10 L. **Expected:** "Fully allocated"; a warning that Maquet is ₹5 L below its target. **Submit for approval** works. — Pass, 16 Dec 2026.
 
 ## I — Arun Adarsh (Area Manager)
 
-22. [Simple] **My Plans**, **Plan**. **Expected:** top line "Your target ₹60 L · passed on ₹45 L · left for you ₹15 L"; "My Team" EDAN ₹30 L, Maquet ₹15 L, total ₹45 L worked out, with no box to type it; "Own Plan" EDAN ₹15 L with "left for you ₹15 L". —
-22b. [Complex: cross-tab] Close without saving. **Team Targets**, **Change** Vivek: EDAN 50, **Save**. **My Plans**, **Plan**. **Expected:** the top line reads "Your target ₹60 L · passed on ₹65 L · ₹5 L more than your target" (D32); "Own Plan" EDAN ₹0 with "passed on ₹5 L more than your target" (D30). Close without saving; set Vivek's EDAN back to 30. —
-23. [Complex: multi-step] **Plan**: add aster medicity ₹10 L, "Own Plan" EDAN 10. **Expected:** "₹5 L below what is left for you", in neutral words. Change both to ₹15 L. **Expected:** that note goes; plan total ₹60 L; "Whole plan by brand" EDAN ₹45 L of ₹45 L, Maquet ₹15 L of ₹15 L; no warning. **Save draft**, then **Continue**. **Expected:** the same figures. —
-24. [Complex: multi-step] "My Team" Maquet 20. **Expected:** "My Team" ₹50 L, plan total ₹65 L. Set it back to 15, **Submit for approval**. —
-25. [Complex: cross-role] **Team Plans**. **Expected:** "Your reps' plans add up to ₹45 L, matching your team figure of ₹45 L"; below it, EDAN: reps ₹35 L, ₹5 L above your ₹30 L; Maquet: reps ₹10 L, ₹5 L below your ₹15 L. —
-26. [Complex: cross-tab] **Team Targets**, **Change** Vivek: EDAN 25, **Save**. **My Plans**, **Revise**. **Expected:** the plan keeps its figures ("My Team" EDAN ₹30 L, "Own Plan" EDAN ₹15 L) and shows the new ones beside them ("left for you" ₹20 L for EDAN). Close without saving; set Vivek's EDAN back to 30. —
+22. [Simple] **My Plans**, **Plan**. **Expected:** top line "Your target ₹60 L · passed on ₹45 L · left for you ₹15 L"; "My Team" EDAN ₹30 L, Maquet ₹15 L, total ₹45 L worked out, with no box to type it; "Own Plan" EDAN ₹15 L with "left for you ₹15 L". — Pass, 16 Dec 2026.
+22b. [Complex: cross-tab] Close without saving. **Team Targets**, **Change** Vivek: EDAN 50, **Save**. **My Plans**, **Plan**. **Expected:** the top line reads "Your target ₹60 L · passed on ₹65 L · ₹5 L more than your target" (D32); "Own Plan" EDAN ₹0 with "passed on ₹5 L more than your target" (D30). Close without saving; set Vivek's EDAN back to 30. — Pass, 16 Dec 2026.
+23. [Complex: multi-step] **Plan**: add aster medicity ₹10 L, "Own Plan" EDAN 10. **Expected:** "₹5 L below what is left for you", in neutral words. Change both to ₹15 L. **Expected:** that note goes; plan total ₹60 L; "Whole plan by brand" EDAN ₹45 L of ₹45 L, Maquet ₹15 L of ₹15 L; no warning. **Save draft**, then **Continue**. **Expected:** the same figures. — Pass, 16 Dec 2026, second run (first run's saved draft had aster medicity at ₹10 L, not ₹15 L).
+24. [Complex: multi-step] "My Team" Maquet 20. **Expected:** "My Team" ₹50 L, plan total ₹65 L. Set it back to 15, **Submit for approval**. — Pass, 16 Dec 2026, second run. The first run failed (₹55 L, submit refused) because aster medicity was still ₹10 L; not an app fault.
+25. [Complex: cross-role] **Team Plans**. **Expected:** "Your reps' plans add up to ₹45 L, matching your team figure of ₹45 L"; below it, EDAN: reps ₹35 L, ₹5 L above your ₹30 L; Maquet: reps ₹10 L, ₹5 L below your ₹15 L. — Pass, 16 Dec 2026.
+26. [Complex: cross-tab] **Team Targets**, **Change** Vivek: EDAN 25, **Save**. **My Plans**, **Revise**. **Expected:** the plan keeps its figures ("My Team" EDAN ₹30 L, "Own Plan" EDAN ₹15 L) and shows the new ones beside them ("left for you" ₹20 L for EDAN). Close without saving; set Vivek's EDAN back to 30. — Pass, 16 Dec 2026.
 
 ## J — Haroon Sidheeq (General Manager)
 
-27. [Complex: cross-role] **Needs Your Approval**, open Arun's plan. **Expected:** the "Own Plan" and "My Team" splits shown apart; total ₹60 L. **Approve**. **Team Plans** shows the same two brand lines under Arun as step 25, worded with Arun's name. —
-28. [Simple] **Brand Target Tracking**, Jan–Mar 2027. **Expected:** Team committed EDAN ₹85 L (Arun ₹45 L + Nishad ₹40 L) and Maquet ₹15 L (Arun); Vivek's ₹35 L and ₹10 L not added on top. —
-29. [Complex: multi-step] **My Plans**. **Expected:** "Nothing to plan — full target passed on" and no **Plan** button. **Team Targets**, **Change** Nishad: EDAN 25, **Save**. **My Plans**, **Plan**. **Expected:** top line "SBU target ₹100 L · passed on ₹95 L · left for you ₹5 L"; "Own Plan" EDAN ₹5 L; no "My Team", even though Team Targets was opened first (D24). Close without saving; set Nishad's EDAN back to 30. —
+27. [Complex: cross-role] **Needs Your Approval**, open Arun's plan. **Expected:** the "Own Plan" and "My Team" splits shown apart; total ₹60 L. **Approve**. **Team Plans** shows the same two brand lines under Arun as step 25, worded with Arun's name. — Pass, 16 Dec 2026.
+28. [Simple] **Brand Target Tracking**, Jan–Mar 2027. **Expected:** Team committed EDAN ₹85 L (Arun ₹45 L + Nishad ₹40 L) and Maquet ₹15 L (Arun); Vivek's ₹35 L and ₹10 L not added on top. — Pass, 16 Dec 2026.
+29. [Complex: multi-step] **My Plans**. **Expected:** "Nothing to plan — full target passed on" and no **Plan** button. **Team Targets**, **Change** Nishad: EDAN 25, **Save**. **My Plans**, **Plan**. **Expected:** top line "SBU target ₹100 L · passed on ₹95 L · left for you ₹5 L"; "Own Plan" EDAN ₹5 L; no "My Team", even though Team Targets was opened first (D24). Close without saving; set Nishad's EDAN back to 30. — Pass, 16 Dec 2026.
 
 ## K — Nishad K V (Area Manager, plan made before Stage 2)
 
-30. [Complex: hide-check] **Team Plans**, then **My Plans**, **Revise**. **Expected:** nothing about Arun or Vivek; EDAN still ₹40 L with its ₹30 L target beside it; a Medion row at ₹0 with its ₹10 L target and the below-target warning (D16, D27); no "My Team". Close without saving; the plan is still approved at ₹40 L. —
+30. [Complex: hide-check] **Team Plans**, then **My Plans**, **Revise**. **Expected:** nothing about Arun or Vivek; EDAN still ₹40 L with its ₹30 L target under its name; a Medion row at ₹0 with its ₹10 L target and the below-target warning (D16, D27); no "My Team". Close without saving; the plan is still approved at ₹40 L. — Pass, 16 Dec 2026, after setting Nishad's EDAN target back to ₹30 L (it was still ₹25 L from step 29; not an app fault).
 
 ## L — A brand added after the plan is approved
 
-31. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. As Arun, **My Plans**. **Expected:** the plan is still approved at ₹60 L; **Revise** shows "Own Plan" Medion ₹0 with its ₹5 L target and "₹5.00L below what is left for you" under it, and "Whole plan by brand" shows Medion "₹5.00L below target". Close without saving; as Haroon, set Arun's Medion back to 0. —
+31. [Complex: cross-role] As Haroon, **Team Targets**, **Change** Arun: add Medion 5, **Save**. As Arun, **My Plans**. **Expected:** the plan is still approved at ₹60 L; **Revise** shows "Own Plan" Medion ₹0 with "left for you ₹5.00L" and "₹5.00L below what is left for you" under it, and the "Whole plan" box shows Medion "₹5.00L below target". Close without saving; as Haroon, set Arun's Medion back to 0. — Pass, 16 Dec 2026.
 
 ## M — Layout
 
-32. [Complex: phone layout] At 390, 768 and 1280 px, the plan form: as Arun with **Revise** (both splits, "Whole plan by brand", the top line) and as Vivek with **Revise**. Close without saving. **Expected:** one row per brand with its target in grey under the name; the top line wraps at the "·" marks; nothing runs past the pop-up. —
-32b. [Complex: phone layout] Same widths, as Haroon: **Team Plans**, Arun's plan opened. **Expected:** the brand lines sit one under the other below the reps' total line; the two splits in the opened plan wrap; nothing runs past the card. —
+32. [Complex: phone layout] At 390, 768 and 1280 px, the plan form: as Arun with **Revise** (the three boxes "Own Plan", "My Team" and "Whole plan" (D39), and the top line) and as Vivek with **Revise** (one "Own Plan" box holding "Split by Customers" and "Split by Brand"; Arun's "Own Plan" box holds the same two). Close without saving. **Expected:** one row per brand with its target in grey under the name; the top line wraps at the "·" marks; nothing runs past the pop-up. — Pass, 16 Dec 2026, run by Claude in the browser at Basheer's request (overflow measured, none). At 390 px "Visits"/"Amount" first stacked and "Select brand" was cut short; fixed and re-checked as Arun.
+32b. [Complex: phone layout] Same widths, as Haroon: **Team Plans**, Arun's plan opened. **Expected:** the brand lines sit one under the other below the reps' total line; the two splits in the opened plan wrap; nothing runs past the card. — Pass, 16 Dec 2026, run by Claude in the browser at Basheer's request (390, 768, 1280 px; overflow measured, none).
 
 # Stage 3 — Results by brand
 

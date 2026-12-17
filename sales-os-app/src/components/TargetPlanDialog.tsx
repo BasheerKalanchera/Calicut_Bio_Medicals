@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Alert,
@@ -62,6 +62,21 @@ interface PlanRow {
 function isValidAmount(value: string) {
   const n = Number(value);
   return value.trim() !== "" && !Number.isNaN(n) && n >= 0;
+}
+
+// One bordered box of the plan form (D39). Without a title, its content has its own.
+function PlanSection({ title, hint, children }: { title?: string; hint?: string; children: ReactNode }) {
+  return (
+    <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2, p: { xs: 1, sm: 1.5 }, display: "flex", flexDirection: "column", gap: 1.5 }}>
+      {title && (
+        <Box>
+          <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>{title}</Typography>
+          <Typography variant="caption" color="text.secondary">{hint}</Typography>
+        </Box>
+      )}
+      {children}
+    </Box>
+  );
 }
 
 interface Props {
@@ -172,6 +187,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   const splitsTeam = showTeamAmount && brands.length > 0;
   // Brand targets beside the splits (D13, D24, D25). Admin has no target.
   const usesBrandTargets = roleName !== "Admin";
+  // The form is drawn once, when both have arrived: drawn earlier, it changes
+  // layout under the person's cursor and shows totals without the team.
+  const dataFailed = brandsFailed || (usesBrandTargets && teamTargetsFailed);
+  const dataReady = !dataFailed && !brandsPending && !(usesBrandTargets && !teamTargets);
   const passesOn = isGeneralManager || hasReports;
   const targets = usesBrandTargets
     ? brandTargets(teamTargets?.compare_to_brands ?? [], teamTargets?.reports ?? [])
@@ -250,15 +269,15 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
   // as ₹0, the total may be ₹0 and the brand split needn't balance yet. All
   // of that is enforced on Submit, here and server-side (Basheer, 2026-09-28).
   const save = async (submit: boolean) => {
-    if (rows.length === 0) throw new Error("Add at least one customer to the plan.");
     // The splits are filled from these; saving without them would save them
-    // empty.
+    // empty. Checked first: until then there is no customer box on screen.
     if (brandsFailed || (usesBrandTargets && teamTargetsFailed)) {
       throw new Error("Your brands and targets couldn't be loaded — close this and open it again.");
     }
     if (brandsPending || (usesBrandTargets && !teamTargets)) {
       throw new Error("Your targets are still loading — try again in a moment.");
     }
+    if (rows.length === 0) throw new Error("Add at least one customer to the plan.");
     // A number box holding something unreadable ("40-") reports itself as
     // blank, which would save without a word: as ₹0 for a customer, as no
     // amount for "My team".
@@ -331,87 +350,10 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
 
   const title = `${existing && !isDraft ? "Revise " : ""}Plan & Coverage — ${formatPlanningPeriod(period)}`;
 
-  return (
-    <FormModal
-      isOpen
-      onClose={onClose}
-      title={title}
-      onSubmit={() => save(true)}
-      submitLabel="Submit for approval"
-      secondaryAction={canSaveDraft ? { label: "Save draft", onClick: () => save(false) } : undefined}
-      maxWidth="64rem"
-    >
-      {existing?.status === "APPROVED" && (
-        <Alert severity="info">Revising an approved plan sends it back for a fresh approval.</Alert>
-      )}
-      {existing?.status === "REJECTED" && (
-        <Alert severity="info">Revising a rejected plan sends it back for a fresh approval.</Alert>
-      )}
-      {existing?.status === "REJECTED" && existing.decision_note && (
-        <Alert severity="warning">Manager's note: {existing.decision_note}</Alert>
-      )}
-      {isDraft && (
-        <Alert severity="info">This is a draft — only you can see it until you submit it.</Alert>
-      )}
-      {nothingLeftToPlan && (
-        <Alert severity="warning">
-          You have passed the whole target on. Submitting this plan takes the total above the SBU target; the approver can reject it.
-        </Alert>
-      )}
-
-      {topLine.length > 0 && (
-        <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 0.75 }}>
-          {topLine.map((part, i) => (
-            <Typography key={part} variant="body2" sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
-              {i > 0 && "· "}{part}
-            </Typography>
-          ))}
-        </Box>
-      )}
-
-      {/* My Team: what the manager's people are expected to bring in, beside the
-          hospital list (D2), by brand (Brand Targets per Person D12, D23) */}
-      {splitsTeam && splitsReady && (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My Team</Typography>
-          <Typography variant="caption" color="text.secondary">
-            What your people are expected to bring in, on top of the customers below. Optional.
-          </Typography>
-          <BrandSplitRows brands={brands} rows={teamSplits} onChange={setTeamSplits} hintFor={() => null} />
-          <Typography sx={{ fontWeight: 800, textAlign: "right" }}>
-            My Team total: {formatLakhs2(teamSplitTotal)}
-          </Typography>
-          {unsplitTeam > 0 && (
-            <Typography variant="body2" color="warning.main">
-              {formatLakhs2(unsplitTeam)} for your team is not split by brand yet — add it here by brand.
-            </Typography>
-          )}
-        </Box>
-      )}
-      {showTeamAmount && !brandsPending && brands.length === 0 && (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My team</Typography>
-          <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
-            <TextField
-              size="small"
-              type="number"
-              label="Amount (₹ Lakhs)"
-              inputRef={teamAmountRef}
-              value={teamAmount}
-              onChange={(e) => setTeamAmount(e.target.value)}
-              slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}
-              sx={{ width: "11rem" }}
-            />
-            <Typography variant="caption" color="text.secondary" sx={{ flex: 1, minWidth: "14rem" }}>
-              What your people are expected to bring in, on top of the customers below. Optional.
-            </Typography>
-          </Box>
-        </Box>
-      )}
-
-      {/* Hospitals */}
+  const customersBlock = (
+    <>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Customers *</Typography>
+        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Split by Customers *</Typography>
         <Autocomplete
           options={pickerOptions}
           getOptionLabel={(a) => a.name}
@@ -467,7 +409,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
                 label="Visits"
                 value={r.visit_frequency}
                 onChange={(e) => updateRow(i, { visit_frequency: e.target.value as VisitFrequency })}
-                sx={{ width: "9rem" }}
+                sx={{ flex: { xs: "1 1 7rem", sm: "0 0 9rem" } }}
               >
                 {VISIT_FREQUENCIES.map((f) => (
                   <MenuItem key={f} value={f}>{VISIT_FREQUENCY_LABEL[f]}</MenuItem>
@@ -484,7 +426,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
                 value={r.amount}
                 onChange={(e) => updateRow(i, { amount: e.target.value })}
                 slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}
-                sx={{ width: "9rem" }}
+                sx={{ flex: { xs: "1 1 7rem", sm: "0 0 9rem" } }}
               />
               <TextField
                 size="small"
@@ -502,17 +444,23 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           <Typography variant="body2" color="text.secondary">
             {rows.length} customer{rows.length === 1 ? "" : "s"}
           </Typography>
-          <Typography sx={{ fontWeight: 800 }}>
-            Plan total: {formatLakhs2(total)}
-            {showTeamAmount && teamAmountValue > 0 && (
-              <Typography component="span" variant="caption" color="text.secondary" sx={{ fontWeight: 400, ml: 1 }}>
-                (customers {formatLakhs2(hospitalsTotal)} + My team {formatLakhs2(teamAmountValue)})
-              </Typography>
-            )}
-          </Typography>
+          {!splitsTeam && (
+            <Typography sx={{ fontWeight: 800 }}>
+              Plan total: {formatLakhs2(total)}
+              {showTeamAmount && teamAmountValue > 0 && (
+                <Typography component="span" variant="caption" color="text.secondary" sx={{ fontWeight: 400, ml: 1 }}>
+                  (customers {formatLakhs2(hospitalsTotal)} + My team {formatLakhs2(teamAmountValue)})
+                </Typography>
+              )}
+            </Typography>
+          )}
         </Box>
       </Box>
+    </>
+  );
 
+  const benchmarkWarning = (
+    <>
       {approvedBenchmark !== null && total < approvedBenchmark && (
         <Alert severity="warning">
           {formatLakhs2(total)} is {formatLakhs2(approvedBenchmark - total)} below your approved plan of{" "}
@@ -520,7 +468,11 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           your manager will see both figures.
         </Alert>
       )}
+    </>
+  );
 
+  const customerWarnings = (
+    <>
       {highAtZero.length > 0 && (
         <Alert severity="error">
           <Box component="ul" sx={{ m: 0, pl: 2 }}>
@@ -549,15 +501,16 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           <Typography variant="caption" sx={{ display: "block", mt: 0.5 }}>These are reminders only — you can still save.</Typography>
         </Alert>
       )}
+    </>
+  );
 
-      {/* Brand split -- mandatory whenever the SBU has an active brand
-          (Brand-Level Target Planning decision #1), against the live total of
-          the customers ("Own Plan" for a manager). */}
+  const ownBrandSplit = (
+    <>
       {brands.length > 0 && splitsReady && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              {isGeneralManager || splitsTeam ? "Own Plan" : "Split by Brand"} *
+              Split by Brand *
             </Typography>
             <Typography variant="caption" sx={{ fontWeight: 700, color: splitBalanced ? "success.main" : "warning.main" }}>
               {splitBalanced
@@ -577,24 +530,138 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
           </BrandSplitRows>
         </Box>
       )}
+    </>
+  );
 
-      {byBrand.length > 0 && (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Whole plan by brand</Typography>
-          {byBrand.map((line) => (
-            <Box key={line.brand_id} sx={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", columnGap: 1 }}>
-              <Typography variant="body2">{brands.find((b) => b.id === line.brand_id)?.name ?? line.brand_id}</Typography>
-              <Typography variant="body2" color={line.short > 0 ? "warning.main" : "text.primary"}>
-                {formatLakhs2(line.planned)}
-                {line.target !== null && ` of ${formatLakhs2(line.target)}`}
-                {line.short > 0 && ` · ${formatLakhs2(line.short)} below target`}
-              </Typography>
-            </Box>
+  return (
+    <FormModal
+      isOpen
+      onClose={onClose}
+      title={title}
+      onSubmit={() => save(true)}
+      submitLabel="Submit for approval"
+      secondaryAction={canSaveDraft ? { label: "Save draft", onClick: () => save(false) } : undefined}
+      maxWidth="64rem"
+    >
+      {existing?.status === "APPROVED" && (
+        <Alert severity="info">Revising an approved plan sends it back for a fresh approval.</Alert>
+      )}
+      {existing?.status === "REJECTED" && (
+        <Alert severity="info">Revising a rejected plan sends it back for a fresh approval.</Alert>
+      )}
+      {existing?.status === "REJECTED" && existing.decision_note && (
+        <Alert severity="warning">Manager's note: {existing.decision_note}</Alert>
+      )}
+      {isDraft && (
+        <Alert severity="info">This is a draft — only you can see it until you submit it.</Alert>
+      )}
+      {nothingLeftToPlan && (
+        <Alert severity="warning">
+          You have passed the whole target on. Submitting this plan takes the total above the SBU target; the approver can reject it.
+        </Alert>
+      )}
+
+      {dataFailed && (
+        <Alert severity="error">Could not load the brands and targets. Close and try again.</Alert>
+      )}
+      {!dataFailed && !dataReady && (
+        <Typography variant="body2" color="text.secondary">Loading…</Typography>
+      )}
+
+      {dataReady && topLine.length > 0 && (
+        <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 0.75 }}>
+          {topLine.map((part, i) => (
+            <Typography key={part} variant="body2" sx={{ fontWeight: 700, whiteSpace: "nowrap" }}>
+              {i > 0 && "· "}{part}
+            </Typography>
           ))}
         </Box>
       )}
 
-      {needsChangeNote && (
+      {dataReady && (splitsTeam ? (
+        // A manager's plan in three boxes: own, team, and the two added up.
+        <>
+          <PlanSection title="Own Plan" hint="Your own customers.">
+            <PlanSection>
+              {customersBlock}
+              {customerWarnings}
+            </PlanSection>
+            {brands.length > 0 && splitsReady && <PlanSection>{ownBrandSplit}</PlanSection>}
+            <Typography sx={{ fontWeight: 800, textAlign: "right" }}>
+              Own total: {formatLakhs2(hospitalsTotal)}
+            </Typography>
+          </PlanSection>
+
+          {/* My Team: what the manager's people are expected to bring in
+              (D2), by brand (Brand Targets per Person D12, D23) */}
+          {splitsReady && (
+            <PlanSection title="My Team" hint="What your people are expected to bring in, on top of your own customers. Optional.">
+              <BrandSplitRows brands={brands} rows={teamSplits} onChange={setTeamSplits} hintFor={() => null} />
+              <Typography sx={{ fontWeight: 800, textAlign: "right" }}>
+                My Team total: {formatLakhs2(teamSplitTotal)}
+              </Typography>
+              {unsplitTeam > 0 && (
+                <Typography variant="body2" color="warning.main">
+                  {formatLakhs2(unsplitTeam)} for your team is not split by brand yet — add it here by brand.
+                </Typography>
+              )}
+            </PlanSection>
+          )}
+
+          <PlanSection title="Whole plan" hint="Own Plan and My Team added up.">
+            {byBrand.map((line) => (
+              <Box key={line.brand_id} sx={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", columnGap: 1 }}>
+                <Typography variant="body2">{brands.find((b) => b.id === line.brand_id)?.name ?? line.brand_id}</Typography>
+                <Typography variant="body2" color={line.short > 0 ? "warning.main" : "text.primary"}>
+                  {formatLakhs2(line.planned)}
+                  {line.target !== null && ` of ${formatLakhs2(line.target)}`}
+                  {line.short > 0 && ` · ${formatLakhs2(line.short)} below target`}
+                </Typography>
+              </Box>
+            ))}
+            <Typography sx={{ fontWeight: 800, textAlign: "right", borderTop: "2px solid", borderColor: "divider", pt: 1 }}>
+              Plan total: {formatLakhs2(total)}
+              <Typography component="span" variant="caption" color="text.secondary" sx={{ fontWeight: 400, ml: 1 }}>
+                (own {formatLakhs2(hospitalsTotal)} + My Team {formatLakhs2(teamAmountValue)})
+              </Typography>
+            </Typography>
+          </PlanSection>
+          {benchmarkWarning}
+        </>
+      ) : (
+        <>
+          {showTeamAmount && !brandsPending && brands.length === 0 && (
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>My team</Typography>
+              <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
+                <TextField
+                  size="small"
+                  type="number"
+                  label="Amount (₹ Lakhs)"
+                  inputRef={teamAmountRef}
+                  value={teamAmount}
+                  onChange={(e) => setTeamAmount(e.target.value)}
+                  slotProps={{ htmlInput: { min: 0, step: "any", style: { textAlign: "right" } } }}
+                  sx={{ width: "11rem" }}
+                />
+                <Typography variant="caption" color="text.secondary" sx={{ flex: 1, minWidth: "14rem" }}>
+                  What your people are expected to bring in, on top of the customers below. Optional.
+                </Typography>
+              </Box>
+            </Box>
+          )}
+          <PlanSection title="Own Plan" hint="Your own customers.">
+            <PlanSection>
+              {customersBlock}
+              {benchmarkWarning}
+              {customerWarnings}
+            </PlanSection>
+            {brands.length > 0 && splitsReady && <PlanSection>{ownBrandSplit}</PlanSection>}
+          </PlanSection>
+        </>
+      ))}
+
+      {dataReady && needsChangeNote && (
         <TextField
           label="Why did the plan change? *"
           value={changeNote}

@@ -89,9 +89,9 @@ export default function BrandSplitRows({ brands, rows, onChange, hintFor, childr
             placeholder="Amount"
             value={addAmount}
             onChange={(e) => setAddAmount(e.target.value)}
-            sx={{ width: "7rem" }}
+            sx={{ width: { xs: "6rem", sm: "7rem" } }}
           />
-          <Button size="small" onClick={add} disabled={!addBrandId || !addAmount}>
+          <Button size="small" sx={{ minWidth: { xs: 0, sm: 64 } }} onClick={add} disabled={!addBrandId || !addAmount}>
             Add
           </Button>
         </Box>
