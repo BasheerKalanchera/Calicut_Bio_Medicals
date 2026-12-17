@@ -2248,8 +2248,20 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - The main folder's old unsaved copy of the Build handover note was discarded, and with it one unsaved blank line in this file (already in the merged copy).
 - Choices told to Basheer with the step commits, approved without discussion: brand lines in the approver's view and Team Plans show two decimals, quarter view only; "My Team" rows show no target; "Whole plan by brand" says "below target" in warning colour; Save/Submit before targets load is refused with a message; Admin gets nothing filled in; the General Manager gets no row for a brand with nothing left; a removed targeted brand is warned about below the list.
 - Next: Build & Test runs P3–P5 and steps 20–32. UAT: with the full move.
+
 ## 2026-12-16 — Brand Targets per Person, Stage 3 built on the Build branch (Build)
 - `934642c` "Won (paid)" on Brand Target Tracking; `61e8fca` Target column in "By brand"; `ffc2506` review fix (a badly formed quarter is refused). Medium review of `ce4c0e3..61e8fca`: one nit, that one. After the fix 2031 server tests passed, 10 skipped, type check clean, 108 screen tests passed. No migration.
 - Agreed while building: the "SBU target" column on the General Manager's page is left out for anyone other than Admin and GM, who alone can read brand targets (added to D34 and BR-PL-12).
 - No screen test or E2E step covers that column being left out; no screen test covers the "Not split by brand" line. Nothing seen on screen.
 - Next: merge after Stage 2's E2E passes, on Basheer's go; then Build & Test runs P6, P7 and steps 33–40.
+
+## 2026-12-16 — Brand Targets per Person, Stage 2 E2E: plan pop-up rearranged mid-run (Build & Test)
+- At step 30 Basheer found the plan pop-up confusing. New layout (D39), chosen from drawings: an "Own Plan" box holding "Split by Customers" and "Split by Brand"; a manager with a team also gets "My Team" and "Whole plan". Basheer preferred stacked boxes to side by side.
+- Also from the code reviews of that change: the pop-up's body now shows "Loading…" until brands and targets arrive (it used to redraw under the cursor and could show a plan total without the team), and Submit or Save draft during that time says it is still loading.
+- Step 32 found "Visits"/"Amount" stacked and "Select brand" cut short at 390 px. Fixed the same day on Basheer's yes ("Phone is the preferred device for the team"): less box padding on phones, the two fields shrink to fit, a narrower "Amount" add box (`TargetPlanDialog.tsx`, `BrandSplitRows.tsx`).
+- Left as is: in "Whole plan" the brand lines can differ from the plan total until the own brand split is filled (Submit is blocked); in a business unit with no brands the "Own Plan" total includes "My team".
+- Step 30 first showed EDAN's target as ₹25 L: the reset to ₹30 L after step 29 had not been saved. Dev data only; passed after setting it back.
+- Stage 2 E2E passed, 15 of 15, on 16 Dec. Steps 32 and 32b were run by Claude in the browser at Basheer's request.
+
+## 2026-12-17 — Brand Targets per Person, Stage 2 pop-up changes pushed (Build & Test)
+- `e468501` on `main`: the D39 layout and the phone fix. Checks before it: 2021 server tests passed, 10 skipped; 108 screen tests passed; type check clean; lint 0 errors.

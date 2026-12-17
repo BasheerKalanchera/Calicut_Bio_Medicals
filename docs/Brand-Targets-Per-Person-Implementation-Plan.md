@@ -2,7 +2,7 @@
 
 **Status:** Approved — Basheer, 2026-12-16 (each stage under its own heading
 in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
-on `main` (`eca86b4`) and Dev, 16 Dec, E2E not run; Stage 3 built
+on `main` and Dev, E2E passed 16 Dec (`e468501`); Stage 3 built
 16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`) on the
 Build branch, not on `main`, E2E not run. Three stages (Basheer, 15 Dec,
 Plan & Chore 2). Aim: on UAT on 19 Dec with every stage that has passed its E2E by
@@ -55,6 +55,7 @@ Stage 2
 - D36. An Admin's plan form has no top line: Admin has no target to compare with — Basheer, 2026-12-16
 - D37. Where reps' targets aren't split by brand (set before Stage 1), "My Team" can't be filled in, so a warning under "My Team total" reads "₹X for your team is not split by brand yet — add it here by brand." Saving is not blocked, so a draft saved without adding it drops an older plan's "My team" amount — Basheer, 2026-12-16
 - D38. **Revise** on a plan that has a "My team" amount but no "My Team" brand figures (sent before Stage 2): "My Team" opens with the brand targets given to the reps, and "Own Plan" with the saved brand figure less that, never below ₹0. The manager adjusts until they add up, then submits (first noted as D35; renumbered, `main` already used that) — Basheer, 2026-12-16
+- D39. Every plan form has an **Own Plan** box holding two inner boxes, **Split by Customers** and **Split by Brand**. A manager with a team then gets "Own total" in that box, followed by **My Team** (brand amounts and "My Team total") and **Whole plan** (the whole plan by brand, then "Plan total"). A form without "My Team" (rep, General Manager) has only the Own Plan box, with "Plan total" under the customers. It replaces the order where "My Team" sat between a manager's customers and their own brand amounts. Only the arrangement and headings changed — Basheer, 2026-12-16
 
 Stage 3
 
@@ -117,9 +118,9 @@ first (D26).
 - Team Targets: each person stays a card. While editing, the brand boxes sit one under the other, then the total, Save and Cancel. Otherwise the card shows the total with the brands in small text below.
 - "Passed on" lines: the total line, then the brand lines stacked under it.
 - My Targets: the brand list wraps under the total. Annual view: the same under each quarter.
-- Plan form, "My Team": one row per brand (name, amount), then the worked-out total. "Own Plan" (a rep's form: "Split by Brand"): one row per brand, with the target in grey under the name.
-- Plan form, top line (D25, D32): wraps at the "·" marks; "left for you" in grey under the brand's name in "Own Plan".
-- Plan form, manager only: a short "Whole plan by brand" list, one line per brand: planned, target.
+- Plan form, "My Team": one row per brand (name, amount), then the worked-out total. "Split by Brand", inside the "Own Plan" box (D39): one row per brand, with the target in grey under the name.
+- Plan form, top line (D25, D32): wraps at the "·" marks; "left for you" in grey under the brand's name in "Split by Brand".
+- Plan form, manager only: three boxes, "Own Plan", "My Team", "Whole plan" (D39); "Whole plan" lists one line per brand (planned, target), then the plan total.
 - Team Plans: brand lines stacked under the reps' total line in the manager's card.
 - Target vs Actuals "By brand": each brand is a card with Target, Planned, Won.
 - Brand Target Tracking: the quarter card gets a Won line.

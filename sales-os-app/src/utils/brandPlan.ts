@@ -200,7 +200,7 @@ export function mergeSplits(own: SplitRow[], team: SplitRow[]) {
   }));
 }
 
-// "Whole plan by brand": both splits together against the person's targets.
+// "Whole plan": both splits together against the person's targets.
 export function wholePlan(own: SplitRow[], team: SplitRow[], targets: BrandTarget[]) {
   return brandIds(targets, own, team)
     .map((id) => {

@@ -315,3 +315,27 @@ asked whose files they were and brought Plan & Chore 1's answer.
   J rehearsed safely and held back; his idea of a warning instead of a refusal
   was simpler and was built the same evening.
 - No tool check proposed; no tracker change.
+
+## 16 Dec 2026 — 27 corrections
+- Sessions: 4 (06:24; 11:00; 15:33; 18:18 to wind-up), 139 typed messages
+  (`day_messages.py build`). Counted by judgement from those messages.
+- Did not understand me and had to ask again (10): the G8 fix; the untested
+  Area Manager gap; "Remove still works in both cases"; "item 3" twice; which
+  was the third fix; why the code comments needed SonoScape; why the Stage 2
+  test plans were being removed; how they would be deleted from Haroon's login;
+  the question on the three boxes.
+- Claims or proposals that did not hold up (12): J offered twice although Stage 2
+  needed those plans; a long route to delete plans when the J script could be
+  reused; "the bell cannot carry the quarter" (pushed twice); a made-up
+  deleted-plan bell example and the confusion after it (3); the G8 refusal (2);
+  the EDAN figure that changed, answered beside his question (2).
+- Checks and order he had to raise (4): code review of the G8 fix; asking me to
+  see the server error in the browser; a commit proposed mid-E2E instead of the
+  small-fixes batch; a pre-E2E review of work Build had already reviewed.
+- Gap in what I built (1): the messages moved above the cards for one login but
+  not on the Area Manager's Team Targets tab.
+- Not counted: faults the E2E found, and his layout improvements.
+- What worked: Stage 1 (22 of 22) built, passed and pushed; Stage 2 E2E passed
+  (15 of 15) two days ahead of the 18 Dec date; plan pop-up rearranged and fixed
+  for phones mid-run.
+- No tool check proposed; no tracker change.
