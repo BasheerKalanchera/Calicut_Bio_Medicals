@@ -2255,3 +2255,6 @@ any button (agreed at F2); autofill derived per render (D15 as agreed);
 - Left as is: in "Whole plan" the brand lines can differ from the plan total until the own brand split is filled (Submit is blocked); in a business unit with no brands the "Own Plan" total includes "My team".
 - Step 30 first showed EDAN's target as ₹25 L: the reset to ₹30 L after step 29 had not been saved. Dev data only; passed after setting it back.
 - Stage 2 E2E passed, 15 of 15, on 16 Dec. Steps 32 and 32b were run by Claude in the browser at Basheer's request.
+
+## 2026-12-17 — Brand Targets per Person, Stage 2 pop-up changes pushed (Build & Test)
+- `e468501` on `main`: the D39 layout and the phone fix. Checks before it: 2021 server tests passed, 10 skipped; 108 screen tests passed; type check clean; lint 0 errors.
