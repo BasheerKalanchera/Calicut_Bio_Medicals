@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Box, Button, ButtonBase, Checkbox, FormControlLabel, Link, MenuItem, TextField } from "@mui/material";
+import { Box, Button, ButtonBase, Link, MenuItem, TextField } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import dayjs from "dayjs";
 import TableOrCards, { TocCell, TocRow } from "../components/TableOrCards";
@@ -14,6 +14,7 @@ import { getWeeklyFollowup } from "../services/reporting";
 import { listRepUsers } from "../services/masterData";
 import { formatLakhs, formatPlanningPeriod } from "../utils/formatter";
 import { formatDate, formatNextActionDue } from "../utils/dates";
+import { VISIT_FREQUENCY_LABEL } from "../utils/visitFrequency";
 import { statusColors } from "../theme/statusColors";
 import { shadows } from "../theme/shadows";
 import type { MyWorkRequest } from "../types/reporting";
@@ -25,13 +26,14 @@ import type {
 } from "../types/api-aliases";
 
 // My Work -- the formal name is Weekly Follow-up (signed requirement 11.1);
-// docs/Weekly-Follow-up-Daily-Hub-Implementation-Plan.md.
+// docs/Weekly-Follow-up-Daily-Hub-Implementation-Plan.md, changed by
+// docs/My-Work-Redesign-Implementation-Plan.md ("Redesign" below).
 
 // D6: opens at 30 days, and back to 30 each time the screen is opened.
 const DEFAULT_IDLE_DAYS = 30;
 // The server refuses more than ten years (idle_days le=3650).
 const MAX_IDLE_DAYS = 3650;
-// D3: the "70 %+ only" tick box.
+// Redesign D4: the "70%+" choice.
 const HIGH_CHANCE = 70;
 // Who may look at someone else's My Work (D1: "Me" or one rep, no team view).
 const MANAGER_TIER_ROLES = new Set(["SBU Manager", "Area Manager", "Admin", "General Manager"]);
@@ -41,14 +43,15 @@ const MANAGER_TIER_ROLES = new Set(["SBU Manager", "Area Manager", "Admin", "Gen
 type TabId = "summary" | "opportunities" | "next-actions" | "customers";
 const TABS: { id: TabId; label: string }[] = [
   { id: "summary", label: "Summary" },
-  { id: "customers", label: "My customers" },
-  { id: "opportunities", label: "Opportunities" },
-  { id: "next-actions", label: "Next actions" },
+  { id: "customers", label: "My Customers" },
+  { id: "opportunities", label: "My Opportunities" },
+  { id: "next-actions", label: "My Next Actions" },
 ];
 
-// D34: the Opportunities tab shows one list at a time, picked by a row of small tabs.
-type OppListId = "high-priority" | "closing-date-passed" | "not-visited";
-type NextListId = "overdue" | "this-week";
+// Redesign D1-D3: these two tabs show one list at a time, picked from a
+// drop-down; both open on "All".
+type OppListId = "all" | "high-priority" | "seventy-plus" | "closing-date-passed" | "not-visited";
+type NextListId = "all" | "overdue" | "this-week" | "later";
 
 type Selected = { id: string; name: string };
 
@@ -67,13 +70,12 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
   const isManagerTier = MANAGER_TIER_ROLES.has(profile?.role_name ?? "");
 
   const [idleText, setIdleText] = useState(String(DEFAULT_IDLE_DAYS));
-  const [highChanceOnly, setHighChanceOnly] = useState(false);
   const [userId, setUserId] = useState("");
   const [closing, setClosing] = useState<ReminderResponse | null>(null);
   const [logFor, setLogFor] = useState<{ accountId: string; opportunityId?: string } | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("summary");
-  const [oppList, setOppList] = useState<OppListId>("high-priority");
-  const [nextList, setNextList] = useState<NextListId>("this-week");
+  const [oppList, setOppList] = useState<OppListId>("all");
+  const [nextList, setNextList] = useState<NextListId>("all");
   const chipBarRef = useRef<HTMLDivElement>(null);
   const listsRef = useRef<HTMLDivElement>(null);
 
@@ -82,7 +84,7 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
   }, []);
 
   // Opens a tab at its top, or at one list when listId is given (D33, D34,
-  // D38: on Opportunities and Next actions that means its small tab).
+  // D38: on Opportunities and Next actions that means its drop-down choice).
   const scrollListsToTop = useCallback(() => {
     setTimeout(() => listsRef.current?.scrollTo({ top: 0 }), 50);
   }, []);
@@ -96,8 +98,8 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
   }, [centerTab, scrollListsToTop]);
 
   // Redesign D11: Insights' Overdue tab opens this screen on one person's
-  // list. A new request (new nonce) sets who is shown, the tab and its small
-  // tab (the list); the chip bar is centred once, below.
+  // list. A new request (new nonce) sets who is shown, the tab and its
+  // drop-down choice; the chip bar is centred once, below.
   const [start, setStart] = useState<{ tabId: TabId; nonce: number } | null>(null);
   const [handledNonce, setHandledNonce] = useState<number | null>(startRequest?.nonce ?? null);
   const scrolledNonce = useRef<number | null>(null);
@@ -109,23 +111,21 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
     setWasActive(isActive);
     if (!isActive) {
       setIdleText(String(DEFAULT_IDLE_DAYS));
-      setHighChanceOnly(false);
       setUserId("");
       setActiveTab("summary");
       setStart(null);
-      setOppList("high-priority");
-      setNextList("this-week");
+      setOppList("all");
+      setNextList("all");
     }
   }
 
-  // D42: the days box and the tick belong to the Opportunities tab; leaving it
-  // puts both back to default so the Summary never carries a hidden filter.
+  // D42: the days box belongs to the Opportunities tab; leaving it puts it
+  // back to default so the Summary never carries a hidden filter.
   const [prevTab, setPrevTab] = useState(activeTab);
   if (activeTab !== prevTab) {
     setPrevTab(activeTab);
     if (prevTab === "opportunities") {
       setIdleText(String(DEFAULT_IDLE_DAYS));
-      setHighChanceOnly(false);
     }
   }
 
@@ -134,7 +134,7 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
     setStart({ tabId: startRequest.tabId, nonce: startRequest.nonce });
     setUserId(startRequest.userId === profile?.id ? "" : startRequest.userId);
     setActiveTab(startRequest.tabId);
-    // The list is a small tab on each of these two tabs (My Work D33, D38).
+    // The list is a drop-down choice on each of these two tabs.
     if (startRequest.tabId === "opportunities") setOppList(startRequest.listId as OppListId);
     if (startRequest.tabId === "next-actions") setNextList(startRequest.listId as NextListId);
   }
@@ -167,7 +167,7 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
   });
   const data = query.data;
 
-  // The tab and its small tab were set when the request arrived; this only
+  // The tab and its choice were set when the request arrived; this only
   // centres the tab's chip, once per request.
   useEffect(() => {
     if (!start || scrolledNonce.current === start.nonce) return;
@@ -184,20 +184,44 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
     queryClient.invalidateQueries({ queryKey: ["reporting", "weekly-followup"] });
   }
 
-  const highPriority: WeeklyFollowupOpportunityList | undefined = data && highChanceOnly
-    ? (() => {
-        const rows = data.high_priority.rows.filter((r) => parseFloat(r.win_probability) >= HIGH_CHANCE);
-        const value = rows.reduce((sum, r) => sum + parseFloat(r.value_lakhs), 0);
-        return { count: rows.length, value_lakhs: String(value), rows };
-      })()
-    : data?.high_priority;
-
-  const highPriorityTitle = highChanceOnly ? "70 %+ chance" : "High priority or 70 %+";
   const notVisitedTitle = `Not visited in ${data?.idle_days ?? idleDays}+ days`;
 
-  // D32: the hospital box's two follow-up figures, from the rows already loaded.
+  // Redesign D4: High Priority already holds every 70%+ Opportunity, so the
+  // "70%+" list is picked out of it.
+  let seventyPlus: WeeklyFollowupOpportunityList | undefined;
+  if (data) {
+    const rows = data.high_priority.rows.filter((r) => parseFloat(r.win_probability) >= HIGH_CHANCE);
+    const value = rows.reduce((sum, r) => sum + parseFloat(r.value_lakhs), 0);
+    seventyPlus = { count: rows.length, value_lakhs: String(value), rows };
+  }
+
+  // Redesign D2, D15: each choice, its count and its list.
+  const oppChoices: (Choice<OppListId> & { list?: WeeklyFollowupOpportunityList; title: string })[] = [
+    { id: "all", label: "All", title: "All Opportunities", list: data?.all_opportunities },
+    { id: "high-priority", label: "High Priority", title: "High Priority", list: data?.high_priority },
+    { id: "seventy-plus", label: "70%+", title: "70%+", list: seventyPlus },
+    { id: "closing-date-passed", label: "Closing date passed", title: "Closing date passed", list: data?.closing_date_passed },
+    { id: "not-visited", label: `Not visited in ${data?.idle_days ?? idleDays} days`, title: notVisitedTitle, list: data?.not_visited },
+  ].map((c) => ({ ...c, id: c.id as OppListId, count: c.list?.count }));
+  const oppChoice = oppChoices.find((c) => c.id === oppList);
+
+  // Redesign D3: "All" is the three lists end to end, so overdue come first.
+  const overdueRows = data?.overdue_next_actions.rows;
+  const thisWeekRows = data?.next_actions_this_week.rows;
+  const laterRows = data?.next_actions_later.rows;
+  const allRows = data && [...data.overdue_next_actions.rows, ...data.next_actions_this_week.rows, ...data.next_actions_later.rows];
+  const nextChoices: (Choice<NextListId> & { rows?: ReminderResponse[]; title: string })[] = [
+    { id: "all", label: "All", title: "All next actions", rows: allRows },
+    { id: "overdue", label: "Overdue", title: "Overdue next actions", rows: overdueRows },
+    { id: "this-week", label: "Due this week", title: "Next actions due this week", rows: thisWeekRows },
+    { id: "later", label: "Due later", title: "Next actions due later", rows: laterRows },
+  ].map((c) => ({ ...c, id: c.id as NextListId, count: c.rows?.length }));
+  const nextChoice = nextChoices.find((c) => c.id === nextList);
+
+  // D32: the customer box's follow-up figures, from the rows already loaded.
   const customerRows = data?.planned_customers.rows ?? [];
   const neverVisited = customerRows.filter((r) => !r.last_visit_date).length;
+  const behindPlan = customerRows.filter((r) => r.behind_plan).length;
   const overdueCustomers = data
     ? customerRows.filter((r) => r.next_action_due && dayjs(data.today).diff(dayjs(r.next_action_due).format("YYYY-MM-DD"), "day") > 0).length
     : 0;
@@ -227,52 +251,26 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
       {/* Tab chip bar -- stays put while the tab content scrolls */}
       <ChipTabs tabs={TABS} value={activeTab} onChange={(id) => openTab(id)} barRef={chipBarRef} />
 
-      {/* D34, D40: small tabs pick the Opportunities / Next actions list and
-          stay put, like the tab bar above, while the list scrolls; the days
-          box and the tick show only on the list each one changes (D31). */}
+      {/* The drop-down picks the Opportunities / Next actions list and stays
+          put, like the tab bar above, while the list scrolls; the days box
+          shows only on the list it changes (D31). */}
       {(activeTab === "opportunities" || activeTab === "next-actions") && (
-        <Box sx={{ px: 2, flexShrink: 0 }}>
-          {activeTab === "opportunities" && (
-            <SubTabs
-              value={oppList}
-              onChange={(id) => { setOppList(id); scrollListsToTop(); }}
-              tabs={[
-                { id: "high-priority", label: highPriorityTitle },
-                { id: "closing-date-passed", label: "Closing date passed" },
-                { id: "not-visited", label: notVisitedTitle },
-              ]}
-            />
-          )}
-          {activeTab === "next-actions" && (
-            <SubTabs
-              value={nextList}
-              onChange={(id) => { setNextList(id); scrollListsToTop(); }}
-              tabs={[
-                { id: "this-week", label: "Next actions due this week" },
-                { id: "overdue", label: "Overdue next actions" },
-              ]}
-            />
+        <Box sx={{ px: 2, pb: 2, flexShrink: 0, display: "flex", flexWrap: "wrap", gap: 1.5 }}>
+          {activeTab === "opportunities" ? (
+            <ListPicker value={oppList} choices={oppChoices} onChange={(id) => { setOppList(id); scrollListsToTop(); }} />
+          ) : (
+            <ListPicker value={nextList} choices={nextChoices} onChange={(id) => { setNextList(id); scrollListsToTop(); }} />
           )}
           {activeTab === "opportunities" && oppList === "not-visited" && (
-            <Box sx={{ mb: 2 }}>
-              <TextField
-                size="small"
-                type="number"
-                label="Not visited for (days)"
-                value={idleText}
-                onChange={(e) => setIdleText(e.target.value)}
-                slotProps={{ htmlInput: { min: 1 }, inputLabel: { shrink: true } }}
-                sx={{ width: 170, mt: 1 }}
-              />
-            </Box>
-          )}
-          {activeTab === "opportunities" && oppList === "high-priority" && (
-            <Box sx={{ mb: 2 }}>
-              <FormControlLabel
-                control={<Checkbox size="small" checked={highChanceOnly} onChange={(e) => setHighChanceOnly(e.target.checked)} />}
-                label="70 %+ only"
-              />
-            </Box>
+            <TextField
+              size="small"
+              type="number"
+              label="Not visited for (days)"
+              value={idleText}
+              onChange={(e) => setIdleText(e.target.value)}
+              slotProps={{ htmlInput: { min: 1 }, inputLabel: { shrink: true } }}
+              sx={{ width: 170, mt: 1 }}
+            />
           )}
         </Box>
       )}
@@ -286,7 +284,7 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
           errorText="Couldn't load My Work."
           onRetry={() => query.refetch()}
         />
-        {data && highPriority && activeTab === "summary" && (
+        {data && activeTab === "summary" && (
           // D32: one box per list; no grand total across boxes (D3).
           // D41: coloured edge per kind of list; a 0 goes grey and quiet.
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
@@ -297,12 +295,12 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
                 tone="info"
                 detail={data.planned_customers.count === 0
                   ? "No approved customer plan for this quarter."
-                  : `${neverVisited} never visited · ${overdueCustomers} overdue next action`}
+                  : `${neverVisited} never visited · ${behindPlan} behind plan · ${overdueCustomers} overdue next action`}
                 onClick={() => openTab("customers")}
               />
             </SummaryGroup>
             <SummaryGroup title="Opportunities" icon="📈" columns={3}>
-              <SummaryTile label={highPriorityTitle} value={highPriority.count} tone="info" pill={formatLakhs(parseFloat(highPriority.value_lakhs))} onClick={() => openTab("opportunities", "high-priority")} />
+              <SummaryTile label="High Priority" value={data.high_priority.count} tone="info" pill={formatLakhs(parseFloat(data.high_priority.value_lakhs))} onClick={() => openTab("opportunities", "high-priority")} />
               <SummaryTile label="Closing date passed" value={data.closing_date_passed.count} tone="danger" pill={formatLakhs(parseFloat(data.closing_date_passed.value_lakhs))} onClick={() => openTab("opportunities", "closing-date-passed")} />
               <SummaryTile label={notVisitedTitle} value={data.not_visited.count} tone="warning" pill={formatLakhs(parseFloat(data.not_visited.value_lakhs))} onClick={() => openTab("opportunities", "not-visited")} />
             </SummaryGroup>
@@ -312,71 +310,30 @@ export default function MyWorkScreen({ isActive, onSelectAccount, onSelectOpport
             </SummaryGroup>
           </Box>
         )}
-        {data && highPriority && activeTab === "opportunities" && (
-          <>
-            {oppList === "high-priority" && (
-              <OpportunitySection
-                title={highPriorityTitle}
-                list={highPriority}
-                daysLabel="Days since visit"
-                days={(r) => r.days_since_contact}
-                canAct={canAct}
-                onSelectAccount={onSelectAccount}
-                onSelectOpportunity={onSelectOpportunity}
-                onLog={setLogFor}
-              />
-            )}
-            {oppList === "closing-date-passed" && (
-              <OpportunitySection
-                title="Closing date passed"
-                list={data.closing_date_passed}
-                daysLabel="Days past closing"
-                days={(r) => r.days_past_closing ?? 0}
-                overdue
-                canAct={canAct}
-                onSelectAccount={onSelectAccount}
-                onSelectOpportunity={onSelectOpportunity}
-                onLog={setLogFor}
-              />
-            )}
-            {oppList === "not-visited" && (
-              <OpportunitySection
-                title={notVisitedTitle}
-                list={data.not_visited}
-                daysLabel="Days since visit"
-                days={(r) => r.days_since_contact}
-                overdue
-                canAct={canAct}
-                onSelectAccount={onSelectAccount}
-                onSelectOpportunity={onSelectOpportunity}
-                onLog={setLogFor}
-              />
-            )}
-          </>
+        {activeTab === "opportunities" && oppChoice?.list && (
+          <OpportunitySection
+            title={oppChoice.title}
+            list={oppChoice.list}
+            daysLabel={oppList === "closing-date-passed" ? "Days past closing" : "Days since visit"}
+            days={(r) => (oppList === "closing-date-passed" ? r.days_past_closing ?? 0 : r.days_since_contact)}
+            overdue={oppList === "closing-date-passed" || oppList === "not-visited"}
+            canAct={canAct}
+            onSelectAccount={onSelectAccount}
+            onSelectOpportunity={onSelectOpportunity}
+            onLog={setLogFor}
+          />
         )}
-        {data && activeTab === "next-actions" && (
-          nextList === "overdue" ? (
-            <NextActionSection
-              title="Overdue next actions"
-              overdueList
-              rows={data.overdue_next_actions.rows}
-              today={data.today}
-              canAct={canAct}
-              onSelectAccount={onSelectAccount}
-              onSelectOpportunity={onSelectOpportunity}
-              onDone={setClosing}
-            />
-          ) : (
-            <NextActionSection
-              title="Next actions due this week"
-              rows={data.next_actions_this_week.rows}
-              today={data.today}
-              canAct={canAct}
-              onSelectAccount={onSelectAccount}
-              onSelectOpportunity={onSelectOpportunity}
-              onDone={setClosing}
-            />
-          )
+        {data && activeTab === "next-actions" && nextChoice?.rows && (
+          <NextActionSection
+            title={nextChoice.title}
+            list={nextList}
+            rows={nextChoice.rows}
+            today={data.today}
+            canAct={canAct}
+            onSelectAccount={onSelectAccount}
+            onSelectOpportunity={onSelectOpportunity}
+            onDone={setClosing}
+          />
         )}
         {data && activeTab === "customers" && (
           <CustomerSection
@@ -412,32 +369,34 @@ function sectionTitle(title: string, count: number) {
   return `${title} · ${count}`;
 }
 
-// D34, D38: the small tabs under Opportunities and Next actions. Equal widths
-// on one row (D39): a long label wraps onto a second line inside its button
-// instead of pushing the last small tab onto a new row on a phone.
-function SubTabs<T extends string>({
+type Choice<T extends string> = { id: T; label: string; count?: number };
+
+// Redesign D1, D15: the drop-down on My Opportunities and My Next Actions,
+// each choice with its count. Full width on a phone.
+function ListPicker<T extends string>({
   value,
+  choices,
   onChange,
-  tabs,
 }: {
   value: T;
+  choices: Choice<T>[];
   onChange: (id: T) => void;
-  tabs: { id: T; label: string }[];
 }) {
   return (
-    <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
-      {tabs.map((t) => (
-        <Button
-          key={t.id}
-          size="small"
-          variant={value === t.id ? "contained" : "outlined"}
-          onClick={() => onChange(t.id)}
-          sx={{ flex: "1 1 0", minWidth: 0, minHeight: 44, px: 0.5, textTransform: "none", typography: "caption", fontWeight: 700, lineHeight: 1.2 }}
-        >
-          {t.label}
-        </Button>
+    <TextField
+      select
+      size="small"
+      label="List"
+      value={value}
+      onChange={(e) => onChange(e.target.value as T)}
+      sx={{ width: { xs: "100%", sm: 320 }, mt: 1 }}
+    >
+      {choices.map((c) => (
+        <MenuItem key={c.id} value={c.id}>
+          {c.count === undefined ? c.label : `${c.label} (${c.count})`}
+        </MenuItem>
       ))}
-    </Box>
+    </TextField>
   );
 }
 
@@ -525,6 +484,16 @@ function NameLink({ children, onClick }: { children: ReactNode; onClick: () => v
   );
 }
 
+// A short word beside a row's name ("On Hold", "Behind plan").
+function NameMark({ children, tone }: { children: ReactNode; tone: "warning" | "overdue" }) {
+  const colors = statusColors[tone];
+  return (
+    <Box component="span" sx={{ display: "inline-block", ml: 1, typography: "caption", fontWeight: 700, px: 1, py: 0.25, borderRadius: 1, whiteSpace: "nowrap", bgcolor: colors.bg, color: colors.text }}>
+      {children}
+    </Box>
+  );
+}
+
 function Nothing() {
   return <Box sx={{ color: "text.secondary", typography: "body2", fontStyle: "italic" }}>Nothing here.</Box>;
 }
@@ -572,6 +541,7 @@ function OpportunitySection({
             <TocRow key={r.opportunity_id}>
               <TocCell title>
                 <NameLink onClick={() => onSelectOpportunity({ id: r.opportunity_id, name: r.opportunity_name })}>{r.opportunity_name}</NameLink>
+                {r.status_code === "ON_HOLD" && <NameMark tone="warning">On Hold</NameMark>}
               </TocCell>
               <TocCell label="Customer">
                 <NameLink onClick={() => onSelectAccount({ id: r.account_id, name: r.account_name })}>{r.account_name}</NameLink>
@@ -610,8 +580,8 @@ function CustomerSection({
   onSelectAccount: (account: Selected) => void;
   onLog: (accountId: string) => void;
 }) {
-  // "My hospitals this quarter": the hospitals on the approved plan, never
-  // visited first. Last visit is this person's own (D27, D28); next action is
+  // The customers on the approved plan, behind plan first (Redesign D10, the
+  // server's order), each with how often the plan says to visit. Last visit is this person's own (D27, D28); next action is
   // their earliest open one at the hospital (D29).
   return (
     <SectionCard title={sectionTitle(`My customers this quarter (${formatPlanningPeriod(planningPeriod)})`, list.count)}>
@@ -623,6 +593,7 @@ function CustomerSection({
         <TableOrCards
           columns={[
             { label: "Customer" },
+            { label: "Planned visits" },
             { label: "Last visit", align: "right" },
             { label: "Next action due", align: "right" },
             ...(canAct ? [{ label: "", align: "right" as const }] : []),
@@ -635,7 +606,9 @@ function CustomerSection({
               <TocRow key={r.account_id}>
                 <TocCell title>
                   <NameLink onClick={() => onSelectAccount({ id: r.account_id, name: r.account_name })}>{r.account_name}</NameLink>
+                  {r.behind_plan && <NameMark tone="overdue">Behind plan</NameMark>}
                 </TocCell>
+                <TocCell label="Planned visits">{VISIT_FREQUENCY_LABEL[r.visit_frequency]}</TocCell>
                 <TocCell label="Last visit" align="right">
                   {daysAgo === null ? "Never" : `${formatDate(r.last_visit_date)} · ${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago`}
                 </TocCell>
@@ -658,7 +631,7 @@ function CustomerSection({
 
 function NextActionSection({
   title,
-  overdueList,
+  list,
   rows,
   today,
   canAct,
@@ -667,7 +640,7 @@ function NextActionSection({
   onDone,
 }: {
   title: string;
-  overdueList?: boolean;
+  list: NextListId;
   rows: ReminderResponse[];
   today: string;
   canAct: boolean;
@@ -676,7 +649,9 @@ function NextActionSection({
   onDone: (reminder: ReminderResponse) => void;
 }) {
   // D21: next-action cards show a count only. D35: the overdue list's column
-  // is "Days overdue" (bare number); the due-this-week list's is "Due" (a date).
+  // is "Days overdue" (bare number); the others' is "Due" (a date), where an
+  // overdue row in "All" says so in words.
+  const overdueList = list === "overdue";
   const dueLabel = overdueList ? "Days overdue" : "Due";
   return (
     <SectionCard title={sectionTitle(title, rows.length)}>
@@ -704,8 +679,8 @@ function NextActionSection({
                   {opportunity ? <NameLink onClick={() => onSelectOpportunity(opportunity)}>{opportunity.name}</NameLink> : "—"}
                 </TocCell>
                 <TocCell label={dueLabel} align="right">
-                  {overdueList || daysLate > 0
-                    ? <DaysBadge days={Math.max(daysLate, 0)} overdue />
+                  {overdueList ? <DaysBadge days={Math.max(daysLate, 0)} overdue />
+                    : daysLate > 0 ? <DaysBadge days={daysLate} overdue unit={daysLate === 1 ? "day overdue" : "days overdue"} />
                     : formatNextActionDue(r.due_date, daysLate)}
                 </TocCell>
                 {canAct && (
