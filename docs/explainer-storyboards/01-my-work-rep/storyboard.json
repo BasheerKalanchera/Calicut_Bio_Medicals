@@ -1,19 +1,23 @@
 {
   "id": "01-my-work-rep",
   "title": "My Work: Your Daily Action Guide",
-  "footer_label": "My Work: Your Daily Action Guide",
-  "output_filename": "01-My-Work-Rep-enIN.mp4",
+  "footer_label": "My Work: Your Daily Dashboard",
+  "output_filename": "01-My-Work-Sales-Staff-enIN.mp4",
   "voice": "en-IN-NeerjaExpressiveNeural",
   "rate": "+12%",
-  "source_size": [780, 1688],
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Sales Staff. Remade 18 Dec 2026 from redesigned My Work screen on Dev as Vivek (Critical Care).",
   "scenes": [
     {
       "id": "00_intro",
       "kind": "intro",
       "kicker": "Cabio Sales OS",
-      "title": "My Work: Your Daily Action Guide",
-      "body": "For Sales Reps · about 2 minutes",
-      "voiceover": "Welcome to Cabio Sales OS. Here is how to use the My Work screen in two minutes every morning.",
+      "title": "My Work: Your Daily Dashboard",
+      "body": "For Sales Staff",
+      "voiceover": "In this video we will look at how to use your My Work screen as your dashboard, to plan your day.",
       "pad_after": 0.25
     },
     {
@@ -22,242 +26,593 @@
       "kicker": "THE IDEA",
       "title": "One screen instead of multiple menus",
       "bullets": [
-        "Priority hospitals for this quarter",
-        "Deals closest to a purchase order",
+        "Customers behind on your quarterly plan",
+        "Opportunities closest to a purchase order",
         "Overdue follow ups before they slip"
       ],
-      "voiceover": "Stop hunting across multiple menus every morning. My Work puts your priority hospitals, hot deals, and overdue follow ups on one screen, so you focus on what actually drives revenue.",
-      "pad_after": 0.30
+      "bullet_fracs": [
+        0.11,
+        0.225,
+        0.37
+      ],
+      "voiceover": "My Work puts your planned customers, priority Opportunities, and key follow ups in one place, so that you can focus on things that will help you achieve your target.",
+      "pad_after": 0.3
     },
     {
       "id": "02_summary_radar",
       "kind": "app",
       "kicker": "YOUR DAILY RADAR",
       "title": "The Summary tab",
-      "body": "Three questions on one screen: who to visit, which deals need a push, and what is overdue (in red).",
+      "body": "Three questions on one screen: customers to cover, Opportunities needing a push, and overdue follow ups.",
       "screenshot": "01_summary.png",
-      "voiceover": "Think of the Summary tab as your daily radar. It answers three questions: which quarterly hospitals have I not met, which deals need a push, and which promised follow ups are overdue? Red numbers mean urgent. Tap any row to jump straight in.",
+      "voiceover": "My Work opens up on the Summary tab, your daily radar. It answers three questions: which of my planned customers I have to focus on this quarter, which key Opportunities should I focus on, and which follow ups should I pay attention to. Red numbers mean urgent attention. Tap any box on this screen to jump straight to the relevant section.",
       "timed_boxes": [
         {
-          "start_frac": 0.18,
-          "end_frac": 0.42,
-          "boxes": [[34, 396, 360, 450]]
+          "start_frac": 0.24,
+          "end_frac": 0.46,
+          "boxes": [
+            [
+              22,
+              466,
+              758,
+              722
+            ]
+          ]
         },
         {
-          "start_frac": 0.42,
-          "end_frac": 0.66,
-          "boxes": [[34, 720, 380, 774]]
+          "start_frac": 0.465,
+          "end_frac": 0.59,
+          "boxes": [
+            [
+              22,
+              834,
+              758,
+              1406
+            ]
+          ]
         },
         {
-          "start_frac": 0.66,
-          "end_frac": 0.85,
-          "boxes": [[34, 1408, 380, 1462]]
+          "start_frac": 0.595,
+          "end_frac": 0.72,
+          "boxes": [
+            [
+              22,
+              1518,
+              758,
+              1682
+            ]
+          ]
         },
         {
-          "start_frac": 0.85,
-          "end_frac": 0.98,
-          "boxes": [[608, 1048, 668, 1114], [608, 1540, 668, 1606]]
+          "start_frac": 0.725,
+          "end_frac": 0.815,
+          "boxes": [
+            [
+              590,
+              1568,
+              682,
+              1660
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.82,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              466,
+              758,
+              722
+            ]
+          ]
         }
       ],
       "tap": {
-        "start_pt": [520, 920],
-        "end_pt": [390, 574],
-        "duration_sec": 0.65
+        "start_pt": [
+          520,
+          920
+        ],
+        "end_pt": [
+          390,
+          594
+        ],
+        "duration_sec": 0.6
       },
-      "pad_after": 0.22
+      "pad_after": 0.25
     },
     {
       "id": "03_customers",
       "kind": "app",
-      "kicker": "1 · COVERAGE",
-      "title": "My customers this quarter",
-      "body": "Your assigned hospitals, with unvisited ones first. Tap Log Activity right here after a call or visit.",
+      "kicker": "1 · MY CUSTOMERS",
+      "title": "Stay on top of your plan",
+      "body": "Quarterly plan customers, behind plan first. Tap Log Activity right here after a call or visit.",
       "screenshot": "02_customers.png",
-      "voiceover": "First, My Customers shows hospitals on your approved quarterly plan, with never visited accounts at the top. Just finished a call or visit? Tap Log Activity right here without opening the hospital.",
+      "voiceover": "The My Customers tab shows customers on your approved quarterly plan, with anyone behind plan listed first. You can see the planned visit frequency, last visit date, and any overdue next action for a customer on this screen. You can tap the Log Activity button next to a customer to log an activity for them from here.",
       "timed_boxes": [
         {
-          "start_frac": 0.15,
-          "end_frac": 0.55,
-          "boxes": [[82, 618, 316, 670]]
+          "start_frac": 0.02,
+          "end_frac": 0.32,
+          "boxes": [
+            [
+              26,
+              392,
+              754,
+              1370
+            ]
+          ]
         },
         {
-          "start_frac": 0.55,
-          "end_frac": 0.95,
-          "boxes": [[476, 548, 692, 618]]
-        }
-      ],
-      "tap": {
-        "start_pt": [420, 660],
-        "end_pt": [640, 314],
-        "duration_sec": 0.65
-      },
-      "pad_after": 0.22
-    },
-    {
-      "id": "04_high_priority",
-      "kind": "app",
-      "kicker": "2 · CLOSEST TO REVENUE",
-      "title": "High priority or 70 %+",
-      "body": "Past demo and closest to a PO. Protect and push these first to hit your quota.",
-      "screenshot": "03_high_priority.png",
-      "voiceover": "Inside Opportunities, start with High Priority or seventy percent plus. These deals are past demo and closest to a purchase order. Give these your best energy first, because protecting them is the fastest way to hit your target.",
-      "timed_boxes": [
-        {
-          "start_frac": 0.12,
-          "end_frac": 0.95,
-          "boxes": [[82, 868, 430, 1032]]
-        }
-      ],
-      "tap": {
-        "start_pt": [390, 820],
-        "end_pt": [390, 428],
-        "duration_sec": 0.65
-      },
-      "pad_after": 0.22
-    },
-    {
-      "id": "05_closing_passed",
-      "kind": "app",
-      "kicker": "3 · KEEP FORECAST HONEST",
-      "title": "Closing date passed",
-      "body": "Expected close date has slipped. Open the deal to advance its stage or set a realistic new date.",
-      "screenshot": "04_closing_passed.png",
-      "voiceover": "Next is Closing Date Passed. If an expected close date has slipped, open the deal to move the stage forward or set a realistic new date so your forecast stays honest.",
-      "timed_boxes": [
-        {
-          "start_frac": 0.10,
-          "end_frac": 0.95,
-          "boxes": [[82, 954, 386, 1008]]
-        }
-      ],
-      "tap": {
-        "start_pt": [390, 720],
-        "end_pt": [636, 428],
-        "duration_sec": 0.65
-      },
-      "pad_after": 0.22
-    },
-    {
-      "id": "06_not_visited",
-      "kind": "app",
-      "kicker": "4 · STOP DEALS GOING COLD",
-      "title": "Not visited in 30+ days",
-      "body": "Quiet deals lose momentum. Re-engage them here, or change 30 to 45 or 60 for a wider view.",
-      "screenshot": "05_not_visited.png",
-      "voiceover": "Then check Not Visited in thirty plus days. Deals go cold fast when nobody checks in. Use this list to re-engage quiet hospitals, or change thirty to forty five or sixty for a wider look.",
-      "timed_boxes": [
-        {
-          "start_frac": 0.10,
-          "end_frac": 0.62,
-          "boxes": [[82, 1042, 356, 1094]]
+          "start_frac": 0.325,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              78,
+              614,
+              526,
+              710
+            ]
+          ]
         },
         {
-          "start_frac": 0.62,
-          "end_frac": 0.95,
-          "boxes": [[26, 510, 376, 616]]
+          "start_frac": 0.485,
+          "end_frac": 0.66,
+          "boxes": [
+            [
+              294,
+              706,
+              514,
+              762
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.665,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              474,
+              540,
+              696,
+              617
+            ]
+          ]
         }
       ],
       "tap": {
-        "start_pt": [410, 740],
-        "end_pt": [640, 314],
-        "duration_sec": 0.65
+        "start_pt": [
+          480,
+          440
+        ],
+        "end_pt": [
+          680,
+          314
+        ],
+        "duration_sec": 0.6
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "04a_opp_all",
+      "kind": "app",
+      "kicker": "2 · MY OPPORTUNITIES",
+      "title": "Opens on All Opportunities",
+      "body": "Active and On Hold Opportunities sorted by win chance.",
+      "screenshot": "03a_opp_all.png",
+      "voiceover": "Next is the My Opportunities tab. It opens on All, showing all your active and On Hold Opportunities, sorted by win chance.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.31,
+          "boxes": [
+            [
+              24,
+              378,
+              756,
+              488
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.315,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              26,
+              502,
+              754,
+              1010
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          620
+        ],
+        "end_pt": [
+          390,
+          440
+        ],
+        "duration_sec": 0.55
       },
       "pad_after": 0.22
     },
     {
-      "id": "07_overdue_actions",
+      "id": "04b_opp_dropdown",
       "kind": "app",
-      "kicker": "5 · CLEAR PROMISES",
-      "title": "Overdue next actions",
-      "body": "Follow ups past their due date. Tap Done as soon as you finish one.",
-      "screenshot": "06_overdue_actions.png",
-      "voiceover": "Under Next Actions, clear anything overdue in red. As soon as you finish a follow up, tap Done.",
+      "kicker": "2 · MY OPPORTUNITIES",
+      "title": "Five views in one list",
+      "body": "Switch between All, High Priority, 70%+, Closing date passed, and Not visited in 30 days.",
+      "screenshot": "03b_opp_dropdown.png",
+      "voiceover": "You can use the List picker, to filter your High Priority, seventy percent plus, Closing date passed, or Not visited in thirty days list of opportunities.",
       "timed_boxes": [
         {
-          "start_frac": 0.10,
-          "end_frac": 0.55,
-          "boxes": [[82, 844, 344, 902]]
+          "start_frac": 0.28,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              42,
+              594,
+              738,
+              688
+            ]
+          ]
         },
         {
-          "start_frac": 0.55,
-          "end_frac": 0.95,
-          "boxes": [[554, 638, 692, 708]]
+          "start_frac": 0.425,
+          "end_frac": 0.56,
+          "boxes": [
+            [
+              42,
+              690,
+              738,
+              784
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.565,
+          "end_frac": 0.72,
+          "boxes": [
+            [
+              42,
+              786,
+              738,
+              880
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.725,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              42,
+              882,
+              738,
+              976
+            ]
+          ]
         }
       ],
       "tap": {
-        "start_pt": [460, 780],
-        "end_pt": [624, 672],
-        "duration_sec": 0.65
+        "start_pt": [
+          460,
+          1080
+        ],
+        "end_pt": [
+          260,
+          930
+        ],
+        "duration_sec": 0.55
       },
-      "pad_after": 0.18
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_opp_not_visited",
+      "kind": "app",
+      "kicker": "2 · MY OPPORTUNITIES",
+      "title": "Catch quiet Opportunities early",
+      "body": "Focus on High Priority and 70%+ first, or change 30 days to 45 or 60 to widen the check.",
+      "screenshot": "03c_opp_not_visited.png",
+      "voiceover": "On the Not visited in thirty days screen, you can see all the opportunities that you have not visited for 30 days. You can change the value in the box from thirty to forty five or sixty to see opportunities not visited for those many days.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.46,
+          "boxes": [
+            [
+              24,
+              378,
+              756,
+              488
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.465,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              480,
+              380,
+              608
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          540,
+          480
+        ],
+        "end_pt": [
+          680,
+          314
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "06_next_dropdown",
+      "kind": "app",
+      "kicker": "3 · MY NEXT ACTIONS",
+      "title": "Four follow-up views",
+      "body": "Pick All, Overdue, Due this week, or Due later.",
+      "screenshot": "04b_next_dropdown.png",
+      "voiceover": "Under the My Next Actions tab, use the List picker to focus on next actions that are Overdue, Due this week, or Due later.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.64,
+          "end_frac": 0.73,
+          "boxes": [
+            [
+              42,
+              594,
+              738,
+              688
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.735,
+          "end_frac": 0.82,
+          "boxes": [
+            [
+              42,
+              690,
+              738,
+              784
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.825,
+          "end_frac": 0.905,
+          "boxes": [
+            [
+              42,
+              786,
+              738,
+              880
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.91,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              42,
+              594,
+              738,
+              688
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          780
+        ],
+        "end_pt": [
+          220,
+          642
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "07_next_overdue",
+      "kind": "app",
+      "kicker": "3 · CLEAR PROMISES",
+      "title": "Clear overdue next actions",
+      "body": "Overdue actions always come first. Tap Done as soon as you finish one.",
+      "screenshot": "05_next_overdue.png",
+      "voiceover": "Overdue actions always should be your top priority. As soon as you finish a follow up, tap Done, to log that activity.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.03,
+          "end_frac": 0.44,
+          "boxes": [
+            [
+              24,
+              378,
+              756,
+              488
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.445,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              552,
+              1206,
+              696,
+              1282
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          460,
+          1380
+        ],
+        "end_pt": [
+          624,
+          1244
+        ],
+        "duration_sec": 0.6
+      },
+      "pad_after": 0.22
     },
     {
       "id": "08_close_modal",
       "kind": "app",
-      "kicker": "5 · CLOSE & SCHEDULE NEXT",
+      "kicker": "3 · CLOSE & SCHEDULE NEXT",
       "title": "Close Next Action",
-      "body": "Log what happened and immediately lock in your next follow up so no deal is left hanging.",
-      "screenshot": "07_close_action_modal.png",
-      "voiceover": "You will log what happened and set the next follow up immediately, ensuring no active deal is ever left hanging.",
+      "body": "Log what happened under Details and set your next step under Follow-up.",
+      "screenshot": "06_close_modal.png",
+      "voiceover": "You log what happened and set your next follow up action straight away, so no active Opportunity is ever left hanging.",
       "timed_boxes": [
         {
-          "start_frac": 0.08,
-          "end_frac": 0.55,
-          "boxes": [[46, 620, 734, 796]]
+          "start_frac": 0.04,
+          "end_frac": 0.4,
+          "boxes": [
+            [
+              40,
+              616,
+              740,
+              804
+            ]
+          ]
         },
         {
-          "start_frac": 0.55,
-          "end_frac": 0.95,
-          "boxes": [[44, 294, 466, 368]]
+          "start_frac": 0.41,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              248,
+              294,
+              464,
+              366
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.25
+    },
+    {
+      "id": "09a_next_link",
+      "kind": "app",
+      "kicker": "4 · FULL CONTEXT",
+      "title": "Tap any name for full details",
+      "body": "Press any blue Customer or Opportunity name on a next action to open its detail page.",
+      "screenshot": "05_next_overdue.png",
+      "voiceover": "On the next actions list, you can press the blue Customer or Opportunity name, ",
+      "timed_boxes": [
+        {
+          "start_frac": 0.45,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              218,
+              1296,
+              412,
+              1350
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.69,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              250,
+              1346,
+              368,
+              1402
+            ]
+          ]
         }
       ],
       "tap": {
-        "start_pt": [390, 960],
-        "end_pt": [470, 1620],
-        "duration_sec": 0.65
+        "start_pt": [
+          460,
+          1500
+        ],
+        "end_pt": [
+          308,
+          1374
+        ],
+        "duration_sec": 0.6
       },
       "pad_after": 0.22
     },
     {
-      "id": "09_detail",
+      "id": "09b_detail",
       "kind": "app",
-      "kicker": "6 · FULL DEAL CONTEXT",
+      "kicker": "4 · FULL CONTEXT",
       "title": "Tap any name for full details",
-      "body": "View win probability, tap Edit to update stage/date, or use + Log at the top anytime.",
-      "screenshot": "08_opportunity_detail.png",
-      "voiceover": "Need full context? Tap any blue hospital or deal name to view details and win probability, or tap Edit to update stages and dates. And anytime during the day, Plus Log at the top lets you record a visit in seconds.",
+      "body": "See stage, win probability, details, and activity history in one place.",
+      "screenshot": "07b_usg_detail.png",
+      "voiceover": "to open their respective detail page, to get the full context.",
       "timed_boxes": [
         {
-          "start_frac": 0.16,
-          "end_frac": 0.52,
-          "boxes": [[40, 328, 515, 492]]
+          "start_frac": 0.05,
+          "end_frac": 0.5,
+          "boxes": [
+            [
+              24,
+              122,
+              756,
+              502
+            ]
+          ]
         },
         {
-          "start_frac": 0.52,
-          "end_frac": 0.76,
-          "boxes": [[578, 676, 702, 746]]
-        },
-        {
-          "start_frac": 0.76,
-          "end_frac": 0.98,
-          "boxes": [[330, 30, 464, 102]]
+          "start_frac": 0.51,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              616,
+              756,
+              1458
+            ]
+          ]
         }
       ],
-      "pad_after": 0.30
+      "pad_after": 0.3
     },
     {
       "id": "10_outcome",
       "kind": "outcome",
       "kicker": "YOUR DAILY HABIT",
-      "title": "Your 2-minute morning routine",
+      "title": "Your daily morning routine",
       "bullets": [
-        "Clear overdue next actions.",
-        "Focus on high-priority and 70%+ Opportunities.",
-        "Review overdue deals and re-engage inactive customers.",
-        "Cover your assigned Customers this quarter."
+        "Clear your critical next actions.",
+        "Focus on high-priority Opportunities.",
+        "Engage or re-engage with customers.",
+        "Cover your assigned customers for a given quarter."
+      ],
+      "bullet_fracs": [
+        0.32,
+        0.44,
+        0.58,
+        0.71
       ],
       "body": "Do this daily to stay ahead of your target.",
-      "voiceover": "Your two minute morning routine: clear overdue next actions, focus on high priority and seventy percent plus opportunities, review overdue deals and re-engage inactive customers, and cover your assigned customers this quarter. Do this daily to stay ahead of your target.",
+      "voiceover": "As you can see, you can use your My Work screen to plan your day in a few minutes every morning. Clear your critical next actions, focus on your high priority Opportunities, and engage or re-engage with your assigned customers for a given quarter. Do this every day to stay ahead of your target.",
       "pad_after": 0.55
     }
   ]

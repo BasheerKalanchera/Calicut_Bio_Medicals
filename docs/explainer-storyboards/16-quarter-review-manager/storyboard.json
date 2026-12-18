@@ -262,7 +262,7 @@
           "end_frac": 0.296,
           "boxes": [
             [
-              88,
+              56,
               1236,
               724,
               1630
@@ -324,12 +324,12 @@
       "kicker": "4 · VIVEK · BY CUSTOMER",
       "title": "Planned against won",
       "screenshot": "04_vivek_by_customer.png",
-      "voiceover": "By customer puts what Vivek planned beside what he won. KIMS Hospital Trivandrum and Kollam did well. At Kottayam, eight lakh rupees was planned. The order is in, but it isn't paid yet, so it doesn't count as Won.",
+      "voiceover": "By customer puts what Vivek planned beside what he won. Demo Hospital Kollam almost hit its plan, eleven of twelve. KIMS Hospital Trivandrum brought thirteen of twenty. At Kottayam, eight lakh rupees was planned. The order is in, but it isn't paid yet, so it doesn't count as Won.",
       "pad_after": 0.4,
       "timed_boxes": [
         {
           "start_frac": 0.005,
-          "end_frac": 0.233,
+          "end_frac": 0.195,
           "boxes": [
             [
               54,
@@ -340,20 +340,8 @@
           ]
         },
         {
-          "start_frac": 0.241,
-          "end_frac": 0.33,
-          "boxes": [
-            [
-              54,
-              1354,
-              726,
-              1574
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.335,
-          "end_frac": 0.446,
+          "start_frac": 0.203,
+          "end_frac": 0.415,
           "boxes": [
             [
               54,
@@ -364,19 +352,31 @@
           ]
         },
         {
-          "start_frac": 0.454,
-          "end_frac": 0.659,
+          "start_frac": 0.422,
+          "end_frac": 0.605,
           "boxes": [
             [
               54,
-              1142,
+              1354,
               726,
-              1362
+              1574
             ]
           ]
         },
         {
-          "start_frac": 0.666,
+          "start_frac": 0.612,
+          "end_frac": 0.765,
+          "boxes": [
+            [
+              54,
+              1152,
+              726,
+              1352
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.772,
           "end_frac": 1,
           "boxes": [
             [

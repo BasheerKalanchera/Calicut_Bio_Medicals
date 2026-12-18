@@ -17,7 +17,7 @@
       "kicker": "Cabio Sales OS",
       "title": "Set the quarter's targets",
       "body": "For the General Manager",
-      "voiceover": "In Cabio Sales OS, targets go down and plans come up. It starts with you. In this video, we will see how you set the brand targets for the year, and divide the SBU's target among your managers.",
+      "voiceover": "In Cabio Sales OS, targets go down and plans come up. It starts with the General Manager. In this video, we will see how you can set brand targets for the year, and divide them among your managers.",
       "pad_after": 0.25
     },
     {
@@ -30,12 +30,12 @@
         "Spread across the quarters",
         "Divided among your managers"
       ],
-      "voiceover": "The SBU's target for a quarter is the total of its brand targets. You enter each brand's own figure with your stretch, the app spreads it across the quarters, and you divide each brand's target among your managers. They see their own target, brand by brand, but never the brands' own figures or your stretch.",
+      "voiceover": "The target for a Strategic Business Unit, for a given quarter, is the sum total of targets of its brands. You enter the target you receive from the Brand into the Brand's own yearly figure field and enter your stretch percent. The app spreads it across the four quarters based on the seasonal pattern you set, and you then divide each brand's target among your managers. They can then see their own targets, brand by brand, on their My Targets screen.",
       "pad_after": 0.3,
       "bullet_fracs": [
-        0.23,
-        0.38,
-        0.5
+        0.24,
+        0.51,
+        0.69
       ]
     },
     {
@@ -146,11 +146,11 @@
       "kicker": "1 · BRAND TARGET TRACKING",
       "title": "Seasonal pattern for 2027",
       "screenshot": "01_seasonal_pattern.png",
-      "voiceover": "Pick the year and the SBU, in this case year 2027 and the Critical Care SBU. First, enter the seasonal pattern: how the year is shared across the four quarters. Here, fifteen percent in January to March Quarter, twenty for April to June, thirty for july to september and thirty five for October to December. The total must be one hundred. Tap Save pattern.",
+      "voiceover": "Pick the year and the SBU, in this case the year is 2027 and the SBU is Critical Care. First, enter the seasonal pattern. This is how the annual target is divided across the four quarters. Here, fifteen percent in January to March Quarter, twenty for April to June, thirty for july to september and thirty five for October to December. The total must add up to one hundred. Tap Save pattern.",
       "timed_boxes": [
         {
           "start_frac": 0.01,
-          "end_frac": 0.155,
+          "end_frac": 0.16,
           "boxes": [
             [
               60,
@@ -161,8 +161,8 @@
           ]
         },
         {
-          "start_frac": 0.16,
-          "end_frac": 0.237,
+          "start_frac": 0.165,
+          "end_frac": 0.25,
           "boxes": [
             [
               36,
@@ -173,8 +173,8 @@
           ]
         },
         {
-          "start_frac": 0.28,
-          "end_frac": 0.335,
+          "start_frac": 0.255,
+          "end_frac": 0.35,
           "boxes": [
             [
               76,
@@ -185,8 +185,8 @@
           ]
         },
         {
-          "start_frac": 0.34,
-          "end_frac": 0.455,
+          "start_frac": 0.355,
+          "end_frac": 0.495,
           "boxes": [
             [
               76,
@@ -197,22 +197,22 @@
           ]
         },
         {
-          "start_frac": 0.478,
-          "end_frac": 0.577,
-          "boxes": [
-            [
-              78,
-              680,
-              334,
-              788
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.581,
+          "start_frac": 0.5,
           "end_frac": 0.64,
           "boxes": [
             [
+              78,
+              680,
+              334,
+              788
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.645,
+          "end_frac": 0.715,
+          "boxes": [
+            [
               338,
               680,
               594,
@@ -221,8 +221,8 @@
           ]
         },
         {
-          "start_frac": 0.644,
-          "end_frac": 0.705,
+          "start_frac": 0.72,
+          "end_frac": 0.785,
           "boxes": [
             [
               78,
@@ -233,8 +233,8 @@
           ]
         },
         {
-          "start_frac": 0.71,
-          "end_frac": 0.815,
+          "start_frac": 0.79,
+          "end_frac": 0.865,
           "boxes": [
             [
               338,
@@ -245,8 +245,8 @@
           ]
         },
         {
-          "start_frac": 0.822,
-          "end_frac": 0.905,
+          "start_frac": 0.87,
+          "end_frac": 0.94,
           "boxes": [
             [
               76,
@@ -257,7 +257,7 @@
           ]
         },
         {
-          "start_frac": 0.912,
+          "start_frac": 0.945,
           "end_frac": 1,
           "boxes": [
             [
@@ -334,7 +334,7 @@
       "kicker": "2 · BRAND TARGET",
       "title": "Set target for a brand",
       "screenshot": "02_set_target_edan.png",
-      "voiceover": "EDAN's year starts in January. Enter the brand's own yearly figure, four hundred lakh rupees, and a stretch of twenty five percent. The stretched target, five hundred lakh rupees, shows below. Tap Save.",
+      "voiceover": "EDAAN's year starts in January. Enter the brand's own yearly figure, in this case four hundred lakh rupees, and a stretch of twenty five percent. The stretched target, five hundred lakh rupees, shows below. Tap Save.",
       "timed_boxes": [
         {
           "start_frac": 0.006,
@@ -486,11 +486,11 @@
       "kicker": "3 · BRAND TARGET",
       "title": "Each brand's quarters",
       "screenshot": "03_brand_quarters.png",
-      "voiceover": "Open a brand to see its quarters. The stretched target is spread by the seasonal pattern, so EDAN's January to March target is seventy five lakh rupees. Brands Billing to Cabio is the brand's own yearly figure, split equally across the four quarters: one hundred lakh rupees each.",
+      "voiceover": "Open a brand to see its quarter details. The stretched target is spread by the seasonal pattern, so EDAAN's January to March target is seventy five lakh rupees. Brands Billing to Cabio is the brand's own annual figure, four hundred lakh rupees, split equally across the four quarters: one hundred lakh rupees each.",
       "timed_boxes": [
         {
           "start_frac": 0.019,
-          "end_frac": 0.148,
+          "end_frac": 0.145,
           "boxes": [
             [
               120,
@@ -501,8 +501,8 @@
           ]
         },
         {
-          "start_frac": 0.156,
-          "end_frac": 0.208,
+          "start_frac": 0.15,
+          "end_frac": 0.25,
           "boxes": [
             [
               170,
@@ -513,8 +513,8 @@
           ]
         },
         {
-          "start_frac": 0.211,
-          "end_frac": 0.306,
+          "start_frac": 0.255,
+          "end_frac": 0.36,
           "boxes": [
             [
               102,
@@ -525,8 +525,8 @@
           ]
         },
         {
-          "start_frac": 0.326,
-          "end_frac": 0.545,
+          "start_frac": 0.365,
+          "end_frac": 0.52,
           "boxes": [
             [
               102,
@@ -537,7 +537,31 @@
           ]
         },
         {
-          "start_frac": 0.555,
+          "start_frac": 0.525,
+          "end_frac": 0.625,
+          "boxes": [
+            [
+              102,
+              986,
+              514,
+              1034
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.63,
+          "end_frac": 0.795,
+          "boxes": [
+            [
+              170,
+              638,
+              440,
+              684
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.8,
           "end_frac": 1,
           "boxes": [
             [
@@ -580,7 +604,7 @@
       "kicker": "3 · BRAND TARGET",
       "title": "Medion's quarters",
       "screenshot": "11_medion_2026_page.png",
-      "voiceover": "so its January to March target is on the 2026 page.",
+      "voiceover": "so its January to March quarterly target can be seen on its 2026 page.",
       "timed_boxes": [
         {
           "start_frac": 0.05,
@@ -655,7 +679,7 @@
       "kicker": "4 · MENU",
       "title": "Target & Coverage Planning",
       "screenshot": "15_menu_target_planning.png",
-      "voiceover": "and tap Target and Coverage Planning.",
+      "voiceover": "and tap Target and Coverage Planning, to set the targets for your managers",
       "timed_boxes": [
         {
           "start_frac": 0.03,
@@ -689,12 +713,12 @@
       "kicker": "4 · TEAM TARGETS",
       "title": "Set each manager's target",
       "screenshot": "07_team_targets_first.png",
-      "voiceover": "Pick January to March 2027, Critical Care, and the Team Targets tab. Tap Set target next to Arun Adarsh.",
+      "voiceover": "Pick the quarter and SBU, in this case quarter is January to March 2027 and SBU is Critical Care, and then go to Team Targets tab. Tap Set target next to Arun Adarsh.",
       "pad_after": 0.22,
       "timed_boxes": [
         {
           "start_frac": 0.02,
-          "end_frac": 0.305,
+          "end_frac": 0.425,
           "boxes": [
             [
               52,
@@ -705,8 +729,8 @@
           ]
         },
         {
-          "start_frac": 0.315,
-          "end_frac": 0.405,
+          "start_frac": 0.43,
+          "end_frac": 0.58,
           "boxes": [
             [
               36,
@@ -717,8 +741,8 @@
           ]
         },
         {
-          "start_frac": 0.435,
-          "end_frac": 0.63,
+          "start_frac": 0.585,
+          "end_frac": 0.775,
           "boxes": [
             [
               204,
@@ -729,8 +753,8 @@
           ]
         },
         {
-          "start_frac": 0.65,
-          "end_frac": 0.785,
+          "start_frac": 0.78,
+          "end_frac": 0.87,
           "boxes": [
             [
               517,
@@ -741,7 +765,7 @@
           ]
         },
         {
-          "start_frac": 0.79,
+          "start_frac": 0.875,
           "end_frac": 1,
           "boxes": [
             [
@@ -777,11 +801,11 @@
       "kicker": "4 · TEAM TARGETS",
       "title": "Set each manager's target",
       "screenshot": "04_set_arun_target.png",
-      "voiceover": "There is a box for each brand: enter EDAN forty five and Maquet fifteen. The line under each box shows what is left to pass on, and the app adds up the total, sixty lakh rupees. Tap Save.",
+      "voiceover": "There is a box to set target for each brand: in this case forty five for EDAAN and fifteen for Maquet. The line under each box shows what is left to pass on, and the app adds up the total, sixty lakh rupees. Tap Save.",
       "timed_boxes": [
         {
           "start_frac": 0.02,
-          "end_frac": 0.13,
+          "end_frac": 0.21,
           "boxes": [
             [
               78,
@@ -792,8 +816,8 @@
           ]
         },
         {
-          "start_frac": 0.16,
-          "end_frac": 0.222,
+          "start_frac": 0.215,
+          "end_frac": 0.33,
           "boxes": [
             [
               78,
@@ -804,8 +828,8 @@
           ]
         },
         {
-          "start_frac": 0.234,
-          "end_frac": 0.35,
+          "start_frac": 0.335,
+          "end_frac": 0.43,
           "boxes": [
             [
               78,
@@ -816,8 +840,8 @@
           ]
         },
         {
-          "start_frac": 0.364,
-          "end_frac": 0.58,
+          "start_frac": 0.435,
+          "end_frac": 0.65,
           "boxes": [
             [
               78,
@@ -840,8 +864,8 @@
           ]
         },
         {
-          "start_frac": 0.598,
-          "end_frac": 0.845,
+          "start_frac": 0.655,
+          "end_frac": 0.87,
           "boxes": [
             [
               78,
@@ -852,7 +876,7 @@
           ]
         },
         {
-          "start_frac": 0.855,
+          "start_frac": 0.875,
           "end_frac": 1,
           "boxes": [
             [
@@ -883,7 +907,7 @@
       "kicker": "4 · ARUN'S NOTIFICATIONS",
       "title": "Arun gets a notification",
       "screenshot": "10_arun_bell.png",
-      "voiceover": "And he gets a notification.",
+      "voiceover": "And Arun gets a notification.",
       "pad_after": 0.35,
       "timed_boxes": [
         {
@@ -906,7 +930,7 @@
       "kicker": "5 · TEAM TARGETS",
       "title": "Set Nishad's target",
       "screenshot": "06_set_nishad_target.png",
-      "voiceover": "Do the same for Nishad K V: EDAN thirty and Medion ten, forty lakh rupees.",
+      "voiceover": "Do the same for Nishad K V: EDAAN thirty and Medion ten, total forty lakh rupees.",
       "pad_after": 0.5,
       "timed_boxes": [
         {
@@ -935,7 +959,7 @@
         },
         {
           "start_frac": 0.45,
-          "end_frac": 0.595,
+          "end_frac": 0.645,
           "boxes": [
             [
               78,
@@ -946,8 +970,8 @@
           ]
         },
         {
-          "start_frac": 0.605,
-          "end_frac": 0.84,
+          "start_frac": 0.655,
+          "end_frac": 0.865,
           "boxes": [
             [
               78,
@@ -958,7 +982,7 @@
           ]
         },
         {
-          "start_frac": 0.85,
+          "start_frac": 0.875,
           "end_frac": 1,
           "boxes": [
             [
@@ -1034,11 +1058,11 @@
         "Do it before the managers plan."
       ],
       "bullet_fracs": [
-        0.17,
-        0.41,
-        0.63
+        0.145,
+        0.445,
+        0.625
       ],
-      "voiceover": "Things to remember before each quarter. Set the seasonal pattern first, then the brand targets. Divide each brand's target among your managers. And do it early, so the managers can pass their targets on before the team starts planning.",
+      "voiceover": "Things to remember before each quarter. Set the seasonal pattern first, then the brand targets, with stretch if required. Divide each brand's target among your managers. And do it early, so that the managers can set targets for their sales staff, before they can start planning.",
       "pad_after": 0.55
     }
   ]

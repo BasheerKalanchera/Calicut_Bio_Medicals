@@ -9,15 +9,15 @@
     780,
     1688
   ],
-  "audience_note": "Managers and reps. Shows a rep's plan and the manager's approval of it. The manager's own plan is in 15b, because a rep can't see it in the app (Explainer plan D23).",
+  "audience_note": "Managers and Sales Staff. Shows a Sales Staff member's plan and the manager's approval of it. The manager's own plan is in 15b, because Sales Staff can't see it in the app (Explainer plan D23).",
   "scenes": [
     {
       "id": "00_intro",
       "kind": "intro",
       "kicker": "Cabio Sales OS",
       "title": "Plan your quarter",
-      "body": "For Managers and Reps",
-      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once reps know their targets for the quarter, they can start planning how to reach them. In this video, we will see how a rep makes their plan in the app, and how their manager approves it.",
+      "body": "For Managers and Sales Staff",
+      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once Sales Staff know their targets for the quarter, they can start planning how to reach them. In this video, we will see how Sales Staff make their plan in the app, and how their manager approves it.",
       "pad_after": 0.25
     },
     {
@@ -41,7 +41,7 @@
     {
       "id": "02a_open_menu",
       "kind": "app",
-      "kicker": "1 · REP · MENU",
+      "kicker": "1 · SALES STAFF · MENU",
       "title": "Open the planning screen",
       "screenshot": "00_vivek_home.png",
       "voiceover": "Vivek opens the menu,",
@@ -75,7 +75,7 @@
     {
       "id": "02b_menu_planning",
       "kind": "app",
-      "kicker": "1 · REP · MENU",
+      "kicker": "1 · SALES STAFF · MENU",
       "title": "Open the planning screen",
       "screenshot": "01_vivek_menu.png",
       "voiceover": "and taps Target and Coverage Planning.",
@@ -109,7 +109,7 @@
     {
       "id": "02_my_plans",
       "kind": "app",
-      "kicker": "1 · REP · MY PLANS",
+      "kicker": "1 · SALES STAFF · MY PLANS",
       "title": "Start your plan",
       "screenshot": "02_vivek_my_plans.png",
       "voiceover": "He picks January to March 2027 and the My Plans tab. Then he taps Plan.",
@@ -167,7 +167,7 @@
     {
       "id": "03_plan_opens",
       "kind": "app",
-      "kicker": "2 · REP · PLAN & COVERAGE",
+      "kicker": "2 · SALES STAFF · PLAN & COVERAGE",
       "title": "Your target is at the top",
       "screenshot": "03_vivek_plan_open.png",
       "voiceover": "His target, forty five lakh rupees, is at the top. The brand amounts are already filled in from it: EDAN thirty and Maquet fifteen.",
@@ -226,7 +226,7 @@
     {
       "id": "04_find_customer",
       "kind": "app",
-      "kicker": "3 · REP · PLAN & COVERAGE",
+      "kicker": "3 · SALES STAFF · PLAN & COVERAGE",
       "title": "Add your customers",
       "screenshot": "04_vivek_customer_search.png",
       "voiceover": "Now he adds his customers. He types a few letters, and picks KIMS Hospital Trivandrum from the list. Only customers from his own area show here.",
@@ -272,7 +272,7 @@
     {
       "id": "05_customer_amount",
       "kind": "app",
-      "kicker": "4 · REP · PLAN & COVERAGE",
+      "kicker": "4 · SALES STAFF · PLAN & COVERAGE",
       "title": "Visits and amount",
       "screenshot": "05_vivek_customer_filled.png",
       "voiceover": "He sets how often he will visit, and the amount, forty five lakh rupees. He can also write an objective. Add as many customers as you need, the same way.",
@@ -331,7 +331,7 @@
     {
       "id": "06_submit",
       "kind": "app",
-      "kicker": "5 · REP · PLAN & COVERAGE",
+      "kicker": "5 · SALES STAFF · PLAN & COVERAGE",
       "title": "Submit for approval",
       "screenshot": "05_vivek_customer_filled.png",
       "voiceover": "When the customers add up to the brand amounts, it says Fully allocated. Not finished? Tap Save draft, and only you can see it. When it is ready, tap Submit for approval.",
@@ -530,7 +530,7 @@
     {
       "id": "09a_bell",
       "kind": "app",
-      "kicker": "8 · REP · NOTIFICATIONS",
+      "kicker": "8 · SALES STAFF · NOTIFICATIONS",
       "title": "Your plan is approved",
       "screenshot": "09a_vivek_bell.png",
       "voiceover": "Vivek gets a notification that his plan is approved. He taps it,",
@@ -564,7 +564,7 @@
     {
       "id": "09_approved",
       "kind": "app",
-      "kicker": "8 · REP · MY PLANS",
+      "kicker": "8 · SALES STAFF · MY PLANS",
       "title": "Your plan is approved",
       "screenshot": "09_vivek_approved.png",
       "voiceover": "and My Plans shows forty five lakh rupees, Approved. If things change later, he taps Revise, says why, and it goes for approval again.",

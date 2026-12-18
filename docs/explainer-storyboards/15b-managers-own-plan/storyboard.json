@@ -9,7 +9,7 @@
     780,
     1688
   ],
-  "audience_note": "Managers only: a rep can't see the manager's own plan in the app (Explainer plan D23). Haroon's screen is not shown; the voice says he approves.",
+  "audience_note": "Managers only: Sales Staff can't see the manager's own plan in the app (Explainer plan D23). Haroon's screen is not shown; the voice says he approves.",
   "scenes": [
     {
       "id": "00_intro",
@@ -17,7 +17,7 @@
       "kicker": "Cabio Sales OS",
       "title": "The manager's own plan",
       "body": "For Managers",
-      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once managers have passed their targets on to their reps, they can start planning too. In this video, we will see how a manager makes their own plan in the app, with their team's figure in it, and sends it up for approval.",
+      "voiceover": "As you know, in Cabio Sales OS, targets go down and plans come up. Once managers have passed their targets on to their Sales Staff, they can start planning too. In this video, we will see how a manager makes their own plan in the app, with their team's figure in it, and sends it up for approval.",
       "pad_after": 0.25
     },
     {
@@ -26,16 +26,16 @@
       "kicker": "THE IDEA",
       "title": "Your plan covers your team",
       "bullets": [
-        "My Team: passed on to your reps",
+        "My Team: passed on to Sales Staff",
         "Own Plan: what you sell yourself",
         "Together, your target"
       ],
-      "voiceover": "A manager's plan has two parts. My Team is the part you passed on to your reps. Own Plan is the part you will sell yourself. Together, they should reach your target.",
+      "voiceover": "A manager's plan has two parts. My Team is the part you passed on to your Sales Staff. Own Plan is the part you will sell yourself. Together, they should reach your target.",
       "pad_after": 0.3,
       "bullet_fracs": [
-        0.21,
-        0.47,
-        0.725
+        0.19,
+        0.49,
+        0.745
       ]
     },
     {
@@ -322,11 +322,11 @@
       "kicker": "3 · MY TEAM",
       "title": "Your team's figure",
       "screenshot": "03_arun_my_team.png",
-      "voiceover": "My Team is filled in too, from the targets he gave his reps: EDAN thirty and Maquet fifteen, forty five lakh rupees.",
+      "voiceover": "My Team is filled in too, from the targets he gave his Sales Staff: EDAN thirty and Maquet fifteen, forty five lakh rupees.",
       "timed_boxes": [
         {
           "start_frac": 0.01,
-          "end_frac": 0.43,
+          "end_frac": 0.48,
           "boxes": [
             [
               48,
@@ -337,8 +337,8 @@
           ]
         },
         {
-          "start_frac": 0.44,
-          "end_frac": 0.53,
+          "start_frac": 0.49,
+          "end_frac": 0.58,
           "boxes": [
             [
               52,
@@ -349,8 +349,8 @@
           ]
         },
         {
-          "start_frac": 0.555,
-          "end_frac": 0.69,
+          "start_frac": 0.59,
+          "end_frac": 0.72,
           "boxes": [
             [
               52,
@@ -361,7 +361,7 @@
           ]
         },
         {
-          "start_frac": 0.7,
+          "start_frac": 0.73,
           "end_frac": 1,
           "boxes": [
             [
@@ -541,9 +541,9 @@
       "id": "07_team_plans",
       "kind": "app",
       "kicker": "6 · TEAM PLANS",
-      "title": "Check your reps' plans",
+      "title": "Check Sales Staff plans",
       "screenshot": "06b_arun_team_plans_reps.png",
-      "voiceover": "On the Team Plans tab, he can check his reps. Their plans add up to forty five lakh rupees, matching his team figure.",
+      "voiceover": "On the Team Plans tab, he can check his Sales Staff. Their plans add up to forty five lakh rupees, matching his team figure.",
       "timed_boxes": [
         {
           "start_frac": 0.03,
@@ -559,7 +559,7 @@
         },
         {
           "start_frac": 0.2,
-          "end_frac": 0.42,
+          "end_frac": 0.44,
           "boxes": [
             [
               94,
@@ -570,7 +570,7 @@
           ]
         },
         {
-          "start_frac": 0.43,
+          "start_frac": 0.45,
           "end_frac": 1,
           "boxes": [
             [
@@ -595,11 +595,11 @@
         "Check Team Plans."
       ],
       "bullet_fracs": [
-        0.14,
-        0.365,
+        0.12,
+        0.37,
         0.625
       ],
-      "voiceover": "Things to remember. Pass your target on to your reps first. Then plan your own customers for what is left. And check Team Plans, so your reps' plans match your team figure.",
+      "voiceover": "Things to remember. Pass your target on to your Sales Staff first. Then plan your own customers for what is left. And check Team Plans, so their plans match your team figure.",
       "pad_after": 0.55
     }
   ]

@@ -9,7 +9,7 @@
     780,
     1688
   ],
-  "audience_note": "Sales Staff. The manager's version is 16. DRAFT script, 17 Dec 2026: not yet agreed, nothing captured.",
+  "audience_note": "Sales Staff. The manager's version is 16. Trial draft captured from Dev as Vivek (Critical Care).",
   "scenes": [
     {
       "id": "00_intro",
@@ -29,6 +29,11 @@
         "Which customers, which brands?",
         "What do I change next quarter?"
       ],
+      "bullet_fracs": [
+        0.333,
+        0.437,
+        0.803
+      ],
       "voiceover": "Before the next quarter starts, ask yourself three questions. How much did I win? Which customers and brands did it come from, and which fell short? And what do I change next quarter?"
     },
     {
@@ -36,64 +41,474 @@
       "kind": "app",
       "kicker": "1 · MENU",
       "title": "Open Insights Dashboard",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "Vivek opens the menu,"
+      "screenshot": "00_vivek_home.png",
+      "voiceover": "Vivek opens the menu,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              32,
+              24,
+              112,
+              104
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          200,
+          180
+        ],
+        "end_pt": [
+          72,
+          64
+        ],
+        "duration_sec": 0.55
+      }
     },
     {
       "id": "02b_menu_insights",
       "kind": "app",
       "kicker": "1 · MENU",
       "title": "Open Insights Dashboard",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "and taps Insights Dashboard."
+      "screenshot": "01_vivek_menu.png",
+      "voiceover": "and taps Insights Dashboard.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              32,
+              729,
+              528,
+              821
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          320,
+          620
+        ],
+        "end_pt": [
+          260,
+          775
+        ],
+        "duration_sec": 0.55
+      }
     },
     {
       "id": "03_own_row",
       "kind": "app",
       "kicker": "1 · TARGET VS ACTUALS",
       "title": "Your quarter in one line",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "On the Target vs Actuals tab, he sees his October to December 2026. His target was forty lakh rupees, and he has won twenty four. He taps his name."
+      "screenshot": "02_vivek_row.png",
+      "voiceover": "On the Target vs Actuals tab, he sees his October to December 2026. His target was forty lakh rupees, and he has won twenty four. He taps his name.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.195,
+          "boxes": [
+            [
+              32,
+              276,
+              363,
+              352
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.2,
+          "end_frac": 0.445,
+          "boxes": [
+            [
+              54,
+              558,
+              726,
+              618
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.45,
+          "end_frac": 0.675,
+          "boxes": [
+            [
+              88,
+              858,
+              304,
+              898
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.68,
+          "end_frac": 0.875,
+          "boxes": [
+            [
+              88,
+              906,
+              344,
+              946
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.88,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              88,
+              798,
+              178,
+              850
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          340,
+          940
+        ],
+        "end_pt": [
+          133,
+          824
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
       "id": "04_boxes",
       "kind": "app",
       "kicker": "2 · YOUR QUARTER",
       "title": "Won means fully paid",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "Only fully paid Opportunities count as Won. PO received is thirty point six lakh rupees, so there is still a payment to collect before the quarter ends."
+      "screenshot": "03_vivek_quarter.png",
+      "voiceover": "Only fully paid Opportunities count as Won. PO received is thirty point six lakh rupees, so there is still a payment to collect before the quarter ends.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.285,
+          "boxes": [
+            [
+              402,
+              368,
+              713,
+              594
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.295,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              432,
+              520,
+              684,
+              570
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "05_by_customer",
       "kind": "app",
       "kicker": "3 · BY CUSTOMER",
       "title": "Planned against won",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "By customer puts what he planned beside what he won. KIMS Hospital Trivandrum and Kollam did well. At Kottayam, he planned eight lakh rupees, and nothing is won yet. That is the payment to collect."
+      "screenshot": "04_vivek_by_customer.png",
+      "voiceover": "By customer puts what he planned beside what he won. Demo Hospital Kollam almost hit its plan, eleven of twelve. KIMS Hospital Trivandrum brought thirteen of twenty. At Kottayam, he planned eight lakh rupees, and nothing is won yet. That is the payment to collect.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.195,
+          "boxes": [
+            [
+              56,
+              890,
+              722,
+              1572
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.203,
+          "end_frac": 0.425,
+          "boxes": [
+            [
+              62,
+              940,
+              716,
+              1140
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.432,
+          "end_frac": 0.625,
+          "boxes": [
+            [
+              62,
+              1364,
+              716,
+              1564
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.632,
+          "end_frac": 0.815,
+          "boxes": [
+            [
+              62,
+              1152,
+              716,
+              1352
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.822,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              86,
+              1282,
+              240,
+              1336
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "06_by_brand",
       "kind": "app",
       "kicker": "3 · BY BRAND",
       "title": "Which brand fell short?",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "By brand shows the target too. Maquet is close: thirteen of fifteen. EDAN is behind: eleven of twenty five."
+      "screenshot": "05_vivek_by_brand.png",
+      "voiceover": "By brand shows the target too. Maquet is close: thirteen of fifteen. EDAN is behind: eleven of twenty five.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.285,
+          "boxes": [
+            [
+              56,
+              926,
+              722,
+              1492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.292,
+          "end_frac": 0.63,
+          "boxes": [
+            [
+              62,
+              1236,
+              716,
+              1484
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.637,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              62,
+              976,
+              716,
+              1224
+            ]
+          ]
+        }
+      ]
     },
     {
-      "id": "07_next_plan",
+      "id": "07a_menu_planning",
+      "kind": "app",
+      "kicker": "4 · MY PLANS",
+      "title": "Open Target & Coverage Planning",
+      "screenshot": "06a_menu_planning.png",
+      "voiceover": "Now he opens Target and Coverage Planning,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              32,
+              825,
+              528,
+              916
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          320,
+          700
+        ],
+        "end_pt": [
+          260,
+          870
+        ],
+        "duration_sec": 0.55
+      }
+    },
+    {
+      "id": "07b_next_plan",
       "kind": "app",
       "kicker": "4 · MY PLANS",
       "title": "Now look at your next plan",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "Now he opens Target and Coverage Planning, January to March 2027, and the My Plans tab. EDAN is thirty lakh rupees, and the whole plan is with one customer."
+      "screenshot": "06_vivek_next_plan.png",
+      "voiceover": "picks January to March 2027, and opens the My Plans tab. He taps Revise to open his plan.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              52,
+              292,
+              412,
+              354
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.348,
+          "end_frac": 0.66,
+          "boxes": [
+            [
+              238,
+              512,
+              476,
+              600
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.668,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              578,
+              764,
+              706,
+              825
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          900
+        ],
+        "end_pt": [
+          642,
+          795
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
-      "id": "08_revise",
+      "id": "08a_check_plan",
+      "kind": "app",
+      "kicker": "4 · MY PLANS",
+      "title": "Check brands and customers",
+      "screenshot": "07_vivek_revise.png",
+      "voiceover": "EDAN is thirty lakh rupees, and the whole plan is with one customer.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              74,
+              1324,
+              656,
+              1422
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.428,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              76,
+              456,
+              704,
+              1226
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08b_revise",
       "kind": "app",
       "kicker": "4 · MY PLANS",
       "title": "Revise it if you need to",
-      "screenshot": "TO CAPTURE",
-      "voiceover": "So he taps Revise, adds the customers where EDAN can grow, and says why the plan changed. It goes to his manager for approval again."
+      "screenshot": "07b_vivek_revise_brand.png",
+      "voiceover": "So he adds the customers where EDAN can grow, and says why the plan changed. It goes to his manager for approval again.",
+      "pad_after": 0.4,
+      "timed_boxes": [
+        {
+          "start_frac": 0.005,
+          "end_frac": 0.37,
+          "boxes": [
+            [
+              80,
+              342,
+              700,
+              432
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.378,
+          "end_frac": 0.67,
+          "boxes": [
+            [
+              44,
+              1332,
+              735,
+              1465
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.678,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              356,
+              1580,
+              736,
+              1660
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "09_outcome",
@@ -104,6 +519,11 @@
         "Collect payment on POs received.",
         "Look for what you planned but didn't win.",
         "Revise your next plan early."
+      ],
+      "bullet_fracs": [
+        0.108,
+        0.382,
+        0.613
       ],
       "voiceover": "Things to remember. Collect the payment on every PO you have received. Look for what you planned, but didn't win. And revise your next plan early, so your manager has time to look at it."
     }
