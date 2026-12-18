@@ -2,8 +2,9 @@
 
 **Status:** Approved 2026-12-17 (Basheer). Haroon agrees to the change (via
 Basheer, 2026-12-17). Built 17 Dec (`02b2566`, `50242ba`,
-`0e1e258`); reviewed up to `0e1e258`; on `main` since 17 Dec (`640ab2e`),
-E2E not run.
+`0e1e258`); reviewed up to `0e1e258`; on `main` since 17 Dec (`640ab2e`).
+E2E passed 18 Dec, 41 of 41 (`a2d1dd6`; results in
+`docs/My-Work-Redesign-Manual-E2E-Test-Plan.md`).
 **Traceability rows:** 11.1 Weekly Follow-up Report
 **Design / discussion:** Backlog (closed 17 Dec) "My Work as the rep's daily cockpit" and
 "Visit compliance on My Customers"; changes decisions in

@@ -454,6 +454,17 @@ this replan: D8, D12, D12a, D14.
   part-total would read as the real target. Found in the pre-E2E code
   review — Basheer, 2026-10-25.
 - D82–D87 (Target vs Actuals redesign, 28–29 Oct) moved to `docs/Target-vs-Actuals-Redesign-Implementation-Plan.md`
+- D88. Because of D59, a brand's first yearly figure locks its "year
+  starts in" month, and the same Save sets both. So before that first
+  Save (the brand has no yearly figure in any year), the app asks first:
+  "This brand's year will be <e.g. Apr 2026–Mar 2027>. The month it
+  starts in can't be changed after this. Save?" with **Save** and **Go
+  back**. Later Saves (start month already locked) don't ask. D59 stands;
+  a wrong month is still fixed only in the database. Goes to UAT with the
+  20 Dec move, before Haroon enters the brand targets for the Target and
+  Plan meetings — Basheer, 2026-12-18. Built 18 Dec (`3acc2e0`,
+  `2929ed9`, wording Basheer's); checked on Dev, no E2E steps; not yet on
+  UAT.
   as its D1–D6; Part 2 goes to UAT together with it (its D8) —
   Basheer, 2026-10-29.
 
