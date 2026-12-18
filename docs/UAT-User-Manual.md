@@ -323,7 +323,10 @@ Your menu has no Marketing Lead Queue or Next Actions; it adds the
    (January, April, July or October; can't be changed once the brand has a
    yearly figure) → **Brand's own yearly figure (₹ Lakhs)** → **Stretch
    (%)** (the stretched target shows below it) → tick **This brand has its
-   own seasonal pattern** only if it differs → **Save**.
+   own seasonal pattern** only if it differs → **Save**. The first time
+   you save a brand, the app asks you to confirm the month its year
+   starts in ("Once saved, it can't be changed. Save it?"): choose
+   **Save**, or **Go back** to change the month.
 - The stretched target is spread over the brand's four quarters and saved
   as its quarterly targets. Open a brand (▸) to see each quarter's
   **Target**, **Team committed** (from submitted plans) and **Gap**.

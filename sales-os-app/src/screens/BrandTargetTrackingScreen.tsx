@@ -6,6 +6,11 @@ import {
   Typography,
   Button,
   Checkbox,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControlLabel,
   IconButton,
   TextField,
@@ -17,6 +22,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import FormModal from "../components/FormModal";
 import { useAuth } from "../contexts/AuthContext";
+import { SilentModalError } from "../lib/formErrors";
 import { listSbus } from "../services/masterData";
 import {
   getBrandRollups,
@@ -66,6 +72,13 @@ const PATTERN_FIELDS: { key: keyof SeasonalPattern; label: string }[] = [
 type PatternDraft = Record<keyof SeasonalPattern, string>;
 
 const EMPTY_PATTERN: PatternDraft = { pct_jan_mar: "", pct_apr_jun: "", pct_jul_sep: "", pct_oct_dec: "" };
+
+// A brand's figures once they pass the checks in handleSave.
+interface PendingBrandSave {
+  amount: number;
+  stretch: number;
+  pattern: Record<keyof SeasonalPattern, number> | null;
+}
 
 function toDraft(p: SeasonalPattern | null): PatternDraft {
   if (!p) return EMPTY_PATTERN;
@@ -246,6 +259,11 @@ export default function BrandTargetTrackingScreen() {
   // One brand quarter whose target the GM is typing by hand (D70).
   const [quarterEdit, setQuarterEdit] = useState<{ row: BrandAnnualTargetRow; period: string } | null>(null);
   const [quarterInput, setQuarterInput] = useState("");
+  // The checked figures of a brand's first Save, held while the "year start
+  // can't be changed" question is open (D88).
+  const [pendingSave, setPendingSave] = useState<PendingBrandSave | null>(null);
+  const [confirmSaving, setConfirmSaving] = useState(false);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
 
   const { data: sbus = [] } = useQuery({
     queryKey: ["sbus"],
@@ -322,15 +340,28 @@ export default function BrandTargetTrackingScreen() {
     if (!Number.isFinite(stretch) || stretch < 0 || stretch > 999.99) {
       throw new Error("Enter a stretch between 0 and 999.99%");
     }
-    let pattern = null;
+    let pattern: PendingBrandSave["pattern"] = null;
     if (ownPattern) {
       const parsed = parsePattern(patternInput);
       if ("error" in parsed) throw new Error(parsed.error);
       pattern = parsed.values;
     }
-    // The year start first: the yearly figure is saved against the brand's
-    // year, and the start can't change once a figure exists (D59).
-    // Refreshed either way: a refused figure can follow a saved year start.
+    const save = { amount, stretch, pattern };
+    // The brand's first yearly figure also locks its year start (D59), so ask
+    // first (D88). The form stays open under the question.
+    if (!editing.has_any_annual) {
+      setConfirmError(null);
+      setPendingSave(save);
+      throw new SilentModalError();
+    }
+    await persistBrandTarget(save);
+  };
+
+  // The year start first: the yearly figure is saved against the brand's
+  // year, and the start can't change once a figure exists (D59).
+  // Refreshed either way: a refused figure can follow a saved year start.
+  const persistBrandTarget = async (save: PendingBrandSave) => {
+    if (!editing) return;
     try {
       if (yearStartInput !== editing.year_start_month) {
         await setBrandYearStart(editing.brand_id, yearStartInput);
@@ -339,12 +370,29 @@ export default function BrandTargetTrackingScreen() {
       await setBrandAnnualTarget({
         brand_id: editing.brand_id,
         start_year: year,
-        vendor_amount_lakhs: amount,
-        stretch_pct: stretch,
-        pattern,
+        vendor_amount_lakhs: save.amount,
+        stretch_pct: save.stretch,
+        pattern: save.pattern,
       });
     } finally {
       await invalidateTargets();
+    }
+  };
+
+  // "Save" in the year-start question (D88).
+  const handleConfirmYearStart = async () => {
+    if (!pendingSave || confirmSaving) return;
+    setConfirmSaving(true);
+    setConfirmError(null);
+    try {
+      await persistBrandTarget(pendingSave);
+      setPendingSave(null);
+      setEditing(null);
+    } catch (err) {
+      const e = err as { response?: { data?: { detail?: string } }; message?: string };
+      setConfirmError(e.response?.data?.detail ?? e.message ?? "Something went wrong");
+    } finally {
+      setConfirmSaving(false);
     }
   };
 
@@ -474,9 +522,11 @@ export default function BrandTargetTrackingScreen() {
       <FormModal
         isOpen={editing !== null}
         onClose={() => setEditing(null)}
-        title={editing ? `${editing.brand_name} · year starting ${year}` : ""}
+        title={editing ? `${editing.vendor_amount_lakhs !== null ? "Revise" : "Set"} target · ${editing.brand_name} · year starting ${year}` : ""}
         onSubmit={handleSave}
         submitLabel="Save"
+        // The year-start question opens on top of this form.
+        disableEnforceFocus={pendingSave !== null}
       >
         {editing && (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
@@ -529,6 +579,31 @@ export default function BrandTargetTrackingScreen() {
           </Box>
         )}
       </FormModal>
+
+      {/* Before a brand's first Save: its year start locks with it (D59, D88). */}
+      <Dialog
+        open={pendingSave !== null}
+        onClose={() => { if (!confirmSaving) setPendingSave(null); }}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle component="h3">Set this brand's year start?</DialogTitle>
+        <DialogContent>
+          {confirmError && <Alert severity="error" sx={{ mb: 1.5 }}>{confirmError}</Alert>}
+          <DialogContentText>
+            This brand's year start will now be set to{" "}
+            {YEAR_START_MONTHS.find((m) => m.value === yearStartInput)?.label}. Once saved, it can't be changed. Save it?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPendingSave(null)} disabled={confirmSaving} color="inherit">
+            Go back
+          </Button>
+          <Button onClick={() => void handleConfirmYearStart()} disabled={confirmSaving} variant="contained" autoFocus>
+            {confirmSaving ? "Saving..." : "Save"}
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <FormModal
         isOpen={quarterEdit !== null}
