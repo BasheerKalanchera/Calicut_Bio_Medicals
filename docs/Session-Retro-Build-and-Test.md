@@ -358,7 +358,7 @@ asked whose files they were and brought Plan & Chore 1's answer.
   and point out that no other session was using that screen (1). The build
   then went to the Build session.
 
-## 18 Dec 2026 — 3 corrections
+## 18 Dec 2026 — 5 corrections
 - Sessions: 1 (05:10 to wind-up), 22 typed messages (`day_messages.py build`).
   Counted by judgement from those messages.
 - Had to correct my dates and counts (2): "e2e should be finished by EOD
@@ -374,3 +374,21 @@ asked whose files they were and brought Plan & Chore 1's answer.
   step 1; phone steps measured in exact-width page frames; commit and push
   (`a2d1dd6`) in one go.
 - No tool check proposed; no tracker change.
+- **Addendum (second session, 14:22 to wind-up; 16 typed messages, counted
+  by judgement; day total now 38 messages, 5 corrections):**
+  - Had to re-ask (1): "Please explain - The label uses the same wording
+    as the grey note…" — my plan used "label" and the screen's grey line
+    without saying plainly what it shows.
+  - Wrong claim about a screen (1): "Are you sure you see label 'This
+    brand's year: Apr 2027–Mar 2028'…? I am seeing 'Can't be changed once
+    the brand has a yearly figure'" — I had read the code but described
+    the unlocked-brand line as if it always showed. He was right.
+  - Not counted: "I meant pop-up only" (my question on which screen he
+    meant was open-ended, his answer settled it); I opened a New
+    Opportunity form by a mis-click in the browser, cancelled it, nothing
+    saved; I pushed `3acc2e0` before running `/code-review` (the pre-E2E
+    rule), caught by me right after and run on his yes (3 nits, none fixed).
+  - What worked: D88 year-start question built, checked read-only on Dev
+    (Go back saved nothing) and pushed in two commits (`3acc2e0`,
+    `2929ed9`); his wording changes made exactly as given.
+  - No tool check proposed; no tracker change.

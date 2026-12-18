@@ -19,7 +19,20 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — My Work redesign E2E: all 41 steps passed (18 Dec)
+## NOW — Brand year-start question built and pushed (18 Dec)
+- Plan & Chore's small fix (D88) shipped: `3acc2e0`, then wording and red
+  month `2929ed9`, both pushed. Brand Target Tracking "Set target" pop-up
+  asks before a brand's first Save; title "Set/Revise target · brand · year
+  starting <year>"; User Manual step 2 line added. Checked on Dev (Go back
+  saved nothing; question's Save not pressed). `/code-review` medium on
+  `3acc2e0`: 3 nits, none fixed. tsc, lint (0 errors), 118 tests pass.
+- For Plan & Chore's docs batch: D88 "built" line (`3acc2e0`, `2929ed9`).
+  The manual's year-start line is already in the pushed commits.
+- Wound up 18 Dec (second session); retro addendum written (5 corrections
+  for the day). Nothing left to build or test here.
+- Next: UAT move Sun 20 Dec, on Basheer's go. No UAT connection without it.
+
+## Done — My Work redesign E2E: all 41 steps passed (18 Dec)
 - Built and merged by `/build` (`640ab2e`). Test plan:
   `docs/My-Work-Redesign-Manual-E2E-Test-Plan.md`; plan:
   `docs/My-Work-Redesign-Implementation-Plan.md`.
