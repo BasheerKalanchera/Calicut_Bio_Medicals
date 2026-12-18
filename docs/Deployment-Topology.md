@@ -206,7 +206,7 @@ use is enough: `docs/Team-Training-December-Implementation-Plan.md` D13.
 19 Dec; Basheer, 2026-12-17), for the Target and Plan meetings, is a full
 move of `main`: Activity Types, Hand Over Work, Marketing User access and
 the Date Format Sweep go with it (Brand Targets per Person plan, D5). The
-My Work redesign joins it if its E2E has passed by 19 Dec evening (its
+My Work redesign joins it if its E2E has passed by the end of 18 Dec (its
 plan, D16).
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**

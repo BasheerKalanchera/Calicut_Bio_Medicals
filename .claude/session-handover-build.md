@@ -19,24 +19,22 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — standing by for the My Work redesign E2E (17 Dec)
-- Basheer is giving the build to the Build (`/build`) session; this session
-  builds none of it (nothing was started here). Plan:
-  `docs/My-Work-Redesign-Implementation-Plan.md`; E2E test plan:
-  `docs/My-Work-Redesign-Manual-E2E-Test-Plan.md` (`0c60827`).
-- At wind-up `/build` had steps 1 and 2 on `worktree-build` (`02b2566`,
-  `50242ba`), not on `main`.
-- Next: run that E2E on Dev once `/build` has merged. All steps and the
-  code review must pass by Sat 19 Dec evening, or its commits come off
-  `main`. The full UAT move is now Sun 20 Dec, Basheer's go Sat evening
-  (D16; Plan & Chore 1's message, pasted by Basheer 17 Dec).
+## NOW — My Work redesign E2E: all 41 steps passed (18 Dec)
+- Built and merged by `/build` (`640ab2e`). Test plan:
+  `docs/My-Work-Redesign-Manual-E2E-Test-Plan.md`; plan:
+  `docs/My-Work-Redesign-Implementation-Plan.md`.
+- All 41 steps passed on Dev, 18 Dec (D16 met); result in Progress-Archive
+  2026-12. UAT move stays Sun 20 Dec, on Basheer's go.
+- Not committed: test plan, plan D16, Deployment-Topology, Archive entry,
+  this note, and the retro reorder. Needs Basheer's yes to a commit.
+- Left to do: wind-up retro; "Done" mark for this feature in Traceability
+  and the plan's status (Plan & Chore docs batch, if Basheer wants it).
 
 ## Done — Brand Targets per Person: all three stages passed E2E (17 Dec)
 - Stage 3's D40 fix pushed (`79f4ee9`). Stage 3 paperwork (plan, test plan,
   Archive, this note) committed and pushed (`62fbbde`, 17 Dec).
 - Wound up 17 Dec; retro written. Nothing left to build or test here.
-- To commit at end of day (Basheer, 17 Dec): this note and
-  `docs/Session-Retro-Build-and-Test.md`.
+- Wind-up note and retro committed and pushed (`62e3f43`, 17 Dec).
 - UAT: with the 20 Dec full move (0073, 0074 on Dev). Then UAT-User-Manual
   "Make your quarterly plan" step 3, "Customers" → "Split by Customers".
 - Asked Basheer to glance at the pop-up on a real phone (not a condition).

@@ -2509,3 +2509,9 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - On Basheer's go: `main` brought into the Build branch (`eb79b7a`; only this file clashed, both sides kept), 2044 server tests passed (10 skipped), 118 screen tests passed, type check clean, lint 0 errors. Both My Work Backlog entries closed (`640ab2e`). Merged to `main` and pushed. No database change.
 - Three unsaved blank lines in this file on the main copy blocked the merge; removed on Basheer's yes.
 - Next: Build & Test restarts the Dev server and runs the E2E; all steps passed by the evening of 19 Dec, or it misses the 20 Dec UAT move (D16).
+## 2026-12-18 — My Work redesign E2E passed (Build & Test)
+- All 41 steps passed on Dev, 18 Dec (D16 deadline met). Pre-flight: labels matched the built code; read-only Dev check re-run (Vivek's and Arun Adarsh's data had changed since 17 Dec, so section E1 and F were rewritten); 2044 server tests passed (10 skipped), 118 screen tests passed, ruff, type check and lint clean.
+- Added step C3b: Fazal sees Fahad's "Behind plan" on "new customer" before C4 removes it, as no team member had another customer behind plan.
+- Saved on Dev, as planned, all as Fahad: two Calls closing "zz E2E MyWork C2 follow-up" and "due today counts as overdue", follow-ups "zz E2E Redesign C1 this week" (20 Dec) and "C2 later" (28 Dec), one Visit on "new customer" with next action "zz E2E Redesign C4 next visit" (due 18 Dec, 6:38 PM). Activities cannot be deleted.
+- Phone checks (D1 to D4, G7) measured by Claude in exact-width page frames at 390, 768 and 1280 px; G4 to G6 also read by Claude on Basheer's sign-in. No bug found.
+- Next: UAT move Sunday 20 Dec, on Basheer's go (`docs/Deployment-Topology.md`). Retro at wind-up.

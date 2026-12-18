@@ -27,7 +27,7 @@ D34, D38).
 - D13. Built before the training meetings, so the team is taught the new screen — Basheer, 2026-12-17
 - D14. The Summary keeps its six boxes. The customers box also shows how many are behind plan, and "High priority or 70 %+" becomes "High Priority" (same Opportunities). A box opens its tab at that choice — Basheer, 2026-12-17
 - D15. Each drop-down choice shows its count, e.g. "Overdue (4)" — Basheer, 2026-12-17
-- D16. The full UAT move is on Sunday 20 Dec instead of Saturday 19 Dec. This redesign goes with it only if its code review and every E2E step have passed on Dev by the evening of Saturday 19 Dec; otherwise its commits are taken back off `main` and the move goes without it (same rule as Brand Targets per Person) — Basheer, 2026-12-17
+- D16. The full UAT move is on Sunday 20 Dec instead of Saturday 19 Dec. This redesign goes with it only if its code review and every E2E step have passed on Dev by the end of Friday 18 Dec (was the evening of Saturday 19 Dec; Basheer, 2026-12-18); otherwise its commits are taken back off `main` and the move goes without it (same rule as Brand Targets per Person) — Basheer, 2026-12-17
 - D17. "All" in My Opportunities is sorted by highest chance first, then highest value, with the On Hold ones at the end — Basheer, 2026-12-17
 - D18. The ₹ total on "All" includes the On Hold Opportunities — Basheer, 2026-12-17
 - D19. The Summary customers box counts a next action due today as overdue, as the Overdue box does — Basheer, 2026-12-17

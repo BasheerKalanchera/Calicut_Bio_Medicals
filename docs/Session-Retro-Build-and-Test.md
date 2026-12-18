@@ -343,10 +343,6 @@ asked whose files they were and brought Plan & Chore 1's answer.
 ## 17 Dec 2026 — 4 corrections
 - Sessions: 1 (05:54 to wind-up), 31 typed messages (`day_messages.py build`).
   Counted by judgement from those messages.
-- Addendum, second session (1 correction): I planned a separate copy of the
-  code for the My Work build as a settled step; Basheer had to question it
-  and point out that no other session was using that screen (1). The build
-  then went to the Build session.
 - Had to ask for the next E2E step ("show me step 34"): after 33 passed I
   said I was waiting for 34 without showing it (1).
 - Did not understand me and had to ask again (2): the D40 change explained
@@ -357,3 +353,7 @@ asked whose files they were and brought Plan & Chore 1's answer.
   three stages of Brand Targets per Person have passed; the one Dev clean-up
   was rehearsed, applied and read back.
 - No tool check proposed; no tracker change.
+- Addendum, second session (1 correction): I planned a separate copy of the
+  code for the My Work build as a settled step; Basheer had to question it
+  and point out that no other session was using that screen (1). The build
+  then went to the Build session.
