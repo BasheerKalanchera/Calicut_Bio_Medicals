@@ -13,9 +13,7 @@ them up, or session 1 is offered to merge them._
   approved 16 Dec and on `main`** (Stage 3 merged 17 Dec, `0b5da3f`). E2E: Stages 1
   and 2 passed; Stage 3's last steps, 39 and 40, passed 17 Dec:
   `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
-  **Next, in order:**
-  (1) Videos, see "Target and plan videos" below.
-  (2) UAT move is Sunday 20 Dec (plan already updated, 17 Dec). Kozhikode probably
+  **Next, in order:** (1) videos (paused, below). (2) UAT move is Sunday 20 Dec (plan already updated, 17 Dec). Kozhikode probably
   after Christmas, Bangalore perhaps 22 or 23 Dec (Basheer, 17 Dec); not fixed.
   (3) Yes to a read-only UAT check that Jan–Mar 2027 brand figures exist there.
 - **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
@@ -27,7 +25,9 @@ them up, or session 1 is offered to merge them._
   Call time needed for the WhatsApp date poll. Meeting decisions (archive
   15 Dec) still to go into `docs/Team-Training-December-Implementation-Plan.md`
   (Plan & Chore 1's file; check who owns it).
-- **NOW — Target and plan videos 14, 14b, 15, 15b** (Explainer D23–D28; archive
+- **PAUSED 18 Dec for a few days (Basheer: low on usage credits)**: all video
+  work below; ask before resuming. Dev video records stay meanwhile.
+- **Target and plan videos 14, 14b, 15, 15b** (Explainer D23–D28; archive
   17 Dec). 14 (draft 5, Haroon only) and 14b (draft 3) approved 17 Dec and copied
   up to `Desktop\Cabio\Explainers`. **15b draft 2** (1 min 56 s) and **15 draft 2**
   (2 min 18 s), built after his reviews, are with Basheer, NOT approved. Both stay in `Desktop\Cabio\Explainers\drafts\` until he says
@@ -47,7 +47,6 @@ them up, or session 1 is offered to merge them._
   Helper steps: `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`
   (`rings15_draft2.py`, `rings15b_draft2.py`: the draft 2 changes). Dev records for 14–15c stay until
   all seven videos are recorded and approved; then clean up (dry run, his yes). The earlier clean-up is done.
-- **17 Dec docs batch** (`stage_docs.py plan2`): shown to him at wind-up; `git log` says whether it was committed.
 - **Duplicate Opportunity warning:** plan Approved, pushed `244cf75`.
   **Next:** Basheer reviews the 22-step test plan; message Build when he
   says. Fahad's answer received 17 Dec (archive, Plan & Chore 1): no "Case C".

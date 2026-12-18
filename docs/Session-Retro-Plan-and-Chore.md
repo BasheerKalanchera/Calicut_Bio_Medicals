@@ -176,3 +176,11 @@ Counted from `day_messages.py plan 2026-12-17` (6 sessions, 99 messages). Writte
 - Not counted: questions, decisions and wording choices (10:06, 12:58, 14:50, 18:14, 18:49), and repeated or corrected sends of the same message.
 No new guard: three of the eight video and update slips are one kind (a step spoken but not shown), caught since by comparing each sentence with a frame before handing over. None touched UAT or lost work. Done today (Plan & Chore 2): videos 14 and 14b approved; drafts of 15, 15b, 15c and 16 built; 16b script agreed, not recorded.
 - Addendum (Plan & Chore 1, 19:00): no further corrections.
+
+## 18 Dec 2026 — 2 corrections
+
+Counted from `day_messages.py plan 2026-12-18` (2 sessions, 31 messages, to 19:33). Written by Plan & Chore 2, the first to wind up; Plan & Chore 1 (still running) adds an addendum if it sees more.
+- Plan & Chore 1 (1): "Keep PUTHANATHANI in caps" (14:53), in the Oasis Hospital duplicate clean-up on UAT.
+- Plan & Chore 2 (1): "Please elaborate" (05:19) on two lines of the 17 Dec progress entry ("behind plan" rule, plan form) that didn't make sense on their own, though a cold reader had checked the draft.
+- Not counted: the narrowing of the UAT list to what the team sees (18:24), and questions (10:55, 07:55).
+No new guard: judgement slips; nothing touched live data wrongly, UAT changes were on Basheer's yes. Done today (Plan & Chore 2): 17 Dec progress entry; video work paused for a few days (Basheer: low on usage credits); explainer videos progress write-up.

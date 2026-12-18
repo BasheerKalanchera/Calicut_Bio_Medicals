@@ -2509,6 +2509,9 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - On Basheer's go: `main` brought into the Build branch (`eb79b7a`; only this file clashed, both sides kept), 2044 server tests passed (10 skipped), 118 screen tests passed, type check clean, lint 0 errors. Both My Work Backlog entries closed (`640ab2e`). Merged to `main` and pushed. No database change.
 - Three unsaved blank lines in this file on the main copy blocked the merge; removed on Basheer's yes.
 - Next: Build & Test restarts the Dev server and runs the E2E; all steps passed by the evening of 19 Dec, or it misses the 20 Dec UAT move (D16).
+## 2026-12-18 — Explainer videos paused (Plan & Chore 2)
+- Basheer paused video work for a few days (18 Dec: low on usage credits). Open when it resumes: approval of 15, 15b, 15c and 16 draft 1; the KIMS line (16 scene 6, 16b scene 5); recording 16b. The made-up Dev records for videos 14–16b stay on Dev until then.
+
 ## 2026-12-18 — My Work redesign E2E passed (Build & Test)
 - All 41 steps passed on Dev, 18 Dec (D16 deadline met). Pre-flight: labels matched the built code; read-only Dev check re-run (Vivek's and Arun Adarsh's data had changed since 17 Dec, so section E1 and F were rewritten); 2044 server tests passed (10 skipped), 118 screen tests passed, ruff, type check and lint clean.
 - Added step C3b: Fazal sees Fahad's "Behind plan" on "new customer" before C4 removes it, as no team member had another customer behind plan.
