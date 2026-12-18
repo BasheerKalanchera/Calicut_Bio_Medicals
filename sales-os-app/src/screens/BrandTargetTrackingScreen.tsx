@@ -587,13 +587,16 @@ export default function BrandTargetTrackingScreen() {
         fullWidth
         maxWidth="xs"
       >
-        <DialogTitle component="h3">Set this brand's year start?</DialogTitle>
+        <DialogTitle component="h3">
+          Set this brand's year start to{" "}
+          <Box component="span" sx={{ color: "error.main" }}>
+            {YEAR_START_MONTHS.find((m) => m.value === yearStartInput)?.label}
+          </Box>
+          ?
+        </DialogTitle>
         <DialogContent>
           {confirmError && <Alert severity="error" sx={{ mb: 1.5 }}>{confirmError}</Alert>}
-          <DialogContentText>
-            This brand's year start will now be set to{" "}
-            {YEAR_START_MONTHS.find((m) => m.value === yearStartInput)?.label}. Once saved, it can't be changed. Save it?
-          </DialogContentText>
+          <DialogContentText>Checking because, once saved it can't be changed.</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setPendingSave(null)} disabled={confirmSaving} color="inherit">
