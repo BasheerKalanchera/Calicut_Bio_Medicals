@@ -25,10 +25,11 @@ session edits this note._
   `docs/My-Work-Redesign-Implementation-Plan.md`.
 - All 41 steps passed on Dev, 18 Dec (D16 met); result in Progress-Archive
   2026-12. UAT move stays Sun 20 Dec, on Basheer's go.
-- Not committed: test plan, plan D16, Deployment-Topology, Archive entry,
-  this note, and the retro reorder. Needs Basheer's yes to a commit.
-- Left to do: wind-up retro; "Done" mark for this feature in Traceability
-  and the plan's status (Plan & Chore docs batch, if Basheer wants it).
+- Committed and pushed `a2d1dd6` (18 Dec). Plan status line and Traceability
+  row marked passed by Plan & Chore 1 (its docs batch, not yet committed).
+- Wound up 18 Dec; retro written (3 corrections). Nothing left to test here.
+- Next: UAT move Sun 20 Dec, on Basheer's go. Basheer's Chrome tab group for
+  Claude is closed.
 
 ## Done — Brand Targets per Person: all three stages passed E2E (17 Dec)
 - Stage 3's D40 fix pushed (`79f4ee9`). Stage 3 paperwork (plan, test plan,

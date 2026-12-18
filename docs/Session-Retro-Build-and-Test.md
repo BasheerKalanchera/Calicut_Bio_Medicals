@@ -357,3 +357,20 @@ asked whose files they were and brought Plan & Chore 1's answer.
   code for the My Work build as a settled step; Basheer had to question it
   and point out that no other session was using that screen (1). The build
   then went to the Build session.
+
+## 18 Dec 2026 — 3 corrections
+- Sessions: 1 (05:10 to wind-up), 22 typed messages (`day_messages.py build`).
+  Counted by judgement from those messages.
+- Had to correct my dates and counts (2): "e2e should be finished by EOD
+  today" (the plan said the evening of 19 Dec, D16); "Man there are 41 test
+  cases?" (I had not said up front how many steps the E2E had grown to).
+- Did not use the tool I had been given (1): "It should be already signed
+  in. Try again in your browser tab" — I had asked him to sign in before
+  trying Claude's own Chrome tab.
+- Not counted: "Need you help to run this one" (the phone-layout steps were
+  better measured by Claude, as planned).
+- What worked: My Work redesign E2E passed 41 of 41 on 18 Dec (D16 met);
+  Dev data drift for Vivek and Arun caught by the read-only check before
+  step 1; phone steps measured in exact-width page frames; commit and push
+  (`a2d1dd6`) in one go.
+- No tool check proposed; no tracker change.
