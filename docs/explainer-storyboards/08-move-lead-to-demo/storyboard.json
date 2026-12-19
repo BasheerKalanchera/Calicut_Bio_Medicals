@@ -15,7 +15,7 @@
       "kind": "intro",
       "kicker": "Cabio Sales OS",
       "title": "Move an Opportunity to Demo",
-      "body": "For Reps and Managers",
+      "body": "For Sales Staff and Managers",
       "voiceover": "Let's look at how to move an Opportunity forward, from the Leed stage to Qualified, and then to Demo.",
       "pad_after": 0.25
     },
@@ -57,10 +57,10 @@
           "end_frac": 0.85,
           "boxes": [
             [
-              20,
-              506,
-              292,
-              606
+              24,
+              510,
+              287,
+              601
             ]
           ]
         },
@@ -96,11 +96,11 @@
       "kicker": "2 · LEAD TO QUALIFIED",
       "title": "Change the Stage",
       "screenshot": "02_edit_qualified.png",
-      "voiceover": "In this case, the customer has confirmed the need and the budget, so change the Stage to Qualified. The Win Probability moves from five to twenty percent on its own. Qualified stage needs an Indicative Value. Here it is filled in from the product already added, twenty five lakh rupees. Qualified stage also needs a Lead Source, here Coverage Plan. Tap Save.",
+      "voiceover": "In this case, the customer has confirmed the need and the budget, so change the Stage to Qualified. The App changes the Win Probability % from five to twenty percent on its own. Qualified stage needs an Indicative Value. Here it is already filled in, from the products already added to the opportunity. Qualified stage also needs a Leed Source. In this case, it is Coverage Plan. Tap Save.",
       "timed_boxes": [
         {
           "start_frac": 0.16,
-          "end_frac": 0.24,
+          "end_frac": 0.27,
           "boxes": [
             [
               36,
@@ -111,8 +111,8 @@
           ]
         },
         {
-          "start_frac": 0.25,
-          "end_frac": 0.41,
+          "start_frac": 0.28,
+          "end_frac": 0.46,
           "boxes": [
             [
               36,
@@ -123,8 +123,8 @@
           ]
         },
         {
-          "start_frac": 0.42,
-          "end_frac": 0.74,
+          "start_frac": 0.47,
+          "end_frac": 0.77,
           "boxes": [
             [
               36,
@@ -135,8 +135,8 @@
           ]
         },
         {
-          "start_frac": 0.75,
-          "end_frac": 0.92,
+          "start_frac": 0.78,
+          "end_frac": 0.93,
           "boxes": [
             [
               36,
@@ -147,7 +147,7 @@
           ]
         },
         {
-          "start_frac": 0.93,
+          "start_frac": 0.94,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -178,11 +178,11 @@
       "kicker": "3 · WHY THIS CHANGE?",
       "title": "Say why it moved",
       "screenshot": "03_why_qualified.png",
-      "voiceover": "The Why this change form opens. Moving the stage closes your open next action, shown at the top. Pick the Type, here a Call, and write why it moved. The radiology head confirmed the budget for the new wing.",
+      "voiceover": "The Why this change form opens automatically. As you can see, Moving the stage also closes the pending open next action on this opportunity. Pick the Type. In this case a Call, and write why you are moving the stage. In this case, it is, the radiology head confirmed the budget for the new wing.",
       "timed_boxes": [
         {
-          "start_frac": 0.18,
-          "end_frac": 0.48,
+          "start_frac": 0.14,
+          "end_frac": 0.44,
           "boxes": [
             [
               36,
@@ -193,8 +193,8 @@
           ]
         },
         {
-          "start_frac": 0.49,
-          "end_frac": 0.61,
+          "start_frac": 0.45,
+          "end_frac": 0.59,
           "boxes": [
             [
               36,
@@ -205,7 +205,7 @@
           ]
         },
         {
-          "start_frac": 0.62,
+          "start_frac": 0.6,
           "end_frac": 0.95,
           "boxes": [
             [
@@ -306,11 +306,11 @@
       "kicker": "5 · NOW QUALIFIED",
       "title": "Qualified, at 20 %",
       "screenshot": "04b_overview_qualified.png",
-      "voiceover": "The Opportunity is now at the Qualified stage, with a Win Probability of twenty percent. Once the demo date is fixed, tap Edit again.",
+      "voiceover": "The Opportunity is now at the Qualified stage, with a Win Probability of twenty percent. And when the demo date is fixed, you have to change the stage of the opportunity from Qualified to Demo. In order to do that, tap Edit again.",
       "timed_boxes": [
         {
-          "start_frac": 0.15,
-          "end_frac": 0.29,
+          "start_frac": 0.1,
+          "end_frac": 0.22,
           "boxes": [
             [
               124,
@@ -321,8 +321,8 @@
           ]
         },
         {
-          "start_frac": 0.3,
-          "end_frac": 0.6,
+          "start_frac": 0.23,
+          "end_frac": 0.38,
           "boxes": [
             [
               48,
@@ -333,7 +333,7 @@
           ]
         },
         {
-          "start_frac": 0.61,
+          "start_frac": 0.78,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -364,11 +364,11 @@
       "kicker": "6 · QUALIFIED TO DEMO",
       "title": "Add the demo dates",
       "screenshot": "05_edit_demo.png",
-      "voiceover": "Change the Stage to Demo. The Win Probability moves to thirty five percent. Demo stage needs its dates, so fill in the Demo Start Date and Demo End Date, here both the twelfth. Tap Save.",
+      "voiceover": "Change the Stage to Demo. The Win Probability moves automatically to thirty five percent. And, the app requires Demo dates to be entered. So fill in the Demo Start Date and End Date, in this case both are twelfth. Tap Save.",
       "timed_boxes": [
         {
           "start_frac": 0.01,
-          "end_frac": 0.15,
+          "end_frac": 0.14,
           "boxes": [
             [
               36,
@@ -379,8 +379,8 @@
           ]
         },
         {
-          "start_frac": 0.16,
-          "end_frac": 0.38,
+          "start_frac": 0.15,
+          "end_frac": 0.34,
           "boxes": [
             [
               36,
@@ -391,8 +391,8 @@
           ]
         },
         {
-          "start_frac": 0.39,
-          "end_frac": 0.56,
+          "start_frac": 0.35,
+          "end_frac": 0.58,
           "boxes": [
             [
               36,
@@ -409,8 +409,8 @@
           ]
         },
         {
-          "start_frac": 0.57,
-          "end_frac": 0.64,
+          "start_frac": 0.59,
+          "end_frac": 0.71,
           "boxes": [
             [
               36,
@@ -421,8 +421,8 @@
           ]
         },
         {
-          "start_frac": 0.65,
-          "end_frac": 0.87,
+          "start_frac": 0.72,
+          "end_frac": 0.89,
           "boxes": [
             [
               36,
@@ -433,7 +433,7 @@
           ]
         },
         {
-          "start_frac": 0.88,
+          "start_frac": 0.9,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -599,10 +599,10 @@
           "end_frac": 0.89,
           "boxes": [
             [
-              20,
-              506,
-              292,
-              606
+              24,
+              510,
+              287,
+              601
             ]
           ]
         }
@@ -633,10 +633,10 @@
           "end_frac": 0.17,
           "boxes": [
             [
-              284,
-              506,
-              500,
-              606
+              252,
+              510,
+              495,
+              601
             ]
           ]
         },

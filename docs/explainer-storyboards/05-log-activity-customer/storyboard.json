@@ -15,7 +15,7 @@
       "kind": "intro",
       "kicker": "Cabio Sales OS",
       "title": "Log an Activity at a Customer",
-      "body": "For Reps and Managers ",
+      "body": "For Sales Staff and Managers",
       "voiceover": "Let's look at how to log a customer level activity.",
       "pad_after": 0.25
     },
@@ -29,7 +29,7 @@
         "Your manager and colleagues read it",
         "The next person starts from your notes"
       ],
-      "voiceover": "Every visit, call, email or meeting with a customer, should be logged on the same day. Your manager and colleagues read these records, and whoever deals with the customer next starts from your notes.",
+      "voiceover": "Before you get an opportunity from a customer, every interaction with them, should be logged at the Customer level. Your manager and colleagues read these activity records, and whoever deals with that customer next, starts from these activity notes.",
       "pad_after": 0.3
     },
     {
@@ -38,7 +38,7 @@
       "kicker": "1 · OPEN THE CUSTOMER",
       "title": "Activity tab, then + Log",
       "screenshot": "01_activity_tab.png",
-      "voiceover": "Open the customer's page and go to the Activity tab. Tap plus Log button on the tab. The plus Log button on the top bar does the same",
+      "voiceover": "Open the customer's page and go to the Activity tab. Tap plus Log button on the tab. The plus Log button on the top bar also does the same",
       "timed_boxes": [
         {
           "start_frac": 0.16,
@@ -96,11 +96,11 @@
       "kicker": "2 · DETAILS",
       "title": "Type, date, who and which Opportunity",
       "screenshot": "02_details.png",
-      "voiceover": "The Log Activity form opens for this customer. Pick the Type, here in this case it is a Visit, and check the date and time. Logged For stays on your own name, unless you're recording it for a colleague's work. Since this visit wasn't about an Opportunity, leave Opportunity as None.",
+      "voiceover": "The Log Activity form opens for the customer. Pick the Type, here it was a Visit, and check the date and time. Logged For field is automatically populated with your own name. You can change it, when you're recording it for a teammate's work. Since this visit wasn't about an Opportunity, leave Opportunity as None.",
       "timed_boxes": [
         {
           "start_frac": 0.14,
-          "end_frac": 0.37,
+          "end_frac": 0.30,
           "boxes": [
             [
               36,
@@ -111,8 +111,8 @@
           ]
         },
         {
-          "start_frac": 0.37,
-          "end_frac": 0.47,
+          "start_frac": 0.30,
+          "end_frac": 0.44,
           "boxes": [
             [
               36,
@@ -123,8 +123,8 @@
           ]
         },
         {
-          "start_frac": 0.47,
-          "end_frac": 0.76,
+          "start_frac": 0.44,
+          "end_frac": 0.83,
           "boxes": [
             [
               36,
@@ -135,7 +135,7 @@
           ]
         },
         {
-          "start_frac": 0.76,
+          "start_frac": 0.83,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -155,7 +155,7 @@
       "kicker": "3 · NOTES",
       "title": "Write what happened",
       "screenshot": "03_notes.png",
-      "voiceover": "In Notes, write what happened. Here, the radiology head asked about a SonoScape ultrasound for the new wing.",
+      "voiceover": "In the Notes field, write about what happened. In this case, the radiology department head wants a SonoScape ultrasound machine for the new wing.",
       "timed_boxes": [
         {
           "start_frac": 0.05,
@@ -178,11 +178,11 @@
       "kicker": "4 · NEXT ACTION",
       "title": "What you'll do next, and by when",
       "screenshot": "04_next_action.png",
-      "voiceover": "Now open the Next Action tab. For a visit, call, email, meeting or note, a next action is required. Write what you'll do next to follow up here and pick a due date. To hand it to a colleague, pick their name under Assign Next Action To, otherwise leave it as is. Then tap Log.",
+      "voiceover": "Now open the Next Action tab. For a visit, call, email, meeting or note, a next action is required. Write, what you will do next, to follow up here and pick a due date. To hand it to a colleague, pick their name under the Assign Next Action To field, otherwise leave it as is. Then tap Log.",
       "timed_boxes": [
         {
           "start_frac": 0.0,
-          "end_frac": 0.33,
+          "end_frac": 0.34,
           "boxes": [
             [
               236,
@@ -193,7 +193,7 @@
           ]
         },
         {
-          "start_frac": 0.33,
+          "start_frac": 0.34,
           "end_frac": 0.51,
           "boxes": [
             [
@@ -206,7 +206,7 @@
         },
         {
           "start_frac": 0.51,
-          "end_frac": 0.58,
+          "end_frac": 0.61,
           "boxes": [
             [
               36,
@@ -217,8 +217,8 @@
           ]
         },
         {
-          "start_frac": 0.58,
-          "end_frac": 0.93,
+          "start_frac": 0.61,
+          "end_frac": 0.94,
           "boxes": [
             [
               36,
@@ -229,7 +229,7 @@
           ]
         },
         {
-          "start_frac": 0.93,
+          "start_frac": 0.94,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -299,10 +299,10 @@
         "Always set a next action with a due date."
       ],
       "bullet_fracs": [
-        0.29,
-        0.7
+        0.37,
+        0.72
       ],
-      "voiceover": "The following important things to remember regarding logging an activity. Log every visit, call or meeting with a customer on the same day. Always set a next action with a due date. ",
+      "voiceover": "The following important things to remember regarding logging a customer level activity. Log every interaction with a customer on the same day. Always set a next action with a due date. ",
       "pad_after": 0.55
     }
   ]

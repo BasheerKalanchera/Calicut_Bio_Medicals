@@ -15,8 +15,8 @@
       "kind": "intro",
       "kicker": "Cabio Sales OS",
       "title": "Log an Activity on an Opportunity",
-      "body": "For Reps and Managers",
-      "voiceover": "Let's look at how to log an follow up activity, on an Opportunity.",
+      "body": "For Sales Staff and Managers",
+      "voiceover": "Let's look at how to log a follow up activity, on an Opportunity.",
       "pad_after": 0.25
     },
     {
@@ -45,10 +45,10 @@
           "end_frac": 0.76,
           "boxes": [
             [
-              248,
-              494,
-              500,
-              606
+              252,
+              510,
+              495,
+              601
             ]
           ]
         },
@@ -57,10 +57,10 @@
           "end_frac": 1.0,
           "boxes": [
             [
-              608,
-              610,
-              760,
-              712
+              612,
+              626,
+              755,
+              707
             ]
           ]
         }
@@ -196,10 +196,10 @@
           "end_frac": 0.12,
           "boxes": [
             [
-              224,
-              272,
-              488,
-              379
+              226,
+              286,
+              484,
+              377
             ]
           ]
         },
@@ -290,10 +290,10 @@
           "end_frac": 0.58,
           "boxes": [
             [
-              248,
-              494,
-              500,
-              606
+              252,
+              510,
+              495,
+              601
             ]
           ]
         },
@@ -324,10 +324,10 @@
           "end_frac": 0.27,
           "boxes": [
             [
-              224,
-              494,
-              553,
-              606
+              228,
+              510,
+              549,
+              601
             ]
           ]
         },
@@ -336,10 +336,10 @@
           "end_frac": 0.55,
           "boxes": [
             [
-              184,
-              612,
-              405,
-              707
+              188,
+              628,
+              399,
+              701
             ]
           ]
         },
@@ -371,10 +371,10 @@
           "end_frac": 0.35,
           "boxes": [
             [
-              22,
-              612,
-              210,
-              707
+              26,
+              628,
+              203,
+              701
             ]
           ]
         },
