@@ -185,3 +185,11 @@ Counted from `day_messages.py plan 2026-12-18` (2 sessions, 31 messages, to 19:3
 - Not counted: the narrowing of the UAT list to what the team sees (18:24), and questions (10:55, 07:55).
 No new guard: judgement slips; nothing touched live data wrongly, UAT changes were on Basheer's yes. Done today (Plan & Chore 2): 17 Dec progress entry; video work paused for a few days (Basheer: low on usage credits); explainer videos progress write-up.
 - Addendum (Plan & Chore 1, wind-up): no further corrections. Done after the retro: reusable `scripts/merge_duplicate_hospital.py` (Dev practice runs rolled back; on Dev, Basheer K is an SBU Manager, so the audit-user check stopped the first run until Dev's Admin was named); list of changes going to UAT on 20 Dec, narrowed to what the team sees.
+
+## 19 Dec 2026 — 11 corrections
+
+Counted from `day_messages.py plan 2026-12-19` (4 sessions, 47 messages, to 19:28). Written by Plan & Chore 2, the first to wind up; Plan & Chore 1 (still running) adds an addendum if it sees more.
+- Plan & Chore 1, UAT move plan (6): the "main risk" reasoning on activity types didn't make sense (07:20), and was wrong when repeated: code and types always go from Dev to UAT (07:24); brand targets mixed into the activity-type point (07:30); two decisions not in plain words, "last night's version" and "keep the database" (18:40); "What is this new check all about?", the build check not explained (18:56); "What is this 'Your go or no go' about?" (19:26).
+- Plan & Chore 2, quarter cycle page (5): planning by brand missing from the Planning step (10:39); daily and weekly reviews left under Review instead of Execution (13:01); managers' use of My Work left out of my proposal (13:08); a sentence on the manager's result to be rephrased (13:08); managers shown only as checking, not supporting, their Sales Staff (18:12).
+- Not counted: questions and decisions, and his Target wording (13:01), which I corrected on two points.
+No new guard: wording and judgement. None touched live data, UAT or lost work. Done today (Plan & Chore 2): quarter cycle page finished (four steps, private); videos 14 to 16b approved (Explainer D31).

@@ -13,9 +13,10 @@ them up, or session 1 is offered to merge them._
   approved 16 Dec and on `main`** (Stage 3 merged 17 Dec, `0b5da3f`). E2E: Stages 1
   and 2 passed; Stage 3's last steps, 39 and 40, passed 17 Dec:
   `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
-  **Next, in order:** (1) videos (paused, below). (2) UAT move is Sunday 20 Dec (plan already updated, 17 Dec). Kozhikode probably
-  after Christmas, Bangalore perhaps 22 or 23 Dec (Basheer, 17 Dec); not fixed.
-  (3) Yes to a read-only UAT check that Jan–Mar 2027 brand figures exist there.
+  **Next:** the UAT move, Sunday 20 Dec 7 am, is Plan & Chore 1's
+  (`docs/UAT-Promotion-2026-12-20-Plan.md`). Its trial run answered our Jan–Mar 2027
+  brand check; see that plan. Kozhikode probably after Christmas, Bangalore perhaps
+  22 or 23 Dec (Basheer, 17 Dec); not fixed.
 - **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
   https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (slug
   `d3919f2d-d3fa-44f7-8706-fb64566f7a2c`, private). Page not changed as of
@@ -25,34 +26,24 @@ them up, or session 1 is offered to merge them._
   Call time needed for the WhatsApp date poll. Meeting decisions (archive
   15 Dec) still to go into `docs/Team-Training-December-Implementation-Plan.md`
   (Plan & Chore 1's file; check who owns it).
-- **PAUSED 18 Dec for a few days (Basheer: low on usage credits)**: all video
-  work below; ask before resuming. Dev video records stay meanwhile.
-- **Target and plan videos 14, 14b, 15, 15b** (Explainer D23–D28; archive
-  17 Dec). 14 (draft 5, Haroon only) and 14b (draft 3) approved 17 Dec and copied
-  up to `Desktop\Cabio\Explainers`. **15b draft 2** (1 min 56 s) and **15 draft 2**
-  (2 min 18 s), built after his reviews, are with Basheer, NOT approved. Both stay in `Desktop\Cabio\Explainers\drafts\` until he says
-  "approved" ("looks good" is not approval). **Next:** his tweaks to both, later
-  (17 Dec: "good as first cut").
-  **Videos 15c (Haroon only), 16 (managers), 16b (Sales Staff; his word, not "Reps"):** started 17 Dec. Dev read
-  (read-only); draft 1 scripts in `docs/explainer-storyboards/15c-…`, `16-…`, `16b-…`,
-  readable copy `Desktop\Cabio\Explainers\drafts\Scripts-15c-16-16b-draft-1.txt`.
-  **15c (script agreed):** draft 1 (1 min 52 s) built 17 Dec, with Basheer, NOT approved; D29. Highlights:
-  `rings15c.py` (helper folder below), capture steps in its `v15c\`.
-  **16, 16b (scripts agreed 17 Dec, with the new Kottayam line in 16 scene 8; split is D30):** all Dev
-  records saved and both plans approved; log under "Progress" in `PLAN-video-16-records.md` (helper folder below; read it first).
-  16 draft 1 (2 min 23 s) built, with Basheer, NOT approved. **Next:** (a) his answer on the KIMS line (16 scene 6,
-  16b scene 5: voice says "did well", screen shows 13 of 20; suggested: "Kollam did well. KIMS Hospital Trivandrum is
-  seven lakh rupees short."); (b) capture tool is stopped: `start` again, he clicks Allow and signs in as Vivek,
-  capture 16b (pattern `rings16.py`, steps in `v16\`).
-  Helper steps: `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`
-  (`rings15_draft2.py`, `rings15b_draft2.py`: the draft 2 changes). Dev records for 14–15c stay until
-  all seven videos are recorded and approved; then clean up (dry run, his yes). The earlier clean-up is done.
+- **Quarter cycle page** (private, https://claude.ai/artifact/5YkvLjdpPY3h7oLshsmydW;
+  archive 19 Dec): Target, Planning, Execution (Sales Staff / Managers buttons),
+  Review. Done 19 Dec; show it to the team only after the 20 Dec UAT move.
+- **Target and plan videos 14–16b** (Explainer D23–D31; archive 17 and 19 Dec):
+  all seven approved 19 Dec (D31). MP4s of 18 Dec in `Desktop\Cabio\Explainers`.
+  **Next:** clean up the made-up Dev records (list and dry run first, his yes). Records of
+  16 and 16b: "Progress" in `PLAN-video-16-records.md`, in
+  `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`; activities can't be deleted.
+  Scripts of 4–8 and 14 changed 19 Dec, uncommitted, not by this session (ask Basheer):
+  leave those files alone.
 - **Duplicate Opportunity warning:** plan Approved, pushed `244cf75`.
   **Next:** Basheer reviews the 22-step test plan; message Build when he
   says. Fahad's answer received 17 Dec (archive, Plan & Chore 1): no "Case C".
-- **Parked until after the Target Plan Fixes E2E** (Basheer, 12 Dec): (1) the manual rewrite
-  (A2–A4, "Target & Coverage Planning"), re-drafted from the screen code;
-  its "warning still calls it short" line changes with fix 1.
+- **User Manual** (A2–A4, "Target & Coverage Planning"): after the UAT move, not
+  urgent; the videos help the team more (Basheer, 19 Dec, to Plan & Chore 1). Re-draft
+  from the screen code; its "warning still calls it short" line changes with fix 1.
+- **18 Dec progress entry** (`/progress-update`, 19 Dec 06:26): drafted, session ended before it
+  was finished. Offer to finish it, with 19 Dec's.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
   Activities and Opportunities empty boxes with buttons; Opportunity page
   Stakeholders empty box; "Watch the video" in Account Management help).

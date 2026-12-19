@@ -200,6 +200,9 @@
 - D30. Step 16 is split into 16 "Review your team's quarter" (managers) and
   16b "Review your quarter" (Sales Staff), as Sales Staff can't see the
   team's figures in the app — Basheer, 2026-12-17
+- D31. The updated versions of videos 14, 14b, 15, 15b, 15c, 16 and 16b
+  (MP4s of 18 Dec, in `Desktop\Cabio\Explainers`) are approved. 14 and 15c
+  stay for Haroon only (D23, D29) — Basheer, 2026-12-19
 
 ## Figures and sources
 
