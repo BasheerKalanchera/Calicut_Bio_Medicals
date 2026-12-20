@@ -2549,6 +2549,20 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - Fourth update (Basheer's yes, version `1797685607-d967`, checked in Chrome): the Execution card was too long for one screen, so it now has "Sales Staff" and "Managers" buttons. Next and Previous go through both.
 - The page describes the UAT version of 20 Dec, so show it to the team only after that move. ADR-013's model (Target → Coverage → Opportunity → Revenue) is unchanged.
 
+## 2026-12-20 — UAT move to `676c2b0`, database 0074 (Plan & Chore 1)
+- Started 06:30 instead of 07:00, on Basheer's ask. Basheer switched off both Render services.
+- Backup `cabio_uat_2026-12-20_0634.dump` (537 entries); 7 Dec dump pruned; Drive copy done (Basheer).
+- Before-check (read-only, Admin context verified, rolled back): version 0069, 40 tables, 11,079 rows, 951 hospitals, 311 Opportunities, 3,558 activities; no activity type outside the 13.
+- Basheer ran `alembic upgrade head` on UAT: 0069 → 0074, `alembic current` = `0074 (head)`.
+- After-check 06:39: all 40 existing tables unchanged (row counts and contents), three new tables with access rules, type link, trigger and two new columns in place.
+- Basheer pushed `uat` `0b36a75` → `676c2b0` (fast-forward). The server again did not pick up the new code on resume (as on 29 Nov); he deployed it by hand. Both services on `676c2b0` (Basheer).
+- Look-only check 10 of 10 (Basheer). On Haroon's Team Targets for Jan–Mar 2027, Imaging says no brand has a target yet: correct, as none is entered; Critical Care shows Aeonmed and AVI Health care.
+- The UAT guard refused the first runs because Claude's question had not named the scripts; asked again with the names.
+- Both "what's new" messages sent (Basheer; source `Desktop\Cabio\UAT-Whats-New-2026-12-20.txt`). Awaited: Haroon's 2027 targets for six brands.
+- Records (plan section 5): seven moved plans marked on UAT; Deployment-Topology exception used; four Traceability rows that still said "not yet on UAT" for the 29 Nov Margin and Sales Loss reports corrected; three Backlog items closed.
+- Traceability item 13 (audit log) now lists what the log covers, uploaded documents included; both live scorecard pages updated with that one change (Basheer's yes to the diff). Both pages are private to Basheer; not shared with anyone.
+- `scripts/uat_data_quality_check.py` 7a: old fixed activity type list removed; full Dev run (read-only) gave the same report before and after.
+
 ## 2026-12-20 — Brand name ELECTROSCIENCE, question to Haroon (Plan & Chore 2)
 - After the 20 Dec "what's new" message, Cabio leadership told Basheer the brand is "Electrogenics", not ELECTROSCIENCE. Not confirmed by Haroon; nothing changed.
 - Read-only check on Dev, then UAT (20 Dec 08:05; Basheer's yes to each). UAT: one product (BREATHE - i), used on 5 Opportunities (4 Active, 1 Won); in 5 approved plans (four Jul–Sep 2026, one Oct–Dec 2026), the 2026 yearly target (₹20 L) and its 4 quarters. No people's targets, marketing leads, installed machines or documents. Dev: the same product, one plan.

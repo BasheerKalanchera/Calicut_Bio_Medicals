@@ -5,8 +5,8 @@ in section 2). Stage 1 built and its E2E passed, 16 Dec (`4ec59aa`); Stage 2
 on `main` and Dev, E2E passed 16 Dec (`e468501`); Stage 3 built
 16 Dec (`934642c`, `61e8fca`, `ffc2506`; reviewed up to `ffc2506`), on
 `main` 17 Dec (`0b5da3f`), E2E passed 17 Dec (`79f4ee9`). Three stages (Basheer, 15 Dec,
-Plan & Chore 2). All three stages go to UAT on 20 Dec (was 19 Dec; Basheer,
-2026-12-17). Backup: Target Plan Fixes alone.
+Plan & Chore 2). All three stages:
+**On UAT 2026-12-20** (`676c2b0`, `docs/UAT-Promotion-2026-12-20-Plan.md`).
 **Traceability rows:** 6.5 Product Category Targets (delivered as brand-wise
 target splitting) — extends it; no new row.
 **Design / discussion:** Progress-Archive 2026-12, 15 Dec (Plan & Chore 2).

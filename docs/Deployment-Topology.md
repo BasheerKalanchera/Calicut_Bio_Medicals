@@ -207,7 +207,9 @@ use is enough: `docs/Team-Training-December-Implementation-Plan.md` D13.
 move of `main`: Activity Types, Hand Over Work, Marketing User access and
 the Date Format Sweep go with it (Brand Targets per Person plan, D5). The
 My Work redesign joins it if its E2E has passed by the end of 18 Dec (its
-plan, D16).
+plan, D16). Used 20 Dec 2026, My Work redesign included
+(`docs/UAT-Promotion-2026-12-20-Plan.md`). Later moves wait for adoption
+again.
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**
 Every UAT move of a feature or fix — a full move or a fix ahead of one —

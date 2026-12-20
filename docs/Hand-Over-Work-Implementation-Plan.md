@@ -7,6 +7,7 @@ current` = `0071 (head)`); E2E fixes D17/D18/D19 pushed 5 Dec (`c2bb9e6`,
 `433fd1f`); manual E2E 22 of 22 Pass (Build & Test). To UAT with
 the Target and Plan meetings' move (Basheer, 15 Dec; Brand Targets per
 Person plan D5; replaces D13's timing).
+**On UAT 2026-12-20** (`676c2b0`, `docs/UAT-Promotion-2026-12-20-Plan.md`).
 **Traceability rows:** none found — beyond contract (search for "deactivat"
 and "User Directory" in Traceability, 2 Dec, no hits).
 **Design / discussion:** Backlog "People changes SOP"; Progress-Archive

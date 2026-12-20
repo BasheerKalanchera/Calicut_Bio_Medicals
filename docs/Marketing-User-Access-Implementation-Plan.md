@@ -4,6 +4,7 @@
 Build branch, merged to `main` 2026-12-03 (`e1d49d7`). Manual E2E passed
 on Dev 2026-12-03, 25 of 25 steps (Build & Test). Rule: Business-Rules
 BR-ORG-05.
+**On UAT 2026-12-20** (`676c2b0`, `docs/UAT-Promotion-2026-12-20-Plan.md`).
 **Traceability rows:** none — beyond the signed scope (internal access
 clean-up; signed rows 12.1/12.2 are already Done).
 **Design / discussion:** Backlog "Marketing User sees only the Marketing

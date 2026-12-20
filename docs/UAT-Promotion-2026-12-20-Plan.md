@@ -1,6 +1,11 @@
 # UAT Promotion — 20 December 2026 — Plan
 
-**Status:** Approved; go for Sunday 20 Dec, 7 am (Basheer, 2026-12-19).
+**Status:** Approved; go given 2026-12-19 (Basheer). **Done Sun 20 Dec 2026**,
+06:30 to 07:01, except the last step, the User Manual (D7), still to do: UAT
+on `676c2b0` (both Render services; the back end deployed by hand), database
+at 0074; after-check all good, 40 of 40 old tables unchanged; Basheer's
+look-only check 10 of 10. Backup `cabio_uat_2026-12-20_0634.dump` (the
+rollback point), also on Drive. Both "what's new" messages sent (Basheer).
 **Traceability rows:** none change status by the move itself; each
 feature's own row already records it.
 **Design / discussion:** model `docs/UAT-Promotion-2026-11-29-Plan.md`;

@@ -277,12 +277,6 @@ against them. Findings from the 19 Nov scan are parked (detail: archive
 - The manager weekly-check message (drafted 19 Nov) was not sent; offer
   it again with the re-run results.
 
-### UAT data-quality check: remove the old activity type list — after the next UAT move (Basheer, 2026-12-01)
-
-Once UAT has the table `activity_type_ref`, remove the named list that
-`scripts/uat_data_quality_check.py` section 7a keeps for a database without
-it (`docs/Activity-Type-Table-Implementation-Plan.md` D15).
-
 ### Team Activity count: Manager Note named in code — add a table column only when a second internal-only type appears (2026-12-02)
 
 Insights Dashboard, Team Activity tab (manager roles): the count of
@@ -848,11 +842,8 @@ tracked by `scripts/uat_closure_date_report.py`, run with the UAT
 data-quality check.
 - **Next:** write the implementation plan when Basheer says.
 
-### Doc tidy-up 2026-10-04 leftovers — two items (2026-10-04)
+### Doc tidy-up 2026-10-04 leftovers — one item (2026-10-04)
 
-- Traceability item 13 ("Commitment beyond contract") wording + scorecard
-  republish: with the next UAT move (Basheer, 2026-10-04); show the diff
-  first.
 - The untracked plan from another tool (Forecast-By-Closing-Period): fix
   it per the 2026-10-04 review, each edit shown before/after first, after
   the Plan vs Actuals E2E. (The Weekly-Follow-up-Report draft was replaced
@@ -1383,11 +1374,6 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Area Manager's row shows no team figures. Dev has no such chain (read-only
   check, 12 Dec); UAT not queried. From the 12 Dec code review of the
   Target Plan Fixes (`planning/service.py`, team roll-up).
-- **Bell notification when a target is set (Basheer, 11 Dec 2026; built
-  16 Dec 2026, E2E passed; not yet on UAT).** Part of Stage 1 of
-  `docs/Brand-Targets-Per-Person-Implementation-Plan.md` (D28). Remove this
-  entry when Stage 1 reaches UAT; until then, managers tell their reps to check
-  My Targets.
 
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
   design yet).** On the Customer 360 and Opportunity Activity tabs a Manager

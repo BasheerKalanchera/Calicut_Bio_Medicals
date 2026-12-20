@@ -1,6 +1,6 @@
 # Activity Type Table — Implementation Plan
 
-**Status:** Built — steps 1–3 `b40f01a`, `caa5f7e`, `4f8d17e`, review fixes `6790b32`, `39872d0`; manual E2E 41 of 41 Pass on Dev 2 Dec. Not on UAT (waits for the adoption gate). Build steps below are complete; kept as the original plan. Approved, 2026-10-31 (Basheer; D1–D12 answered; D13 and D14
+**Status:** Built — steps 1–3 `b40f01a`, `caa5f7e`, `4f8d17e`, review fixes `6790b32`, `39872d0`; manual E2E 41 of 41 Pass on Dev 2 Dec. **On UAT 2026-12-20** (`676c2b0`, `docs/UAT-Promotion-2026-12-20-Plan.md`). Build steps below are complete; kept as the original plan. Approved, 2026-10-31 (Basheer; D1–D12 answered; D13 and D14
 added 2026-11-30; D15–D18 added 2026-12-01; D19 and the standing rule
 added 2026-12-02). Built
 from 2026-11-30 by the Build & Test session on `main`, not `/build`

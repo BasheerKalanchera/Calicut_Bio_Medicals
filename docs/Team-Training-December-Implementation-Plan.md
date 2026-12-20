@@ -186,7 +186,7 @@ rep wants to add (D10). Parts B and C as planned for Sessions 2a and 2b.
 ### Tentative: the December meetings (D17–D22, for Haroon to agree)
 
 1. **Sunday 20 Dec:** UAT move, which brings the new targets and plans
-   screens.
+   screens. Done 20 Dec (`docs/UAT-Promotion-2026-12-20-Plan.md`).
 2. **By Monday 21 Dec, before the call:** Haroon enters each manager's
    January–March 2027 target on UAT, so each sees it privately.
 3. **Monday 21 Dec, managers' call, online:** about an hour (estimate).
