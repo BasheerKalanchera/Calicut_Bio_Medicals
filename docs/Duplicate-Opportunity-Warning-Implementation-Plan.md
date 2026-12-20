@@ -42,6 +42,21 @@ duplicate warning (BR-ACC-03, `docs/Duplicate-Hospital-Prevention-Implementation
   until "Create anyway" is pressed; Create then saves as normal, and the
   server logs that "Create anyway" was pressed — Basheer, 2026-12-14
   (replaces "the check on Create stays as well" and the save-time check)
+- While the check is waiting for its answer, Create can't be pressed. If the
+  check fails, the form says "Couldn't check for existing Opportunities"
+  with a Retry button; if it still fails after Retry, staff can create the
+  Opportunity anyway, with the message still showing — Basheer, 2026-12-20
+- Admin and General Manager: their SBU box starts empty, so their check runs
+  once both customer and SBU are chosen, not as the form opens
+  — Basheer, 2026-12-20
+- The check asks the server every time; an earlier answer is never reused
+  (the app otherwise reuses one for 30 seconds, `main.tsx:20`, and could
+  miss an Opportunity just saved) — Basheer, 2026-12-20
+- The form lock stays, but the customer box stays open while the warning
+  shows, wherever it can be changed today, so a wrong pick can be corrected;
+  for Admin and General Manager, who alone have an SBU box, that stays open
+  too. Changing either runs the check again, and an earlier "Create anyway"
+  no longer counts — Basheer, 2026-12-20
 - Reaches UAT with the next full move from Dev, no separate trip —
   Basheer, 2026-12-14
 
@@ -81,8 +96,13 @@ the marketing lead review list, the Project Directory).
 - As soon as the form knows the customer (it opens with one, or the rep
   picks one with "+ Lead"), the app checks whether that customer already
   has an Active or On Hold Opportunity in the same SBU.
+- While waiting for the answer: Create can't be pressed.
+- The check fails (signal lost, server fault): the form says "Couldn't check
+  for existing Opportunities" with a Retry button. If it still fails after
+  Retry, the rep can create the Opportunity, with the message still showing.
 - None: the form works as today.
-- One or more: the rest of the form stays locked. The top of the form
+- One or more: the form locks, except the customer box (and Admin's or
+  General Manager's SBU box). The top of the form
   shows "This customer already has an open Opportunity" and lists each
   one: name, owner, stage, status.
   - The rep's own (or one they are allowed to open): an "Open it" button
@@ -92,7 +112,8 @@ the marketing lead review list, the Project Directory).
   - "Create anyway" unlocks the form. The rep fills it in, presses Create
     and saves the First activity as today; nothing is checked again.
 - If the rep changes the customer in "+ Lead" (or Admin or General Manager
-  changes the SBU), the check runs again for the new choice.
+  changes the SBU), the check runs again for the new choice, and an
+  earlier "Create anyway" no longer counts.
 - Each warning and each "Create anyway" is written to the server's log,
   as the hospital warning does. Nobody is notified.
 - When the form came from closing a next action or converting a marketing
@@ -104,8 +125,9 @@ the marketing lead review list, the Project Directory).
   converting a lead, it is at the top of the form as soon as it opens;
   with "+ Lead", it appears the moment the customer is picked. There is
   no second check when Create is pressed.
-- Admin and General Manager pick the SBU on the form; the check uses the
-  SBU they picked.
+- Admin and General Manager pick the SBU on the form, and it starts empty;
+  their check runs once both customer and SBU are chosen, and uses the SBU
+  they picked.
 
 This lands on Dev first and reaches UAT with the next full move from Dev.
 
@@ -195,16 +217,25 @@ non-duplicate works as before.
   `cabio_app_account_opportunities` (BR-ACT-10). Each candidate carries
   `can_open`, checked through the normal RLS-scoped read.
 - **Form:** `sales-os-app/src/components/QuickLeadModal.tsx`.
-  While candidates are shown, the form's fields and Create are disabled
-  until "Create anyway", which also sets the override flag sent with the
+  While candidates are shown, Create and the form's fields, except the
+  customer box with its "+ Add Customer" (where `lockAccount` is off) and
+  the Admin/GM SBU box, are disabled until "Create anyway" (cleared again
+  when the customer or SBU changes), which also sets the override flag sent with the
   save. A new prop says whether "Open it" or "Cancel — I'll use the existing
   one" is shown (set by `CloseReminderModal` and
   `MarketingLeadReviewQueueScreen`). Whenever the form knows the customer
   (`initialAccountId` on opening, or the account picked in "+ Lead"; and
   for Admin/GM, again when the SBU is changed), it asks for the customer's
   open Opportunities in the target SBU through the route above and shows
-  the warning at once. `AddCustomerModal.tsx` lines 163–235 are the
+  the warning at once. For Admin/GM no request is sent until an SBU is
+  picked (`QuickLeadModal.tsx:312` opens with it empty; the server refuses
+  a missing one). `AddCustomerModal.tsx` lines 163–235 are the
   pattern for the warning box.
 - **Tests:** backend service and router tests for each case in step 1;
   frontend tests for the warning, the locked form, the re-check on a
-  customer or SBU change and both button wordings.
+  customer or SBU change, both button wordings, Create disabled while the
+  check is pending, and a failed check (message, Retry, Create allowed
+  after Retry fails). A failed check must not be read as an empty list, as
+  the form's other lookups do (`QuickLeadModal.tsx:175`, `:285`). With no
+  signal the app's lookups may wait instead of failing; that must also end
+  in the message, never in a Create that stays locked (check in the build).

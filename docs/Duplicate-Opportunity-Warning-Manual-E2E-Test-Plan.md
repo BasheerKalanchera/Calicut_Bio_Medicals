@@ -27,8 +27,8 @@ Chore 2 scratchpad.
   his own "USG" (Elite Diagnostics). Haroon Sidheeq (General Manager) sees
   all.
 - **Who can approve:** n/a — nothing in this feature is approved.
-- **Who can save:** each tester creates Opportunities as owner (the form's
-  default owner). Demo Rep's open customer-level next action "Send the
+- **Who can save:** each tester creates Opportunities as owner (the Owner
+  box starts empty, so the steps pick the tester). Demo Rep's open customer-level next action "Send the
   SonoScape brochure" (Demo Hospital, Mangaluru, due 12 Dec) is used for
   the close-a-next-action way in. Rudrappa's waiting marketing lead ("This
   is IndiaMart lead for rep reassignment testing", no customer on it) is
@@ -123,7 +123,7 @@ test creates has its hospital fixed in this plan, never "any hospital".
    both are locked. —
 4. [Simple] Press "Create anyway". **Expected:** the form unlocks. —
 5. [Complex: multi-step, a save] Name "zz Dup E2E – Create anyway", stage
-   Lead, chance 10, Create; in the First activity pop-up, a Visit today,
+   Lead, Owner Demo Rep, chance 10, Create; in the First activity pop-up, a Visit today,
    "E2E test", any next action; Save. **Expected:** saved at once, no
    second warning; Claude reads the customer's Opportunities tab back and
    finds exactly one "zz Dup E2E – Create anyway" (Demo Hospital,
@@ -139,12 +139,22 @@ test creates has its hospital fixed in this plan, never "any hospital".
 7. [Simple] "+ Lead" → pick asdf - Test Regression (a branch of Al Shifa
    Hospital Perinthalmanna). **Expected:** no warning (the main hospital's
    Opportunities don't count). Close the form. —
+7a. [Complex: multi-step] "+ Lead" → pick Al Shifa Hospital
+   Perinthalmanna; warning showing. Change the customer to asdf - Test
+   Regression without pressing "Create anyway". **Expected:** the customer
+   box can be changed; the warning goes and the form unlocks. Pick Al Shifa
+   Hospital Perinthalmanna again, press "Create anyway", then change the
+   customer to Demo Hospital, Mangaluru. **Expected:** the warning shows
+   for Demo Hospital, Mangaluru and the form is locked again. Close the
+   form, nothing saved. —
 8. [Complex: multi-step, saves] "+ Lead" → pick Test hospital 3.
    **Expected:** no warning (its only open Opportunity is Critical Care).
-   Name "zz Dup E2E – other SBU", stage Lead, chance 10, Create, First
-   activity Visit today, "E2E test"; Save. **Expected:** saved as today.
-   Then on its page, change the status to Lost, reason "Other", note "E2E
-   test data". —
+   Name "zz Dup E2E – other SBU", stage Lead, Owner Demo Rep, chance 10,
+   Create, First activity Visit today, "E2E test", any next action and due
+   date; Save. **Expected:** saved as today. Then on its page, Edit →
+   status Lost, Loss Reason "Other", save; in the "Why this change?"
+   pop-up that opens (it closes the next action just made), note "E2E test
+   data", Save. **Expected:** Lost, its next action closed. —
 9. [Simple] "+ Lead" → pick Test hospital 3 again. **Expected:** no
    warning (Lost doesn't count). Close the form. —
 10. [Complex: cross-screen] My Work → next action "Send the SonoScape
@@ -166,9 +176,10 @@ test creates has its hospital fixed in this plan, never "any hospital".
     first line, then owner, stage and status, then its button full width;
     "Create anyway" full width below the list; the locked form below is
     clearly greyed out; nothing runs past the pop-up. —
-13. [Complex: visual check] On the New Opportunity form with the warning
-    showing, every date shown (Expected Closure Date, demo dates if
-    opened) reads like "11 Dec 2026". **Expected:** no "2026-12-12", no
+13. [Complex: visual check] Demo Hospital, Mangaluru → New Opportunity →
+    "Create anyway". Stage Demo, chance 50 (the demo dates and Expected
+    Closure Date boxes appear). Pick a date in each. **Expected:** each
+    reads like "11 Dec 2026". Close the form, nothing saved. **Expected:** no "2026-12-12", no
     "12/11/2026". —
 
 ## B — Vivek (Critical Care, Sales Staff)
@@ -211,6 +222,18 @@ test creates has its hospital fixed in this plan, never "any hospital".
     **Expected:** no warning. Change SBU to Critical Care. **Expected:**
     the warning appears: "zz NoActivity colleague" (Test hospital 3), Arun
     Adarsh, Lead, Active, with "Open it". Close the form. —
+20a. [Complex: multi-step] Customer Directory → Test hospital 3 → New
+    Opportunity. **Expected:** the SBU box is empty; no warning and no
+    error message. Pick SBU Critical Care. **Expected:** the warning
+    appears with "zz NoActivity colleague" (Test hospital 3). Close the
+    form. —
+20b. [Complex: Claude — needs the check blocked in the browser] "+ Lead" →
+    SBU Critical Care → pick Test hospital 3, with only the check's request
+    held back, then blocked. **Expected:** while it waits, Create can't be
+    pressed; once it fails, "Couldn't check for existing Opportunities"
+    with Retry. Press Retry, still blocked. **Expected:** the message
+    stays and Create can be pressed. Unblock, press Retry. **Expected:**
+    the warning appears. Close the form, nothing saved. —
 
 ## F — Server log (as whoever is logged in)
 
@@ -223,6 +246,7 @@ test creates has its hospital fixed in this plan, never "any hospital".
 ## G — Clean-up (Demo Rep)
 
 22. [Complex: a save] "zz Dup E2E – Create anyway" (Demo Hospital,
-    Mangaluru) → status Lost, reason "Other", note "E2E test data".
+    Mangaluru) → Edit → status Lost, Loss Reason "Other", save; in the "Why
+    this change?" pop-up, note "E2E test data", Save.
     **Expected:** Lost; Demo Hospital, Mangaluru back to one open
     Opportunity. The E2E's activities stay (activities can't be deleted). —

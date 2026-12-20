@@ -194,3 +194,12 @@ Counted from `day_messages.py plan 2026-12-19` (4 sessions, 47 messages, to 19:2
 - Not counted: questions and decisions, and his Target wording (13:01), which I corrected on two points.
 No new guard: wording and judgement. None touched live data, UAT or lost work. Done today (Plan & Chore 2): quarter cycle page finished (four steps, private); videos 14 to 16b approved (Explainer D31).
 Addendum (Plan & Chore 1, 19:32; 50 messages by then): no further corrections. Done today: UAT backup; 20 Dec UAT move prepared (trial run and fresh-install check passed, go given); "what's new" messages drafted.
+
+## 20 Dec 2026 — 8 corrections
+
+Counted from `day_messages.py plan 2026-12-20` (2 sessions, 43 messages, to 23:03). Written by Plan & Chore 2, the first to wind up; Plan & Chore 1 adds an addendum if it counts more from its own messages.
+- Plan & Chore 2, 19 Dec progress entry (1): the "Reps" to "Sales Staff" change in the video scripts was missing (06:15).
+- Plan & Chore 2, explanations he couldn't follow (5): the reviewer proposal was too long ("Give me the TLDR version", 12:11); reviewer finding 1 (12:53); findings 2 and 3 (13:07); finding 2 again after a second explanation (13:12); all the Demo Qualification findings (13:29).
+- Not counted: questions and decisions, and the SBU box question (13:15), which confirmed how the form works.
+No guard fits (wording), so no tracker line. Pattern: findings were first given as short summaries, and each needed a second round. Next time, start with what the screen does today, then the problem, then the proposal, one finding at a time. Done today (Plan & Chore 2): 19 Dec progress entry; brand-name lookup on Dev and UAT (read-only, on his yes) and the question to Haroon; plan reviewer set up, two trials; Duplicate Opportunity plan, test plan and BR-OP-23 corrected.
+Addendum (Plan & Chore 1, 23:04; 44 messages by then): 2 more corrections, both in the UAT move; heading changed from 6 to 8. He had to give the backup and check go-ahead a second time, because my question hadn't named the scripts (06:34); my look-only step didn't say which SBU to pick, so he saw no brands and had to ask (06:51). The UAT guard already stops the first; the second is wording. No live data or work harmed. Done today (Plan & Chore 1): UAT move to `676c2b0`, database 0074; its records; both scorecard pages updated.

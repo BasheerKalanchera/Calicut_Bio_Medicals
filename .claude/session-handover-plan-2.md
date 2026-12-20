@@ -7,7 +7,14 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
+_Wound up 20 Dec. Next session: Demo Qualification point 1 (first item below), then the
+Dev clean-up list (videos 14–16b); the UAT move is done._
+
 ## In progress
+- **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
+  saved, uncommitted. Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
+  plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,
+  in the archive. **Next:** ask point 1 (planned demo start date before sending? proposals in the archive), then 2–4; then correct; keep the reviewer?
 - **NOW — Brand Targets per Person plan (archive 15 Dec, Plan & Chore 2).**
   `docs/Brand-Targets-Per-Person-Implementation-Plan.md`: **all three stages
   approved 16 Dec and on `main`** (Stage 3 merged 17 Dec, `0b5da3f`). E2E: Stages 1
@@ -34,14 +41,18 @@ them up, or session 1 is offered to merge them._
   **Next:** clean up the made-up Dev records (list and dry run first, his yes). Records of
   16 and 16b: "Progress" in `PLAN-video-16-records.md`, in
   `Desktop\Cabio\Explainers\source\capture-steps-17-dec\`; activities can't be deleted.
-  Scripts of 4–8 and 14 changed 19 Dec, uncommitted, not by this session (ask Basheer):
-  leave those files alone.
+  Scripts of 4–8 and 14 changed 19 Dec, not by this session; Basheer committed them
+  (`59c67b8`). Not checked: whether the MP4s of 4–8 match the changed scripts.
 - **Duplicate Opportunity warning:** plan Approved, pushed `244cf75`.
-  **Next:** Basheer reviews the 22-step test plan; message Build when he
+  **Next:** Basheer reviews the test plan (25 steps); message Build when he
   says. Fahad's answer received 17 Dec (archive, Plan & Chore 1): no "Case C".
 - **User Manual** (A2–A4, "Target & Coverage Planning"): after the UAT move, not
   urgent; the videos help the team more (Basheer, 19 Dec, to Plan & Chore 1). Re-draft
   from the screen code; its "warning still calls it short" line changes with fix 1.
+- **Brand name ELECTROSCIENCE → "Electrogenics"?** (20 Dec; archive 20 Dec, Plan & Chore 2): message
+  sent to Haroon by Basheer; awaiting the name and spelling, and whether "Murkz" is a different
+  product. Nothing changed. **Next, on Haroon's yes:** rename script (brand and its one product),
+  Dev first, then UAT, each on Basheer's yes.
 - **18 Dec progress entry** (`/progress-update`, 19 Dec 06:26): drafted, session ended before it
   was finished. Offer to finish it, with 19 Dec's.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
@@ -61,5 +72,4 @@ them up, or session 1 is offered to merge them._
 - Onboarding research paper and leadership strategy: committed `4283ac3`.
   Open: was the paper's shift to a leadership proposal intended? Next: more
   reviewers' comments, then a formal PDF.
-- Offered, unanswered: builder fix for a draft locked by the player
-  (archive 9 Dec "explainer videos 4 and 5").
+- Offered, unanswered: builder fix for a draft locked by the player (archive 9 Dec).
