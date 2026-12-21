@@ -25,13 +25,6 @@ Rule origins (the incident behind each dated tag) live in
   first. `Activity` rows are immutable (no DELETE endpoint), so test writes there
   are permanent. Investigative actions (e.g. a read-only query) need announcing
   first too — see "Show before you act".
-- **Raw SQL on RLS tables:** never trust a zero/low count until all three session
-  settings (user, role, SBU) are set and verified — a missing one silently returns
-  too few rows. Full recipe in the `cabio-db-and-scripting` skill. *(2026-09-22)*
-- **Migrations:** a migration isn't done until it's applied, the apply is recorded
-  ("applied to Dev, `alembic current` = …") in a commit or handover, and
-  `docs/Physical-Schema.sql` is regenerated and committed. Checklist in the
-  `cabio-db-and-scripting` skill. *(2026-09-23)*
 
 ## Authoritative References
 These documents are the source of truth. Consult the relevant one before writing

@@ -40,7 +40,7 @@ if skipped uat-backup; then
   :
 elif [ -n "$last" ]; then
   days=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 ))
-  [ "$days" -ge 1 ] && echo "DUE TODAY: UAT backup (newest dump $last, $days day(s) old). Put it in the 'Due today' list in your first reply and wait for Basheer's answer; run nothing for it until he says yes. Not even a folder listing; another session may already be doing it. If he says yes: list the backup folder, name every file the keep-newest-14 prune will delete, and ask again before running scripts/backup_uat.ps1 (UAT rule). After the run, end the report with the new dump's exact file name for Basheer to copy to Google Drive by hand (daily offsite copy, 2026-10-12). $(skip_note uat-backup)" && echo
+  [ "$days" -ge 1 ] && echo "DUE TODAY: UAT backup (newest dump $last, $days day(s) old). Put it in the 'Due today' list in your first reply and wait for Basheer's answer; run nothing for it until he says yes. Not even a folder listing; another session may already be doing it. Name scripts/backup_uat.ps1 in that first question (e.g. \"May I read backup_uat.ps1 and list the backup folder?\"), or the UAT guard refuses the listing and he has to answer twice (16, 20, 21 Dec). If he says yes: list the backup folder, name every file the keep-newest-14 prune will delete, and ask again before running scripts/backup_uat.ps1 (UAT rule). After the run, end the report with the new dump's exact file name for Basheer to copy to Google Drive by hand (daily offsite copy, 2026-10-12). $(skip_note uat-backup)" && echo
 else
   echo "DUE TODAY: UAT backup (none found in $BK_DIR). Put it in the 'Due today' list in your first reply and wait for Basheer's answer; run nothing for it until he says yes. (UAT rule) $(skip_note uat-backup)"
   echo

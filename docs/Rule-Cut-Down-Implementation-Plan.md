@@ -216,6 +216,22 @@ Nothing in the app changes; Dev and UAT are untouched throughout.
 - 15 Dec: paused; the rest of the list is for next week (Basheer). Where
   each of the 41 remaining rules stands: `docs/Process-Improvements.md`
   "For the next review" item 2, "Progress, 15 Dec 2026".
+- 21 Dec: step (4) resumed. Rules 14 and 15 deleted without building checks
+  (Basheer: "Yes. Go ahead"): compared line by line with
+  `cabio-db-and-scripting` first; both rules' content is in the skill's "Raw
+  SQL against RLS-protected tables" and "Every migration" sections, no break
+  recorded. The skill's stale UAT pointer (to CLAUDE.md Safety) now names the
+  UAT guard. CLAUDE.md 41 → 39 bullets (counted). Next: rules 40 and 59, then
+  B and C.
+- 21 Dec: rule 40 check built (Basheer: "Yes. Go ahead"):
+  `.claude/hooks/commit_guard.py` refuses `git commit` unless Basheer's last
+  message is a yes and Claude's reply before it shows the message's first
+  line; 8 tests pass, shell and UAT guard tests still pass. Rule 40 shortened
+  to the file-list line (the part no check reads). CLAUDE.md stays at 39
+  bullets. Uncommitted. Next: rule 59.
+- 21 Dec evening: the commit check refused two of Basheer's clear yeses; switched
+  off and rule 40's full text restored (Basheer: "Yes"). Rule 40 open again,
+  to be looked at 22 Dec, kept simple.
 
 ## 4. What could be affected
 

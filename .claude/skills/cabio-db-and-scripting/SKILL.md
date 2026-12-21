@@ -18,7 +18,8 @@ Origins of each rule: `docs/Process-Rules-History.md` (grep the date tag).
   SBU setting then doesn't restrict them but set it anyway). To see what a
   tier-restricted user sees, use that user's own id/role/SBU.
 - Run it read-only (`SET TRANSACTION READ ONLY`) unless a write was approved.
-- UAT: ask Basheer first, even read-only (see CLAUDE.md Architecture › Safety).
+- UAT: ask Basheer first, even read-only; the question names the script or
+  query, or the UAT guard (`.claude/hooks/uat_guard.py`, 15 Dec) refuses it.
 - **UAT connects through Supabase's transaction pooler (port 6543; Dev uses
   5432).** Each transaction may land on a different server connection, so
   session-level settings (`SET`, `set_config(..., false)`, autocommit) can be
