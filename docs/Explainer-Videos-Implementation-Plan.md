@@ -74,7 +74,7 @@
   Mangalore) switched on and renamed "Demo Rep"; "Test - Area Manager"
   switched on, moved to Imaging and Mangalore, renamed "Demo Manager" and
   made Demo Rep's manager; Fahad is the colleague given the split in
-  video 11. The demo customer is "Demo Hospital, Mangaluru" (made-up; in
+  video 10 (11 until D33). The demo customer is "Demo Hospital, Mangaluru" (made-up; in
   the Rep's zone), not Kozhikode. Basheer makes the login changes on the
   Users screen and signs in himself for each capture — Basheer, 2026-12-06
 - D13. Reusable production tooling (script + skill): extract the rendering
@@ -203,6 +203,24 @@
 - D31. The updated versions of videos 14, 14b, 15, 15b, 15c, 16 and 16b
   (MP4s of 18 Dec, in `Desktop\Cabio\Explainers`) are approved. 14 and 15c
   stay for Haroon only (D23, D29) — Basheer, 2026-12-19
+- D32. Videos are built in parallel by Claude and Antigravity, split so
+  they never touch the same Dev records: Antigravity works in Critical
+  Care (videos 2, and 3 if released); Claude works in Imaging with other
+  logins and made-up customers (videos 9 and 10; 11–13 decided later).
+  Every new Dev record is shown to Basheer first, named after its video.
+  Each edits only its own storyboard folders; neither changes the shared
+  building script without telling Basheer first. Tried first with one
+  pair (Claude video 9, Antigravity video 2) to see how much usage credit
+  it uses, then the rest decided. Antigravity takes its screenshots in
+  Edge and Claude in Chrome, so their sign-ins stay separate (the app keeps
+  its sign-in per browser) — Basheer, 2026-12-21
+- D33. The split video comes before the Won video, on the same
+  Opportunity as videos 8 and 9, because once it is Won only the General
+  Manager can change its split (BR-FIN-08). They swap numbers: video 10 is
+  now "Give a colleague a split" and video 11 "Order → … → mark Won"; Claude
+  builds both (D32). Filmed as the app works today: a new Opportunity gets
+  no automatic 100 % split (Backlog, BR-FIN-05), so the rep taps + Add,
+  adds themselves at 60 % and Fahad (D12) at 40 % — Basheer, 2026-12-21
 
 ## Figures and sources
 
@@ -248,8 +266,8 @@ real customer appears.
 | 7 | Log an activity on an Opportunity | Both |
 | 8 | Move an Opportunity: Lead → Qualified → Demo | Both |
 | 9 | Move an Opportunity: Demo → Clinical Evaluation → Negotiation → Order | Both |
-| 10 | Move an Opportunity: Order → Delivery & Installation → Payment Pending → mark Won | Both |
-| 11 | Give a colleague a split | Owner or their manager |
+| 10 | Give a colleague a split (D33) | Owner or their manager |
+| 11 | Move an Opportunity: Order → Delivery & Installation → Payment Pending → mark Won (D33) | Both |
 | 12 | Convert a marketing lead into an Opportunity | Whoever works the Marketing Lead Queue (role confirmed from the code at that video) |
 | 13 | The + Log button: log anything from one place (D19) | Both (Manager Note scene for managers) |
 | 14 | Set the quarter's targets: seasonal pattern, brand figures and stretch, the SBU target divided among the managers (D23; not shared with the team; recorded after the Target Plan Fixes E2E, D27) | Haroon |

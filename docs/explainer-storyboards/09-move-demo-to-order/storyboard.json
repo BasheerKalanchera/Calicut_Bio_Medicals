@@ -1,0 +1,925 @@
+{
+  "id": "09-move-demo-to-order",
+  "title": "Move an Opportunity to Order",
+  "footer_label": "Move an Opportunity: Demo to Order",
+  "output_filename": "09-Move-Demo-To-Order-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Move an Opportunity to Order",
+      "body": "For Sales Staff and Managers",
+      "voiceover": "In this video, we will see how to move the Opportunity forward from the demo stage, to Clinical Evaluation, then Negotiation, and then Order.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Closer stages, firmer dates",
+      "bullets": [
+        "From 50 %, give a closure date",
+        "The app fills in the usual chance",
+        "Every move says why, and what's next"
+      ],
+      "voiceover": "After the demo, the Opportunity is getting serious and is close to an order. So your manager needs to know when it will close. So, the app starts asking for an Expected Closure Date. And as before, every move asks why, and what comes next.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_overview_demo",
+      "kind": "app",
+      "kicker": "1 · OPEN THE OPPORTUNITY",
+      "title": "At Demo, tap Edit",
+      "screenshot": "01_overview_demo.png",
+      "voiceover": "The Opportunity is now at the Demo stage, win probability at thirty five percent. Is this case the demo was done, and the radiology team wants to try the machine. On the Overview tab, tap Edit.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.1,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              124,
+              242,
+              324,
+              324
+            ],
+            [
+              80,
+              338,
+              218,
+              472
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.85,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              652,
+              718,
+              752
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          532,
+          858
+        ],
+        "end_pt": [
+          642,
+          708
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03_edit_clinical",
+      "kind": "app",
+      "kicker": "2 · DEMO TO CLINICAL EVALUATION",
+      "title": "Add the closure date",
+      "screenshot": "02_edit_clinical.png",
+      "voiceover": "Change the Stage to Clinical Evaluation. The Win Probability automatically moves to fifty five percent. At fifty percent or more, the Expected Closure Date box appears. Here we set it to the thirty first of March. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.17,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.17,
+          "end_frac": 0.4,
+          "boxes": [
+            [
+              36,
+              712,
+              744,
+              828
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.4,
+          "end_frac": 0.89,
+          "boxes": [
+            [
+              36,
+              1388,
+              744,
+              1504
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.89,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04_why_clinical",
+      "kind": "app",
+      "kicker": "3 · WHY THIS CHANGE?",
+      "title": "Say why it moved",
+      "screenshot": "03_why_clinical.png",
+      "voiceover": "The Why this change form opens, and closes the demo next action. Pick Visit, and write the reason: the demo was done on the twelfth, and the radiology team want to try the machine for two weeks.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.36,
+          "boxes": [
+            [
+              36,
+              128,
+              744,
+              276
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.36,
+          "end_frac": 0.47,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.47,
+          "end_frac": 0.94,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          460,
+          520
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_follow_up_clinical",
+      "kind": "app",
+      "kicker": "4 · FOLLOW UP",
+      "title": "Set the next step",
+      "screenshot": "04_follow_up_clinical.png",
+      "voiceover": "On the Follow up tab, change the next step to: collect the radiology team's feedback, with its due date. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.16,
+          "boxes": [
+            [
+              224,
+              272,
+              488,
+              379
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.6,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.6,
+          "end_frac": 0.79,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.79,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_overview_clinical",
+      "kind": "app",
+      "kicker": "5 · NOW CLINICAL EVALUATION",
+      "title": "At 55 %, tap Edit",
+      "screenshot": "05_overview_clinical.png",
+      "voiceover": "It is now at Clinical Evaluation, at fifty five percent, with the closure date. When the team approves the machine and price talks begin, tap Edit again.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.21,
+          "boxes": [
+            [
+              124,
+              242,
+              508,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.21,
+          "end_frac": 0.35,
+          "boxes": [
+            [
+              80,
+              404,
+              218,
+              538
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.35,
+          "end_frac": 0.52,
+          "boxes": [
+            [
+              62,
+              919,
+              386,
+              1029
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.8,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              718,
+              718,
+              818
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          532,
+          924
+        ],
+        "end_pt": [
+          642,
+          774
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07_edit_negotiation",
+      "kind": "app",
+      "kicker": "6 · TO NEGOTIATION",
+      "title": "Check the closure date",
+      "screenshot": "06_edit_negotiation.png",
+      "voiceover": "Change the Stage to Negotiation. The Win Probability moves to seventy percent. Check the Expected Closure Date, to ensure it is still right, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.18,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.18,
+          "end_frac": 0.39,
+          "boxes": [
+            [
+              36,
+              712,
+              744,
+              828
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.39,
+          "end_frac": 0.88,
+          "boxes": [
+            [
+              36,
+              1388,
+              744,
+              1504
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.88,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08_why_negotiation",
+      "kind": "app",
+      "kicker": "7 · WHY THIS CHANGE?",
+      "title": "Say why again",
+      "screenshot": "07_why_negotiation.png",
+      "voiceover": "Pick Meeting, and say why: the radiology team approved the machine, and price talks have started with purchase department.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.12,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.12,
+          "end_frac": 0.9,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          460,
+          520
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "09_follow_up_negotiation",
+      "kind": "app",
+      "kicker": "8 · FOLLOW UP",
+      "title": "Next: the quotation",
+      "screenshot": "08_follow_up_negotiation.png",
+      "voiceover": "The next step is to send them the revised quotation. Set its due date, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.5,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.5,
+          "end_frac": 0.7,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.7,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "10_edit_order",
+      "kind": "app",
+      "kicker": "9 · TO ORDER",
+      "title": "Order needs value and products",
+      "screenshot": "09_edit_order.png",
+      "voiceover": "When the customer confirms the order, tap Edit, and change the Stage to Order. The Win Probability moves to ninety percent. The PO related boxes appear now, but you can fill in the details later when the PO arrives. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.1,
+          "end_frac": 0.26,
+          "boxes": [
+            [
+              36,
+              140,
+              390,
+              256
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.33,
+          "end_frac": 0.52,
+          "boxes": [
+            [
+              36,
+              476,
+              744,
+              592
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.52,
+          "end_frac": 0.88,
+          "boxes": [
+            [
+              36,
+              1264,
+              744,
+              1552
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.9,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "11_why_order",
+      "kind": "app",
+      "kicker": "10 · WHY THIS CHANGE?",
+      "title": "Say why",
+      "screenshot": "10_why_order.png",
+      "voiceover": "Pick Call, and say why: the customer confirmed the order, and the PO will follow.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.13,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.13,
+          "end_frac": 0.86,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          460,
+          520
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "12_follow_up_order",
+      "kind": "app",
+      "kicker": "11 · FOLLOW UP",
+      "title": "Next: the PO copy",
+      "screenshot": "11_follow_up_order.png",
+      "voiceover": "The next step is to collect the PO copy. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.62,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.62,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          560,
+          1480
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "13_overview_order",
+      "kind": "app",
+      "kicker": "12 · DONE",
+      "title": "Now at Order",
+      "screenshot": "12_overview_order.png",
+      "voiceover": "The Opportunity is now at the Order stage, at ninety percent, with its closure date on the Overview tab.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.36,
+          "boxes": [
+            [
+              124,
+              244,
+              334,
+              326
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.36,
+          "end_frac": 0.53,
+          "boxes": [
+            [
+              80,
+              342,
+              218,
+              476
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.53,
+          "end_frac": 0.72,
+          "boxes": [
+            [
+              62,
+              857,
+              386,
+              967
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.72,
+          "end_frac": 0.88,
+          "boxes": [
+            [
+              20,
+              510,
+              292,
+              610
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          480,
+          720
+        ],
+        "end_pt": [
+          392,
+          560
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "14_activity_done",
+      "kind": "app",
+      "kicker": "12 · DONE",
+      "title": "Every move is on record",
+      "screenshot": "13_activity.png",
+      "voiceover": "And the Activity tab shows the record of all three updates in the timeline.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.26,
+          "boxes": [
+            [
+              248,
+              510,
+              500,
+              610
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.26,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              26,
+              730,
+              754,
+              1012
+            ],
+            [
+              26,
+              1024,
+              754,
+              1344
+            ],
+            [
+              26,
+              1356,
+              754,
+              1676
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          520,
+          760
+        ],
+        "end_pt": [
+          630,
+          560
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "14b_next_actions_closed",
+      "kind": "app",
+      "kicker": "12 · DONE",
+      "title": "Next actions closed",
+      "screenshot": "14_next_actions_closed.png",
+      "voiceover": "You can also tap the Next Actions tab to see the next actions that were closed",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.44,
+          "boxes": [
+            [
+              224,
+              510,
+              554,
+              610
+            ],
+            [
+              184,
+              628,
+              404,
+              710
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.44,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              768,
+              758,
+              1146
+            ],
+            [
+              22,
+              1150,
+              758,
+              1562
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          220,
+          820
+        ],
+        "end_pt": [
+          115,
+          669
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "14c_next_actions_open",
+      "kind": "app",
+      "kicker": "12 · DONE",
+      "title": "The next action now open",
+      "screenshot": "15_next_actions_open.png",
+      "voiceover": "and what is now open",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              628,
+              208,
+              710
+            ],
+            [
+              22,
+              768,
+              758,
+              1066
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "15_outcome",
+      "kind": "outcome",
+      "kicker": "BEST PRACTICE",
+      "title": "Things to remember",
+      "bullets": [
+        "Give a real closure date, not a guess.",
+        "Update the closure date if it slips.",
+        "Move to Order only when the customer confirms."
+      ],
+      "bullet_fracs": [
+        0.13,
+        0.47,
+        0.68
+      ],
+      "voiceover": "So, now we learnt how to move an opportunity from Demo to Order. Key points to remember. Always give a realistic closure date. If it slips, update it straight away. And move to Order only when the customer has confirmed the order.",
+      "pad_after": 0.55
+    }
+  ]
+}

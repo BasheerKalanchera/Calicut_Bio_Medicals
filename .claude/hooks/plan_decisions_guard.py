@@ -14,6 +14,14 @@ a bug here can never block plan editing. The daily doc tidy-up runs the same
 check over all plans (`--scan`) as the backstop, which also covers edits
 made outside Claude's Write/Edit tools.
 
+Plan review (2026-12-21, Basheer): a save that turns the Status from not
+approved into Approved is also refused unless the plan's
+`**Plan review:**` line carries a date (YYYY-MM-DD), i.e. the
+architect-reviewer agent has run on it (cabio-planning skill). Plans that
+were already Approved before the save are left alone, so old plans can
+still be updated. `--scan` doesn't apply this part: it can't see the
+change of Status, and plans approved before 21 Dec have no such line.
+
 Known gap (2026-09-29): an edit made by a script (python/sed via Bash)
 never reaches this hook. Edit plan files with Write/Edit only; the daily
 `--scan` is the backstop. Extend the hook to scripted edits if it recurs.
@@ -28,6 +36,8 @@ PLAN_SUFFIX = "-implementation-plan.md"
 STATUS_RE = re.compile(r"^\*\*Status:\*\*(.*)$", re.I | re.M)
 APPROVED_RE = re.compile(r"(?<!not )(?<!not yet )\bapproved\b|\bready to build\b", re.I)
 PROPOSED_RE = re.compile(r"^\s*[-*]\s+(.*?)\s*(?:—|–|--?)\s*proposed\s*\.?\s*$", re.I)
+REVIEW_RE = re.compile(r"^\*\*Plan review:\*\*(.*)$", re.I | re.M)
+DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 
 
 def is_plan(path: str) -> bool:
@@ -49,8 +59,7 @@ def proposed_decisions(text: str) -> list[str]:
 
 
 def problem(text: str) -> str | None:
-    status = STATUS_RE.search(text)
-    if not status or not APPROVED_RE.search(status.group(1)):
+    if not is_approved(text):
         return None
     pending = proposed_decisions(text)
     if not pending:
@@ -61,6 +70,33 @@ def problem(text: str) -> str | None:
         f"marked 'proposed': {listed}. Ask Basheer to decide each one (then mark it "
         "'— Basheer, <date>'), or keep the Status as Draft."
     )
+
+
+def is_approved(text: str) -> bool:
+    """Status says Approved. A template hint in <...> ("Change to Approved...") doesn't count."""
+    status = STATUS_RE.search(text)
+    return bool(status and APPROVED_RE.search(status.group(1).split("<")[0]))
+
+
+def review_problem(before: str, after: str) -> str | None:
+    """Refuse turning a plan Approved before the plan review has run."""
+    if is_approved(before) or not is_approved(after):
+        return None
+    review = REVIEW_RE.search(after)
+    if review and DATE_RE.search(review.group(1)):
+        return None
+    return (
+        "This save marks the plan Approved, but its '**Plan review:**' line has no "
+        "date, so the plan review hasn't been recorded. Run the architect-reviewer "
+        "agent on the plan, check its findings with Basheer, then fill in the line "
+        "(e.g. 'architect-reviewer, 2026-12-21, 5 findings (3 fixed, 2 decided by "
+        "Basheer)') before marking it Approved (cabio-planning skill)."
+    )
+
+
+def text_before(tool_input: dict) -> str:
+    path = Path(tool_input.get("file_path") or "")
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
 def text_after(tool: str, tool_input: dict) -> str | None:
@@ -83,7 +119,9 @@ def hook() -> None:
     if not is_plan(tool_input.get("file_path") or ""):
         return
     text = text_after(data.get("tool_name") or "", tool_input)
-    reason = problem(text) if text is not None else None
+    reason = None
+    if text is not None:
+        reason = problem(text) or review_problem(text_before(tool_input), text)
     if reason:
         print(
             json.dumps(

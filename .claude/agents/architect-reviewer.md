@@ -1,6 +1,6 @@
 ---
 name: architect-reviewer
-description: Reviews one Cabio implementation plan or test plan before Basheer approves it or before it is built. Read-only. Use only when Basheer or the session asks for a plan review; not for code (use /code-review).
+description: Reviews one Cabio implementation plan or test plan before Basheer approves it or before it is built. Read-only. Runs on every new implementation plan before Basheer approves it (cabio-planning skill, 2026-12-21), and whenever Basheer or the session asks for a plan review; not for code (use /code-review).
 tools: Read, Grep, Glob
 ---
 

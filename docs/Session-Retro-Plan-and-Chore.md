@@ -203,3 +203,22 @@ Counted from `day_messages.py plan 2026-12-20` (2 sessions, 43 messages, to 23:0
 - Not counted: questions and decisions, and the SBU box question (13:15), which confirmed how the form works.
 No guard fits (wording), so no tracker line. Pattern: findings were first given as short summaries, and each needed a second round. Next time, start with what the screen does today, then the problem, then the proposal, one finding at a time. Done today (Plan & Chore 2): 19 Dec progress entry; brand-name lookup on Dev and UAT (read-only, on his yes) and the question to Haroon; plan reviewer set up, two trials; Duplicate Opportunity plan, test plan and BR-OP-23 corrected.
 Addendum (Plan & Chore 1, 23:04; 44 messages by then): 2 more corrections, both in the UAT move; heading changed from 6 to 8. He had to give the backup and check go-ahead a second time, because my question hadn't named the scripts (06:34); my look-only step didn't say which SBU to pick, so he saw no brands and had to ask (06:51). The UAT guard already stops the first; the second is wording. No live data or work harmed. Done today (Plan & Chore 1): UAT move to `676c2b0`, database 0074; its records; both scorecard pages updated.
+
+## 21 Dec 2026 — 20 corrections
+
+Counted from `day_messages.py plan 2026-12-21` (3 sessions, 57 messages, to 20:27). Written by Plan & Chore 2, the first to wind up; Plan & Chore 1 adds an addendum with its own count (its messages at 06:44, 06:50, 06:55 and 07:07 look like corrections too).
+- Plan & Chore 2, plan reviewer (3): "lists at most five problems" unclear (06:29); the second trial's result, review as a standing step, left out (06:31); proposed another written rule where a check was needed (06:46).
+- Plan & Chore 2, videos with Antigravity (4): the "pair" taken as two videos of mine, not video 9 here and video 2 there (07:20); the harness point about Plan & Chore 1 he couldn't follow (07:25); the debugging port 9222 point wrong (07:40); scene 10's PO line not explained (08:17).
+- Plan & Chore 2, video 9 (2): Next Actions tab missing at the end (09:00); a ring on Indicative Value that didn't matter here (09:20).
+- Plan & Chore 2, video 10 (3): "Fahad" mispronounced, no sample offered first (20:09); the shared-credit sentence too abstract (20:09); scene 6 ringed Demo Rep's own bell instead of showing Fahad's notification (20:09).
+- Plan & Chore 2, wind-up commit (3): he had to say yes three times, because the new commit check took "Commit + push" as no, and my next ask didn't show the message again ("What kind of nonsense is this?"); "Do it right the first time. Fix the harness now"; my first answer to "why can't you ask correctly the first time?" missed the point (he asked again). Fixed in the check the same evening: `commit_guard.py` now takes "commit" / "push" replies as a yes (tests 10 of 10).
+- Not counted: questions and decisions; the redo after Chrome's reply timed out (19:44), where stopping was the rule.
+No guard fits (wording and video judgement), so no tracker line. Pattern: in videos, check each scene against "whose screen is this?" and offer name-pronunciation samples before the first build. No live data or work harmed; Dev changes were the approved ones (video 9 records; video 10 split, Demo Rep 60 % / Fahad 40 %). Done today (Plan & Chore 2): 20 Dec progress entry; plan reviewer made a standing step with its check; video 9 approved; video 10 drafted and renumbered (D33), final review 22 Dec.
+
+**Addendum, Plan & Chore 1 — 5 corrections** (counted from `day_messages.py plan 2026-12-21`, session `979b3a9f`, to 20:35; so the day is 17):
+- UAT backup needed a second go-ahead (06:23, 06:25): the first question didn't name `backup_uat.ps1`. Guard fix built (review fix A, `due_today.sh`).
+- The code-review reminder not firing (06:44). Repaired (fix B, `shell_guard.py`; P102).
+- Two issues mixed up: called the code-review reminder the slip he saw, when it was staging before his yes (06:50).
+- Claimed the 14 Dec staging check had worked since; it had been got round once on 19 Dec and not recorded (06:55). Recorded and closed as P122.
+- Recommended the User Manual next and left out the rule cut-down due this week (07:07).
+All guard-fixable ones are already in the tracker (P102, P122); no new line. No live data or work harmed. Done (Plan & Chore 1): UAT backup (Drive); twelfth Harness Engineering review; rule cut-down: rules 14 and 15 deleted, rule 40 replaced by the commit guard (`commit_guard.py`, 8 tests), CLAUDE.md 41 → 39. Rule 59 proposal waiting on Basheer.

@@ -1,8 +1,11 @@
 # <Feature> — Implementation Plan
 
 **Status:** Draft, YYYY-MM-DD. <Change to "Approved YYYY-MM-DD (Basheer)"
-only once every line in "Decisions" names Basheer — a save-time check
-refuses Approved while any decision is still "proposed".>
+only once every line in "Decisions" names Basheer and "Plan review" has a
+date — a save-time check refuses Approved otherwise.>
+**Plan review:** not yet. <Once the plan is written, run the architect-reviewer
+agent and record it here: "architect-reviewer, YYYY-MM-DD, N findings
+(M fixed, K decided by Basheer)".>
 **Traceability rows:** <row numbers and names>
 **Design / discussion:** <link, if any>
 

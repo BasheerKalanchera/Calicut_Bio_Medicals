@@ -7,23 +7,24 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_Wound up 20 Dec. Next session: Demo Qualification point 1 (first item below), then the
-Dev clean-up list (videos 14–16b); the UAT move is done._
+_Wound up 21 Dec (retro written; docs batch for Basheer's yes). Next session: video 10 final review, then
+Demo Qualification point 1, then video 11 (Dev records shown first, signed in as Demo Rep)._
 
 ## In progress
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
-  saved, uncommitted. Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
+  saved and pushed (`e51aa00`). Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
   plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,
-  in the archive. **Next:** ask point 1 (planned demo start date before sending? proposals in the archive), then 2–4; then correct; keep the reviewer?
-- **NOW — Brand Targets per Person plan (archive 15 Dec, Plan & Chore 2).**
-  `docs/Brand-Targets-Per-Person-Implementation-Plan.md`: **all three stages
-  approved 16 Dec and on `main`** (Stage 3 merged 17 Dec, `0b5da3f`). E2E: Stages 1
-  and 2 passed; Stage 3's last steps, 39 and 40, passed 17 Dec:
-  `docs/Brand-Targets-Per-Person-Manual-E2E-Test-Plan.md`.
-  **Next:** the UAT move, Sunday 20 Dec 7 am, is Plan & Chore 1's
-  (`docs/UAT-Promotion-2026-12-20-Plan.md`). Its trial run answered our Jan–Mar 2027
-  brand check; see that plan. Kozhikode probably after Christmas, Bangalore perhaps
-  22 or 23 Dec (Basheer, 17 Dec); not fixed.
+  in the archive. **21 Dec: standing step, enforced by `plan_decisions_guard.py`** (tests 7/7; archive 21 Dec; uncommitted;
+  Plan & Chore 1 told). **Next:** Basheer's answer on point 1 (asked 21 Dec: demo date boxes from Qualified, start date required before sending), then 2–4; then correct.
+- **NOW — video 9 (Demo to Order), trial pair with Antigravity's video 2 (D32; archive 21 Dec).**
+  Dev records saved; 15 screenshots in `Desktop\Cabio\Explainers\screenshots\09-move-demo-to-order\`;
+  draft MP4 in `drafts\09-...` (178.7 s), rebuilt 21 Dec with Next Actions scenes 14b/14c and
+  the value ring removed from scene 10. Storyboard uncommitted (Basheer edits it).
+  **Approved by Basheer 21 Dec; MP4 copied up to `Desktop\Cabio\Explainers`; capture stopped.**
+  Usage 67 % → 70 % (at most 3 points; P&C 1 ran too). Storyboard goes in the docs batch.
+- **NOW — video 10, split to Fahad (D33: renumbered, split before Won; archive 21 Dec).**
+  Draft MP4 (119.5 s, with "Fa-had", new scene 7 from Fahad's bell) in `drafts\10-...`; capture stopped.
+  **Next:** Basheer's final review 22 Dec (open: "Once Won" vs "After that"; "team mate" wording); then video 11.
 - **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
   https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (slug
   `d3919f2d-d3fa-44f7-8706-fb64566f7a2c`, private). Page not changed as of
@@ -53,8 +54,7 @@ Dev clean-up list (videos 14–16b); the UAT move is done._
   sent to Haroon by Basheer; awaiting the name and spelling, and whether "Murkz" is a different
   product. Nothing changed. **Next, on Haroon's yes:** rename script (brand and its one product),
   Dev first, then UAT, each on Basheer's yes.
-- **18 Dec progress entry** (`/progress-update`, 19 Dec 06:26): drafted, session ended before it
-  was finished. Offer to finish it, with 19 Dec's.
+- **18 Dec progress entry:** 19 and 20 Dec entries done; 18 Dec's not confirmed finished. Offer it.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
   Activities and Opportunities empty boxes with buttons; Opportunity page
   Stakeholders empty box; "Watch the video" in Account Management help).

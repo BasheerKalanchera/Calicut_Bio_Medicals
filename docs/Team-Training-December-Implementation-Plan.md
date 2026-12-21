@@ -145,8 +145,8 @@ numbers.
 | 5 | Close a next action and set the next one (3) | Next action rules and closing several at once (25 Oct); date filter (8 Sep). **Plus the one-time clean-up of each person's overdue items** | Never close without setting the next, with a realistic date; "0 days overdue" means do it today (D6); nothing left open on a Won or Lost Opportunity |
 | 6 | Lead → Qualified → Demo (8) | A note on every stage move; skipping a stage needs a named manager and a reason (8 Sep) | Move on the day it happens, with a real note |
 | 7 | Demo → Clinical Evaluation → Negotiation → Order (9) | As step 6 | Fix the closing date as soon as it passes |
-| 8 | Order → Delivery & Installation → Payment Pending → Won (10) | Payment Pending stage; Won only once full payment is ticked (25 Oct) | Mark Won only when the money is in |
-| 9 | Give a colleague a split (11) | Who can change a split: owner, their managers, Admin or GM (27 Sep) | Agree the split before Won |
+| 8 | Order → Delivery & Installation → Payment Pending → Won (11) | Payment Pending stage; Won only once full payment is ticked (25 Oct) | Mark Won only when the money is in |
+| 9 | Give a colleague a split (10) | Who can change a split: owner, their managers, Admin or GM (27 Sep) | Agree the split before Won |
 | 10 | Convert a marketing lead (12) | Marketing leads (8 Sep); lead comments (27 Sep); reason needed to discard (29 Nov); managers convert, discard or reassign (8 Sep) | Act on a new lead within the week |
 | 11 | My Work, rep then manager (1, 2) | The whole screen, and the app opens on it (10 Nov); reminders at sign-in and the bell for assigned Opportunities (8 Sep); High Priority Opportunities (27 Sep); managers pick a team member (10 Nov). "My customers this quarter" stays empty until the rep has an approved quarter plan (Part B) | Start every day here: overdue first, then today's |
 

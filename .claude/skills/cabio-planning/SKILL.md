@@ -24,6 +24,8 @@ so when a question becomes a decision", "Approved plans, step by step" and
   save-time hook refuses Approved while any is proposed. *(2026-09-29)* The
   template's opening comment holds the planning rules (environments, lighter
   option, no symmetry cases, mirroring an existing feature). *(2026-10-08)*
+- Run `architect-reviewer` on every new plan before approval and record it in
+  the plan's **Plan review:** line; a save-time check refuses Approved without it. *(2026-12-21)*
 - When asking Basheer to decide several things, write each as its own question
   with a real example from the app and a recommendation — never a list of short
   labels. *(2026-09-30)*
