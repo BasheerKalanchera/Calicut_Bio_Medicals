@@ -1,0 +1,407 @@
+{
+  "id": "03-close-next-action",
+  "title": "Close a Next Action",
+  "footer_label": "Close a Next Action",
+  "output_filename": "03-Close-Next-Action-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Sales Staff and Managers. Critical Care capture (Vivek + Arun Adarsh) on Alleppey Care Hospital / Patient Monitor quote (video 3) per Explainer D32.",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Close a Next Action",
+      "body": "For Sales Staff and Managers · about 2 minutes",
+      "voiceover": "Let's look at how to close a next action and set the next follow up step.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "One task finished, next one planned",
+      "bullets": [
+        "Every closed action records what was done",
+        "Sets the next follow up step automatically",
+        "Active Opportunities never get left without a plan"
+      ],
+      "bullet_fracs": [
+        0.15,
+        0.48,
+        0.75
+      ],
+      "voiceover": "In Cabio Sales OS, finishing a next action is not just ticking a box. Closing it records what happened on the call or visit, and sets your next follow up straight away, so no active Opportunity is ever left without a plan.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_my_work_next",
+      "kind": "app",
+      "kicker": "1 · OPEN YOUR TASK",
+      "title": "Tap Done on My Work",
+      "body": "From My Work → My Next Actions, tap Done on any of your own tasks.",
+      "screenshot": "01_my_work_next.png",
+      "voiceover": "Start on My Work under the My Next Actions tab, or on the Next Actions screen. You can close only your own tasks. Once you finish a call or visit, tap Done on that row.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              186,
+              268,
+              529,
+              359
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.425,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              54,
+              882,
+              725,
+              1185
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.685,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              552,
+              939,
+              696,
+              1016
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          460,
+          1200
+        ],
+        "end_pt": [
+          624,
+          978
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "03_details",
+      "kind": "app",
+      "kicker": "2 · WHAT WAS DONE",
+      "title": "Say what was done",
+      "body": "Check Type and Date & Time, then write what happened under What was done.",
+      "screenshot": "02_details.png",
+      "voiceover": "The Close Next Action form opens, showing the task you are closing at the top. Pick the Type, such as Call or Visit, check the date and time, and write clearly what happened under What was done.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              40,
+              144,
+              740,
+              272
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.345,
+          "end_frac": 0.54,
+          "boxes": [
+            [
+              40,
+              380,
+              740,
+              488
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.545,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              40,
+              492,
+              740,
+              600
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.685,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              40,
+              603,
+              740,
+              804
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          480,
+          500
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_follow_up",
+      "kind": "app",
+      "kicker": "3 · NEXT STEP & COMPLETE",
+      "title": "Set the next step and Complete",
+      "body": "Change the pre-filled text to your real next step, pick a Due Date, and tap Complete.",
+      "screenshot": "03_follow_up.png",
+      "voiceover": "Now open the Follow up tab. The box starts with the old task text, so change it to your real next step and pick a due date. Leave Assign To on Me unless a colleague will handle it. Then tap Complete.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.16,
+          "boxes": [
+            [
+              228,
+              288,
+              484,
+              375
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.165,
+          "end_frac": 0.5,
+          "boxes": [
+            [
+              40,
+              380,
+              740,
+              488
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.505,
+          "end_frac": 0.63,
+          "boxes": [
+            [
+              40,
+              492,
+              740,
+              600
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.635,
+          "end_frac": 0.87,
+          "boxes": [
+            [
+              40,
+              603,
+              740,
+              712
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.875,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              521,
+              1575,
+              740,
+              1664
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          540,
+          1400
+        ],
+        "end_pt": [
+          630,
+          1620
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "05_special_cases",
+      "kind": "app",
+      "kicker": "4 · OTHER OPTIONS",
+      "title": "Shortcuts & multi-close",
+      "body": "Tick This visit produced a new Opportunity on customer tasks, or tick multiple tasks under Next actions to close.",
+      "screenshot": "04_special_cases.png",
+      "voiceover": "Two useful shortcuts here. When closing a customer level task that led to a sale, tick This visit produced a new Opportunity and tap Complete to create it directly. If the Opportunity is Won or Lost, the follow up stays blank. And if you finished several open tasks together, tick them under Next actions to close.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.12,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              26,
+              495,
+              708,
+              595
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.425,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              521,
+              1575,
+              740,
+              1664
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.72,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              40,
+              144,
+              740,
+              375
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.25
+    },
+    {
+      "id": "06_completed",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "Closed task stays on record",
+      "body": "The finished task moves to Completed showing what was logged.",
+      "screenshot": "05_completed.png",
+      "voiceover": "Done. The finished task moves to Completed with what you logged,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.14,
+          "end_frac": 0.48,
+          "boxes": [
+            [
+              188,
+              628,
+              399,
+              701
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.485,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              764,
+              756,
+              1144
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          260,
+          820
+        ],
+        "end_pt": [
+          115,
+          665
+        ],
+        "duration_sec": 0.5
+      },
+      "pad_after": 0.18
+    },
+    {
+      "id": "06b_pending",
+      "kind": "app",
+      "kicker": "5 · DONE",
+      "title": "New follow-up sits in Pending",
+      "body": "Your updated follow-up step is saved straight under Pending.",
+      "screenshot": "05b_pending.png",
+      "voiceover": "and your new follow up step appears under Pending.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              24,
+              764,
+              756,
+              1064
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.585,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              26,
+              628,
+              203,
+              701
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "07_outcome",
+      "kind": "outcome",
+      "kicker": "YOUR DAILY HABIT",
+      "title": "Close and schedule in one step",
+      "bullets": [
+        "Tap Done on My Work, or Mark to complete on Next Actions.",
+        "Write clearly what happened under Details.",
+        "Change Follow-up to the real next step.",
+        "Tick This visit produced a new Opportunity when a customer visit turns into one."
+      ],
+      "bullet_fracs": [
+        0.18,
+        0.4,
+        0.58,
+        0.78
+      ],
+      "body": "Keep every active Opportunity moving.",
+      "voiceover": "Make this your daily habit. Close finished tasks from My Work or Next Actions, record what actually happened, and always set the next real follow up step. And when a customer visit turns into a sale, tick This visit produced a new Opportunity so nothing is left behind.",
+      "pad_after": 0.55
+    }
+  ]
+}

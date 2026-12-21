@@ -1,0 +1,559 @@
+{
+  "id": "02-my-work-manager",
+  "title": "My Work: Your Manager Dashboard",
+  "footer_label": "My Work: Your Manager Dashboard",
+  "output_filename": "02-My-Work-Manager-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "audience_note": "Managers (Area Manager, SBU Manager, General Manager, Admin). Captured 21 Dec 2026 read-only on Dev in Edge as Arun Adarsh checking Vivek (Critical Care).",
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "My Work: Your Manager Dashboard",
+      "body": "For Managers",
+      "voiceover": "In this video we will look at how Managers use My Work screen for their own work and team reviews.",
+      "pad_after": 0.25
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "One screen for your Monday check",
+      "bullets": [
+        "Track your own customers, Opportunities, and follow ups",
+        "Review each team member one person at a time",
+        "Spot missed visits, quiet Opportunities, and overdue tasks"
+      ],
+      "bullet_fracs": [
+        0.12,
+        0.28,
+        0.45
+      ],
+      "voiceover": "As a manager, your My Work Screen gives you your own dashboard, and also an ability to view the dashboards of each person on your team. Using this you can check planned customers, priority Opportunities, and overdue follow ups in minutes before your weekly review. That way you can guide and help your team members in achieving their targets and goals.",
+      "pad_after": 0.3
+    },
+    {
+      "id": "02_showing_me",
+      "kind": "app",
+      "kicker": "YOUR OWN WORK",
+      "title": "Starts on Me",
+      "body": "My Work screen opens on the Summary tab. Use the Showing dropdown to switch to a team member.",
+      "screenshot": "01_me_summary.png",
+      "voiceover": "My Work screen opens with a summary of your customers, Opportunities, and follow ups. To check My Work screen for someone on your team, tap Showing dropdown at the top.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.04,
+          "end_frac": 0.52,
+          "boxes": [
+            [
+              22,
+              594,
+              758,
+              850
+            ],
+            [
+              22,
+              962,
+              758,
+              1534
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.525,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              266,
+              442,
+              382
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          420,
+          560
+        ],
+        "end_pt": [
+          232,
+          332
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "03_showing_dropdown",
+      "kind": "app",
+      "kicker": "MONDAY TEAM CHECK",
+      "title": "Pick one team member",
+      "body": "Switch to any team member to review their plan, pipeline, and follow ups.",
+      "screenshot": "02_showing_dropdown.png",
+      "voiceover": "Pick the team member you want to review. Here, Vivek. My Work switches to Vivek's My Work screen showing his numbers in every tab.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.25,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              476,
+              440,
+              588
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          380,
+          720
+        ],
+        "end_pt": [
+          232,
+          532
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "04_rep_summary",
+      "kind": "app",
+      "kicker": "1 · SUMMARY SNAPSHOT",
+      "title": "Spot urgent numbers fast",
+      "body": "Red and amber counts flag what needs attention before your weekly review.",
+      "screenshot": "03_rep_summary.png",
+      "voiceover": "Start on Vivek's Summary. Here you can see how many customers are behind plan, which Opportunities need a push, and what follow ups are overdue. Tap any box to jump straight to that list.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.16,
+          "end_frac": 0.38,
+          "boxes": [
+            [
+              22,
+              596,
+              758,
+              848
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.385,
+          "end_frac": 0.62,
+          "boxes": [
+            [
+              22,
+              964,
+              758,
+              1532
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.625,
+          "end_frac": 0.78,
+          "boxes": [
+            [
+              22,
+              1648,
+              758,
+              1684
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.785,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              22,
+              596,
+              758,
+              848
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          520,
+          960
+        ],
+        "end_pt": [
+          390,
+          722
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "05_rep_customers",
+      "kind": "app",
+      "kicker": "2 · COVERAGE CHECK",
+      "title": "Check visits and follow ups",
+      "body": "Customers behind plan appear first. Compare Planned visits, Last visit, and overdue next actions.",
+      "screenshot": "04_rep_customers.png",
+      "voiceover": "On My Customers, anyone behind plan appears at the top. Compare Planned visits with Last visit, and check Next action due lines, to spot overdue follow ups. Notice there are no Log Activity buttons, because you are viewing Vivek's list.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.28,
+          "boxes": [
+            [
+              22,
+              540,
+              758,
+              1592
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.285,
+          "end_frac": 0.46,
+          "boxes": [
+            [
+              72,
+              718,
+              560,
+              818
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.465,
+          "end_frac": 0.68,
+          "boxes": [
+            [
+              298,
+              822,
+              505,
+              882
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.685,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              52,
+              636,
+              728,
+              922
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          500,
+          560
+        ],
+        "end_pt": [
+          680,
+          442
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "06a_rep_opp_dropdown",
+      "kind": "app",
+      "kicker": "3 · PIPELINE CHECK",
+      "title": "Filter the team's pipeline",
+      "body": "Pick Closing date passed, Not visited in 30 days, High Priority, or 70%+.",
+      "screenshot": "05a_rep_opp_dropdown.png",
+      "voiceover": "Under My Opportunities tab, use the List picker to filter by Closing date passed, Not visited in thirty days, High Priority, and seventy percent plus.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.42,
+          "end_frac": 0.58,
+          "boxes": [
+            [
+              24,
+              906,
+              756,
+              1012
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.585,
+          "end_frac": 0.75,
+          "boxes": [
+            [
+              24,
+              1002,
+              756,
+              1108
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.755,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              714,
+              756,
+              916
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          480,
+          960
+        ],
+        "end_pt": [
+          390,
+          768
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "06b_rep_opp_list",
+      "kind": "app",
+      "kicker": "3 · PIPELINE CHECK",
+      "title": "Review each Opportunity",
+      "body": "See stage, win chance, value, and days since visit. Tap My Next Actions to check follow ups.",
+      "screenshot": "05b_rep_opp_list.png",
+      "voiceover": "Let's check the High Priority list for Vivek. Here you see stage, win chance, value, and days since the last visit. Here also there is no Log Activity button because it is a team member's view.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.24,
+          "boxes": [
+            [
+              22,
+              504,
+              758,
+              616
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.245,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              46,
+              672,
+              734,
+              1108
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          520,
+          560
+        ],
+        "end_pt": [
+          690,
+          442
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.25
+    },
+    {
+      "id": "07a_rep_next_dropdown",
+      "kind": "app",
+      "kicker": "4 · FOLLOW-UP CHECK",
+      "title": "Filter overdue or due soon",
+      "body": "Use the List picker on My Next Actions to focus on Overdue or Due this week.",
+      "screenshot": "06a_rep_next_dropdown.png",
+      "voiceover": "On My Next Actions tab, use the List picker to check Overdue or Due this week.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.45,
+          "end_frac": 0.72,
+          "boxes": [
+            [
+              24,
+              714,
+              756,
+              820
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.725,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              24,
+              810,
+              756,
+              916
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          460,
+          1020
+        ],
+        "end_pt": [
+          390,
+          864
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "07b_rep_next_actions",
+      "kind": "app",
+      "kicker": "4 · FOLLOW-UP CHECK",
+      "title": "Inspect follow ups in context",
+      "body": "Only the owner can tap Done. Tap any blue Opportunity name to inspect its full page.",
+      "screenshot": "06b_rep_next_week.png",
+      "voiceover": "Here you will not see the Done button for a team member's tasks. However, you can tap the blue customer or Opportunity name for full context. Let's tap the Opportunity name here.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.44,
+          "boxes": [
+            [
+              44,
+              686,
+              736,
+              1034
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.445,
+          "end_frac": 0.74,
+          "boxes": [
+            [
+              224,
+              814,
+              622,
+              922
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.745,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              224,
+              868,
+              622,
+              922
+            ]
+          ]
+        }
+      ],
+      "tap": {
+        "start_pt": [
+          500,
+          1080
+        ],
+        "end_pt": [
+          420,
+          896
+        ],
+        "duration_sec": 0.55
+      },
+      "pad_after": 0.22
+    },
+    {
+      "id": "08_opp_detail_coaching",
+      "kind": "app",
+      "kicker": "4 · COACHING",
+      "title": "Inspect or send Manager Note",
+      "body": "Check the full history before your review, or tap + Log to send a Manager Note.",
+      "screenshot": "07_opp_detail.png",
+      "voiceover": "The Opportunity details page shows stage, closing date, and activity history before your call. To mentor and nudge your sales staff, tap plus Log button and enter a Manager Note.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.02,
+          "end_frac": 0.34,
+          "boxes": [
+            [
+              24,
+              214,
+              756,
+              548
+            ],
+            [
+              24,
+              920,
+              400,
+              1080
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.345,
+          "end_frac": 0.54,
+          "boxes": [
+            [
+              288,
+              576,
+              496,
+              668
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.545,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              310,
+              20,
+              454,
+              108
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "09_outcome",
+      "kind": "outcome",
+      "kicker": "YOUR WEEKLY HABIT",
+      "title": "Your Monday team check",
+      "bullets": [
+        "Check each team member's My Work using Showing Dropdown.",
+        "Spot customers behind on their quarterly plan.",
+        "Catch quiet, slipped, and High Priority Opportunities.",
+        "Review overdue next actions in your weekly 1-on-1."
+      ],
+      "bullet_fracs": [
+        0.22,
+        0.48,
+        0.62,
+        0.8
+      ],
+      "body": "Coach from live pipeline data every week.",
+      "voiceover": "Make reviewing your team's My Work your Monday habit. Switch through your team via Showing dropdown. By doing that, you can spot customers behind plan, catch quiet or slipped Opportunities, and help them clear overdue next actions for your team.",
+      "pad_after": 0.55
+    }
+  ]
+}
