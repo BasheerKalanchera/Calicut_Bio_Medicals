@@ -7,21 +7,21 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_Wound up 21 Dec (retro written; docs batch for Basheer's yes). Next session: video 10 final review, then
-Demo Qualification point 1, then video 11 (Dev records shown first, signed in as Demo Rep)._
+_Refreshed 25 Dec, evening; nothing committed today: docs batch due at the end of the day (`stage_docs.py plan2`, his yes).
+Next: that batch, then video 10 final review, Demo Qualification point 1, video 11 (Dev records shown first, as Demo Rep).
+Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's last working day. 27 Dec: recheck Supabase active users._
 
 ## In progress
+- **NOW — Training Videos page (plan Approved 25 Dec; archive 25 Dec).** `docs/Training-Videos-Page-Implementation-Plan.md`;
+  its section 5 documents updated, not committed. Basheer reviewed it; Dev trial message sent to Build & Test 25 Dec. **Next:** the trial's result (Build & Test).
+- **NOW — SECURITY, UAT table rights (25 Dec; archive).** Check run: direct logins can read and change all 44 tables,
+  19 without row security. UAT's Data API is off (Basheer, 25 Dec). Removal agreed: the plan's D17, in its UAT move.
+  In the docs batch: the plan, `scripts/uat_signin_check.py`.
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
   saved and pushed (`e51aa00`). Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
   plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,
-  in the archive. **21 Dec: standing step, enforced by `plan_decisions_guard.py`** (tests 7/7; archive 21 Dec; uncommitted;
+  in the archive. **21 Dec: standing step, enforced by `plan_decisions_guard.py`** (tests 7/7; archive 21 Dec; committed `22fc4e7`;
   Plan & Chore 1 told). **Next:** Basheer's answer on point 1 (asked 21 Dec: demo date boxes from Qualified, start date required before sending), then 2–4; then correct.
-- **NOW — video 9 (Demo to Order), trial pair with Antigravity's video 2 (D32; archive 21 Dec).**
-  Dev records saved; 15 screenshots in `Desktop\Cabio\Explainers\screenshots\09-move-demo-to-order\`;
-  draft MP4 in `drafts\09-...` (178.7 s), rebuilt 21 Dec with Next Actions scenes 14b/14c and
-  the value ring removed from scene 10. Storyboard uncommitted (Basheer edits it).
-  **Approved by Basheer 21 Dec; MP4 copied up to `Desktop\Cabio\Explainers`; capture stopped.**
-  Usage 67 % → 70 % (at most 3 points; P&C 1 ran too). Storyboard goes in the docs batch.
 - **NOW — video 10, split to Fahad (D33: renumbered, split before Won; archive 21 Dec).**
   Draft MP4 (119.5 s, with "Fa-had", new scene 7 from Fahad's bell) in `drafts\10-...`; capture stopped.
   **Next:** Basheer's final review 22 Dec (open: "Once Won" vs "After that"; "team mate" wording); then video 11.

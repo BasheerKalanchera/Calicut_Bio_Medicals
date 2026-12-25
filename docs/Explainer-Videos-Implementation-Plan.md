@@ -28,7 +28,10 @@
   to the Drive copies (folder shared "anyone with the link can view") while
   the videos are still being made; the finished set moves to the app's own
   address on Render at the first UAT move after the adoption hold lifts,
-  and the links switch then — Basheer, 2026-12-08
+  and the links switch then — Basheer, 2026-12-08. **Replaced 2026-12-25:**
+  the team watches videos on the app's Training Videos page, from private
+  Supabase storage; Google Drive is Basheer's private master copy
+  (`docs/Training-Videos-Page-Implementation-Plan.md` D2, D6) — Basheer
 - D3. One made-up demo customer followed through all 12 videos, set up on
   Dev under a test Rep login: a made-up hospital (e.g. "Demo Hospital,
   Kozhikode") with SonoScape Opportunities. Activities can't be deleted, so
@@ -326,8 +329,9 @@ records on Dev in step 1, shown first.
   (D23, 11 Dec).
 - Voice-overs in Malayalam or Kannada: later, on the same videos
   (Basheer, 3 Dec); needs someone at Cabio to record them.
-- Showing the videos inside the app: needs app code (in-app help);
-  a later step with the help plan.
+- Showing the videos inside the app: its own plan, approved 2026-12-25,
+  `docs/Training-Videos-Page-Implementation-Plan.md`. It starts with six of
+  the trial-run videos (D21) as they are; the rest are added later.
 
 ## 5. Business rules and records to update
 

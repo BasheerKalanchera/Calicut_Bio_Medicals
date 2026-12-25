@@ -107,7 +107,9 @@ will help. It adds explanatory empty-state text and buttons on Customer 360
 (the tab's own "+ Log" / "+ Add" / "+ Link" hide while the list is empty),
 and a "Watch the video" link in the Account Management "?" help that opens a
 phone-shaped pop-up with the Drive preview player. Known: Google's player
-asks "Allow cookies" inside the pop-up; Customer 360 buttons inherit italics.
+asks "Allow cookies" inside the pop-up (since 2026-12-25 videos play from the
+app's own storage, `docs/Training-Videos-Page-Implementation-Plan.md`, so this
+player would not come back); Customer 360 buttons inherit italics.
 Kept on the local branch `guidance-experiment` (commit `836df07`, five files
 under `sales-os-app/src/`, never pushed, not for merge as is); `stash@{0}`
 "guidance experiment" also still holds them. To bring it back:

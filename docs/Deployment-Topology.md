@@ -31,6 +31,8 @@ RLS policy definitions, auth, or a schema change on a large rep-facing table), s
 throwaway Supabase project for that one migration, verify, tear it down. This is
 deliberately ad hoc — it must not regrow into a standing 3rd environment, which is the
 exact cognitive-load problem this revision exists to remove.
+*Training Videos access rule (Basheer, 2026-12-25):* tried on Dev instead of a
+throwaway project; it covers only the new `training-videos` storage bucket.
 
 ---
 
@@ -122,6 +124,12 @@ removed from UAT on 2026-09-10 (`docs/Progress-Archive-2026-11.md`, "Backlog
 clean-up, closed entries"). A table should get RLS only from its own
 migration.
 
+**Direct login rights (Basheer, 2026-12-25):** at go-live, check that `anon`
+and `authenticated` have no rights on any `public` table, that new tables
+won't get them, and that Supabase's Data API is off. UAT was found with
+full rights on all 44 tables on 25 Dec 2026 (Data API off); removal is in
+`docs/Training-Videos-Page-Implementation-Plan.md` D17.
+
 **Keep-alive:** no longer needed once Prod runs on Render's Starter tier (doesn't spin
 down). The UptimeRobot monitor set up 2026-08-03 for the free-tier backend can be
 retired once Prod is live on Starter.
@@ -210,6 +218,15 @@ My Work redesign joins it if its E2E has passed by the end of 18 Dec (its
 plan, D16). Used 20 Dec 2026, My Work redesign included
 (`docs/UAT-Promotion-2026-12-20-Plan.md`). Later moves wait for adoption
 again.
+**Second exception (Basheer, 2026-12-25):** the Training Videos page goes
+to UAT as soon as its E2E passes, and later video titles may follow the
+same way (`docs/Training-Videos-Page-Implementation-Plan.md` D15).
+
+**After any restore, once the Training Videos page is on UAT (2026-12-25):**
+the backup covers only the `public` schema and a restore drops permissions,
+so nobody can open a training video until three things are done: re-run the
+access rule's SQL block, recreate the private `training-videos` bucket, and
+upload the videos again (same plan, section 6).
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**
 Every UAT move of a feature or fix — a full move or a fix ahead of one —
@@ -248,6 +265,7 @@ reconcile by hand (rewire `down_revision`, or use `alembic merge`) rather than l
       sales team has had access since their walkthrough on 2026-08-29 (Basheer's call
       to proceed without waiting for Star Sales sign-off). See
       `docs/Progress-Archive-2026-08.md`'s 2026-08-24 and 2026-08-29 entries.
+- [ ] Check direct login rights and the Data API (see "Direct login rights" above)
 - [ ] Promote the existing UAT Supabase project to be Prod — relabel only, same
       connection URL/keys/project ref, no dump/restore, no new project created
 - [ ] **Decide:** rename the `uat` branch to `prod`, or cut `prod` fresh from `uat` at

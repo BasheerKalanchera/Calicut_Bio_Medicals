@@ -40,7 +40,10 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
   person during his area visits, with Basheer on Google Meet as backup;
   in Kozhikode by Basheer; the Mangalore team joins the Bangalore sitting.
   Videos are sent to the team as each one is finished (only video 4 is
-  near-final and video 1 is a trial) — Basheer, 2026-12-08
+  near-final and video 1 is a trial) — Basheer, 2026-12-08. **Videos,
+  changed 2026-12-25:** no longer sent out; the team watches them on the
+  app's Training Videos page once it is built
+  (`docs/Training-Videos-Page-Implementation-Plan.md` D2, D6) — Basheer
 - D10. Part A is done on UAT with each rep's own data, so the one-time
   overdue clean-up happens in the session itself; adding a customer
   (step 1) uses a real customer a rep wants to add to the app anyway, so
@@ -229,8 +232,8 @@ No screen changes. Part A is shown on the phone, as reps use it.
    11 Dec).
 3. Part A sittings from 14 Dec, tentative (D9, D11, D15).
 4. Weekly usage check against the 1 Dec baseline after each week (D13).
-5. Remaining explainer videos in Part A's order, each sent to the team
-   as it is finished (D9).
+5. Remaining explainer videos in Part A's order, added to the app's
+   Training Videos page, not sent out (D9, changed 2026-12-25).
 6. Managers' B+C sessions, second half of December (D3).
 7. Reps' Part B, after their manager's session (D12).
 
