@@ -222,3 +222,20 @@ No guard fits (wording and video judgement), so no tracker line. Pattern: in vid
 - Claimed the 14 Dec staging check had worked since; it had been got round once on 19 Dec and not recorded (06:55). Recorded and closed as P122.
 - Recommended the User Manual next and left out the rule cut-down due this week (07:07).
 All guard-fixable ones are already in the tracker (P102, P122); no new line. No live data or work harmed. Done (Plan & Chore 1): UAT backup (Drive); twelfth Harness Engineering review; rule cut-down: rules 14 and 15 deleted, rule 40 replaced by the commit guard (`commit_guard.py`, 8 tests), CLAUDE.md 41 → 39. Rule 59 proposal waiting on Basheer.
+
+**Second addendum, Plan & Chore 1 — 3 more corrections (day total 20):** the new commit guard refused the wind-up commit twice on a clear yes ("ye." then "yes."; "commit + push first."), so "the changes you made has made things worse" (20:45); the proposed fix let a short reply without a stop word count as a yes, "not acceptable"; the stricter version was "over engineered instead of making it simple". The commit went in late that night (`0e12754`, 20:48), after the check was switched off. Lesson: a new check that refuses Basheer's own approvals costs more than the slip it stops; keep the fix simple and test it against his real replies before switching it on.
+
+## 22 Dec 2026 — 7 corrections
+
+Counted from `day_messages.py plan 2026-12-22` (2 sessions, 27 messages, to 11:48). Written 25 Dec by Plan & Chore 1, from his messages only; the sessions' replies were not read.
+- Plan & Chore 1 (1): the commit check was still getting in the way ("the whole thing is messed up now", 08:00). Parked until after the training.
+- Plan & Chore 2, training deck (6): vision slide "monochromatic and boring" (07:56); it described the team as at the kickoff, six months ago, not today (07:56); opening slide not liked (08:28); the rocket overshot the new orbit (08:44); the Quarter Cycle and Opportunity Journey pages came up blank in the deck and were missing from the PDF (11:23); export to PDF didn't work (11:44).
+- Not counted: slide order, names and wording he chose while shaping the deck.
+No guard fits, so no new tracker line. Pattern: test a deck the way its readers will open it (shared link and PDF) before offering it for review. No live data or work harmed. Done: UAT backup (Drive); commit check parked; training deck and two PDFs for the leadership team.
+
+## 25 Dec 2026 — 12 corrections
+
+Counted from `day_messages.py plan 2026-12-25` (3 sessions, 46 messages, to 18:55). Written by Plan & Chore 1. For Plan & Chore 2, from his messages only; its replies were not read, and it was still running.
+- Plan & Chore 1 (5): two points of the Team Plans proposal not in plain words ("Please explain", 15:19); "I didn't understand this", on staff losing sight of an Opportunity they give up (17:42); I said Fazal must add Fahad's amount to "My Team", when the target passed down already covers it (17:56); then worded it as if hospitals could go under "My Team" ("Don't confuse me", 18:00); the team message left out what managers do with their staff's plans (18:16).
+- Plan & Chore 2 (7): the Supabase usage page covers Dev and UAT together (14:46); "I don't understand how it counts", on active users (14:56); a one-hour link still lets a video be shared outside (15:21); he wanted to review the plan before a message went to Build & Test (17:57); the leftover UAT table rights not explained plainly (18:09); he thought both plans had been made in that session (18:24); after the refresh, "What happened to the all the discussion in PC2 previous session?" (18:54).
+No guard fits (wording and planning facts), so no tracker line. Pattern: read the plan rules before explaining how plan figures add up. No live data harmed. Done (Plan & Chore 1): UAT backup (Drive); 22 Dec retro; cause of Fazal and Shruthi seeing each other's plans confirmed on UAT (read-only); note to Haroon sent (Basheer); two WhatsApp messages ready for 26 Dec.
