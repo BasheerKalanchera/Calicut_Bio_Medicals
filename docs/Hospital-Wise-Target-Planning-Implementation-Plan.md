@@ -50,7 +50,7 @@ The fallback decision (29 Sep) found the build on track.
 - Rate Hospitals: a Save button per row saves rating and note together — Basheer, 2026-09-30
 - Change note shown as "Why it changed" while waiting for approval, "Last change (approved)" after — Basheer, 2026-09-30
 - Own-SBU plans only (except Admin/GM), overlap check limited to own territory, 2-decimal amounts, faster plan lists — Basheer, 2026-09-30
-- No lock on the overlap helper for now (it already returns nothing outside the app); Backlog note instead — Basheer, 2026-09-30
+- No lock on the overlap helper for now (it already returns nothing outside the app); Backlog note instead — Basheer, 2026-09-30. Superseded 2026-12-26: migration 0077 locks it (`docs/Direct-Login-Function-Rights-Implementation-Plan.md`)
 
 ## 1. In plain terms
 

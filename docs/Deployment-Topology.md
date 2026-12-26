@@ -232,11 +232,51 @@ upload the videos again (same plan, section 6).
 
 **After any restore, once migrations 0076 and 0077 are on that database
 (2026-12-26):** they don't run again by themselves, and a new Supabase project
-may give direct logins their rights afresh. In this order: give `cabio_app`
-back its table and sequence rights (as in migration 0008); re-run the video
-rule's SQL block (above); re-run 0076's and 0077's statements. Then check
-both that direct logins hold nothing but the video check, and that
-`cabio_app` can read the tables and run every function of ours.
+may give direct logins their rights afresh. In this order, as `postgres`:
+
+1. If the app's login is missing (a new project), create it, with the password
+   in the backend's `CABIO_APP_DB_PASSWORD` setting:
+   `CREATE ROLE cabio_app WITH LOGIN NOINHERIT PASSWORD '<that password>';`
+2. Re-run the video rule's SQL block (above).
+3. Run the block below (the rights from migrations 0008, 0076 and 0077).
+4. Check both that direct logins hold nothing but the video check, and that
+   `cabio_app` can read the tables, add to a newly made one, and run every
+   function of ours.
+
+```sql
+-- restore-rights: the app's login (as in 0008)
+GRANT USAGE ON SCHEMA public TO cabio_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO cabio_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO cabio_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO cabio_app;
+
+-- direct logins: tables and sequences (0076)
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
+
+-- direct logins: functions (0077)
+DO $$
+DECLARE f record;
+BEGIN
+  FOR f IN
+    SELECT p.oid::regprocedure::text AS sig, p.proname FROM pg_proc p
+    WHERE p.pronamespace = 'public'::regnamespace
+      AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_proc'::regclass
+                      AND d.objid = p.oid AND d.deptype = 'e')
+  LOOP
+    EXECUTE format('GRANT EXECUTE ON ROUTINE %s TO cabio_app', f.sig);
+    EXECUTE format('REVOKE EXECUTE ON ROUTINE %s FROM PUBLIC, anon, authenticated', f.sig);
+    IF f.proname = 'cabio_can_watch_training_video' THEN
+      EXECUTE format('GRANT EXECUTE ON ROUTINE %s TO authenticated', f.sig);
+    END IF;
+  END LOOP;
+END $$;
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO cabio_app;
+```
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**
 Every UAT move of a feature or fix — a full move or a fix ahead of one —

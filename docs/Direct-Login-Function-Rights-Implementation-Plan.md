@@ -1,6 +1,6 @@
 # Direct Logins: Remove the Right to Run Our Database Functions — Implementation Plan
 
-**Status:** Approved 2026-12-26 (Basheer). Built and checked on Dev, 26 Dec: 0077 applied, 6 of 6 checks passed (Basheer). UAT not started (D3).
+**Status:** Approved 2026-12-26 (Basheer). Built and checked on Dev, 26 Dec (`651eb71`, pushed): 0077 applied, 6 of 6 checks passed (Basheer). UAT not started (D3). Reviewed up to `651eb71`.
 **Plan review:** architect-reviewer, 2026-12-26, 3 findings (1 medium, 2 low), all checked and corrected here; none High.
 **Traceability rows:** none; security hardening, follows the Training Videos plan's D17.
 **Design / discussion:** chat with Basheer, 26 Dec 2026, after the code review of `98ba3ad`.
