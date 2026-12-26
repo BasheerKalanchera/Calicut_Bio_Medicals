@@ -6,7 +6,10 @@ import { downloadTrainingVideo, listTrainingVideos } from "../services/trainingV
 import type { TrainingVideoResponse } from "../types/api-aliases";
 
 // iPhone Safari has no requestFullscreen; a video has its own call there.
-type PhoneVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+type PhoneVideo = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void;
+  webkitExitFullscreen?: () => void;
+};
 
 // Mounted only while its page is open (DemoApp.tsx), so leaving the page stops
 // the video.
@@ -131,7 +134,12 @@ function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose
           preload="auto"
           controlsList="nodownload"
           onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
-          onError={() => setBroken(true)}
+          onError={() => {
+            // The error message sits outside the video, so leave full screen.
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            else videoRef.current?.webkitExitFullscreen?.();
+            setBroken(true);
+          }}
           sx={{ width: "100%", height: "100%", objectFit: "contain", display: failed ? "none" : "block" }}
         />
         {failed ? (
