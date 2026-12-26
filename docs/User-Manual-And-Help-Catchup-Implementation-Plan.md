@@ -1,7 +1,7 @@
 # User Manual and In-App Help Catch-up — Implementation Plan
 
 **Status:** Approved 2026-10-01 (Basheer). Steps 1–2 done 2026-10-15;
-manual waiting for Basheer's PDF review. Step 3 (in-app help) follows that
+manual approved by Basheer and pushed 2026-12-26 (`97d2f36`). Step 3 (in-app help) follows that
 review and also covers the Annual Target Planning Part 1 screens. It
 reaches UAT a day or two after the full UAT move, not with it (D15,
 Basheer, 2026-10-24; was "with the single full UAT move", 2026-10-21).

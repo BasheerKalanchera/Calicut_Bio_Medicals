@@ -209,8 +209,8 @@ that never re-fetches couldn't have shown.
 
 **UAT moves wait for adoption (Basheer, 2026-12-01)**
 Features built after the 29 Nov UAT move stay on Dev until the team's use
-of the features already on UAT has gone up after the training (from 14
-Dec, tentative). Fixes to what is already on UAT are not held back. How much
+of the features already on UAT has gone up after the training (held 23
+and 24 Dec). Fixes to what is already on UAT are not held back. How much
 use is enough: `docs/Team-Training-December-Implementation-Plan.md` D13.
 **One exception (Basheer, 2026-12-15):** the 20 Dec 2026 move (was
 19 Dec; Basheer, 2026-12-17), for the Target and Plan meetings, is a full

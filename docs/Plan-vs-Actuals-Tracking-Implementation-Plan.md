@@ -127,7 +127,7 @@ names) follows as a separate pass. The old build order below is superseded.
    **Manual E2E deferred (Basheer, 2026-10-06):** run once with step 6's
    test, after step 6 is built. Done so far: checks, `/code-review` high,
    fixes `eab65e3`.
-6. **Built `0b503ad`, `23582c1`, review fixes `a9e9277` (2026-10-06); E2E pending.** **Second pass: Target & Coverage Planning screen.** Roster and statuses
+6. **Built `0b503ad`, `23582c1`, review fixes `a9e9277` (2026-10-06); E2E passed 2026-10-13.** **Second pass: Target & Coverage Planning screen.** Roster and statuses
    on that screen, reusing the step 3 backend. Own short plan, own test
    (the screen last passed E2E 38/38, so it is re-tested), own commit.
    Roster on the Quarter view only; the Annual view keeps its totals
@@ -137,7 +137,7 @@ names) follows as a separate pass. The old build order below is superseded.
    Shifa plan against his existing ₹18 L wins), the Won-without-PO-date
    refusal, and both screens showing the same people, statuses and
    targets. Then commit, push and the post-commit checklist for both.
-6b. **Built `2e2e4c0` (2026-10-07); E2E pending.** **Split credit (BR-FIN-09)** in Target vs Actuals (Basheer, 2026-10-07):
+6b. **Built `2e2e4c0` (2026-10-07); E2E passed 2026-10-13.** **Split credit (BR-FIN-09)** in Target vs Actuals (Basheer, 2026-10-07):
    backend share-weighting and the "shared — owner X" note on late
    Opportunities; tests; `/code-review` at medium. Before the combined
    E2E, which gains a shared-Opportunity case.

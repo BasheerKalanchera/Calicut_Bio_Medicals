@@ -1,6 +1,7 @@
 # Rule Cut-Down — Implementation Plan
 
-**Status:** In progress; paused 15 Dec 2026 until next week (Basheer).
+**Status:** In progress; resumed 21 Dec 2026 (rules 14 and 15 deleted), paused
+the same day at rule 59 (Basheer).
 Progress: `docs/Process-Improvements.md` "For the next review" item 2.
 **Traceability rows:** none (harness work, not a product feature).
 **Design / discussion:** `docs/Process-Improvements.md` "For the next

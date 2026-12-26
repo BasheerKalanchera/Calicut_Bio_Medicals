@@ -579,3 +579,46 @@ though which of Fazal/Fahad literally relayed the list is still open).
 Feeds open decision #2 in `docs/Discussion-Zone-Hierarchy-2026-
 08.md`; that doc's other open items (5, 6, 7) are independent of this data
 and still pending Haroon separately.
+
+---
+
+## Update 2026-12-26 — splitting Kodagu (Coorg) and Chikkamagaluru into taluks
+
+**State:** on UAT, Kodagu is with Fazal and Fahad, Chikkamagaluru with
+Shruthi (Basheer, 26 Dec). Shruthi and Fazal are to agree who covers which
+taluks (already asked; no further note to them, Basheer 26 Dec). Nothing is
+set up yet. Why it is needed: Progress-Archive 2026-12-26.
+
+**Rules for the split**
+- Every taluk goes to one side only: Shruthi's, or Fazal's and Fahad's. If
+  the two sides share even one taluk, Fazal and Shruthi see each other's
+  work again. Fazal and Fahad may share.
+- None of the three keeps the whole district: holding a district includes
+  every taluk in it.
+- Name each one with the word "Taluk" ("Koppa Taluk"). The User Directory
+  shows only the name, so a taluk called "Chikkamagaluru" would look the
+  same as the district.
+
+**Steps on UAT (Basheer, as Admin), once the list is agreed**
+1. **Territory Map:** press + on the district, add each taluk (Zone Level
+   TALUK, Parent Zone already filled). Add all of them, not only those with
+   hospitals. This alone changes nobody's access.
+2. **Refresh the browser page,** or the User Directory can show a code in
+   place of a new taluk's name.
+3. **Customer page:** Edit each customer filed under either district and
+   change its Zone to the right taluk (one on 26 Dec, in Chikkamagaluru; look
+   for newer ones). Left at the district, it can't be put on a plan by
+   someone who holds only taluks.
+4. **User Directory:** for Shruthi, Fazal and Fahad, in one sitting: add
+   their taluks with "+ Add another zone", remove the whole district (if it is
+   in the main Zone box, choose another zone there), check their other zones
+   are still listed, save. Check that Fahad still reports to Fazal: that is
+   how Fazal sees Fahad's Opportunities in taluks Fazal doesn't hold.
+5. **Check:** Territory Map → Show Coverage shows the right names under each
+   taluk and none of the three beside the districts; Fazal and Shruthi don't
+   show on each other's screens (My Work "Showing" list, Target vs Actuals).
+
+**Technical:** `TEAM_SCOPE_BUILDERS["Area Manager"]`
+(`organization/repository.py`), `ZoneAdminService.create_zone` (rebuilds
+`zone_closure`), `account_ids_outside_zones` (`planning/repository.py`),
+`opportunity_tier_visibility` (migration `0021`).

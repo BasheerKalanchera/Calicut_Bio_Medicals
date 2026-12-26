@@ -1,7 +1,7 @@
 # Discussion: Bringing overdue next actions under control — 2026-11-03
 
-**Status:** Discussion — for Haroon to agree the team routine (Q1–Q3) and
-for Haroon and Basheer to decide Q4 and Q5 (Q6 answered, section 6). Nothing built.
+**Status:** Closed 2026-12-10: Q1–Q6 answered (section 6). Q4 since built
+in My Work. Sections 2 and 3 describe 3 Nov.
 **Participants:** Basheer (decisions), Haroon / Cabio leadership (business
 sign-off), Claude (options and analysis).
 **Origin:** UAT data-quality report, 3 Nov 2026. Basheer: "Why did overdue

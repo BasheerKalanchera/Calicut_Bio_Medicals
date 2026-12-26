@@ -7,7 +7,7 @@ actively being worked on right now. Items here move out once picked up
 authoritative doc — ADR, Business-Rules, a standards doc — per CLAUDE.md's
 Session Handoff rule).
 
-## Adoption first — training from 14 Dec (tentative; was 11 Dec), new features to UAT only after usage rises (Basheer, 2026-12-01)
+## Adoption first — training held 23 and 24 Dec, new features to UAT only after usage rises (Basheer, 2026-12-01)
 
 The Cabio leadership team felt the sales team was not using the features
 already on UAT. The usage check of 1 Dec (UAT database count since 25 Oct
@@ -17,12 +17,13 @@ reports are used by Haroon or nobody. Decided (Basheer, 2026-12-01):
 building continues until 10 Dec; training runs from 11 Dec (the team is
 busy until 10 Dec, Haroon) — moved to from 14 Dec, tentative, as the team
 is busy a few more days (Basheer after speaking to Haroon, 2026-12-11;
-training plan D15); the UAT-move gate is in
+training plan D15), and held in two meetings, Bangalore 23 Dec and
+Kozhikode 24 Dec (training plan D17, D22); the UAT-move gate is in
 `docs/Deployment-Topology.md` "UAT moves wait for adoption". Weekly from
 now on (Basheer, 2026-12-01): the same usage check (7-day server log,
 database count, open next-action piles per person), compared in the
-Progress-Archive with the 1 Dec baseline; next run about 8 Dec (needs a
-new temporary Render key). Training mode, content per role and how much
+Progress-Archive with the 1 Dec baseline; last run 15 Dec; each run needs a
+new temporary Render key. Training mode, content per role and how much
 usage counts as "gone up": decided 8 Dec, in
 `docs/Team-Training-December-Implementation-Plan.md` (D2, D3, D9, D13;
 Approved). Training content includes clearing each person's
@@ -95,8 +96,42 @@ about any line older than 14 days (Basheer, 2026-10-16).
   not urgent under "Adoption first" (Basheer). Checked 10 Dec: the review
   waits until the adoption training is done; then Payment Terms is one of
   the first features to build once new features are prioritised (Basheer).
+  Checked 26 Dec: training done; parked to next week (from 28 Dec), review
+  with leadership in early January 2027 (Basheer).
+- **Haroon** (sent 2026-12-26): four questions on Jan–Mar 2027 targets:
+  Imaging given out above the SBU target, Critical Care not fully given
+  out, Shruthi's plan far above target, ten brands with no target. Detail:
+  Progress-Archive 26 Dec.
+- **Haroon** (sent 2026-12-20): is the brand "Electrogenics", not
+  ELECTROSCIENCE, and its exact spelling; is "Murkz" the same machine as
+  BREATHE - i? Detail: Progress-Archive 20 Dec.
+- **Shruthi and Fazal** (asked 2026-12-26): which taluks each covers in
+  Kodagu and Chikkamagaluru. Detail:
+  `docs/Zone-Hierarchy-Territory-Data-2026-08.md`, "Update 2026-12-26".
+- **Fahad** (asked 2026-12-26): is Rekha hospital needed in the plan due
+  31 Dec? Detail: Progress-Archive 26 Dec.
+- **Parked 26 Dec until next week, once target setting and planning are
+  done (Basheer):** ask him whether these are still open. Haroon: models to
+  replace elite V6 (ZYRA Koppam) and SE-1202E; SonoScape price sheet names
+  and prices; switching off the 11 unsold products; Lead Source compulsory
+  at Lead (asked him yet?). Leadership: the ultrasound (USG) list; Payment
+  Terms review. Pranav: demo checklist.
 
 ## Parked initiatives
+
+### Team Plans and Target vs Actuals: a manager sees only their own reports — parked, only if two managers must share the same town or taluk (Basheer, 2026-12-26)
+
+An Area Manager sees everyone in the SBU whose area overlaps theirs, not only
+the people who report to them, so Fazal and Shruthi saw each other's plans
+through Kodagu. Solved without an app change: the shared district was taken
+off on UAT on 26 Dec, and the two are dividing the towns and taluks. This
+holds only while each person has just their own towns or taluks and nobody has
+the whole shared district.
+Left as it is meanwhile: the screens show Sales Staff only their own plan, but
+the database would let them read plans of colleagues in the same area (plan, D3).
+Draft plan, reviewed, nothing built: `docs/Plan-Visibility-Implementation-Plan.md`.
+If picked up: Haroon's approval comes before any UAT move, and the plan covers
+plans only, not the other screens that go by area.
 
 ### In-app guidance hints and "Watch the video" pop-up — parked on a branch, revisit after the December training only if the team and Haroon ask for it (Basheer, 2026-12-12)
 
@@ -690,7 +725,7 @@ steps 1–3. Pick up when prices are in real use.
 
 - **What:** on the Opportunity page, the Edit form's Lead Source list and the Overview show the stored code ("COVERAGE_PLAN") instead of a plain name ("Coverage Plan"). Seen on Dev while capturing explainer video 8, 11 Dec.
 - **Also seen:** Dev's list has three sources beyond the original ten: INDIAMART, CONFERENCE and META AD. Check whether UAT has them and whether they were meant to be added.
-- **Code:** both places print the lead source's `name` field (`sales-os-app/src/screens/OpportunityDetailScreen.tsx`, Overview `Field label="Lead Source"` and the Edit form's menu), which holds the code.
+- **Code:** both places print the lead source's `name` field (`sales-os-app/src/screens/OpportunityDetailScreen.tsx`, Overview `Field label="Lead Source"` and the Edit form's menu), which holds the code. The New Opportunity form's list does the same (`QuickLeadModal.tsx`, found 26 Dec). When fixed, change REPEAT_ORDER to the plain name in `docs/UAT-User-Manual.md`.
 
 ### Won/Lost Opportunity: lock Overview and other edits too? — not started, undecided (Basheer, 2026-11-25)
 
@@ -1147,10 +1182,22 @@ The `<2.1` cap is in `backend/pyproject.toml` on `main` (`0ffe00c`,
 plain `postgresql://` URL use the psycopg 3 driver, which isn't installed,
 so the app crashes at startup — hit on the UAT Render build 2026-09-27.
 **Left to do:** (1) done 2026-10-25 — the UAT Render Build Command is back
-to `pip install .` (UAT move, SQLAlchemy 2.0.55); (2) review the other
+to `pip install .` (UAT move, SQLAlchemy 2.0.55); (2) the other
 open-ended dependencies — that build also jumped FastAPI, Starlette and
-others to versions never tested here. Details: Progress-Archive
-2026-09-27 "UAT move".
+others to versions never tested here; now covered by the next entry.
+Details: Progress-Archive 2026-09-27 "UAT move".
+
+### Exact version list for the server's Python libraries (agreed 2026-12-26, Basheer)
+
+`backend/pyproject.toml` gives minimum versions only (SQLAlchemy alone has an
+upper limit), and Render runs `pip install .`, so a new build can pick up
+versions never tested here. **To do:** keep a list of exact, tested versions
+in git, including the libraries that ours bring along, and have Render
+install from it (needs a Build Command change on Render, recorded in
+`docs/Deployment-Topology.md`). Do it as its own job, not with the screens
+library update, so a break can be traced to one change. Settle the Python
+version first or together (next entry): the list should be made on the
+version Render runs.
 
 ### Pin one Python version everywhere, then upgrade to 3.13 — after 2 Oct (raised 2026-09-27)
 
@@ -1582,17 +1629,12 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 - **CLAUDE.md line "Backlog holds only work outside the Traceability
   matrix" (proposed, not decided).**
 
-- **Bring the user manual and in-app `?` help up to date — ships with the
-  next UAT move (hospital-wise Part 1+2) (Basheer, 2026-10-01).** Plan
+- **Bring the user manual and in-app `?` help up to date — manual done
+  26 Dec (`97d2f36`); in-app help still to do (Basheer, 2026-10-01).** Plan
   approved 2026-10-01: `docs/User-Manual-And-Help-Catchup-Implementation-Plan.md`
   (current step: the plan's Status line). Include: editing an Opportunity
   now happens only on its own page (Edit on a customer or project opens
-  it) — UAT hotfix 2026-10-03. Also include (14 Nov 2026, Basheer): the
-  Marketing Lead Discard pop-up now asks for one typed Reason, not the four
-  options, and both lead screens show "Converted by / Discarded by <name>".
-  `docs/UAT-User-Manual.md` "Work a marketing lead" (the **Discard** line)
-  still lists the four options; change it only when this reaches UAT. E2E:
-  `docs/Marketing-Lead-Discard-Reason-Manual-E2E-Test-Plan.md`.
+  it) — UAT hotfix 2026-10-03.
 
 - **Move remaining Opportunity screens to the common filter (Basheer,
   2026-10-01).** The forecast-by-closing-period work builds one shared
@@ -2501,6 +2543,16 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Pre-existing, not introduced by that deploy. Needs a proper look (`npm
   audit` for detail, then `npm audit fix` or manual upgrades) — not done
   under Monday-deadline time pressure.
+  **Agreed 2026-12-26 (Basheer): update the libraries users run, before the
+  next UAT move; Build & Test.** `npm audit --omit=dev` that day: 4 high,
+  24 notices, nothing urgent for UAT (Progress-Archive 2026-12-26). Trial on
+  a copy changed 6 of 698 packages and left 0 warnings in what users run:
+  `axios` 1.18.1 → 1.23.0, `react-router-dom` and `react-router` 7.18.0 →
+  7.18.8 (stay on 7), `follow-redirects` 1.16.0 → 1.16.3, `set-cookie-parser`
+  2.7.2 → 2.7.3, `proxy-from-env` removed. Not run in the app yet. Leave
+  other libraries as they are. Check on Dev: signing in, opening pages,
+  saving, uploading a document; `axios` carries every load and save. The
+  warnings in build-only tools (part of the 15 above) are still not looked at.
 - **`sales-os-app`'s production JS bundle is 1.58 MB**, over Vite's 500 kB
   chunk-size warning threshold — flagged in the same 2026-08-02 UAT deploy
   log. Performance item (code-splitting via dynamic `import()`), not a

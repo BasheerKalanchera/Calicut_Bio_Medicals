@@ -1,9 +1,8 @@
 # Team Training, December 2026 — Implementation Plan
 
-**Status:** Approved, 2026-12-08 (Basheer). The December meetings (D17–D22
-and "Tentative: the December meetings" in section 1) are tentative until
-Haroon agrees (Basheer, 2026-12-17). Until then D2, D3, D11, D12, D14 and
-D16 stand as written.
+**Status:** Approved, 2026-12-08 (Basheer). The December meetings (D17–D22)
+were held: Bangalore 23 Dec, Kozhikode 24 Dec. D17 replaces D16's two
+meetings, D11, and the separate sessions of D2, D3 and D12.
 **Traceability rows:** none; training, no app change in this plan.
 **Design / discussion:** chat with Basheer, 8 Dec 2026; Backlog "Adoption
 first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
@@ -73,30 +72,33 @@ first"; usage baseline Progress-Archive 1 Dec. Part B's detailed steps:
   Videos 1, 2 and 3 are made after the Target Plan Fixes E2E (15 Dec).
   The best-practice note (D8) is not sent yet: Target and Plan setting
   best practices are added to it first — Basheer, 2026-12-15
-- D17 (tentative, for Haroon). One meeting per person, by place, reps and
+- D17. One meeting per person, by place, reps and
   Area Managers together: the Bangalore and Mangalore teams in Bangalore,
   all Kerala teams in Kozhikode. They replace D16's two Part A meetings,
   D11's two sittings and the separate sessions of D2, D3 and D12 —
   Basheer, 2026-12-17
-- D18 (tentative, for Haroon). A managers-only online call comes first, for
+- D18. A managers-only online call comes first, for
   all Area Managers with Haroon: setting reps' targets, making their own
   plan, approving or returning a plan. Managers set their reps' real
-  targets on UAT after the call, before the meeting — Basheer, 2026-12-17
-- D19 (tentative, for Haroon). Order of the meeting: (1) targets and plans,
+  targets on UAT after the call, before the meeting — Basheer, 2026-12-17.
+  **Changed:** the call was not held; the Bangalore and Kozhikode meetings
+  replaced it — Basheer, 2026-12-26
+- D19. Order of the meeting: (1) targets and plans,
   (2) everyday work in the app with the overdue clean-up, (3) Part C,
   reviewing the team, for managers only, after the reps leave —
   Basheer, 2026-12-17
-- D20 (tentative, for Haroon). Targets and plans stay private: only made-up
+- D20. Targets and plans stay private: only made-up
   figures on the shared screen, shown on Dev; real figures only on each
   person's own phone; no figures read out; help and approvals one to one —
   Basheer, 2026-12-17
-- D21 (tentative, for Haroon). Each rep's own figures (D14) are not shown
+- D21. Each rep's own figures (D14) are not shown
   in the meeting; Basheer shares them with each rep privately. The UAT read
   for the list is asked for separately — Basheer, 2026-12-17
-- D22 (tentative, for Haroon). Dates: managers' call Monday 21 Dec;
+- D22. Dates: managers' call Monday 21 Dec;
   Bangalore Wednesday 23 Dec; Kozhikode after Christmas, if possible by
   31 Dec, so Kerala starts the quarter with targets and plans. All depend
-  on the UAT move of Sunday 20 Dec — Basheer, 2026-12-17
+  on the UAT move of Sunday 20 Dec — Basheer, 2026-12-17. **Held:**
+  Bangalore 23 Dec, Kozhikode 24 Dec
 
 ## Figures and sources
 
@@ -134,7 +136,7 @@ of what they brought is unused (1 Dec usage check). This training shows
 each person what is new, inside the work they already do, and how to do
 that work well.
 
-### Part A — Everyday selling (everyone, from 14 Dec, tentative, D15)
+### Part A — Everyday selling (everyone)
 
 In a rep's day-to-day order. Numbers in brackets are the explainer video
 numbers.
@@ -184,23 +186,23 @@ Step 5 gets the most time: open next actions are the largest problem
 ### Where it happens
 
 Part A on UAT with each person's own data, including a real customer a
-rep wants to add (D10). Parts B and C as planned for Sessions 2a and 2b.
+rep wants to add (D10). Parts B and C in the same meetings (D17, D19).
 
-### Tentative: the December meetings (D17–D22, for Haroon to agree)
+### The December meetings (D17–D22)
+
+As planned on 17 Dec; what happened is below the list.
 
 1. **Sunday 20 Dec:** UAT move, which brings the new targets and plans
    screens. Done 20 Dec (`docs/UAT-Promotion-2026-12-20-Plan.md`).
-2. **By Monday 21 Dec, before the call:** Haroon enters each manager's
-   January–March 2027 target on UAT, so each sees it privately.
-3. **Monday 21 Dec, managers' call, online:** about an hour (estimate).
-   Basheer shares the screen, with made-up figures on Dev.
+2. **By Monday 21 Dec:** Haroon enters each manager's January–March 2027
+   target on UAT, so each sees it privately.
+3. **Monday 21 Dec, managers' call, online.** Not held; the Bangalore and
+   Kozhikode meetings replaced it (Basheer, 2026-12-26).
 4. **By Tuesday 22 Dec evening:** managers set their reps' targets on UAT;
-   Haroon checks that every rep has one. The Kerala managers have until
-   the Kozhikode meeting. A late manager sets them at the start of the
-   meeting, on their own phone.
+   Haroon checks that every rep has one.
 5. **A day or two before each meeting:** Basheer sends each rep their own
    figures privately.
-6. **Wednesday 23 Dec, Bangalore; Kozhikode after Christmas:**
+6. **Bangalore and Kozhikode:**
    - Everyone: targets and plans, then each rep builds their own plan on
      their own phone.
    - Everyone: everyday work in the app (Part A) and the overdue clean-up.
@@ -208,12 +210,19 @@ rep wants to add (D10). Parts B and C as planned for Sessions 2a and 2b.
    - Managers only, after the reps leave: Part C, about 45 minutes
      (estimate).
 
-**Risks:** if the UAT move slips, the call and the Bangalore meeting move
-too. If Kozhikode slips into January, Kerala starts the quarter without
-plans.
-
-**For Haroon to settle:** whether he agrees to the order and the dates; the
-Kozhikode date; whether he can enter the managers' targets by Monday.
+**What happened (Basheer, 25 and 26 Dec)**
+- Both meetings were held, Bangalore on 23 Dec and Kozhikode on 24 Dec, and
+  the videos were well received. The overdue clean-up and the managers-only
+  review (Part C) were covered.
+- Managers did not set their reps' targets before or at the meetings. By
+  26 Dec, all 5 Area Managers and 3 of 7 Sales Staff had a January–March
+  2027 target, and 2 of 12 plans were submitted (UAT look-up, 26 Dec).
+- Staff were asked to enter their plans by 31 Dec. A reminder went to the
+  Area Managers' group on 26 Dec.
+- Main question from the team: how a manager and a sales staff member share
+  a hospital. Answer: both may plan it, each entering only what they expect
+  to bring in. The Opportunity has one owner, and the other person is added
+  under Splits.
 
 ### On a phone
 
@@ -230,12 +239,12 @@ No screen changes. Part A is shown on the phone, as reps use it.
 2. One-page trainer guide per Part A sitting (steps, what to say, the
    best practice), shown to Basheer before the first sitting (drafted
    11 Dec).
-3. Part A sittings from 14 Dec, tentative (D9, D11, D15).
+3. Part A sittings: replaced by the two meetings of 23 and 24 Dec (D17).
 4. Weekly usage check against the 1 Dec baseline after each week (D13).
 5. Remaining explainer videos in Part A's order, added to the app's
    Training Videos page, not sent out (D9, changed 2026-12-25).
-6. Managers' B+C sessions, second half of December (D3).
-7. Reps' Part B, after their manager's session (D12).
+6. Managers' B+C sessions: replaced by the two meetings (D17).
+7. Reps' Part B: replaced by the two meetings (D17).
 
 Nothing in the app changes, so nothing stops working on Dev or UAT.
 

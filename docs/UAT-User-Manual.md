@@ -322,8 +322,8 @@ Use the drop-down to see them by Stage, Product, Brand and so on.
 **Marketing Lead Queue** lists leads assigned to you.
 - **Convert** opens the New Opportunity form with the lead's details in a
   green box.
-- **Discard** needs a **Reason** (Duplicate, Not interested, Unable to
-  contact, Junk).
+- **Discard** asks for a **Reason**. Type why the lead won't be followed
+  up; you can't leave it empty.
 
 ---
 

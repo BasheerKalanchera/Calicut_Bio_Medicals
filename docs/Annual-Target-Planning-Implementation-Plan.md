@@ -463,8 +463,8 @@ this replan: D8, D12, D12a, D14.
   a wrong month is still fixed only in the database. Goes to UAT with the
   20 Dec move, before Haroon enters the brand targets for the Target and
   Plan meetings — Basheer, 2026-12-18. Built 18 Dec (`3acc2e0`,
-  `2929ed9`, wording Basheer's); checked on Dev, no E2E steps; not yet on
-  UAT.
+  `2929ed9`, wording Basheer's); checked on Dev, no E2E steps; on UAT
+  2026-12-20 (`676c2b0`).
   as its D1–D6; Part 2 goes to UAT together with it (its D8) —
   Basheer, 2026-10-29.
 

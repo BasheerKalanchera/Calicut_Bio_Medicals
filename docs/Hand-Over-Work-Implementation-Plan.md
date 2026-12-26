@@ -204,7 +204,7 @@ The Deactivate pop-up's counts become one line each.
    not real (next actions with no hospital: none on Dev or UAT, read-only
    check 3 Dec; the receiver can see moved next actions). Three left
    alone (B, F, G) and one (E) is the schema apply after the merge. Backend 1965 passed, 10
-   skipped; ruff, tsc and lint clean. E2E pending. **User Manual and
+   skipped; ruff, tsc and lint clean. E2E since passed, 22 of 22. **User Manual and
    in-app help text: Build & Test writes them after the E2E, not the Build
    session (Basheer, 3 Dec).**
 
