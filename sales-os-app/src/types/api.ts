@@ -1509,6 +1509,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/training-videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Training Videos */
+        get: operations["list_training_videos_api_v1_training_videos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/marketing-leads": {
         parameters: {
             query?: never;
@@ -3246,6 +3263,21 @@ export interface components {
             /** Data */
             data: components["schemas"]["TargetPlanResponse"][];
         };
+        /** APIResponse[list[TrainingVideoResponse]] */
+        APIResponse_list_TrainingVideoResponse__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /** Data */
+            data: components["schemas"]["TrainingVideoResponse"][];
+        };
         /** APIResponse[list[WorkspaceInstalledAsset]] */
         APIResponse_list_WorkspaceInstalledAsset__: {
             /**
@@ -3713,6 +3745,11 @@ export interface components {
             /** Display Name */
             display_name: string;
         };
+        /**
+         * Audience
+         * @enum {string}
+         */
+        Audience: "everyone" | "managers";
         /** AuditLogResponse */
         AuditLogResponse: {
             /**
@@ -6849,6 +6886,18 @@ export interface components {
              * @default []
              */
             compare_to_brands: components["schemas"]["PersonBrandAmountResponse"][];
+        };
+        /** TrainingVideoResponse */
+        TrainingVideoResponse: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Heading */
+            heading: string;
+            audience: components["schemas"]["Audience"];
+            /** Path */
+            path: string;
         };
         /** UnreadCountResponse */
         UnreadCountResponse: {
@@ -11257,6 +11306,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["APIResponse_MarginSummaryResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_training_videos_api_v1_training_videos_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_list_TrainingVideoResponse__"];
                 };
             };
             /** @description Validation Error */

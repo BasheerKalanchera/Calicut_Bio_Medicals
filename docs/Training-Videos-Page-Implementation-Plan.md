@@ -1,6 +1,6 @@
 # Training Videos Page — Implementation Plan
 
-**Status:** Approved by Basheer, 2026-12-25. Step 1 (Dev trial) built, `8a1cae1`: access rule (0075) on Dev, two videos uploaded, played on an Android phone (Basheer, 26 Dec); Supabase allowed the rule and the browser fetch. iPhone not yet tried (E2E, step 5). Reviewed up to `8a1cae1`. Step 2 not started.
+**Status:** Approved by Basheer, 2026-12-25. Step 1 (Dev trial) built, `8a1cae1`: access rule (0075) on Dev, two videos uploaded, played on an Android phone (Basheer, 26 Dec); Supabase allowed the rule and the browser fetch. iPhone not yet tried (E2E, step 5). Reviewed up to `8a1cae1`. Step 2 built: video list, and 0076 applied to Dev (26 Dec). Step 3 not started.
 **Plan review:** 2026-12-25, architect-reviewer: 5 findings, all checked and corrected here (UAT timing, leaving the page mid-video, the training plan's opposite rule, names shown, lengths), plus its 2 minor points. Second run the same day on the changed playback design (D13, D16): 5 findings, all corrected here (table rights, build order, UAT rehearsal, restores, records), plus 1 minor point.
 **Traceability rows:** no new row; adds to 17.5 (Training & enablement), already Done through product links.
 **Design / discussion:** chat with Basheer, 25 Dec 2026 (Plan & Chore 2); the videos themselves: `docs/Explainer-Videos-Implementation-Plan.md`.
@@ -38,6 +38,7 @@
 - Videos 4 to 8 (for later) match their latest scripts — each MP4 was built 1 to 2 minutes after its storyboard was last saved (file times, 19 Dec 2026)
 - Render free plan: 5 GB sent out a month for the whole account, services stopped for the rest of the month if exceeded with no card on file — render.com pricing, free and outbound-bandwidth pages, read 25 Dec 2026. The app's current use of it isn't known; Basheer asked to check
 - Direct Supabase logins (`anon`, `authenticated`) have no read or change right on any of Dev's 44 public tables, `user_profile` and `role` included; no storage policies exist; the only bucket, `documents`, is private — read-only Dev query, 25 Dec 2026
+- 26 Dec: before 0076 they also held TRUNCATE, REFERENCES, TRIGGER and MAINTAIN on Dev's tables; after it, none (read-only query)
 - On UAT the same logins can read and change all 44 tables, and 19 of them have no row-level security, `user_profile` and `role` included — read-only UAT query, 25 Dec 2026. UAT's Data API is off, so this can't be used through it now — Basheer, Supabase dashboard, 25 Dec 2026
 - 4 MB upload limit in the app — `backend/app/domains/document/service.py:15`
 
@@ -83,7 +84,7 @@ Built by Build & Test. Two small database changes: the rule for who may open whi
    - Check who can open which: Sales Staff, a manager, the Marketing User, an inactive login and no login.
    - Play a video on a real iPhone and a real Android phone, using a small temporary test page that is removed in step 4.
    - Show Basheer the result before step 2. If accepted: regenerate `Physical-Schema.sql`, checkpoint commit. If not: downgrade the migration, delete the bucket, stop.
-2. **Server:** the list of videos with who may see each, and the request for it. Tests for every role. Also the migration that removes direct logins' rights (D17), applied to Dev on Basheer's yes; Dev has none on its tables, so nothing should change there. Checkpoint commit.
+2. **Server:** the list of videos with who may see each, and the request for it. Tests for every role. Also the migration that removes direct logins' rights (D17), applied to Dev on Basheer's yes; Dev's logins held no read or change rights, only lesser ones, which this removes too. Checkpoint commit.
 3. **Upload** the rest of the six videos to Dev on Basheer's yes (no videos in the repo).
 4. **Screen and menu entry.** Checkpoint commit.
 5. **Code review, then E2E on Dev:** one Sales Staff, one Area Manager, the General Manager, an Admin and the Marketing User login (no page, menu unchanged), at desktop and phone width, plus a real Android phone and a real iPhone (does one tap start the video with sound?). Includes leaving the page while a video plays, and trying a manager's video with a Sales Staff login. The test plan is written after this plan is approved.

@@ -1,12 +1,11 @@
 """Upload the training videos to the private `training-videos` storage bucket.
 
-docs/Training-Videos-Page-Implementation-Plan.md, section 6. Dev trial
-version: Dev only, and the two trial videos are listed here. From step 2 the
-list comes from backend/app/domains/training/videos.py.
+docs/Training-Videos-Page-Implementation-Plan.md, section 6. Dev only for now.
+Where each file goes comes from backend/app/domains/training/videos.py.
 
 Without --apply it only says what it would do.
 
-    backend/.venv/Scripts/python.exe scripts/upload_training_videos.py --env dev [--apply]
+    backend/.venv/Scripts/python.exe scripts/upload_training_videos.py --env dev [--only <key>] [--apply]
 """
 
 import argparse
@@ -17,14 +16,22 @@ import httpx
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.domains.training.videos import VIDEOS  # noqa: E402
+
 SOURCE = Path.home() / "Desktop" / "Cabio" / "Explainers" / "For Training"
 ENV_FILES = {"dev": ROOT / "backend" / ".env"}
 BUCKET = "training-videos"
 
-# storage path -> source file
-VIDEOS = {
-    "everyone/my-work-sales-staff.mp4": "3 My-Work-Sales-Staff.mp4",
-    "managers/my-work-manager.mp4": "4 My-Work-Manager.mp4",
+# video key -> source file
+FILES = {
+    "your-quarter-target": "1 Target setting.mp4",
+    "plan-your-quarter": "2 Planning.mp4",
+    "my-work-sales-staff": "3 My-Work-Sales-Staff.mp4",
+    "my-work-manager": "4 My-Work-Manager.mp4",
+    "review-your-quarter": "5 Quarter-Review-Sales-Staff.mp4",
+    "review-team-quarter": "6 Quarter-Review-Manager.mp4",
 }
 
 
@@ -38,10 +45,14 @@ def check(response: httpx.Response) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--env", choices=sorted(ENV_FILES), required=True)
+    parser.add_argument("--only", choices=[v.key for v in VIDEOS], help="upload one video")
     parser.add_argument("--apply", action="store_true", help="create and upload")
     args = parser.parse_args()
 
-    missing = [name for name in VIDEOS.values() if not (SOURCE / name).is_file()]
+    uploads = [
+        (v.path, SOURCE / FILES[v.key]) for v in VIDEOS if args.only in (None, v.key)
+    ]
+    missing = [source.name for _, source in uploads if not source.is_file()]
     if missing:
         print(f"Not found in {SOURCE}: {', '.join(missing)}")
         return 1
@@ -62,8 +73,8 @@ def main() -> int:
 
         if not args.apply:
             print(f"Bucket '{BUCKET}': {'exists, private' if bucket else 'would be created, private'}")
-            for path, name in VIDEOS.items():
-                print(f"Would upload {name} ({(SOURCE / name).stat().st_size} bytes) to {path}")
+            for path, source in uploads:
+                print(f"Would upload {source.name} ({source.stat().st_size} bytes) to {path}")
             return 0
 
         if not bucket:
@@ -72,11 +83,11 @@ def main() -> int:
             ))
             print(f"Created private bucket '{BUCKET}'")
 
-        for path, name in VIDEOS.items():
+        for path, source in uploads:
             check(client.post(
                 f"{base}/object/{BUCKET}/{path}",
                 headers={"Content-Type": "video/mp4", "cache-control": "max-age=60", "x-upsert": "true"},
-                content=(SOURCE / name).read_bytes(),
+                content=source.read_bytes(),
             ))
             print(f"Uploaded {path}")
     return 0
