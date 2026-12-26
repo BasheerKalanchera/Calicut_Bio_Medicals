@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, Chip, CircularProgress, Dialog, Typography } from "@mui/material";
 import { useAuth } from "../contexts/AuthContext";
@@ -84,18 +84,24 @@ function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose
   const [started, setStarted] = useState(false);
   const failed = broken || (file.isError && !file.isFetching);
 
-  // The address is set on the element itself, and withdrawn on close.
-  useEffect(() => {
-    const player = videoRef.current;
-    if (!file.data || !player) return;
-    const url = URL.createObjectURL(file.data);
-    player.src = url;
-    player.load(); // some iPhones don't start preparing it by themselves
-    return () => {
-      player.removeAttribute("src");
-      URL.revokeObjectURL(url);
-    };
-  }, [file.data]);
+  // The address is set on the element itself, and withdrawn on close. Done as
+  // the element's ref, not an effect: the Dialog draws it late, so with a kept
+  // copy an effect runs before there is any element.
+  const attach = useCallback(
+    (player: PhoneVideo | null) => {
+      videoRef.current = player;
+      if (!file.data || !player) return;
+      const url = URL.createObjectURL(file.data);
+      player.src = url;
+      player.load(); // some iPhones don't start preparing it by themselves
+      return () => {
+        videoRef.current = null;
+        player.removeAttribute("src");
+        URL.revokeObjectURL(url);
+      };
+    },
+    [file.data],
+  );
 
   // Drops the kept copy, so a damaged one is fetched again.
   function retry() {
@@ -128,7 +134,7 @@ function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose
       <Box sx={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Box
           component="video"
-          ref={videoRef}
+          ref={attach}
           controls={started}
           playsInline
           preload="auto"
