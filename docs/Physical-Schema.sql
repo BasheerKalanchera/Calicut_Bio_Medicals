@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-12-16 from the Dev database, catching up migration
--- 0074: target_plan_brand_split: how much of each brand's figure is "My Team"
+-- Regenerated 2026-12-26 from the Dev database, catching up migration
+-- 0075: training videos: who may open which file in Supabase Storage
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict DghBmVFgApVxrd4pA8VUrjxWWEzJ5dDdvFu9lcLPadMsUyBlmwP1grT701UC5yL
+\restrict mm0SjM04RABVZ9ah05wYF2SrtevHQFTYvxo0QhYSiuzeBMzoB4cdlsQG7KKzZRc
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -360,6 +360,32 @@ CREATE FUNCTION public.cabio_app_user_role_name(p_user_id uuid) RETURNS text
             JOIN role r ON r.id = up.role_id
             WHERE up.id = p_user_id
         $$;
+
+
+--
+-- Name: cabio_can_watch_training_video(text); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.cabio_can_watch_training_video(p_path text) RETURNS boolean
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path TO 'public', 'pg_temp'
+    AS $$
+        SELECT EXISTS (
+            SELECT 1
+            FROM public.user_profile u
+            JOIN public.role r ON r.id = u.role_id
+            WHERE u.id = auth.uid()
+              AND u.is_active IS TRUE
+              AND (
+                  (split_part(p_path, '/', 1) = 'everyone'
+                   AND r.role_name IN ('Sales Staff', 'Area Manager',
+                                       'SBU Manager', 'General Manager', 'Admin'))
+                  OR (split_part(p_path, '/', 1) = 'managers'
+                      AND r.role_name IN ('Area Manager', 'SBU Manager',
+                                          'General Manager', 'Admin'))
+              )
+        )
+    $$;
 
 
 --
@@ -4328,5 +4354,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict DghBmVFgApVxrd4pA8VUrjxWWEzJ5dDdvFu9lcLPadMsUyBlmwP1grT701UC5yL
+\unrestrict mm0SjM04RABVZ9ah05wYF2SrtevHQFTYvxo0QhYSiuzeBMzoB4cdlsQG7KKzZRc
 
