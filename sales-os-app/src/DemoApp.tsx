@@ -40,6 +40,7 @@ import MarketingLeadReviewQueueScreen from "./screens/MarketingLeadReviewQueueSc
 import TargetPlanningScreen from "./screens/TargetPlanningScreen";
 import RateCustomersScreen from "./screens/RateCustomersScreen";
 import BrandTargetTrackingScreen from "./screens/BrandTargetTrackingScreen";
+import TrainingVideosScreen from "./screens/TrainingVideosScreen";
 import type { PipelineOpportunity } from "./types/api-aliases";
 import type { MyWorkRequest } from "./types/reporting";
 import type { TargetPlanFocus } from "./types/targetPlanning";
@@ -56,6 +57,8 @@ const DEFAULT_COLLAPSED_NAV_SECTIONS: Record<string, boolean> = { REPORTS: true,
 // everyone else only browses it (Sales Execution, a day-to-day activity) --
 // see getNavSections below.
 const CATALOG_NAV_ITEM = { id: "catalog", label: "Product Catalog", icon: "📦" };
+// Always the last item under Sales Execution (Training Videos plan D12).
+const TRAINING_VIDEOS_NAV_ITEM = { id: "trainingVideos", label: "Training Videos", icon: "🎬" };
 
 const SALES_EXECUTION_ITEMS = [
   // Weekly Follow-up plan D19: first on the menu. Marketing Users have
@@ -105,7 +108,7 @@ const ADMIN_REPORTS_SECTION = {
 function getNavSections(isAdmin: boolean) {
   if (isAdmin) {
     return [
-      { title: "SALES EXECUTION", items: SALES_EXECUTION_ITEMS },
+      { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, TRAINING_VIDEOS_NAV_ITEM] },
       ADMIN_REPORTS_SECTION,
       {
         title: "ADMINISTRATION",
@@ -121,7 +124,7 @@ function getNavSections(isAdmin: boolean) {
     ];
   }
   return [
-    { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, CATALOG_NAV_ITEM] },
+    { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, CATALOG_NAV_ITEM, TRAINING_VIDEOS_NAV_ITEM] },
     REPORTS_SECTION,
   ];
 }
@@ -1031,6 +1034,18 @@ export default function DemoApp() {
                 that plan's quarter and SBU (Annual Target Planning D21). */}
             <TargetPlanningScreen key={targetPlanFocus?.nonce ?? 0} initialFocus={targetPlanFocus} isActive={view === "targetPlanning"} />
           </Box>
+
+          {/* Mounted only while open: leaving the page stops the video. */}
+          {view === "trainingVideos" && (
+            <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <Box sx={{ px: 2, py: 1.5, bgcolor: "background.paper", borderBottom: 1, borderColor: "gray.100", flexShrink: 0 }}>
+                <Typography component="h2" sx={{ typography: "h5", fontWeight: 800, color: "gray.800", letterSpacing: "-0.025em" }}>
+                  Training Videos
+                </Typography>
+              </Box>
+              <TrainingVideosScreen />
+            </Box>
+          )}
 
           <Box sx={{ flex: 1, overflow: "hidden", display: view === "brandTargetTracking" ? "flex" : "none", flexDirection: "column" }}>
             <Box sx={{ px: 2, py: 1.5, bgcolor: "background.paper", borderBottom: 1, borderColor: "gray.100", flexShrink: 0 }}>
