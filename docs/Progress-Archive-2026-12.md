@@ -2530,6 +2530,7 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - Message from Plan & Chore (18 Dec 11:23): add a "year start can't be changed" question before the first Save on Brand Target Tracking (D88), for the 20 Dec UAT move. Basheer: take it up now. Plan shown, wording changed at his request, then built.
 - Shipped `3acc2e0` (pushed): the year-start question and the Set/Revise pop-up title; checked on Dev read-only. `/code-review` (medium) run afterwards on his yes: 3 nits, none needing a fix. D88 "built" line left for Plan & Chore.
 - Follow-up `2929ed9` (pushed): question heading now "Set this brand's year start to <month>?" with the month in red; grey text "Checking because, once saved it can't be changed."; manual line updated (Basheer's wording). Code review (medium) of `3acc2e0`: 3 nits, none needing a fix.
+
 ## 2026-12-19 — UAT backup (Plan & Chore 1)
 - UAT backup `cabio_uat_2026-12-19_0644.dump` (537 entries); 6 Dec dump pruned; Drive copy done (Basheer). The 20 Dec UAT move needs its own fresh backup just before it starts.
 - Trial run of the 20 Dec move on a laptop copy of that backup (Basheer's yes): 0069 to 0074 applied in about 2 seconds, all 40 existing tables unchanged (row counts and contents compared), three new tables added, copy deleted. UAT not touched. Jan–Mar 2027 brand targets: only Aeonmed and AVI Health care; six January-start brands need a 2027 year target from Haroon. Detail: `docs/UAT-Promotion-2026-12-20-Plan.md`, section 1.
@@ -2638,3 +2639,35 @@ At step 38 Basheer found "Same as SBU target" alone confusing and asked for the 
 - Correction (Basheer): the manager doesn't add the hospital's amount to "My team" when the target passed to that person already covers it; "My Team" opens from the targets given to reps (BR-PL-07), so adding it again counts it twice. The team message draft must say this.
 - Kodagu: Basheer suggests Fazal and Shruthi divide its hospitals. Both report to Haroon, so both plans count in the SBU total (BR-PL-13); the same amount in both is counted twice. The same-SBU warning (BR-PL-09) names the colleague, but doesn't block.
 - Two WhatsApp messages final (whole team; Fazal and Shruthi), saved in `Desktop\Cabio\messages-to-send-2026-12-26.txt`. Basheer sends them 26 Dec; the team had 25 Dec off.
+## 2026-12-26 — Training Videos Dev trial taken up (Build & Test)
+- Message from Plan & Chore 2 (25 Dec 18:19): run step 1 of the Training Videos plan, the Dev trial only, each Dev change and the commit on a separate yes. Basheer (26 Dec): yes, take it up now.
+
+## 2026-12-26 — Training Videos, Dev trial passed on Android (Build & Test)
+- Migration 0075 applied to Dev by Basheer (`alembic current` 0075); `Physical-Schema.sql` regenerated. Private bucket `training-videos` created on Dev; videos 1 and 2 uploaded on his yes.
+- Rule checked read-only as all 17 Dev logins: Sales Staff everyone only; Area Manager, SBU Manager, General Manager, Admin both; Marketing User and 3 inactive logins nothing. 6 signed-out fetches refused. The rule is the only policy on `storage.objects`, so direct logins still can’t read `documents`.
+- Basheer: on an Android phone, with both logins, it works as intended. iPhone not tried (he has none); left to the E2E (plan step 5). Video plays inside the page, full screen from the player, as planned.
+- Backend tests: 2044 passed, 10 skipped.
+- Code review of `8a1cae1` (medium): 4 nits. Fixed on Basheer’s yes: 0075 gains the `general-manager/` folder (Basheer ran downgrade 0074 and upgrade head on Dev; rechecked as all 17 logins), upload script shows Supabase’s reason, plan status. A command to re-run the rule after a restore is left to before the UAT move.
+
+## 26 Dec — Training Videos, step 2 (Build & Test)
+- Built: `GET /api/v1/training-videos` with the six-video list, tests, upload
+  script on the same list, migration 0076 (D17). pytest 2053 passed, 10 skipped.
+- Dev before 0076 (read-only query): `anon` and `authenticated` held
+  TRUNCATE, REFERENCES, TRIGGER and MAINTAIN on 45 tables and views, not
+  "none" as the plan said. After Basheer ran `upgrade head`: none, and the
+  `postgres` default rights no longer name them. `supabase_admin`'s default
+  rights still do; we can't change those, and all 44 tables are `postgres`'s.
+- Moved from the Build & Test handover note, 26 Dec: Brand Targets per Person
+  all passed (17 Dec). Still noted there: a real-phone glance at the pop-up
+  was asked for (not a condition); Dev's database session pool hit its
+  15-connection limit on 16 Dec.
+
+## 26 Dec — Direct logins can no longer run our functions (Build & Test)
+
+Migration 0077 applied to Dev by Basheer (the first try failed: the server
+address could not be looked up; the second worked). Read-only check as
+`cabio_app`: of 19 functions of ours, `anon` runs none, `authenticated` only
+the video check, `cabio_app` all; `pg_trgm` still works. Backend tests 2053
+passed, 10 skipped. Basheer's checks, 6 of 6 passed: screens as Sales Staff and
+as a manager, Pipeline Report, training video allowed and refused, and one
+activity saved (note "0077 permission check", permanent on Dev).

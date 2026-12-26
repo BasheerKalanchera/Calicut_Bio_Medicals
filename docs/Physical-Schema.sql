@@ -12,7 +12,7 @@
 -- used as an `alembic stamp <rev>` checkpoint.
 --
 -- Regenerated 2026-12-26 from the Dev database, catching up migration
--- 0076: remove direct Supabase logins' rights on the tables
+-- 0077: only the app's login may run our database functions
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict ldSPrvAI9HFB3Tt8JNRkAtkUJ8JRPAlHgwxNSxnLfxjnAeg4GBycyuGDj36hx1r
+\restrict okxYVZr0gECo9CSks5FlC7dy9GVGXoUekvaURUXGlfGLREAkEe3RsXEBXgLKmsc
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -4356,5 +4356,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict ldSPrvAI9HFB3Tt8JNRkAtkUJ8JRPAlHgwxNSxnLfxjnAeg4GBycyuGDj36hx1r
+\unrestrict okxYVZr0gECo9CSks5FlC7dy9GVGXoUekvaURUXGlfGLREAkEe3RsXEBXgLKmsc
 

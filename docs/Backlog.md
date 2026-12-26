@@ -1510,13 +1510,6 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Reading (ii) in `docs/Discussion-Next-Action-Driven-Activity-Logging-2026-10.md`
   section 5a.
 
-- **Hospital-wise planning: overlap helper not locked to the app.**
-  `cabio_app_plan_overlap` (SECURITY DEFINER) keeps Supabase's default
-  `EXECUTE` grants. Harmless today: outside the app's session settings
-  it returns nothing. Add a `REVOKE EXECUTE … FROM PUBLIC, anon,
-  authenticated` migration if it's ever changed to answer without knowing
-  who's asking. Basheer, 2026-09-30 (`/code-review` 2026-09-29).
-
 - **Saves return a stale `updated_at` in every domain.**
   `BaseRepository.update` only flushes, so the value the `trg_updated_at`
   trigger writes isn't re-read into the response. Target plans get a

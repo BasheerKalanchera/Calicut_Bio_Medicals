@@ -49,6 +49,11 @@ def main() -> int:
     parser.add_argument("--apply", action="store_true", help="create and upload")
     args = parser.parse_args()
 
+    unnamed = [v.key for v in VIDEOS if args.only in (None, v.key) and v.key not in FILES]
+    if unnamed:
+        print(f"No source file named in FILES (this script) for: {', '.join(unnamed)}")
+        return 1
+
     uploads = [
         (v.path, SOURCE / FILES[v.key]) for v in VIDEOS if args.only in (None, v.key)
     ]

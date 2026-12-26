@@ -126,7 +126,9 @@ migration.
 
 **Direct login rights (Basheer, 2026-12-25):** at go-live, check that `anon`
 and `authenticated` have no rights on any `public` table, that new tables
-won't get them, and that Supabase's Data API is off. UAT was found with
+won't get them, and that Supabase's Data API is off. The same check covers
+our database functions (migration 0077, 2026-12-26): direct logins may run
+only the training video check, and new functions don't get the right. UAT was found with
 full rights on all 44 tables on 25 Dec 2026 (Data API off); removal is in
 `docs/Training-Videos-Page-Implementation-Plan.md` D17.
 
@@ -227,6 +229,14 @@ the backup covers only the `public` schema and a restore drops permissions,
 so nobody can open a training video until three things are done: re-run the
 access rule's SQL block, recreate the private `training-videos` bucket, and
 upload the videos again (same plan, section 6).
+
+**After any restore, once migrations 0076 and 0077 are on that database
+(2026-12-26):** they don't run again by themselves, and a new Supabase project
+may give direct logins their rights afresh. In this order: give `cabio_app`
+back its table and sequence rights (as in migration 0008); re-run the video
+rule's SQL block (above); re-run 0076's and 0077's statements. Then check
+both that direct logins hold nothing but the video check, and that
+`cabio_app` can read the tables and run every function of ours.
 
 **Last step of every UAT move: the User Manual (Basheer, 2026-12-06; videos taken out 2026-12-11)**
 Every UAT move of a feature or fix — a full move or a fix ahead of one —
