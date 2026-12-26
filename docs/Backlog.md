@@ -2551,16 +2551,13 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   Pre-existing, not introduced by that deploy. Needs a proper look (`npm
   audit` for detail, then `npm audit fix` or manual upgrades) — not done
   under Monday-deadline time pressure.
-  **Agreed 2026-12-26 (Basheer): update the libraries users run, before the
-  next UAT move; Build & Test.** `npm audit --omit=dev` that day: 4 high,
-  24 notices, nothing urgent for UAT (Progress-Archive 2026-12-26). Trial on
-  a copy changed 6 of 698 packages and left 0 warnings in what users run:
-  `axios` 1.18.1 → 1.23.0, `react-router-dom` and `react-router` 7.18.0 →
-  7.18.8 (stay on 7), `follow-redirects` 1.16.0 → 1.16.3, `set-cookie-parser`
-  2.7.2 → 2.7.3, `proxy-from-env` removed. Not run in the app yet. Leave
-  other libraries as they are. Check on Dev: signing in, opening pages,
-  saving, uploading a document; `axios` carries every load and save. The
-  warnings in build-only tools (part of the 15 above) are still not looked at.
+  **Libraries users run updated 2026-12-26 (`e79968b`):** 0 warnings in what
+  users run. The warnings in build-only tools are still not looked at.
+- **`restore_uat.ps1` real mode may not restore over an existing database
+  (found 2026-12-26, move-plan review; from reading the script, not run).**
+  It loads the backup without clearing the target (no `--clean`), so it is
+  only sure to work into an empty database. Fix or write the steps before a
+  restore is ever needed.
 - **`sales-os-app`'s production JS bundle is 1.58 MB**, over Vite's 500 kB
   chunk-size warning threshold — flagged in the same 2026-08-02 UAT deploy
   log. Performance item (code-splitting via dynamic `import()`), not a

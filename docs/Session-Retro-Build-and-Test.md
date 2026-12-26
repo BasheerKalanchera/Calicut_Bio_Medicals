@@ -392,3 +392,19 @@ asked whose files they were and brought Plan & Chore 1's answer.
     (Go back saved nothing) and pushed in two commits (`3acc2e0`,
     `2929ed9`); his wording changes made exactly as given.
   - No tool check proposed; no tracker change.
+
+## 26 Dec 2026 — 18 corrections
+- Sessions: 3 (07:58 to evening), 96 typed messages (`day_messages.py build`),
+  plus one typed while a reply was running.
+- Had to ask what I meant (9): the restore rule; why direct logins needed a
+  change, twice; "can run none of our 19 functions"; "one dashboard report";
+  the video player's address bar; "the difference"; the storage key check;
+  "look-only checks".
+- Had to tell me what to do or what I had left out (7): the video should open
+  full screen; run the whole E2E yourself; switch Render off before the move;
+  the message goes to the whole team; reuse the morning's backup; a check
+  needing record counts they did not have; give the full URL.
+- Had to re-ask (2): "Logged in as?"; "Is that full docs batch commit?"
+- What worked: the whole E2E run by Claude; the trial run on a copy, with the
+  Supabase logins created so the security changes were really tested.
+- No guard can catch these (P3, accepted); no tracker change.

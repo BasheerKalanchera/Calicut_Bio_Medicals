@@ -2708,6 +2708,26 @@ the video check, `cabio_app` all; `pg_trgm` still works. Backend tests 2053
 passed, 10 skipped. Basheer's checks, 6 of 6 passed: screens as Sales Staff and
 as a manager, Pipeline Report, training video allowed and refused, and one
 activity saved (note "0077 permission check", permanent on Dev).
+
+## 26 Dec — Training Videos E2E, step 5 failed: second opening did not play (Build & Test)
+- Basheer: a video opened a second time does not play (computer and phone)
+  until the page is reloaded. Cause: the kept copy is ready before MUI's
+  Dialog has drawn the `video` element, so the effect that set its address
+  ran with no element and never ran again.
+- Fix: the address is set from the element's ref. New test
+  `TrainingVideosScreen.test.tsx` (failed before, passes after); tsc, lint 0
+  errors, 119 tests. Neither review of the screen's code had caught it.
+
+## 26 Dec — Training Videos E2E on Dev done, iPhone pending (Build & Test)
+- 20 of 21 steps pass; step 15 (iPhone) to be tried on UAT before the team is
+  told. Committed and pushed, `1729954`; review of `d31f009`: no findings.
+- Claude ran steps 6-12 and 16-21 at Basheer's ask. Offline was copied by
+  making the page's requests fail; the video list and the video file use
+  different kinds of request, so both must be blocked.
+- Seen, left as is: before Play, the Play button covers part of the title in
+  the video's first picture.
+- Still to do: User Manual "Training Videos" section; UAT move (plan step 6).
+
 ## 26 Dec — In-app help: 24 texts instead of 32; the 11 agreed texts checked (Plan & Chore 2)
 - Basheer's yes: 24 help texts. The 11 agreed on 22–26 Oct, plus 13 to write:
   Opportunity page, Project page, Next Actions, Product Catalog, User Directory,
@@ -2729,3 +2749,15 @@ activity saved (note "0077 permission check", permanent on Dev).
   The help catch-up plan was handed from Plan & Chore 1 to 2 with Basheer's yes.
 - Opportunity page, Project page and Next Actions help agreed (14 of 24 done). Found while writing it: a
   refused delete on the Documents tab shows no message; in the Backlog.
+## 26 Dec — Preparing the 27 Dec UAT move (Build & Test)
+- Libraries users run updated (`e79968b`), checked on Dev; fresh-install check
+  passed. Upload script takes `--env uat` (`f5c0702`); UAT dry run listed six
+  videos, nothing uploaded.
+- Move plan written; its review found that the restore script cannot restore
+  over a database that already holds the tables (no `--clean`), so the plan
+  does not fall back on it.
+- Trial on a local copy of the 26 Dec 06:23 backup, with `anon`,
+  `authenticated` and `cabio_app` created first: 0074 to 0077 ran; 11,564
+  records unchanged; direct logins 45 tables and views to 0, 19 functions to
+  0; app login lost nothing; a new table and function stay closed to direct
+  logins. The video rule skips on a copy (no Supabase storage).
