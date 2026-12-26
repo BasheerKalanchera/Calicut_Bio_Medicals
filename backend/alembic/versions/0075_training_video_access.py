@@ -50,6 +50,8 @@ UPGRADE_SQL = (
                   OR (split_part(p_path, '/', 1) = 'managers'
                       AND r.role_name IN ('Area Manager', 'SBU Manager',
                                           'General Manager', 'Admin'))
+                  OR (split_part(p_path, '/', 1) = 'general-manager'
+                      AND r.role_name IN ('General Manager', 'Admin'))
               )
         )
     $$

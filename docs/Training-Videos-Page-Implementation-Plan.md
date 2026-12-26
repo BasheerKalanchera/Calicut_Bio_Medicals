@@ -1,6 +1,6 @@
 # Training Videos Page — Implementation Plan
 
-**Status:** Approved by Basheer, 2026-12-25. Build not started; the Dev trial (step 1) comes first.
+**Status:** Approved by Basheer, 2026-12-25. Step 1 (Dev trial) built, `8a1cae1`: access rule (0075) on Dev, two videos uploaded, played on an Android phone (Basheer, 26 Dec); Supabase allowed the rule and the browser fetch. iPhone not yet tried (E2E, step 5). Reviewed up to `8a1cae1`. Step 2 not started.
 **Plan review:** 2026-12-25, architect-reviewer: 5 findings, all checked and corrected here (UAT timing, leaving the page mid-video, the training plan's opposite rule, names shown, lengths), plus its 2 minor points. Second run the same day on the changed playback design (D13, D16): 5 findings, all corrected here (table rights, build order, UAT rehearsal, restores, records), plus 1 minor point.
 **Traceability rows:** no new row; adds to 17.5 (Training & enablement), already Done through product links.
 **Design / discussion:** chat with Basheer, 25 Dec 2026 (Plan & Chore 2); the videos themselves: `docs/Explainer-Videos-Implementation-Plan.md`.

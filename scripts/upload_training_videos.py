@@ -28,6 +28,13 @@ VIDEOS = {
 }
 
 
+def check(response: httpx.Response) -> None:
+    """Stop on an error, showing Supabase's own reason."""
+    if response.is_error:
+        print(f"Supabase refused ({response.status_code}): {response.text}")
+        response.raise_for_status()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--env", choices=sorted(ENV_FILES), required=True)
@@ -47,7 +54,7 @@ def main() -> int:
 
     with httpx.Client(headers=headers, timeout=120.0) as client:
         buckets = client.get(f"{base}/bucket")
-        buckets.raise_for_status()
+        check(buckets)
         bucket = next((b for b in buckets.json() if b["id"] == BUCKET), None)
         if bucket and bucket["public"]:
             print(f"Stopped: bucket '{BUCKET}' exists and is public.")
@@ -60,17 +67,17 @@ def main() -> int:
             return 0
 
         if not bucket:
-            client.post(
+            check(client.post(
                 f"{base}/bucket", json={"id": BUCKET, "name": BUCKET, "public": False}
-            ).raise_for_status()
+            ))
             print(f"Created private bucket '{BUCKET}'")
 
         for path, name in VIDEOS.items():
-            client.post(
+            check(client.post(
                 f"{base}/object/{BUCKET}/{path}",
                 headers={"Content-Type": "video/mp4", "cache-control": "max-age=60", "x-upsert": "true"},
                 content=(SOURCE / name).read_bytes(),
-            ).raise_for_status()
+            ))
             print(f"Uploaded {path}")
     return 0
 

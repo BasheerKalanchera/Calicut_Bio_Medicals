@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict mm0SjM04RABVZ9ah05wYF2SrtevHQFTYvxo0QhYSiuzeBMzoB4cdlsQG7KKzZRc
+\restrict e9O3qLBon1DPchZwUbNdLXbPbtOfcaECHJKnknPPLWZDhEMILYD09BVTLlSrM5x
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -383,6 +383,8 @@ CREATE FUNCTION public.cabio_can_watch_training_video(p_path text) RETURNS boole
                   OR (split_part(p_path, '/', 1) = 'managers'
                       AND r.role_name IN ('Area Manager', 'SBU Manager',
                                           'General Manager', 'Admin'))
+                  OR (split_part(p_path, '/', 1) = 'general-manager'
+                      AND r.role_name IN ('General Manager', 'Admin'))
               )
         )
     $$;
@@ -4354,5 +4356,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict mm0SjM04RABVZ9ah05wYF2SrtevHQFTYvxo0QhYSiuzeBMzoB4cdlsQG7KKzZRc
+\unrestrict e9O3qLBon1DPchZwUbNdLXbPbtOfcaECHJKnknPPLWZDhEMILYD09BVTLlSrM5x
 
