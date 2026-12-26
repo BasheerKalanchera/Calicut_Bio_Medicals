@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, Chip, CircularProgress, Dialog, Typography } from "@mui/material";
 import { useAuth } from "../contexts/AuthContext";
 import { downloadTrainingVideo, listTrainingVideos } from "../services/trainingVideos";
@@ -16,6 +16,8 @@ export default function TrainingVideosScreen() {
   const { data: videos, isError, refetch } = useQuery({
     queryKey: ["trainingVideos", userId],
     queryFn: listTrainingVideos,
+    // Offline must fail and show the error, not wait for the connection.
+    networkMode: "always",
   });
   const [selected, setSelected] = useState<TrainingVideoResponse | null>(null);
 
@@ -27,7 +29,7 @@ export default function TrainingVideosScreen() {
         <Typography variant="body2" sx={{ color: "gray.600" }}>
           Names and figures in these videos are examples only.
         </Typography>
-        {isError && (
+        {isError && !videos && (
           <Alert severity="error" action={<Button onClick={() => refetch()}>Try again</Button>}>
             The list of videos couldn't be loaded.
           </Alert>
@@ -64,16 +66,20 @@ export default function TrainingVideosScreen() {
 // fetch takes too long for the first one to count.
 function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose: () => void }) {
   // Kept for the visit, so replaying doesn't send the file again.
+  const queryClient = useQueryClient();
+  const queryKey = ["trainingVideoFile", video.path];
   const file = useQuery({
-    queryKey: ["trainingVideoFile", video.path],
+    queryKey,
     queryFn: () => downloadTrainingVideo(video.path),
     staleTime: Infinity,
     gcTime: Infinity,
     retry: false,
+    networkMode: "always",
   });
   const videoRef = useRef<PhoneVideo>(null);
-  const [ready, setReady] = useState(false);
+  const [broken, setBroken] = useState(false); // fetched, but can't be played
   const [started, setStarted] = useState(false);
+  const failed = broken || (file.isError && !file.isFetching);
 
   // The address is set on the element itself, and withdrawn on close.
   useEffect(() => {
@@ -81,14 +87,31 @@ function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose
     if (!file.data || !player) return;
     const url = URL.createObjectURL(file.data);
     player.src = url;
-    return () => URL.revokeObjectURL(url);
+    player.load(); // some iPhones don't start preparing it by themselves
+    return () => {
+      player.removeAttribute("src");
+      URL.revokeObjectURL(url);
+    };
   }, [file.data]);
+
+  // Drops the kept copy, so a damaged one is fetched again.
+  function retry() {
+    setBroken(false);
+    setStarted(false);
+    void queryClient.resetQueries({ queryKey });
+  }
 
   function play() {
     const player = videoRef.current;
     if (!player) return;
     if (typeof player.requestFullscreen === "function") player.requestFullscreen().catch(() => {});
-    else player.webkitEnterFullscreen?.();
+    else {
+      try {
+        player.webkitEnterFullscreen?.();
+      } catch {
+        // iPhone not ready for full screen yet: it plays in the page.
+      }
+    }
     player.play().catch(() => {}); // the player's own controls remain
     setStarted(true);
   }
@@ -100,38 +123,35 @@ function VideoPlayer({ video, onClose }: { video: TrainingVideoResponse; onClose
         <Button color="inherit" onClick={onClose}>Close</Button>
       </Box>
       <Box sx={{ flex: 1, minHeight: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {file.isError && !file.isFetching ? (
-          <Box sx={{ textAlign: "center", px: 2 }}>
+        <Box
+          component="video"
+          ref={videoRef}
+          controls={started}
+          playsInline
+          preload="auto"
+          controlsList="nodownload"
+          onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
+          onError={() => setBroken(true)}
+          sx={{ width: "100%", height: "100%", objectFit: "contain", display: failed ? "none" : "block" }}
+        />
+        {failed ? (
+          <Box sx={{ position: "absolute", textAlign: "center", px: 2 }}>
             <Typography sx={{ mb: 2 }}>
               This video couldn't be loaded. Check your connection and try again.
             </Typography>
-            <Button variant="contained" onClick={() => file.refetch()}>Try again</Button>
+            <Button variant="contained" onClick={retry}>Try again</Button>
+          </Box>
+        ) : !file.data ? (
+          <Box sx={{ position: "absolute", textAlign: "center" }}>
+            <CircularProgress color="inherit" />
+            <Typography sx={{ mt: 1 }}>Loading video…</Typography>
           </Box>
         ) : (
-          <>
-            <Box
-              component="video"
-              ref={videoRef}
-              controls={started}
-              playsInline
-              preload="auto"
-              controlsList="nodownload"
-              onContextMenu={(e: React.MouseEvent) => e.preventDefault()}
-              onLoadedMetadata={() => setReady(true)}
-              sx={{ width: "100%", height: "100%", objectFit: "contain" }}
-            />
-            {!ready && (
-              <Box sx={{ position: "absolute", textAlign: "center" }}>
-                <CircularProgress color="inherit" />
-                <Typography sx={{ mt: 1 }}>Loading video…</Typography>
-              </Box>
-            )}
-            {ready && !started && (
-              <Button variant="contained" size="large" onClick={play} sx={{ position: "absolute", px: 6, py: 2 }}>
-                ▶ Play
-              </Button>
-            )}
-          </>
+          !started && (
+            <Button variant="contained" size="large" onClick={play} sx={{ position: "absolute", px: 6, py: 2 }}>
+              ▶ Play
+            </Button>
+          )
         )}
       </Box>
     </Dialog>
