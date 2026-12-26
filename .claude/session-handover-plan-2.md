@@ -7,16 +7,19 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_Refreshed 25 Dec, evening; nothing committed today: docs batch due at the end of the day (`stage_docs.py plan2`, his yes).
-Next: that batch, then video 10 final review, Demo Qualification point 1, video 11 (Dev records shown first, as Demo Rep).
+_26 Dec, evening: wound up for the day; this note went in that evening's docs batch (check `git log`).
+Next: Product Catalog and User Directory help, video 10 final review, Demo Qualification point 1, video 11 (Dev records shown first, as Demo Rep).
 Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's last working day. 27 Dec: recheck Supabase active users._
 
 ## In progress
-- **NOW — Training Videos page (plan Approved 25 Dec; archive 25 Dec).** `docs/Training-Videos-Page-Implementation-Plan.md`;
-  its section 5 documents updated, not committed. Basheer reviewed it; Dev trial message sent to Build & Test 25 Dec. **Next:** the trial's result (Build & Test).
+- **NOW — in-app help texts: 24, not 32 (Basheer, 26 Dec; archive 26 Dec).** The 11 agreed texts checked; corrections for 8
+  approved and in the help catch-up plan (D22, section 7; this session owns the file); help editor plan says 24.
+  Opportunity page, Project page and Next Actions agreed and in the plan (14 of 24).
+  **Next:** draft Product Catalog and User Directory from the screens' code; then the 8 new ones.
+- **Training Videos page:** built, 20 of 21 steps pass on Dev; iPhone step on UAT; UAT move planned 27 Dec (Build & Test).
+- **Plan visibility fix:** parked 26 Dec (Basheer); `docs/Plan-Visibility-Implementation-Plan.md` stays Draft.
 - **NOW — SECURITY, UAT table rights (25 Dec; archive).** Check run: direct logins can read and change all 44 tables,
   19 without row security. UAT's Data API is off (Basheer, 25 Dec). Removal agreed: the plan's D17, in its UAT move.
-  In the docs batch: the plan, `scripts/uat_signin_check.py`.
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
   saved and pushed (`e51aa00`). Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
   plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,
@@ -25,15 +28,10 @@ Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's las
 - **NOW — video 10, split to Fahad (D33: renumbered, split before Won; archive 21 Dec).**
   Draft MP4 (119.5 s, with "Fa-had", new scene 7 from Fahad's bell) in `drafts\10-...`; capture stopped.
   **Next:** Basheer's final review 22 Dec (open: "Once Won" vs "After that"; "team mate" wording); then video 11.
-- **NOW — Target and Plan meetings, 19–23 Dec; briefing call 16 Dec.** Page
-  https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (slug
-  `d3919f2d-d3fa-44f7-8706-fb64566f7a2c`, private). Page not changed as of
-  16 Dec wind-up; ask whether the call happened. **Fixes proposed, not yet agreed:** item 3 drop "Brand(s)"; 5 best estimate by brand;
-  9, 10, 12 add the split by brand; 13 have the split ready; 14 SBU brand targets set on
-  Brand Target Tracking before 13.
-  Call time needed for the WhatsApp date poll. Meeting decisions (archive
-  15 Dec) still to go into `docs/Team-Training-December-Implementation-Plan.md`
-  (Plan & Chore 1's file; check who owns it).
+- **Target and Plan meetings: held** (Bangalore 23 Dec, Kozhikode 24 Dec; archive 25 Dec). Briefing page
+  https://claude.ai/artifact/T8GvHV65jJ858Gm3XXmMwZ (private): its proposed fixes were never agreed; the meetings are
+  over, so drop them unless Basheer wants to reuse the page. Meeting decisions (archive 15 Dec) still to go into
+  `docs/Team-Training-December-Implementation-Plan.md` (Plan & Chore 1's file; check who owns it).
 - **Quarter cycle page** (private, https://claude.ai/artifact/5YkvLjdpPY3h7oLshsmydW;
   archive 19 Dec): Target, Planning, Execution (Sales Staff / Managers buttons),
   Review. Done 19 Dec; show it to the team only after the 20 Dec UAT move.
@@ -54,7 +52,8 @@ Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's las
   sent to Haroon by Basheer; awaiting the name and spelling, and whether "Murkz" is a different
   product. Nothing changed. **Next, on Haroon's yes:** rename script (brand and its one product),
   Dev first, then UAT, each on Basheer's yes.
-- **18 Dec progress entry:** 19 and 20 Dec entries done; 18 Dec's not confirmed finished. Offer it.
+- **Progress entries:** 18, 19, 20 and 21 Dec were shown to Basheer (saved conversations, checked 26 Dec); 25 and 22 Dec
+  shown 26 Dec. 23 and 24 Dec: trainings only, no entry made.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360
   Activities and Opportunities empty boxes with buttons; Opportunity page
   Stakeholders empty box; "Watch the video" in Account Management help).

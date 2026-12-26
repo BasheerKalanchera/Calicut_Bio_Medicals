@@ -59,7 +59,7 @@ user manual and in-app `?` help up to date").
   Test builds the table and editor (step 3b); the agreed text is then
   loaded into the table as starting content, so neither waits for the
   other — Basheer, 2026-10-22. **Count widened to 28 by D14, 30 by
-  D16, 32 by D17.**
+  D16, 32 by D17; cut to 24 by D22.**
 - D14. **Help for the six most-used pop-up forms**, each with its own `?`:
   Log Activity, Close Next Action, Edit Opportunity, New Stakeholder,
   New Customer (the add-hospital form) and New Opportunity. Chosen from
@@ -120,6 +120,16 @@ user manual and in-app `?` help up to date").
   `docs/Deployment-Topology.md` — Basheer, 2026-12-06. **Changed
   2026-12-11:** the explainer videos are no longer part of this step;
   only the manual is (Explainer Videos plan D21) — Basheer, 2026-12-11
+- D22. **24 help texts, not 32:** the 11 agreed in section 7, plus 13 to
+  write. Refresh 5: Opportunity page, Project page, Next Actions, Product
+  Catalog, User Directory. Write 8: Insights Dashboard, Pipeline Report,
+  Sales Report, Product Performance, Sales Loss Report, Margin Report,
+  Brand Target Tracking, Marketing Leads. **Dropped 8:** Target & Coverage
+  Planning, Marketing Lead Queue, Daily Activity Report, Stagnant
+  Opportunities, Opportunities On Hold, Territory Map, Rate Customers,
+  Audit Log; they keep no `?` and show "No help yet" in the editor, where
+  help can be added later. Order: Opportunity page first, a few at a
+  time — Basheer, 2026-12-26
 
 ## 1. In plain terms
 
@@ -129,8 +139,8 @@ have help that is partly wrong or missing new buttons. Fourteen screens have
 no help at all: when a user presses `?` there, nothing happens.
 
 After this work:
-- Every screen in the menu has a `?` page explaining what it is for and
-  what each button does, using the exact words on the screen.
+- The 16 pages and 8 pop-ups of D22 have a `?` explaining what each is for
+  and what each button does, using the exact words on the screen.
 - The manual becomes a short guide per role: for example, a Sales Rep sees
   "How do I log a visit", "How do I mark an Opportunity Won", "How do I
   make my quarter's plan", while an Admin sees "How do I rate hospitals"
@@ -153,16 +163,15 @@ After this work:
    *Checkpoint commit (docs only).*
 3. **In-app help, two strands in parallel (D13).**
    - **3a. Help wording (Plan & Chore, about 1 day).** Screen by screen:
-     read the screen's code, draft its help (refresh 8, write 16 — 14
-     plus D17's two reports — plus the 8 pop-up forms of D14 and D16), review it beside that screen's manual
+     read the screen's code, draft its help (24 in all, D22: 11 agreed, 13
+     to write), review it beside that screen's manual
      section and fix both. Agreed text is kept in section 7 of this plan
      until 3b can load it.
      *Docs-batch commits.*
    - **3b. Help table and editor (Build & Test, about 1.5–2 days,
      estimate).** Its own plan and test plan:
      `docs/In-App-Help-Editor-Implementation-Plan.md`; it loads section
-     7's text once all 32 are agreed (its step 4; 22 before D14, 28
-     before D16, 30 before D17).
+     7's text once all 24 are agreed (its step 4; D22).
 4. **Review and test (half a day).** `/code-review` (medium); short manual
    E2E: open `?` on every screen as each role; edit a help page as Admin
    and as General Manager, check the Audit Log entry, and check another
@@ -211,7 +220,7 @@ settled.
   `opportunitiesOnHold`, `productPerformance`, `pipelineReport`,
   `salesReport`, `territories`, `auditLog`, `rateHospitals`,
   `brandTargetTracking`; `salesLossReport`, `marginReport` (D17,
-  2026-11-28).
+  2026-11-28). Only 8 of these get help now (D22).
 - **Coverage test (D7a) — replaced 2026-10-22** by the editor's "no help
   yet" list on the help editor screen
   (`docs/In-App-Help-Editor-Implementation-Plan.md`, which holds the
@@ -230,7 +239,7 @@ a menu screen). 5 have help; **14 have none**; 3 more help pages cover
 pages opened from a record (Customer 360, Opportunity page, Project page),
 so **8 to refresh + 14 to write = 22 help pages** (28 with D14's six
 pop-up forms, 2026-10-23; 30 with D16's eight, 2026-10-25; 32 with D17's
-two reports, 2026-11-28). Since the manual was
+two reports, 2026-11-28; cut to 24 by D22, 2026-12-26). Since the manual was
 written (`3cfa132`, 2026-08-01): 169 feature/fix commits, 117 of them
 changing screens.
 
@@ -285,9 +294,8 @@ in the manual. Next-action rules is left out while it is being built
 Filled screen by screen as Basheer agrees each one; loaded into the help
 table at step 3b. Order (2026-10-22): Sales Rep daily screens first
 (Account Management, Customer 360, Opportunity Pipeline, Opportunity page, Project
-page, Next Actions), then the reports, then the Admin screens; Target &
-Coverage Planning last (still changing while Annual Target Part 1 is
-tested). The eight pop-up forms of D14 and D16 join the Sales Rep daily
+page, Next Actions), then the reports, then the Admin screens (24 in all,
+D22). The eight pop-up forms of D14 and D16 join the Sales Rep daily
 group, most used first: Log Activity, Close Next Action, Why this
 change?, First activity, New Opportunity, Edit Opportunity, New
 Stakeholder, New Customer.
@@ -297,12 +305,13 @@ Format: help editor plan D2 (headings, **bold**, bullets) and D4
 this page is for** paragraph — why the screen exists — before the
 sections on its buttons (Basheer, 2026-10-22). Sales-friendly words
 (Basheer, 2026-10-26): "screen", never "form" ("field" is fine);
-"customer" wherever any customer type fits, not "hospital". The 10
-entries agreed before 26 Oct get one pass for both rules once the pop-ups
-are done. Each entry gives its help
+"customer" wherever any customer type fits, not "hospital". Each entry gives its help
 key, the date Basheer agreed it, and the manual section checked beside
 it.
 Wording brought in line with the Customer Wording plan on 2026-11-18: "hospital" → "customer", "Pipeline" → "Opportunity Pipeline", "+ Add Hospital" → "+ Add Customer". File names and customer type names are unchanged.
+**Checked against the screens' code on 2026-12-26** (`1729954`): 8 of the 11
+entries corrected and "form" changed to "screen" in all — Basheer, 2026-12-26.
+The line numbers under Sources are from the original dates.
 
 ### Account Management (`customers`) — agreed 2026-10-22 (Basheer)
 
@@ -332,11 +341,11 @@ same day.)
   optional. Click **Create**.
 - When it's saved, the new customer's page opens straight away, so you
   can add an Opportunity or log a visit.
-- If a customer with a similar name already exists, the form asks "Did
+- If a customer with a similar name already exists, the screen asks "Did
   you mean …?". Click **Use this one instead** to open the existing
   customer. Use **Create Anyway** only if it really is a different
   customer.
-- If you have no territory yet, the form won't open. Ask your manager to
+- If you have no territory yet, the screen won't open. Ask your manager to
   set one up for you.
 
 **Projects tab**
@@ -345,8 +354,9 @@ same day.)
 - Search by project name or customer name in **Search by project or
   customer...**.
 - **+ Add** creates a project: Account, Name, Status and Owner, plus an
-  optional Bid Submission Date. Click a project to see its Opportunities
-  and add one.
+  optional Bid Submission Date.
+- Click a project to open its page: Overview, Opportunities, Activity and
+  Next Actions. Add an Opportunity from its **Opportunities** tab.
 
 Sources (2026-10-22): `DemoApp.tsx:641–700`,
 `CustomerDirectoryScreen.tsx:92–152`, `AddHospitalModal.tsx:102–128,
@@ -393,6 +403,10 @@ update it afterwards so the next person sees the full picture.
 - Under each entry, open **Comments** to read the discussion, or **Add
   comment** to reply.
 
+**Next Actions**
+- The next actions at this customer. **Pending** shows the open ones,
+  **Completed** the finished ones. Click an Opportunity to open it.
+
 **Stakeholders**
 - The customer's contacts, each with designation, phone, email,
   sentiment (Promoter, Neutral, Detractor) and NPS score (-100 to 100).
@@ -413,7 +427,7 @@ update it afterwards so the next person sees the full picture.
 - Each one shows stage, status, owner, chance of winning (Win %) and
   value. A red **Reactivation Overdue** tag means an On Hold Opportunity
   has passed its date to restart.
-- **+ Add** opens the New Opportunity form with this customer already
+- **+ Add** opens the New Opportunity screen with this customer already
   filled in. Click an Opportunity, or its **Edit**, to open its page;
   changes are made there.
 
@@ -421,7 +435,8 @@ update it afterwards so the next person sees the full picture.
 - Equipment already at the customer. **+ Add** records one: pick our
   product, or tick **Competitor Equipment** and type its name.
   Department and Installation Date are optional. Competitor equipment is
-  marked **COMPETITOR**. Useful for spotting upgrade and service leads.
+  marked **COMPETITOR**. **Edit** changes one. Useful for spotting upgrade
+  and service leads.
 
 Sources (2026-10-22): `Customer360Screen.tsx:83–88, 162–262, 264–417,
 475–556, 559–612, 924–978, 996–1000, 1106–1143, 1347–1354`;
@@ -493,6 +508,156 @@ Sources (2026-10-23): `OpportunityPipelineScreen.tsx:81–155, 193–264,
 399–480, 491–580`; `DemoApp.tsx:726–750`; `opportunity/repository.py:164–279`
 (no status filter; High Priority then win probability, BR-OP-15).
 
+### Opportunity page (`opportunityDetail`) — agreed 2026-12-26 (Basheer)
+
+Manual checked: Part B "Opportunity page" and "Splits" — no conflict; the
+manual doesn't say who can delete a document. Replaces today's help for
+this page. Manager box: none.
+
+**Title:** Opportunity page — Help
+
+**What this page is for**
+Everything about one Opportunity in one place: how far the sale has got,
+what is being sold, who is involved and what happens next. Keep it up to
+date, because your manager and the reports read from here.
+
+**At the top**
+- The stage and status, **Win Prob** (the chance of winning), **Value** in
+  Lakhs and **Owner**.
+- **High Priority** and **Reactivation Overdue** show when they apply.
+  Reactivation Overdue means an On Hold Opportunity has passed its date to
+  restart.
+- A yellow notice means the chance is 50 % or more but there is no expected
+  closure date. Add one with **Edit** on the Overview tab.
+
+**Overview**
+- The dates, PO details, lead source and project. For an On Hold or Lost
+  Opportunity, the reason shows too.
+- **Edit** changes the stage, status, value, dates and owner.
+
+**Activity**
+- Everything logged on this Opportunity. **+ Log** adds an entry.
+- Open **Comments** under an entry to read or reply.
+
+**Next Actions**
+- Everyone's next actions on this Opportunity. **Pending** shows the open
+  ones, **Completed** the finished ones.
+- Press **Mark to complete** to close one of your own. You can't close a
+  colleague's.
+
+**Products**
+- What the customer is buying. Press **+ Add**, or **Edit** if there are
+  products already.
+- Choose **Add Product**, **Add Accessory** or **Buyback**. Fill in the
+  quantity, price and discount, add the line, then press **Save**.
+- **Buyback** is an old machine the customer is trading in. Its credit is
+  taken off the total.
+- Once products are saved, the Opportunity's value is worked out from them.
+- Where prices are set for a product, they show under the price boxes. A
+  yellow notice warns you if you go below the lowest price.
+- Once the Opportunity is Won or Lost, only a General Manager or Admin can
+  change the products.
+
+**Splits**
+- Who shares the credit for this sale. Press **Edit**, pick a colleague,
+  enter their **Split %**, press **+ Add Contributor**, then **Save**.
+- The percentages must add up to 100 %.
+- The owner, the owner's managers, a General Manager or Admin can change
+  the split. Once Won, only a General Manager can. Once Lost, nobody can.
+
+**Stakeholders**
+- The customer's contacts who matter for this Opportunity. **+ Link** adds
+  one: pick the contact, then their **Influence Level** and **Decision
+  Role** (for example, "Approver").
+- If a contact isn't in the list, add them on the customer's page first.
+- **×** takes a contact off this Opportunity. They stay on the customer's
+  page.
+
+**Documents**
+- PO copies, quotes and photos. **+ Add** uploads a PNG, JPEG or PDF of up
+  to 4 MB.
+- The eye button opens a file. **×** deletes it, and this can't be undone.
+  Only the owner, a General Manager or Admin can delete.
+
+Sources (2026-12-26, `1729954`): `OpportunityDetailScreen.tsx:94–102,
+204–1226, 1783–1925`; `OpportunityItemAddRow.tsx:77–159`;
+`ProductPriceNote.tsx:25–60`; `ReminderRow.tsx:70–87`;
+`opportunity/service.py:841–855, 977–1006`; `document/service.py:111–124`.
+
+### Project page (`projectDetail`) — agreed 2026-12-26 (Basheer)
+
+Manual checked: Part B "Projects" tab — no conflict. Replaces today's help
+for this page, which has no Next Actions and says Edit on an Opportunity
+updates it without leaving the page (it opens the Opportunity's page).
+Manager box: none.
+
+**Title:** Project page — Help
+
+**What this page is for**
+One tender or building project at a customer, with the Opportunities that
+belong to it. Use it to see how the whole project is going.
+
+**Overview**
+- The customer (**Account**), **Status**, **Owner** and **Bid Submission
+  Date**.
+- **Edit**, at the top, changes the name, status, owner and bid date. The
+  customer can't be changed.
+
+**Opportunities**
+- The Opportunities linked to this project, each with its stage, chance of
+  winning and value.
+- **+ Add** creates a new one. The customer and project are already filled
+  in.
+- Press an Opportunity to open its page.
+
+**Activity**
+- What was logged on the project itself. **+ Log** adds an entry.
+- An activity logged on one of its Opportunities shows on that
+  Opportunity's page.
+
+**Next Actions**
+- Everyone's next actions on this project and on its Opportunities.
+  **Pending** shows the open ones, **Completed** the finished ones.
+- Press **Mark to complete** to close one of your own. You can't close a
+  colleague's.
+
+Sources (2026-12-26, `dd7cd60`): `ProjectDirectoryScreen.tsx:24–240,
+419–475`; `NextActionsPanel.tsx`; `ActivityTimeline.tsx:155–165`;
+`activity/repository.py:133–153, 494–523`.
+
+### Next Actions (`nextActions`) — agreed 2026-12-26 (Basheer)
+
+Manual checked: Part A "Finish a next action" and Part B "Next Actions" —
+no conflict. Replaces today's help for this page. Manager box: none.
+
+**Title:** Next Actions — Help
+
+**What this page is for**
+Your own to-do list: every next action assigned to you, across all your
+customers. Check it each morning.
+
+**Your list**
+- **Pending** shows the open ones, earliest due date first. **Completed**
+  shows the finished ones, latest first, with what was done.
+- **Due from** and **Due to** show only the next actions due between those
+  dates. If something seems to be missing, clear these dates.
+- **Overdue** means it was due on an earlier day. One due today is not
+  overdue.
+- Press the customer's or Opportunity's name to open its page.
+
+**Closing a next action**
+- Press **Mark to complete**, write what was done, and set the follow-up
+  with its due date.
+- On a Won or Lost Opportunity, you can leave the follow-up empty.
+
+**A colleague's next actions**
+- They aren't listed here. Open the **Next Actions** tab on the customer's,
+  project's or Opportunity's page.
+
+Sources (2026-12-26, `dd7cd60`): `NextActionsScreen.tsx:24–141`;
+`ReminderRow.tsx:7–147`; `activity/repository.py:283–291, 418–439`;
+`activity/router.py:213–230`.
+
 ### Log Activity pop-up (`popup_logActivity`, key name settled at build — help editor plan) — agreed 2026-10-25 (Basheer)
 
 Manual checked: Part A "Log what you did" (fixed the same day, rewritten
@@ -504,7 +669,7 @@ the code); this help assumes the fix.
 
 **Title:** Log Activity — Help
 
-**What this form is for**
+**What this screen is for**
 Use it to record each contact with a customer: a visit, call, email or
 meeting. Write down what happened and what you'll do next. Your manager
 and colleagues read these records, and the next person to deal with the
@@ -514,17 +679,18 @@ someone in your team.
 
 **Details tab**
 - **Select account**: the customer. It's filled in for you when you open
-  the form from a customer's page or an Opportunity's page.
+  the screen from a customer's page or an Opportunity's page.
 - **Type**: Visit, Call, Email, Meeting or Note for work with a customer.
   The other types are explained below.
 - **Date & Time**: when it happened. It starts at the current time;
   change it if you're logging something from earlier.
-- The box below Date & Time is who the activity is for. Leave it on
-  **Me** unless you're logging for a colleague.
+- **Logged For**: who the activity is for. Leave it on **Me** unless
+  you're logging for a colleague.
 - **Opportunity (optional)**: link the activity to one of the customer's
   Opportunities, or leave it on **None — customer-level**. When you open
-  the form from an Opportunity's page, it says **Linked to this
-  opportunity** instead.
+  the screen from an Opportunity's page, it says **Linked to this
+  opportunity** instead. From a project's page, it shows the project's
+  name.
 - **Notes**: what was discussed and what was agreed.
 
 **Next Action tab**
@@ -537,11 +703,13 @@ someone in your team.
 - It appears in **Next Actions** for whoever it's assigned to.
 
 **If you already have an open next action**
-- If you have a next action still open on this Opportunity, the form
+- If you have a next action still open on this Opportunity, the screen
   shows it in a yellow box. The button changes to **Close next action**.
 - Close that next action and say what happened. You can't log a new
   activity on top of it. The same applies when you're logging for a
   colleague who has an open next action there.
+- With no Opportunity picked, the same applies to an open next action on
+  the project, or on the customer.
 
 **Training and events**
 - Conference/Expo, OEM/Product Training, Certification, Sales Training,
@@ -576,7 +744,7 @@ a new Opportunity"). Manager box: none.
 
 **Title:** Close Next Action — Help
 
-**What this form is for**
+**What this screen is for**
 A next action is a promise to do something by a date. Close it when
 you've done it: say what happened and set the next step. That way every
 Opportunity always has one next step planned, and your manager can see
@@ -584,9 +752,10 @@ what was done.
 
 **What you're closing**
 - The grey box at the top shows the next action and its due date.
-- Other open next actions you have on the same Opportunity are listed
-  under **Also close**. Tick any you finished in the same visit or call.
-- When the form opens from Log Activity with several open, tick at least
+- Other open next actions you have on the same Opportunity (or, with no
+  Opportunity, on the same project or customer) are listed under **Also
+  close**. Tick any you finished in the same visit or call.
+- When the screen opens from Log Activity with several open, tick at least
   one under **Next actions to close**.
 
 **Details tab**
@@ -602,10 +771,11 @@ what was done.
   colleague will do it.
 - **Won or Lost:** the follow-up is optional; leave it empty to close
   with no follow-up.
-- **A next action at a customer with no Opportunity:** you can tick
+- **A next action with no Opportunity, at a customer or on a project:** you can tick
   **This visit produced a new Opportunity** instead of setting a
-  follow-up. Press **Complete** and fill in the New Opportunity form; the
-  next action closes once the Opportunity is saved.
+  follow-up. Press **Complete** and fill in the New Opportunity screen; the
+  next action closes once the Opportunity is saved. From a project, the
+  new Opportunity is added to that project.
 
 Sources (2026-10-25): `CloseReminderModal.tsx:80–90, 146–168, 333–354,
 426–463, 546–614`; `ReminderRow.tsx:98`; `OpportunityDetailScreen.tsx:282–345`
@@ -618,9 +788,9 @@ Manual checked: Part A, new section "Say why a stage or status changed"
 
 **Title:** Why this change? — Help
 
-**What this form is for**
+**What this screen is for**
 Every stage or status change on an Opportunity needs a reason, so anyone
-reading its history knows why it moved. The form appears when you press
+reading its history knows why it moved. The screen appears when you press
 **Save** after changing the stage or status.
 
 **What to fill in**
@@ -632,7 +802,11 @@ reading its history knows why it moved. The form appears when you press
 - **On Hold:** the follow-up must be due on or before the re-activation
   date.
 - **Won or Lost:** the follow-up is optional.
-- **Cancel** takes you back to the Edit form; nothing is saved.
+- **Cancel** takes you back to the Edit screen; nothing is saved.
+
+**Manager box (General Manager and Admin):** Changing the products of a Won
+or Lost Opportunity also asks **Who asked for this change, and why?** Your
+answer is saved as a Note on its Activity tab.
 
 Sources (2026-10-25): `OpportunityDetailScreen.tsx:1623–1636, 2092–2100`;
 `CloseReminderModal.tsx:189–192, 287–314, 397–425, 602–613`.
@@ -644,18 +818,20 @@ day; it said Create saves at once). Manager box: none.
 
 **Title:** First activity — Help
 
-**What this form is for**
+**What this screen is for**
 Every new Opportunity starts with the conversation that led to it, and a
-next action. The form appears when you press **Create** on the New
-Opportunity form.
+next action. The screen appears when you press **Create** on the New
+Opportunity screen.
 
 **What to fill in**
 - **Type**, **Date & Time** and **What happened?** (required). When you
-  convert a marketing lead, its note is filled in for you.
+  convert a marketing lead, its note is filled in for you. When you create
+  the Opportunity while closing a next action, the type, date and what
+  happened are filled in for you.
 - **Follow-up:** the next action and its due date, both required. It
   goes to the Opportunity's owner unless you change **Assign To**.
 - **Create** saves the Opportunity, this activity and the next action
-  together. **Cancel** takes you back to the New Opportunity form with
+  together. **Cancel** takes you back to the New Opportunity screen with
   nothing saved.
 
 Sources (2026-10-25): `QuickLeadModal.tsx:387–389, 717–728`;
@@ -670,12 +846,13 @@ Manager box: the SBU choice for Admin and General Manager.
 
 **Title:** New Opportunity — Help
 
-**What this form is for**
+**What this screen is for**
 Use it when a customer shows real interest in buying something, so the
 Opportunity is tracked from the first conversation to the order. The
-same form opens from **+ Lead** in the top bar, **+ Add** on a
-customer's Opportunities tab, **+ Add** on a project, and **Convert** on
-a marketing lead.
+same screen opens from **+ Lead** in the top bar, **+ Add** on a
+customer's Opportunities tab, **+ Add** on a project's Opportunities tab,
+**Convert** on a marketing lead, and **This visit produced a new
+Opportunity** when you close a next action.
 
 **The basics**
 - **Name**: a short name you'll recognise, for example "SonoScape P60
@@ -708,12 +885,12 @@ a marketing lead.
 
 **Fast-Track**
 Tick **Fast-Track this Opportunity** to skip the demo and closing-date
-steps with your manager's approval. Pick **Approved By** (your own
-manager or a General Manager) and a **Reason**. The manager you name is
+steps with your manager's approval. Pick **Approved By** (the owner's
+own manager or a General Manager) and a **Reason**. The manager you name is
 notified.
 
 **After Create**
-**Create** opens the **First activity** form: the conversation that led
+**Create** opens the **First activity** screen: the conversation that led
 to this Opportunity and its first next action. **Create** there saves
 everything together; **Cancel** takes you back with nothing saved. A new
 Opportunity always starts as Active.
@@ -734,7 +911,7 @@ is covered by `docs/Customer-Wording-Implementation-Plan.md`; the help uses
 
 **Title:** Edit Opportunity — Help
 
-**What this form is for**
+**What this screen is for**
 Keeps an Opportunity up to date as the sale moves: its stage, status,
 value, dates and who owns it. Open the Opportunity, **Overview** tab →
 **Edit**.
@@ -758,7 +935,7 @@ value, dates and who owns it. Open the Opportunity, **Overview** tab →
 
 **Why this change?**
 When you change the stage or status and press Save, a **Why this
-change?** form opens; nothing is saved until you fill it in. **Cancel**
+change?** screen opens; nothing is saved until you fill it in. **Cancel**
 brings you back here.
 
 **Other fields**
@@ -767,7 +944,9 @@ brings you back here.
   and type the name, or leave it unticked and pick a colleague.
 - **Indicative Value (₹ Lakhs)** is needed from Qualified onwards. Once
   products are added it is worked out from them and can't be typed.
-  Products are changed on the Overview tab, not in this form.
+  Products are changed on the **Products** tab, not on this screen. Once
+  the Opportunity is Won or Lost, only a General Manager or Admin can
+  change them.
 - **High Priority**: tick it to flag the Opportunity, up to the Demo
   stage. After Demo, every Opportunity is high priority automatically.
 
@@ -800,7 +979,7 @@ stop duplicate contacts; the help says so (Basheer, 2026-10-26).
 
 **Title:** New Stakeholder — Help
 
-**What this form is for**
+**What this screen is for**
 Adds a contact at this customer — a doctor, a purchase officer, a
 biomedical engineer — so you can link them to the customer's
 Opportunities and keep a note of how they feel about Cabio.

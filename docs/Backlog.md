@@ -1629,6 +1629,14 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
 - **CLAUDE.md line "Backlog holds only work outside the Traceability
   matrix" (proposed, not decided).**
 
+- **Opportunity page, Documents tab: a refused delete shows no message
+  (Basheer, 2026-12-26).** The × shows to everyone, but only the owner,
+  General Manager or Admin can delete. When anyone else confirms, the pop-up
+  closes, the file stays and nothing says why. Found by reading the code, not
+  tried on Dev. Fix: hide × from those who can't delete, or show the server's
+  message. `OpportunityDetailScreen.tsx` `DocumentsTab` (`deleteMutation` has
+  no `onError`); `document/service.py` `delete_document`. Build & Test.
+
 - **Bring the user manual and in-app `?` help up to date — manual done
   26 Dec (`97d2f36`); in-app help still to do (Basheer, 2026-10-01).** Plan
   approved 2026-10-01: `docs/User-Manual-And-Help-Catchup-Implementation-Plan.md`

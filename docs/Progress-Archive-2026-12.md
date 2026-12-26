@@ -2708,3 +2708,24 @@ the video check, `cabio_app` all; `pg_trgm` still works. Backend tests 2053
 passed, 10 skipped. Basheer's checks, 6 of 6 passed: screens as Sales Staff and
 as a manager, Pipeline Report, training video allowed and refused, and one
 activity saved (note "0077 permission check", permanent on Dev).
+## 26 Dec — In-app help: 24 texts instead of 32; the 11 agreed texts checked (Plan & Chore 2)
+- Basheer's yes: 24 help texts. The 11 agreed on 22–26 Oct, plus 13 to write:
+  Opportunity page, Project page, Next Actions, Product Catalog, User Directory,
+  Insights Dashboard, Pipeline Report, Sales Report, Product Performance, Sales
+  Loss Report, Margin Report, Brand Target Tracking, Marketing Leads.
+- Dropped 8: Target & Coverage Planning, Marketing Lead Queue, Daily Activity
+  Report, Stagnant Opportunities, Opportunities On Hold, Territory Map, Rate
+  Customers, Audit Log.
+- Order: check the 11; write the 13, Opportunity page first; Build & Test can
+  start the Help Pages screen after the 27 Dec UAT move; all 24 loaded, tried on
+  Dev, then UAT with Basheer's yes.
+- User Manual: stays text only, as the master reference. PDF made
+  (`Desktop\Cabio\Cabio-Sales-OS-User-Manual-26-Dec-2026.pdf`, 19 pages), not
+  sent. A separate Admin/General Manager guide: dropped, in-app help covers it.
+- Check of the 11 against the screens' code at `1729954`: 8 need a line or more
+  corrected, 3 don't (Opportunity Pipeline, New Stakeholder, New Customer). The
+  corrections were approved by Basheer and are in the help catch-up plan,
+  section 7 (its D22 records the 24); "32" is now 24 in the help editor plan.
+  The help catch-up plan was handed from Plan & Chore 1 to 2 with Basheer's yes.
+- Opportunity page, Project page and Next Actions help agreed (14 of 24 done). Found while writing it: a
+  refused delete on the Documents tab shows no message; in the Backlog.
