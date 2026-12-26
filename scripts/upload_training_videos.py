@@ -1,11 +1,11 @@
 """Upload the training videos to the private `training-videos` storage bucket.
 
-docs/Training-Videos-Page-Implementation-Plan.md, section 6. Dev only for now.
+docs/Training-Videos-Page-Implementation-Plan.md, section 6.
 Where each file goes comes from backend/app/domains/training/videos.py.
 
 Without --apply it only says what it would do.
 
-    backend/.venv/Scripts/python.exe scripts/upload_training_videos.py --env dev [--only <key>] [--apply]
+    backend/.venv/Scripts/python.exe scripts/upload_training_videos.py --env dev|uat [--only <key>] [--apply]
 """
 
 import argparse
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.domains.training.videos import VIDEOS  # noqa: E402
 
 SOURCE = Path.home() / "Desktop" / "Cabio" / "Explainers" / "For Training"
-ENV_FILES = {"dev": ROOT / "backend" / ".env"}
+ENV_FILES = {"dev": ROOT / "backend" / ".env", "uat": ROOT / "backend" / ".env.uat"}
 BUCKET = "training-videos"
 
 # video key -> source file
