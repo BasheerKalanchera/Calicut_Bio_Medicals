@@ -222,7 +222,8 @@ plan, D16). Used 20 Dec 2026, My Work redesign included
 again.
 **Second exception (Basheer, 2026-12-25):** the Training Videos page goes
 to UAT as soon as its E2E passes, and later video titles may follow the
-same way (`docs/Training-Videos-Page-Implementation-Plan.md` D15).
+same way (`docs/Training-Videos-Page-Implementation-Plan.md` D15). Used 27 Dec
+2026 (`docs/UAT-Promotion-2026-12-27-Plan.md`).
 
 **After any restore, once the Training Videos page is on UAT (2026-12-25):**
 the backup covers only the `public` schema and a restore drops permissions,

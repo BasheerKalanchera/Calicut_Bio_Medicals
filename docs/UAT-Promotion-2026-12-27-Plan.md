@@ -1,6 +1,6 @@
 # UAT Promotion — 27 December 2026 — Plan
 
-**Status:** Approved, 2026-12-26.
+**Status:** Approved, 2026-12-26. Done 27 Dec: steps 1-7 and 9 passed; UAT on `e79968b`, database 0077; 11,621 records unchanged; six videos uploaded; refused-video check passed. Step 8 (iPhone) open: the team was told before it, unlike D8 (Basheer has no iPhone).
 **Plan review:** architect-reviewer, 2026-12-26, 4 findings (1 high, 2 medium, 1 low) and 1 minor point, all corrected here.
 **Traceability rows:** none change status by the move itself.
 **Design / discussion:** chat with Basheer, 26 Dec 2026 (Build & Test); model

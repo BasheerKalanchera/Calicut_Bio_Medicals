@@ -2761,3 +2761,23 @@ activity saved (note "0077 permission check", permanent on Dev).
   records unchanged; direct logins 45 tables and views to 0, 19 functions to
   0; app login lost nothing; a new table and function stay closed to direct
   logins. The video rule skips on a copy (no Supabase storage).
+
+## 27 Dec — UAT move: Training Videos, direct logins closed (Build & Test)
+- Basheer switched both Render services off. Backup
+  `cabio_uat_2026-12-27_0635.dump` (the 12 Dec one pruned).
+- Before: database 0074; 11,621 records in 44 tables (version table
+  included); both direct Supabase logins had rights on all 45 tables and views
+  and could run all 19 of our functions; nothing outside the app used them.
+- Basheer ran 0075-0077 (ends `0077 (head)`), pushed `uat` `676c2b0` to
+  `e79968b` and switched both services on.
+- After: record counts unchanged; direct logins hold no table rights; the
+  public one runs none of our 20 functions, the signed-in one only the video
+  check; app login has everything; video rule present.
+- Six videos uploaded to the private `training-videos` bucket.
+- Basheer's look-only checks passed. Refused-video check, as the rep Fahad:
+  everyone video opened; managers' video and an Opportunity document refused
+  straight from Supabase.
+- Backup copied to Google Drive and the team told (Basheer). iPhone playback
+  not yet checked (Basheer has no iPhone; a team member will be asked).
+- Lesson: the address check given for the database changes printed the shared
+  server name, not the project; the project code is before the `@`.

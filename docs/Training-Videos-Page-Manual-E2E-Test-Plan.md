@@ -93,7 +93,7 @@ more care. Steps are grouped by login.
     playing. **Expected:** the list; no sound. — Pass (Basheer, 26 Dec)
 15. [Complex: phone layout] iPhone (borrowed): as step 13. **Expected:** Play
     goes to the iPhone's full-screen player with sound, not a small video
-    inside the page. — Pending (26 Dec, Basheer: no iPhone test yet; try on a real iPhone once the videos are on UAT, before the team is told)
+    inside the page. — Pending (26 Dec, Basheer: no iPhone test yet; try on a real iPhone once the videos are on UAT, before the team is told). Not yet run (27 Dec): videos on UAT, team already told; a team member with an iPhone is to try it
 
 ## C — Demo Manager (Area Manager)
 
