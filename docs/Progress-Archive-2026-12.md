@@ -2781,3 +2781,16 @@ activity saved (note "0077 permission check", permanent on Dev).
   not yet checked (Basheer has no iPhone; a team member will be asked).
 - Lesson: the address check given for the database changes printed the shared
   server name, not the project; the project code is before the `@`.
+- WhatsApp message to the team sent by Basheer (told 27 Dec): Sales OS is
+  back up, data backed up, and a request for someone with an iPhone to check
+  that training videos play. Drafted in chat, no scratchpad file. Waiting
+  for: the iPhone result (full screen or not).
+
+## 27 Dec — "Plan your quarter for Managers" video to UAT (Build & Test)
+- `cc15fab` (plan D18): new managers-only video; "Plan your quarter" and
+  "Review your quarter" titles now end "for Sales Staff" / "for Managers".
+  Checked on Dev by Basheer.
+- UAT (Basheer's yes at each step): `upload_training_videos.py --env uat
+  --only managers-own-plan --apply` uploaded the video; Basheer then pushed
+  `uat` `e79968b` to `cc15fab`. No database change. Basheer checked: both
+  Render services on `cc15fab`, and the video plays on UAT.

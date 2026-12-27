@@ -2,7 +2,7 @@
 # Training Videos Page — Manual E2E Test Plan
 
 **Covers:** `docs/Training-Videos-Page-Implementation-Plan.md`.
-**Built:** `8a1cae1`, `98ba3ad`, `6a37745`, `8f1192a`, `39728fb`, `d31f009`.
+**Built:** `8a1cae1`, `98ba3ad`, `6a37745`, `8f1192a`, `39728fb`, `d31f009`, `cc15fab`.
 **Where:** Dev.
 
 ## Checked against live data
