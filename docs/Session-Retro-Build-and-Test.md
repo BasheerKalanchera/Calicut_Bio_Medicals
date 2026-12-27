@@ -408,3 +408,20 @@ asked whose files they were and brought Plan & Chore 1's answer.
 - What worked: the whole E2E run by Claude; the trial run on a copy, with the
   Supabase logins created so the security changes were really tested.
 - No guard can catch these (P3, accepted); no tracker change.
+
+## 27 Dec 2026 — 8 corrections
+- Sessions: 2 (06:29 to wind-up), 50 typed messages (`day_messages.py build`);
+  corrections counted by judgement.
+- Had to ask what I meant (3): what step 3 does; "Release the new list to
+  UAT"; which program needs updating.
+- Had to ask about something I had left out (1): whether the upgraded screen
+  libraries reach UAT too.
+- Wording (2): "The manager's own plan" did not read well; capital "M" in
+  "Managers" everywhere.
+- Had to say yes twice (2): the refused-video check and the video upload to
+  UAT. For the upload my question did not name the script, so the UAT check
+  refused it.
+- What worked: UAT moved in the morning with look-only and refused-video
+  checks passed; the managers' planning video built, on UAT and played the
+  same day (`cc15fab`, `5416e67`).
+- No new tool check proposed (the UAT check did its job); no tracker change.

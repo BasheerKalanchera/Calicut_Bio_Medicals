@@ -28,7 +28,8 @@ the team WhatsApp message 27 Dec (archived); waiting for a reply.
 Manual "Training Videos" section. Before UAT is ever restored: re-run video
 rule (Backlog).
 **"Plan your quarter for Managers" video** (`cc15fab`): on UAT and checked by
-Basheer 27 Dec; plan and test plan updated. Next: the docs commit (own yes).
+Basheer 27 Dec; records committed and pushed (`5416e67`). Nothing more to do
+on the video; only the iPhone check above is open.
 
 ## Done — Brand year-start question built and pushed (18 Dec)
 - Plan & Chore's small fix (D88) shipped: `3acc2e0`, then wording and red
