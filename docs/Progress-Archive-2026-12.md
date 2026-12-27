@@ -2786,6 +2786,16 @@ activity saved (note "0077 permission check", permanent on Dev).
   that training videos play. Drafted in chat, no scratchpad file. Waiting
   for: the iPhone result (full screen or not).
 
+## 27 Dec — Targets and plans re-check (Plan & Chore 1)
+- UAT look-up for 2026-Q4 repeated (`uat_q4_planning_progress.py`, 26 Dec scratchpad; Basheer's yes; read-only,
+  rolled back, 07:56; amounts kept out of this file). Ravi Kumar left out (leaving): targets 10 of 11 (was 8;
+  new: Fahad and Gopika, set by Fazal 26 Dec; missing: Vivek, manager Arun Adarsh). Plans submitted 2 of 11,
+  same two: Fahad's now approved, Shruthi's still waiting for approval. Drafts, last changed 26 Dec: Fazal, Naeem.
+  Nothing entered: Arun Adarsh, Nishad K V, Vivek, Abijith, Dhanushma, Gopika, Om Hiremath.
+  Brands unchanged: 9 with a target for the quarter, 10 without. Run again at 09:06 (Basheer's yes): no change.
+- Basheer shared the 26 and 27 Dec progress table with the team (27 Dec) and wants no further messages for now.
+  Seen, not asked: Shruthi's and Fazal's teams' targets add up to more than their own targets.
+
 ## 27 Dec — "Plan your quarter for Managers" video to UAT (Build & Test)
 - `cc15fab` (plan D18): new managers-only video; "Plan your quarter" and
   "Review your quarter" titles now end "for Sales Staff" / "for Managers".
