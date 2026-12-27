@@ -21,6 +21,7 @@ SALES_STAFF_KEYS = [
 ALL_KEYS = [
     "your-quarter-target",
     "plan-your-quarter",
+    "managers-own-plan",
     "my-work-sales-staff",
     "my-work-manager",
     "review-your-quarter",

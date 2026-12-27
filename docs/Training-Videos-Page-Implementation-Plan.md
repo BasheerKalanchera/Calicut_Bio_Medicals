@@ -24,6 +24,7 @@
 - D14. The app doesn't record who watched what in this version — Basheer, 2026-12-25
 - D15. This page goes to UAT as soon as its E2E passes, as a second exception to "UAT moves wait for adoption" (`docs/Deployment-Topology.md`), because it helps the team use what they already have. Later title additions may go the same way — Basheer, 2026-12-25
 - D17. The same UAT move also removes the rights that direct Supabase logins hold on UAT's tables, and stops new tables from getting them, to match Dev; done before the videos are uploaded — Basheer, 2026-12-25
+- D18. "Plan your quarter for Managers" (video 15b) is added ahead of the others held back by D8, and goes to UAT under D15. The quarter videos are titled "... for Sales Staff" and "... for Managers", with a capital "M" everywhere — Basheer, 2026-12-27
 
 ## Figures and sources
 
@@ -51,15 +52,16 @@ What each person sees depends on their login. The server makes this check, both 
 | Heading | Video | Length | Who sees it |
 |---|---|---|---|
 | Targets and planning | 14b Your target for the quarter | 2:11 | Everyone |
-| | 15 Plan your quarter | 2:18 | Everyone |
+| | 15 Plan your quarter for Sales Staff | 2:18 | Everyone |
+| | 15b Plan your quarter for Managers (D18) | — | Managers |
 | My Work | 1 My Work for Sales Staff | 2:24 | Everyone |
-| | 2 My Work for managers | 2:27 | Managers |
-| Quarter review | 16b Review your quarter | 2:05 | Everyone |
-| | 16 Review your team's quarter | 2:28 | Managers |
+| | 2 My Work for Managers | 2:27 | Managers |
+| Quarter review | 16b Review your quarter for Sales Staff | 2:05 | Everyone |
+| | 16 Review your quarter for Managers | 2:28 | Managers |
 
-"Everyone" means Sales Staff, managers, the General Manager and Admin. "Managers" means Area Managers, SBU Managers, the General Manager and Admin. So Sales Staff see 4 videos and everyone else on the page sees 6.
+"Everyone" means Sales Staff, managers, the General Manager and Admin. "Managers" means Area Managers, SBU Managers, the General Manager and Admin. So Sales Staff see 4 videos and everyone else on the page sees 7.
 
-**Later:** the other nine finished videos (4 to 9, 14, 15b, 15c), then 3 and 10 once approved. 14 and 15c will be for the General Manager and Admin only.
+**Later:** the other eight finished videos (4 to 9, 14, 15c), then 3 and 10 once approved. 14 and 15c will be for the General Manager and Admin only.
 
 **How private it is.** Each video is one file in private storage; everyone allowed to see it plays that same file. Opening its web address without a login is refused, and a login whose role isn't allowed is refused too. The app makes no link that could be passed on. What can't be prevented: recording the screen, sharing a password, or a technical person saving a video they are allowed to see (or making a link to it with their own login).
 

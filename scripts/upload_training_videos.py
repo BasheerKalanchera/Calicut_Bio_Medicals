@@ -28,6 +28,7 @@ BUCKET = "training-videos"
 FILES = {
     "your-quarter-target": "1 Target setting.mp4",
     "plan-your-quarter": "2 Planning.mp4",
+    "managers-own-plan": "7-Managers-Own-Plan.mp4",
     "my-work-sales-staff": "3 My-Work-Sales-Staff.mp4",
     "my-work-manager": "4 My-Work-Manager.mp4",
     "review-your-quarter": "5 Quarter-Review-Sales-Staff.mp4",
