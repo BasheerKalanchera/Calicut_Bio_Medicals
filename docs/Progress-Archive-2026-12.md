@@ -2804,3 +2804,45 @@ activity saved (note "0077 permission check", permanent on Dev).
   --only managers-own-plan --apply` uploaded the video; Basheer then pushed
   `uat` `e79968b` to `cc15fab`. No database change. Basheer checked: both
   Render services on `cc15fab`, and the video plays on UAT.
+## 28 Dec — UAT backup (Plan & Chore 1)
+- `cabio_uat_2026-12-28_0634.dump`, 1,265,828 bytes, 577 entries (27 Dec: 1,269,348 bytes, 575 entries);
+  Basheer's yes. 13 Dec dump pruned, 14 kept. Copied to Google Drive (Basheer).
+
+## 28 Dec — Weekly Harness review, rule 59 done (Plan & Chore 1)
+- Review (tracker, "Reviews" 28 Dec line): commit check left off, decision about 4 Jan (Basheer); P104 and P119 marked
+  built; per-message reminder now says to name the exact script when asking to touch UAT.
+- Rule 59 (after a push) replaced by two checks and deleted, CLAUDE.md 39 → 38 (Basheer's yes; plan
+  `docs/Rule-Cut-Down-Implementation-Plan.md`, 28 Dec line). Basheer: the time check after a push is redundant, since his
+  own messages carry it; taken out. Committed and pushed `4cc3737`.
+- Tests: `test_session_clock.py` 22 pass, new `.githooks/test_check_scorecard.py` 5 pass (in a throwaway repository), the
+  other eight hook test files pass. `.claude/hooks/test_plan_guard.py` is the test-plan guard itself, not a test file; run
+  as a test it waits for input for ever.
+
+## 28 Dec — Ravi Kumar's work goes to Om Hiremath: UAT look-up (Plan & Chore 1)
+- Shruthi confirmed Om Hiremath as the new owner (Basheer, 28 Dec). Basheer does the hand-over on screen; not started.
+- UAT look-up (`uat_ravi_handover_check.py`, scratchpad; Basheer's yes; read-only, rolled back, 28 Dec 11:19). Both are
+  active Imaging Sales Staff under Shruthi. Ravi's zones: Bellari, Chitradurga, Hassan, Tumakuru; Om's: Bangalore North,
+  Bangalore West. Moves: 12 open Opportunities, 1 open project, 6 marketing leads, 10 next actions on open Opportunities;
+  88 customer-level next actions (81 due today or overdue) are Shruthi's choice. Stays: 206 meetings and 49 calls, one
+  approved 2026-Q2 plan; no Won or Lost Opportunities, no quarter target.
+- None of the 12 Opportunities has a split entered, so the credit follows the owner (`_credit` in `planning/repository.py`)
+  and goes to Om with the move; no split changes needed. Corrects what Claude told Basheer earlier the same day.
+- **Hand-over done by Basheer on UAT, 28 Dec, and verified** (same script, his yes, read-only, 11:49): two stages, 11:43
+  (12 Opportunities, 1 project, 6 marketing leads, 10 next actions) and 11:44 (88 customer-level next actions). Ravi has no
+  open work left; the 206 meetings and 49 calls stay in Ravi's name. Om has Ravi's four zones added. Om now holds 375 open
+  next actions, 191 due today or overdue, with 33 places holding more than one; Jan–Mar target ₹55 L set, no plan yet.
+  Ravi's login still active.
+
+## 28 Dec — Help wording in living docs, People changes guide (Plan & Chore 1)
+- The built-in help file went in `2e46fcd`. Reworded the two living places that still sent the reader to it: the Backlog's
+  "Account" → "Customer" entry and Explainer Videos plan D18. New Backlog entry: Help Pages, Save can stay locked on a very
+  weak connection.
+- People changes guide: to go in the User Manual (section A4 and Area Manager lines), with one line in the User Directory "?"
+  (Basheer agreed the place, 28 Dec). He didn't like the drafts; reason not given; nothing saved. He is still concerned that
+  the manual has no screenshots.
+- Not done: recording `6341b4b` in the In-App Help Editor plan (Basheer's request, 16:34); Plan & Chore 2 owned the file.
+
+## 28 Dec — Moved from the handover note (Plan & Chore 1)
+- UAT move 20 Dec, closed: UAT on `676c2b0`, database 0074; backup `cabio_uat_2026-12-20_0634.dump`, on Drive; look-only
+  check 10 of 10 (Basheer). User Manual approved and pushed `97d2f36`; Discard line corrected `dd7cd60`; library warnings
+  checked, the update is in the Backlog.

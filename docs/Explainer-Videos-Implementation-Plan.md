@@ -115,8 +115,10 @@
   short video only when trainers or reps ask for one, linked from the "?"
   beside the main video; until then the User Manual covers them —
   Basheer, 2026-12-10
-- D18. Help inside forms: today the "?" is per screen (top bar,
-  `helpContent.tsx`) and pop-up forms such as New Opportunity have none.
+- D18. Help inside forms: when this was decided, the "?" was per screen
+  only and pop-up forms such as New Opportunity had none. Since 28 Dec
+  2026 (`2e46fcd`, Dev only, E2E pending) pop-up forms can have their own
+  "?", and all help is edited on the **Help Pages** screen.
   A "Watch the video" link on the New Opportunity form, and later other
   forms, joins the in-app guidance list on hold until the guidance trial
   decision (Progress-Archive 9 Dec, Plan & Chore 2); until then video 6
