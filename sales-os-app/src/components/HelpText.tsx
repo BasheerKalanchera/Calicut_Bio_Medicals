@@ -33,7 +33,7 @@ export default function HelpText({ text }: { text: string }) {
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1, typography: "body3", color: "gray.600", lineHeight: 1.6 }}>
       {toBlocks(text).map((block, i) =>
         block.bullets ? (
-          <Box component="ul" key={i} sx={{ m: 0, pl: 2.5 }}>
+          <Box component="ul" key={i} sx={{ m: 0, pl: 2.5, listStyleType: "disc" }}>
             {block.lines.map((line, j) => (
               <li key={j}>{boldParts(line)}</li>
             ))}
