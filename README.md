@@ -57,7 +57,10 @@ clone:
 git config core.hooksPath .githooks
 ```
 
-The hook skips itself on commits that don't touch `sales-os-app/`.
+The lint skips itself on commits that don't touch `sales-os-app/`. The hook also
+refuses a commit whose `api.ts` doesn't match its backend
+(`check-api-types.sh`), or whose scorecard files don't match Traceability
+(`check-scorecard.sh`).
 
 ## Key Documentation
 

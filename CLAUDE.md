@@ -138,9 +138,3 @@ shown first. *(2026-10-08, 2026-10-17)*
 - **Expensive jobs** (full-repo review, broad audit) — show scope and expected
   cost/duration, then wait. A single feature's routine `/code-review` is exempt.
   *(2026-09-17)*
-
-## After a push
-- After any `git push`, and before any commit touching Traceability, the
-  Phase 1 Scorecard or its HTML: load the `cabio-post-commit` skill (2-hour
-  checkpoint, post-commit checklist for a finished `feat:`/`fix:`, scorecard
-  rules). Scorecard files are generated — never hand-edit them. *(2026-10-08)*

@@ -62,6 +62,6 @@ There is one ledger and two photocopies.
 | `.scratch/phase1-scorecard-by-status.html` | Client-facing Artifact (by status) | Generated only — never hand-edit. Republish after regenerating. |
 | `scripts/generate_scorecard.py` | The generator | `(no flag)` writes all four outputs. `--check` verifies without writing, exit 1 if stale. |
 
-This process is also codified as a standing rule in `CLAUDE.md`'s
-`## Scorecard integrity` section, so it applies automatically in every
-future session rather than depending on anyone remembering it.
+Step 4 is enforced: `.githooks/check-scorecard.sh` refuses a commit whose
+scorecard files don't match the ledger. The hard rules are also in the
+`cabio-post-commit` skill, "Scorecard integrity".

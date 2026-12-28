@@ -1,18 +1,18 @@
 ---
 name: cabio-post-commit
-description: "Cabio Sales OS after-push steps — the 2-hour transition checkpoint after any git push, the post-commit checklist after a finished feat:/fix: push (or when Basheer says 'run the post-commit checklist'), and the scorecard rules. Load after any git push, and before any commit touching Traceability, the Phase 1 Scorecard or its HTML."
+description: "Cabio Sales OS after-push steps — the post-commit checklist after a finished feat:/fix: push (or when Basheer says 'run the post-commit checklist'), the 2-hour refresh steps, and the scorecard rules. Load after pushing a finished feat:/fix:, and before any commit touching Traceability, the Phase 1 Scorecard or its HTML."
 ---
 
-# Cabio — after a push: checkpoint, post-commit checklist, scorecard
+# Cabio — post-commit checklist, 2-hour refresh, scorecard
 
 Origins of each rule: `docs/Process-Rules-History.md` (grep the date tag).
 Moved here word for word from CLAUDE.md on 2026-10-08
 (`docs/Harness-Engineering-Implementation-Plan.md`).
 
-## Natural Transition Checkpoint (2-Hour / Push Checkpoint)
+## Natural Transition Checkpoint (2-Hour Checkpoint)
 The session clock (`.claude/hooks/session_clock.py`) decides when this is due and gives the figures; never call it on a guess. *(2026-11-04)*
 - On Basheer's message: from message 25, every 5 messages, if time worked is over 2 hours.
-- After a successful `git push`: if time worked is over 2 hours, however few messages there have been.
+- Not after a push: his messages already carry it. *(2026-12-28)*
 - Time worked leaves out gaps of 10 minutes or more.
 
 When the clock says it's due:
@@ -55,4 +55,5 @@ Full lifecycle: `docs/Scorecard-Maintenance-Process.md`. Hard rules:
 - A row moves to Done only when built **and** its manual E2E plan is fully checked
   off — flip it, regenerate, and (if client-visible) republish in the same commit.
 - `generate_scorecard.py --check` must pass before any commit touching
-  Traceability, the Scorecard, or the HTML — a non-zero exit is a blocker.
+  Traceability, the Scorecard, or the HTML — the pre-commit hook
+  (`.githooks/check-scorecard.sh`) refuses the commit otherwise. *(2026-12-28)*

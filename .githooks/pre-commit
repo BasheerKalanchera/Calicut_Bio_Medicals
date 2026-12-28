@@ -14,6 +14,10 @@ REPO_ROOT=$(git rev-parse --show-toplevel) || exit 1
 # exactly the ones it checks.
 sh "$(dirname "$0")/check-api-types.sh" || exit 1
 
+# The scorecard files must match Traceability (check-scorecard.sh; Basheer,
+# 2026-12-28). Before the frontend skip: these commits are mostly docs.
+sh "$(dirname "$0")/check-scorecard.sh" || exit 1
+
 # Skip if this commit doesn't touch the frontend — avoids blocking backend-only
 # commits on sales-os-app/node_modules not being installed.
 if ! git diff --cached --name-only --diff-filter=ACM | grep -q '^sales-os-app/'; then

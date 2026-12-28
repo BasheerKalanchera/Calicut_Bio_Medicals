@@ -1,4 +1,5 @@
-"""Session clock: when to recommend a refresh (UserPromptSubmit and PostToolUse).
+"""Session clock: when to recommend a refresh (UserPromptSubmit), and the
+after-push paperwork reminder (PostToolUse).
 
 P98 (Harness Engineering review, 2026-11-01): the checkpoint was called on a
 guess twice -- 24 Oct ("several hours" at ~1 hour and 19 messages; Basheer: "We
@@ -10,8 +11,9 @@ nothing checked it before its first push, and three sessions were told to
 pause on idle time alone:
 - On Basheer's message: from message 25, every 5 messages, recommend a refresh
   if time worked is over 2 hours. Otherwise say nothing.
-- After a successful `git push`: recommend a refresh if time worked is over 2
-  hours, however few messages there have been.
+- After a `git push`: no time check (Basheer, 2026-12-28: "redundant now", his
+  messages already carry it). Instead, if the pushed commits include a feat: or
+  fix:, remind Claude of the post-commit checklist (was CLAUDE.md "After a push").
 
 Time worked adds up only the gaps of under 10 minutes between transcript
 entries, so a window left open and idle doesn't count. A restarted session has
@@ -29,6 +31,7 @@ nothing. Never blocks; fails silent.
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -37,6 +40,9 @@ sys.dont_write_bytecode = True
 
 PUSH_RE = re.compile(r"\bgit\b(?:\s+-C\s+\S+)?\s+push\b")
 FAILED_RE = re.compile(r"\b(?:rejected|fatal:|error: failed to push)", re.I)
+# "bcd3eec..997b082  main -> main" in the push's output; a fetch says "-> origin/main".
+RANGE_RE = re.compile(r"\b([0-9a-f]{7,40})\.{2,3}([0-9a-f]{7,40})\s+\S+\s+->\s+(?!origin/)")
+FEATURE_RE = re.compile(r"(?:feat|fix)(?:\([^)]*\))?!?:")
 NOT_TYPED = ("[Request interrupted", "This session is being continued", "<task-notification>")
 HOURS, FIRST_CHECK, EVERY = 2, 25, 5  # Basheer, 2026-11-04
 IDLE = timedelta(minutes=10)  # Basheer, 2026-11-27 (was 30: time in a parallel session counted here)
@@ -175,32 +181,39 @@ def on_message(data: dict, facts: tuple):
     return retro_reminder(data, prompt)
 
 
-def on_push(data: dict, facts: tuple):
+def on_push(data: dict):
     command = str((data.get("tool_input") or {}).get("command", ""))
     if not PUSH_RE.search(command):
         return None
-    if FAILED_RE.search(json.dumps(data.get("tool_response", ""), ensure_ascii=False)):
+    output = json.dumps(data.get("tool_response", ""), ensure_ascii=False)
+    pushed = RANGE_RE.search(output)
+    if FAILED_RE.search(output) or not pushed:
         return None
-    minutes, count, _ = facts
-    if over_limit(minutes):
-        return (f"{figures(minutes, count)} -- checkpoint reached, over the {HOURS}-hour limit. "
-                f"{WHAT_TO_DO} Never guess these figures.")
-    return (f"{figures(minutes, count)} -- checkpoint not reached, under the {HOURS}-hour limit: "
-            f"carry on. Never guess these figures.")
+    # Worktrees share one history, so any folder of the project can read the range.
+    log = subprocess.run(
+        ["git", "log", "--format=%h %s", f"{pushed[1]}..{pushed[2]}"],
+        cwd=data.get("cwd") or None, capture_output=True, text=True, encoding="utf-8", timeout=10,
+    ).stdout
+    done = [line for line in log.splitlines() if FEATURE_RE.match(line.partition(" ")[2])]
+    if not done:
+        return None
+    return (f"After-push reminder: this push includes {'; '.join(done)}. If that finishes a feature or fix "
+            "and its paperwork isn't done yet, load the `cabio-post-commit` skill and run its "
+            "post-commit checklist now, before other work.")
 
 
 def main() -> None:
     try:
         data = json.load(sys.stdin)
         event = data.get("hook_event_name")
-        handler = {"UserPromptSubmit": on_message, "PostToolUse": on_push}.get(event)
-        if handler is None:
+        if event == "PostToolUse":
+            message = on_push(data)
+        elif event == "UserPromptSubmit":
+            facts = session_facts(data.get("transcript_path") or "")
+            message = on_message(data, facts) if facts else None
+        else:
             return
-        if event == "PostToolUse" and not PUSH_RE.search(str((data.get("tool_input") or {}).get("command", ""))):
-            return  # every shell command lands here; don't read the transcript for these
-        facts = session_facts(data.get("transcript_path") or "")
-        message = handler(data, facts) if facts else None
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError):
         return
     if message:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": message}}))

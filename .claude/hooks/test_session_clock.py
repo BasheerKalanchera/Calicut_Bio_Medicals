@@ -120,20 +120,39 @@ class Hook(Base):
         self.write(session(26, 130))
         self.assertEqual(self.message("message 26"), "")
 
-    def test_push_over_two_hours_with_few_messages(self):
-        self.write(session(4, 130))
-        self.assertIn("checkpoint reached", self.push())
+    def pushed(self, *subjects):
+        """A made-up repo with these commits on top of a first one; returns git's push line."""
+        repo = os.path.join(self.dir.name, "repo")
 
-    def test_push_under_two_hours_despite_idle_time(self):
-        self.write(session(4, 60) + [reply(60 + 300)])
-        self.assertIn("checkpoint not reached", self.push())
+        def git(*args):
+            return subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=none",
+                 "-C", repo, *args], capture_output=True, text=True, check=True).stdout.strip()
 
-    def test_push_under_two_hours_with_many_messages(self):
-        self.write(session(40, 100))
-        self.assertIn("checkpoint not reached", self.push())
+        os.mkdir(repo)
+        git("init", "-q")
+        for subject in ("feat: older, already pushed", *subjects):
+            git("commit", "-q", "--allow-empty", "-m", subject)
+        old = git("rev-parse", "--short", f"HEAD~{len(subjects)}")
+        return repo, f"To example\n   {old}..{git('rev-parse', '--short', 'HEAD')}  main -> main\n"
 
-    def test_failed_push_and_other_commands_are_silent(self):
-        self.write(session(4, 130))
+    def test_push_with_a_feature_or_fix_reminds(self):
+        repo, line = self.pushed("docs: a", "fix(api): b", "chore: c")
+        shown = self.run_hook(hook_event_name="PostToolUse", tool_input={"command": "git push"},
+                              tool_response={"stdout": "", "stderr": line}, cwd=repo)
+        self.assertIn("fix(api): b", shown)
+        self.assertIn("cabio-post-commit", shown)
+        self.assertNotIn("older, already pushed", shown)
+        self.assertNotIn("docs: a", shown)
+
+    def test_push_of_docs_only_is_silent(self):
+        repo, line = self.pushed("docs: fix: wording", "chore: c")
+        self.assertEqual(self.run_hook(hook_event_name="PostToolUse", tool_input={"command": "git push"},
+                                       tool_response={"stdout": line}, cwd=repo), "")
+
+    def test_failed_empty_and_other_commands_are_silent(self):
+        self.write(session(40, 130))  # over 2 hours: a push no longer checks the time
+        self.assertEqual(self.push(response="Everything up-to-date"), "")
         self.assertEqual(self.push(response="error: failed to push some refs"), "")
         self.assertEqual(self.push(command="git status"), "")
 

@@ -4,7 +4,7 @@
 # (Process-Improvements P1, P3) next to every message. Plain print, no
 # Python, so it adds no noticeable delay. Keep it short or it gets skimmed.
 cat <<'EOF'
-Reply checklist (P1, P3): (1) Numbers and counts: count with a tool first, or say "estimate, not counted". (2) Every figure, name or example says where it came from (Dev query + date, file, Basheer, or made-up). Quarters: run scripts/quarter.py. (3) Before saying what code, a test or a screen does, read it. (4) Plain language first, then the technical part.
+Reply checklist (P1, P3): (1) Numbers and counts: count with a tool first, or say "estimate, not counted". (2) Every figure, name or example says where it came from (Dev query + date, file, Basheer, or made-up). Quarters: run scripts/quarter.py. (3) Before saying what code, a test or a screen does, read it. (4) Plain language first, then the technical part. (5) Asking to touch UAT: name the exact script and ask only that one question.
 EOF
 # Session start by command (Basheer, 2026-10-16, P83): show that session's
 # handover note the moment /plan-and-chore or /build-and-test is typed.

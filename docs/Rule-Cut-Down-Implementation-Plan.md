@@ -1,7 +1,7 @@
 # Rule Cut-Down — Implementation Plan
 
-**Status:** In progress; resumed 21 Dec 2026 (rules 14 and 15 deleted), paused
-the same day at rule 59 (Basheer).
+**Status:** In progress; rule 59 done 28 Dec 2026. Group A left: rule 40, at the
+next weekly review (about 4 Jan).
 Progress: `docs/Process-Improvements.md` "For the next review" item 2.
 **Traceability rows:** none (harness work, not a product feature).
 **Design / discussion:** `docs/Process-Improvements.md` "For the next
@@ -233,6 +233,15 @@ Nothing in the app changes; Dev and UAT are untouched throughout.
 - 21 Dec evening: the commit check refused two of Basheer's clear yeses; switched
   off and rule 40's full text restored (Basheer: "Yes"). Rule 40 open again,
   to be looked at 22 Dec, kept simple.
+- 28 Dec: rule 59 done (Basheer: "yes"). B: after a push that includes a
+  `feat:`/`fix:`, `.claude/hooks/session_clock.py` reminds Claude of the
+  post-commit checklist. C: `.githooks/check-scorecard.sh`, run by
+  `pre-commit`, refuses a commit whose staged scorecard files don't match the
+  staged Traceability (5 tests). Differs from the 14 Dec decision: the time
+  check after a push is taken out, because it already runs on Basheer's
+  messages ("redundant now"). Rule 59 deleted, its content is in
+  `cabio-post-commit`. CLAUDE.md 39 → 38 bullets (counted). Rule 40's check:
+  decided at the next weekly review, about 4 Jan. Next: B and C groups.
 
 ## 4. What could be affected
 
