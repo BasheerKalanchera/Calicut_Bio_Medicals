@@ -2805,6 +2805,7 @@ activity saved (note "0077 permission check", permanent on Dev).
   --only managers-own-plan --apply` uploaded the video; Basheer then pushed
   `uat` `e79968b` to `cc15fab`. No database change. Basheer checked: both
   Render services on `cc15fab`, and the video plays on UAT.
+
 ## 28 Dec — UAT backup (Plan & Chore 1)
 - `cabio_uat_2026-12-28_0634.dump`, 1,265,828 bytes, 577 entries (27 Dec: 1,269,348 bytes, 575 entries);
   Basheer's yes. 13 Dec dump pruned, 14 kept. Copied to Google Drive (Basheer).
@@ -2952,6 +2953,11 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Dev, as Demo Rep, on "SonoScape ultrasound for the new wing" (Demo Hospital, Mangaluru): save 1 to Delivery & Installation (PO-2026-118, PO Date 24 Dec 2026; Visit; next action "Complete the installation", 11 Jan 2027); save 2 to Payment Pending (Visit; next action "Collect the full payment", 25 Jan 2027). The Won form was filled for screenshots and cancelled; the app still shows Payment Pending, Active, 9 activities.
 - Basheer liked the first cut (22 scenes, 2 min 17 s). On his yes, the Activity and Next Actions tabs were added after save 1, and "Then tap Follow up" at Payment Pending: 25 scenes, 2 min 34 s, new frames checked. Decided the same day (Basheer): don't mark it Won on Dev, so the Won screens can be captured again later; the key points card opens with "The Opportunity is now Won." and the last screen (`15_overview_won`) stays in the storyboard's `held_scenes`, unused.
 
+## 2026-12-28 — Help Pages E2E on Dev, first part (Build & Test)
+- Basheer found the help bullets not showing (step 2). Cause: the app's styling reset removes list bullets; fixed in `HelpText.tsx`, seen on screen.
+- Steps 10 and 11 dropped (Basheer): same menu check as step 9, and automated tests refuse a save by both kinds of manager.
+- Step 24 run with one login, not two (Basheer). The word changed in Opportunity Pipeline help was put back and saved.
+
 ## 28 Dec — Help wording in living docs, People changes guide (Plan & Chore 1)
 - The built-in help file went in `2e46fcd`. Reworded the two living places that still sent the reader to it: the Backlog's
   "Account" → "Customer" entry and Explainer Videos plan D18. New Backlog entry: Help Pages, Save can stay locked on a very
@@ -2965,3 +2971,10 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - UAT move 20 Dec, closed: UAT on `676c2b0`, database 0074; backup `cabio_uat_2026-12-20_0634.dump`, on Drive; look-only
   check 10 of 10 (Basheer). User Manual approved and pushed `97d2f36`; Discard line corrected `dd7cd60`; library warnings
   checked, the update is in the Backlog.
+## 28 Dec — Help Pages E2E on Dev, second part (Build & Test)
+- Steps 14-23 and 25-29 passed (Claude driving, as Haroon and Vivek): 27 of 34, 10 and 11 dropped. Left: step 30
+  (Basheer's judgement); 31-34 after all 28 texts load. No new Help bug. The Insights Dashboard test help stays on Dev
+  until that load.
+- Before step 19 the tab showed the sign-in screen; Claude had not pressed Sign out; cause not known.
+- Not from Help: on a 1920 px window the Opportunity page can sit 80 px sideways with the left edge cut off (tab row
+  `pr: "50vw"`, `OpportunityDetailScreen.tsx:1860`). Seen only after automated clicks; not in the Backlog.

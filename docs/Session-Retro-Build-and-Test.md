@@ -425,3 +425,20 @@ asked whose files they were and brought Plan & Chore 1's answer.
   checks passed; the managers' planning video built, on UAT and played the
   same day (`cc15fab`, `5416e67`).
 - No new tool check proposed (the UAT check did its job); no tracker change.
+
+## 28 Dec 2026 — 11 corrections
+- Sessions: 2 (06:31 to wind-up), 36 typed messages (`day_messages.py build`)
+  and two typed while a reply was running, which that tool does not list;
+  corrections counted by judgement.
+- Had to re-ask or ask why (5): what a session message was for; why four
+  logins; "What is going on?" during a long silent browser run; whether the
+  phone check had already been done with Haroon's login; how many steps to go.
+- My way of working was harder than it needed to be (4): 41 steps left to
+  run by hand instead of driving them; asked for a sign-in already done;
+  asked for another login where Latheef's would do; the progress tracker
+  was not shown until asked for.
+- Had to correct me (2): another session had already made two of the changes;
+  the full progress table was not wanted, only the step count.
+- What worked: the whole Help Pages E2E driven by Claude, 27 of 34 steps
+  passed, one real bug found and fixed (`5c624d5`).
+- No new tool check proposed; no tracker change.

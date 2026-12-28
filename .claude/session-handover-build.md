@@ -19,20 +19,18 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — Help Pages (`docs/In-App-Help-Editor-Implementation-Plan.md`), step 1 (28 Dec)
-- Step 1 applied to Dev (`alembic current` = 0078, 19 rows, rights only for
-  `cabio_app`, schema regenerated). 2096 tests pass, 10 skipped, ruff clean.
-  Committed and pushed: `9272503` (partial checkpoint).
-- Step 2 (screens) built 28 Dec, committed and pushed `2e46fcd` (partial
-  checkpoint): tsc clean, 130 tests pass, lint 0 errors. Not yet seen in a
-  browser.
-- Step 3 started: `/code-review` high on `9272503`+`2e46fcd` done; its five
-  code findings and three follow-ups fixed (135 frontend, 2097 backend tests
-  pass). `fix:` commit awaiting Basheer's yes. Note to Plan & Chore (docs
-  still naming `helpContent.tsx`) shown with it.
-- Next: restart Dev backend, then test plan sections A-E.
-- Plan & Chore's uncommitted docs are not to be staged. Only steps 1-3, then
-  Basheer's trial; no step 5; nothing to UAT.
+## NOW — Help Pages (`docs/In-App-Help-Editor-Implementation-Plan.md`), step 3 (28 Dec)
+- Steps 1-2 and the review fixes are pushed (`9272503`, `2e46fcd`, `6341b4b`);
+  bullet fix `5c624d5`. Dev database at 0078.
+- E2E on Dev: 27 of 34 passed, 10 and 11 dropped; results in the test plan,
+  summary in Progress-Archive 2026-12 (28 Dec).
+- Next: step 30, Basheer's judgement on the 19 help texts (layout fixes come
+  here; wording they edit on Help Pages, copied into section 7 of the help
+  catch-up plan). Steps 31-34 after all 28 texts load (plan step 5, not yet
+  to be done). Nothing to UAT.
+- P1, P2 not recorded (ask if the Dev backend was restarted).
+- Not from Help, not in Backlog: Opportunity page can sit 80 px sideways on a
+  1920 px window (`OpportunityDetailScreen.tsx:1860`, `pr: "50vw"`).
 
 ## UAT move done 27 Dec (plan steps 1-7 and 9); iPhone check open
 Plan: `docs/UAT-Promotion-2026-12-27-Plan.md`. Next: (1) a team member with an
@@ -47,17 +45,5 @@ Basheer 27 Dec; records committed and pushed (`5416e67`). Nothing more to do
 on the video; only the iPhone check above is open. Wound up 27 Dec: retro and
 this note pushed (`997b082`).
 
-## Done — Brand year-start question built and pushed (18 Dec)
-- Plan & Chore's small fix (D88) shipped: `3acc2e0`, then wording and red
-  month `2929ed9`, both pushed. Brand Target Tracking "Set target" pop-up
-  asks before a brand's first Save; title "Set/Revise target · brand · year
-  starting <year>"; User Manual step 2 line added. Checked on Dev (Go back
-  saved nothing; question's Save not pressed). `/code-review` medium on
-  `3acc2e0`: 3 nits, none fixed. tsc, lint (0 errors), 118 tests pass.
-- For Plan & Chore's docs batch: D88 "built" line (`3acc2e0`, `2929ed9`).
-  The manual's year-start line is already in the pushed commits.
-- Wound up 18 Dec (second session); retro addendum written (5 corrections
-  for the day), committed and pushed (`bec482a`). Nothing left to build or
-  test here.
-- UAT move done 20 Dec. No UAT connection without Basheer's yes.
+- No UAT connection without Basheer's yes.
 
