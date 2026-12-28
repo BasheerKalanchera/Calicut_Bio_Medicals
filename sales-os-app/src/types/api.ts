@@ -1526,6 +1526,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/help-pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Help Pages */
+        get: operations["list_help_pages_api_v1_help_pages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/help-pages/{view_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Help Page */
+        put: operations["save_help_page_api_v1_help_pages__view_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/marketing-leads": {
         parameters: {
             query?: never;
@@ -2154,6 +2188,20 @@ export interface components {
              */
             message: string;
             data: components["schemas"]["HandoverResult"];
+        };
+        /** APIResponse[HelpPageResponse] */
+        APIResponse_HelpPageResponse_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            data: components["schemas"]["HelpPageResponse"];
         };
         /** APIResponse[InstalledAssetResponse] */
         APIResponse_InstalledAssetResponse_: {
@@ -3067,6 +3115,21 @@ export interface components {
             message: string;
             /** Data */
             data: components["schemas"]["HandoverRecord"][];
+        };
+        /** APIResponse[list[HelpPageResponse]] */
+        APIResponse_list_HelpPageResponse__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /** Data */
+            data: components["schemas"]["HelpPageResponse"][];
         };
         /** APIResponse[list[MarketingLeadCommentResponse]] */
         APIResponse_list_MarketingLeadCommentResponse__: {
@@ -4366,6 +4429,43 @@ export interface components {
             data: {
                 [key: string]: unknown;
             };
+        };
+        /** HelpPageResponse */
+        HelpPageResponse: {
+            /** View Id */
+            view_id: string;
+            /** Title */
+            title: string;
+            /** Sections */
+            sections: components["schemas"]["HelpSection"][];
+            /** Manager Note */
+            manager_note: string | null;
+        };
+        /**
+         * HelpPageSave
+         * @description Lengths and completeness are checked in the service, so a refusal reads
+         *     as a plain sentence.
+         */
+        HelpPageSave: {
+            /** Title */
+            title: string;
+            /** Sections */
+            sections: components["schemas"]["HelpSection"][];
+            /** Manager Note */
+            manager_note?: string | null;
+        };
+        /** HelpSection */
+        HelpSection: {
+            /**
+             * Heading
+             * @default
+             */
+            heading: string;
+            /**
+             * Body
+             * @default
+             */
+            body: string;
         };
         /** InstalledAssetCreate */
         InstalledAssetCreate: {
@@ -11337,6 +11437,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["APIResponse_list_TrainingVideoResponse__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_help_pages_api_v1_help_pages_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_list_HelpPageResponse__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_help_page_api_v1_help_pages__view_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HelpPageSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_HelpPageResponse_"];
                 };
             };
             /** @description Validation Error */

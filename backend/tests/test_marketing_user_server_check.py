@@ -2,8 +2,8 @@
 Marketing User access plan, step 2 (D6): a Marketing User reaches only Marketing
 data. The check is a server dependency on each router group (main.py).
 
-Open to a Marketing User: health, auth, marketing-leads, notifications, and the
-five read-only lists the New Marketing Lead form reads. Everything else answers
+Open to a Marketing User: health, auth, marketing-leads, notifications, the help
+texts, and the five read-only lists the New Marketing Lead form reads. Everything else answers
 "not allowed" (403). Other roles are untouched.
 """
 
@@ -32,6 +32,7 @@ OPEN_PREFIXES = (
     f"{API_PREFIX}/auth",
     f"{API_PREFIX}/marketing-leads",
     f"{API_PREFIX}/notifications",
+    f"{API_PREFIX}/help-pages",
 )
 
 REFUSAL = "A Marketing User can only use Marketing Leads."

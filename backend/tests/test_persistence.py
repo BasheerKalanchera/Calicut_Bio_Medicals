@@ -82,8 +82,9 @@ def test_all_28_tables_registered():
     # 42, not 41: Hand Over Work added work_handover (0071_work_handover.py).
     # 43, not 42: Brand Targets per Person added person_quarter_target_brand
     # (0073_person_quarter_target_brand.py).
+    # 44, not 43: In-App Help added help_page (0078_help_page.py). No relationship().
     table_count = len(Base.metadata.tables)
-    assert table_count == 43, f"Expected 43 tables, found {table_count}"
+    assert table_count == 44, f"Expected 44 tables, found {table_count}"
 
 
 def test_mapper_configuration_succeeds():

@@ -33,9 +33,10 @@ ADMIN = "Admin"
 GM = "General Manager"
 NON_ADMIN_ROLES = ["SBU Manager", "Area Manager", "Sales Staff"]
 
-# Every table with an audit trigger (migrations 0030, 0041, 0059, 0071).
+# Every table with an audit trigger (migrations 0030, 0041, 0059, 0071, 0078).
 AUDITED_TABLES = {
     "work_handover",
+    "help_page",
     "account",
     "user_profile",
     "product",

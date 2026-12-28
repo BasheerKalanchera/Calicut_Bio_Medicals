@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-12-26 from the Dev database, catching up migration
--- 0077: only the app's login may run our database functions
+-- Regenerated 2026-12-28 from the Dev database, catching up migration
+-- 0078: help_page: the `?` help moves into the database, with its first 19 texts
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict okxYVZr0gECo9CSks5FlC7dy9GVGXoUekvaURUXGlfGLREAkEe3RsXEBXgLKmsc
+\restrict OqSBccsZJkHrj7delz6sh660aJpjYYpfyFLhRzdYgJPaoeCbAo0gsCc2XqfCGSj
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -667,6 +667,23 @@ CREATE TABLE public.gate_override_reason (
     reason_code character varying(50) NOT NULL,
     reason_name character varying(100) NOT NULL,
     is_active boolean DEFAULT true
+);
+
+
+--
+-- Name: help_page; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.help_page (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    view_id character varying(50) NOT NULL,
+    title character varying(100) NOT NULL,
+    sections jsonb NOT NULL,
+    manager_note text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    created_by uuid,
+    updated_by uuid
 );
 
 
@@ -1398,6 +1415,14 @@ ALTER TABLE ONLY public.gate_override_reason
 
 
 --
+-- Name: help_page help_page_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_page
+    ADD CONSTRAINT help_page_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: hold_reason hold_reason_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1739,6 +1764,14 @@ ALTER TABLE ONLY public.brand_vendor_target
 
 ALTER TABLE ONLY public.category
     ADD CONSTRAINT uq_category_sbu_name UNIQUE (sbu_id, name);
+
+
+--
+-- Name: help_page uq_help_page_view_id; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_page
+    ADD CONSTRAINT uq_help_page_view_id UNIQUE (view_id);
 
 
 --
@@ -2244,6 +2277,13 @@ CREATE TRIGGER trg_audit_document AFTER INSERT OR DELETE OR UPDATE ON public.doc
 
 
 --
+-- Name: help_page trg_audit_help_page; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_audit_help_page AFTER INSERT OR DELETE OR UPDATE ON public.help_page FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change();
+
+
+--
 -- Name: installed_asset trg_audit_installed_asset; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -2416,6 +2456,13 @@ CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.brand_annual_target FOR EA
 --
 
 CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.brand_vendor_target FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+
+--
+-- Name: help_page trg_updated_at; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.help_page FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
 
 
 --
@@ -2751,6 +2798,22 @@ ALTER TABLE ONLY public.document
 
 ALTER TABLE ONLY public.activity
     ADD CONSTRAINT fk_activity_activity_type FOREIGN KEY (activity_type) REFERENCES public.activity_type_ref(code);
+
+
+--
+-- Name: help_page help_page_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_page
+    ADD CONSTRAINT help_page_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: help_page help_page_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_page
+    ADD CONSTRAINT help_page_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.user_profile(id);
 
 
 --
@@ -3816,6 +3879,33 @@ CREATE POLICY document_select ON public.document FOR SELECT USING (((opportunity
 
 
 --
+-- Name: help_page; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.help_page ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: help_page help_page_insert; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_page_insert ON public.help_page FOR INSERT WITH CHECK ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])));
+
+
+--
+-- Name: help_page help_page_read; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_page_read ON public.help_page FOR SELECT USING (true);
+
+
+--
+-- Name: help_page help_page_update; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_page_update ON public.help_page FOR UPDATE USING ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text]))) WITH CHECK ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])));
+
+
+--
 -- Name: marketing_lead; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -4356,5 +4446,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict okxYVZr0gECo9CSks5FlC7dy9GVGXoUekvaURUXGlfGLREAkEe3RsXEBXgLKmsc
+\unrestrict OqSBccsZJkHrj7delz6sh660aJpjYYpfyFLhRzdYgJPaoeCbAo0gsCc2XqfCGSj
 

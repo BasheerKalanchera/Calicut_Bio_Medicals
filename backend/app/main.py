@@ -25,6 +25,7 @@ from app.domains.activity import router as activity_router
 from app.domains.asset import router as asset_router
 from app.domains.audit import router as audit_router
 from app.domains.document import router as document_router
+from app.domains.help import router as help_router
 from app.domains.notification import router as notification_router
 from app.domains.opportunity import router as opportunity_router
 from app.domains.planning import router as planning_router
@@ -178,6 +179,9 @@ def _register_routers(application: FastAPI) -> None:
     application.include_router(audit_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(reporting_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(training_router.router, prefix="/api/v1", dependencies=closed)
+    # Help is for everyone who signs in, Marketing Users included (BR-ORG-05);
+    # the service lets only Admin/GM save.
+    application.include_router(help_router.router, prefix="/api/v1")
     application.include_router(marketing_leads.router, prefix="/api/v1")
     application.include_router(planning_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(planning_router.brand_vendor_router, prefix="/api/v1", dependencies=closed)

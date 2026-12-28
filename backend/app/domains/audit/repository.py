@@ -11,6 +11,7 @@ from app.domains.account.models import Account, Stakeholder
 from app.domains.asset.models import InstalledAsset
 from app.domains.audit.models import AuditLog
 from app.domains.document.models import Document
+from app.domains.help.models import HelpPage
 from app.domains.marketing_lead.models import MarketingLead
 from app.domains.opportunity.models import Opportunity, OpportunityItem, OpportunityStakeholder, Split
 from app.domains.organization.models import UserProfile, UserZone, WorkHandover
@@ -134,7 +135,7 @@ _ACCOUNT = _Parent("account_id", "account")
 _OPPORTUNITY = _Parent("opportunity_id", "opportunity")
 _TARGET_PLAN = _Parent("target_plan_id", "target_plan")
 
-# Every table the audit trigger watches (migrations 0030, 0041, 0059).
+# Every table the audit trigger watches (migrations 0030, 0041, 0059, 0078).
 _TABLE_SPECS: dict[str, _TableSpec] = {
     "account": _TableSpec(Account, label=(("attr", "name"),)),
     "user_profile": _TableSpec(UserProfile, label=(("attr", "display_name"),)),
@@ -153,6 +154,7 @@ _TABLE_SPECS: dict[str, _TableSpec] = {
     "brand": _TableSpec(Brand, label=(("attr", "name"),)),
     "model": _TableSpec(Model, label=(("attr", "name"),)),
     "category": _TableSpec(Category, label=(("attr", "name"),)),
+    "help_page": _TableSpec(HelpPage, label=(("attr", "title"),)),
     "opportunity_item": _TableSpec(
         OpportunityItem,
         label=(("fk", "product_id"), ("attr", "description")),
