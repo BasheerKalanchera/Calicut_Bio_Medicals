@@ -130,6 +130,31 @@ user manual and in-app `?` help up to date").
   Audit Log; they keep no `?` and show "No help yet" in the editor, where
   help can be added later. Order: Opportunity page first, a few at a
   time — Basheer, 2026-12-26
+- D23. **The Help Pages screen comes before the remaining texts.** 14 of
+  the 24 are agreed; Product Catalog and User Directory are approved for
+  loading as drafts (section 7). Build & Test builds the screen and loads
+  these 16 on Dev; Basheer tries them there and corrects the wording on the
+  Help Pages screen, and Plan & Chore copies the corrected texts into
+  section 7. Only then are the 8 new ones written. Changes D13's
+  "in parallel" and step 3b's "once all 24 are agreed" (help editor plan
+  D9, D13) — Basheer, 2026-12-28
+- D24. **Help text and video both; 26 texts, not 24.** A screen keeps its
+  help text even when it has a video: the text answers one quick question,
+  the video teaches the whole task. My Work and Target & Coverage Planning
+  (the latter dropped in D22) get a very short help that only points to
+  their videos on the Training Videos page, as a trial; both load with the
+  first 16, so 18. Whether other texts get the same line, as their videos
+  go on the page, is decided after the trial. Plain text only; the "Watch
+  the video" button stays on hold (Backlog "In-app guidance hints") —
+  Basheer, 2026-12-28. **28 by D25.**
+- D25. **Two more help texts: 28, not 26.** (a) "Why this change?" gets
+  two helps, because the pop-up has two versions: after a stage or status
+  change, and after a General Manager or Admin changes the products of a
+  Won or Lost Opportunity. One shared text would confuse; the manager box
+  comes out of the first. (b) The Help Pages screen gets its own help, for
+  the Admin and General Manager. 19 load first (the 18 of D24 plus the
+  products version); 9 are written after the trial (the 8 of D22 plus Help
+  Pages) — Basheer, 2026-12-28
 
 ## 1. In plain terms
 
@@ -139,7 +164,7 @@ have help that is partly wrong or missing new buttons. Fourteen screens have
 no help at all: when a user presses `?` there, nothing happens.
 
 After this work:
-- The 16 pages and 8 pop-ups of D22 have a `?` explaining what each is for
+- The screens, pages and pop-ups of D22, D24 and D25 have a `?` explaining what each is for
   and what each button does, using the exact words on the screen.
 - The manual becomes a short guide per role: for example, a Sales Rep sees
   "How do I log a visit", "How do I mark an Opportunity Won", "How do I
@@ -163,15 +188,16 @@ After this work:
    *Checkpoint commit (docs only).*
 3. **In-app help, two strands in parallel (D13).**
    - **3a. Help wording (Plan & Chore, about 1 day).** Screen by screen:
-     read the screen's code, draft its help (24 in all, D22: 11 agreed, 13
-     to write), review it beside that screen's manual
+     read the screen's code, draft its help (28 in all, D22, D24 and D25: 15 agreed,
+     2 drafts, 2 video pointers; the other 9 wait for the trial, D23), review it beside that screen's manual
      section and fix both. Agreed text is kept in section 7 of this plan
      until 3b can load it.
      *Docs-batch commits.*
    - **3b. Help table and editor (Build & Test, about 1.5–2 days,
      estimate).** Its own plan and test plan:
-     `docs/In-App-Help-Editor-Implementation-Plan.md`; it loads section
-     7's text once all 24 are agreed (its step 4; D22).
+     `docs/In-App-Help-Editor-Implementation-Plan.md`; it loads the
+     19 texts now in section 7 with the build, Basheer tries them on
+     Dev, then all 28 are loaded (its steps 1, 4 and 5; D23–D25).
 4. **Review and test (half a day).** `/code-review` (medium); short manual
    E2E: open `?` on every screen as each role; edit a help page as Admin
    and as General Manager, check the Audit Log entry, and check another
@@ -294,8 +320,8 @@ in the manual. Next-action rules is left out while it is being built
 Filled screen by screen as Basheer agrees each one; loaded into the help
 table at step 3b. Order (2026-10-22): Sales Rep daily screens first
 (Account Management, Customer 360, Opportunity Pipeline, Opportunity page, Project
-page, Next Actions), then the reports, then the Admin screens (24 in all,
-D22). The eight pop-up forms of D14 and D16 join the Sales Rep daily
+page, Next Actions), then the reports, then the Admin screens (28 in all,
+D22, D24 and D25). The eight pop-up forms of D14 and D16 join the Sales Rep daily
 group, most used first: Log Activity, Close Next Action, Why this
 change?, First activity, New Opportunity, Edit Opportunity, New
 Stakeholder, New Customer.
@@ -658,6 +684,134 @@ Sources (2026-12-26, `dd7cd60`): `NextActionsScreen.tsx:24–141`;
 `ReminderRow.tsx:7–147`; `activity/repository.py:283–291, 418–439`;
 `activity/router.py:213–230`.
 
+### My Work (`myWork`) — video pointer (D24), approach agreed 2026-12-28 (Basheer); wording to be agreed after the trial
+
+One section only; the "What this page is for" opening is left out on
+purpose (D24).
+
+**Title:** My Work — Help
+
+**Learn this screen**
+To learn this screen, open **Training Videos** in the menu and watch
+**My Work for Sales Staff**.
+
+**Manager box:** Watch **My Work for Managers**.
+
+Sources (2026-12-28): titles in `backend/app/domains/training/videos.py`.
+
+### Target & Coverage Planning (`targetPlanning`) — video pointer (D24), approach agreed 2026-12-28 (Basheer); wording to be agreed after the trial
+
+One section only, as My Work.
+
+**Title:** Target & Coverage Planning — Help
+
+**Learn this screen**
+To learn this screen, open **Training Videos** in the menu and watch:
+- **Your target for the quarter**
+- **Plan your quarter for Sales Staff**
+
+**Manager box:** Watch **Plan your quarter for Managers**.
+
+Sources (2026-12-28): titles in `backend/app/domains/training/videos.py`.
+
+### Product Catalog (`catalog`) — draft, approved for loading 2026-12-28 (Basheer); wording to be agreed after the trial
+
+Manual checked: Part A4 "Maintain the product catalogue", Part B "Product
+Catalog" (no conflict).
+
+**Title:** Product Catalog — Help
+
+**What this page is for**
+Every product Cabio sells, in both SBUs. Use it to check a product's
+details and price, or to open a brochure or video for a customer.
+
+**Finding a product**
+- Type a product, brand or SBU in the search box. The list updates as you
+  type.
+- Press **Imaging** or **Critical Care** to see only that SBU's products,
+  or **All** for both.
+- Press a product to open its page.
+
+**On the product's page**
+- **Product Details**: brand, model, category, type (New Equipment,
+  Refurbished or Accessory) and description.
+- **Prices**: the full price and the lowest price for your role. If a
+  price is missing, it hasn't been entered yet.
+- **Collateral Links**: brochures, videos and images. Press one to open it
+  in a new tab.
+
+**Using a product in an Opportunity**
+- You can look at both SBUs' products, but you can only add products from
+  the Opportunity's own SBU.
+- If you enter a price below your lowest, the Opportunity shows a warning.
+  You can still save.
+
+**Manager box (General Manager and Admin):**
+- **+ Add** creates a product, and **Edit** on its page changes it. If a
+  brand, model or category isn't listed, add it there. Check the spelling
+  first: it can't be corrected on this screen.
+- Each model can have only one active product.
+- **Prices** are in ₹ Lakhs. Fill all three lowest prices or none; they
+  need the Full price too. Each price must be equal to or below the one
+  before it: Full, Rep's, Area Manager's, CEO's, Cost.
+- The first time you enter a product's **Cost**, it is also filled in on
+  its Won sales that had no cost, for the Margin Report.
+- **+ Add Link** adds a brochure, video or image link. Deleting a link
+  can't be undone.
+- **Deactivate** stops a product being picked for new Opportunity lines
+  and marketing leads. Those already using it carry on as before, and you
+  see how many there are before you confirm.
+- **Show inactive** lists deactivated products. **Reactivate** brings one
+  back, unless the same model already has another active product.
+
+Sources (2026-12-28): `ProductCatalogScreen.tsx`, `productPrices.ts`;
+BR-CAT-01, 04, 05, 06, 07.
+
+### User Directory (`users`) — draft, approved for loading 2026-12-28 (Basheer); wording to be agreed after the trial
+
+Manual checked: Part A4 "Manage users" and "Hand over a person's work",
+Part B "Administration" (no conflict). Admin and General Manager only.
+Manager box: none.
+
+**Title:** User Directory — Help
+
+**What this page is for**
+Everyone who uses Sales OS, with their role, SBU, zones and manager. These
+decide what each person can see and do, so keep them correct.
+
+**Adding or changing a person**
+- **Add User** creates a person. Their sign-in must be created in Supabase
+  first; paste its ID in **Supabase User UUID**.
+- Press a person's name to change their details.
+- **SBU** is needed for everyone except Admin, General Manager and
+  Marketing User.
+- **Zone** is the person's main zone. Use **+ Add another zone** if they
+  cover more than one.
+- **Manager** must be from the same SBU, or an Admin or General Manager.
+- Before you change someone's SBU, move their open Opportunities to a
+  person in the old SBU. The app doesn't check this for you.
+
+**Handing over work**
+- Press 📤 on the person's row when they are leaving, or when a colleague
+  is taking over their work.
+- Choose who takes it, and untick anything that should stay. Check the
+  blue box, then press **Move**. There is no undo.
+- Open Opportunities, projects, marketing leads and next actions can move.
+  Past visits and calls, Won and Lost Opportunities, completed projects
+  and targets stay with the person.
+- Work can't move to someone in the other SBU, but an Admin or General
+  Manager can take work from both.
+
+**When someone leaves**
+- Hand over their work first. Deactivating doesn't move it.
+- Press 🚫 to deactivate. They can't sign in or be picked for new work.
+  You see their open work before you confirm.
+- **Show Inactive** lists deactivated people. Press ↩️ to bring one back;
+  it happens at once.
+
+Sources (2026-12-28): `UserDirectoryScreen.tsx`, `HandOverWorkDialog.tsx`,
+`organization/service.py`, `api/dependencies.py:28`; BR-ORG-01 to 05.
+
 ### Log Activity pop-up (`popup_logActivity`, key name settled at build — help editor plan) — agreed 2026-10-25 (Basheer)
 
 Manual checked: Part A "Log what you did" (fixed the same day, rewritten
@@ -804,12 +958,27 @@ reading its history knows why it moved. The screen appears when you press
 - **Won or Lost:** the follow-up is optional.
 - **Cancel** takes you back to the Edit screen; nothing is saved.
 
-**Manager box (General Manager and Admin):** Changing the products of a Won
-or Lost Opportunity also asks **Who asked for this change, and why?** Your
-answer is saved as a Note on its Activity tab.
-
 Sources (2026-10-25): `OpportunityDetailScreen.tsx:1623–1636, 2092–2100`;
-`CloseReminderModal.tsx:189–192, 287–314, 397–425, 602–613`.
+`CloseReminderModal.tsx:189–192, 287–314, 397–425, 602–613`. The manager box
+about products was taken out on 2026-12-28; it is now the next entry (D25).
+
+### Why this change? pop-up, products version (`popup_whyThisChangeProducts`, key name settled at build) — agreed 2026-12-28 (Basheer)
+
+Opens only for a General Manager or Admin (D25). Manager box: none.
+
+**Title:** Why this change? (products) — Help
+
+**What this screen is for**
+This Opportunity is Won or Lost, so changing its products needs a reason.
+The screen appears when you press **Save** after changing the products.
+
+**What to fill in**
+- **Who asked for this change, and why?** Your answer is saved with the
+  change, as a Note on the Activity tab.
+- **Cancel** takes you back to the products; nothing is saved.
+
+Sources (2026-12-28): `CloseReminderModal.tsx:533–559`;
+`OpportunityDetailScreen.tsx:441–449, 501–507`.
 
 ### First activity pop-up (`popup_firstActivity`, key name settled at build) — agreed 2026-10-25 (Basheer)
 
@@ -1068,7 +1237,7 @@ creating Opportunities for them.
   Opportunity** screen with the new customer already chosen, so you can
   finish the Opportunity.
 
-Sources (2026-10-26): `AddHospitalModal.tsx:34–43, 102–128, 150–313`;
+Sources (2026-10-26; the file is now `AddCustomerModal.tsx`): `AddHospitalModal.tsx:34–43, 102–128, 150–313`;
 `account/service.py:130–137` (no territory; exact same name);
 `api/routers/master_data.py:136–150` (zone search: own zones, 2
 letters); `CustomerDirectoryScreen.tsx:92–103`;

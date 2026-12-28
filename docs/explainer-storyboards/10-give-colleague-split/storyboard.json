@@ -16,20 +16,18 @@
       "kicker": "Cabio Sales OS",
       "title": "Give a colleague a split",
       "body": "For Sales Staff and Managers",
-      "voiceover": "In this video, we will see how to share the credit for an Opportunity with a colleague who helped you win it.",
+      "voiceover": "In this video, we will see how to share the credit for an Opportunity with a team mate, who helped you win it.",
       "pad_after": 0.25
     },
     {
       "id": "01_why",
       "kind": "why",
       "kicker": "THE IDEA",
-      "title": "Share the credit fairly",
+      "title": "How to share revenue with your team mate",
       "bullets": [
-        "A colleague who helped gets a share",
-        "You get ₹15 L, Fahad gets ₹10 L, the zone ₹25 L",
-        "The shares always add up to 100 %"
+        "A colleague who helped gets a share"
       ],
-      "voiceover": "Sometimes one of your team mate helps you with an Opportunity. For example, they ran the demo for you. Give them a split, so they get credit for their part. Each person's own figures then count only their share. For example, on this twenty five lakh rupee Opportunity, you get fifteen lakh rupees and Fa-had gets ten. The zone's total still shows the full twenty five lakh rupees, counted once. And the shares must always add up to one hundred percent.",
+      "voiceover": "Sometimes one of your team mates helps you with an Opportunity. You can give them revenue share for their part of the effort in winning it. Each person's share will be counted towards their quarterly targets accordingly.",
       "pad_after": 0.3
     },
     {
@@ -38,11 +36,11 @@
       "kicker": "1 · OPEN THE OPPORTUNITY",
       "title": "Open the Splits tab",
       "screenshot": "01_overview_order.png",
-      "voiceover": "Open the Opportunity. Here it is at the Order stage. Fa-had, from the same zone, ran the demo for you. Tap the Splits tab.",
+      "voiceover": "Open the Opportunity. Here it is at the Order stage. Fa-had, from the same zone, ran the demo for you and helped you quite a bit on this opportunity. So, you want to share 40% of this opportunity with him. Tap the Splits tab.",
       "timed_boxes": [
         {
-          "start_frac": 0.26,
-          "end_frac": 0.43,
+          "start_frac": 0.12,
+          "end_frac": 0.25,
           "boxes": [
             [
               124,
@@ -53,7 +51,7 @@
           ]
         },
         {
-          "start_frac": 0.79,
+          "start_frac": 0.88,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -131,16 +129,50 @@
       }
     },
     {
+      "id": "03b_open_list",
+      "kind": "app",
+      "kicker": "3 · ADD YOURSELF FIRST",
+      "title": "Open the list of names",
+      "screenshot": "02b_empty_form.png",
+      "voiceover": "Under Add Contributor, open the list.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.1,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              46,
+              774,
+              734,
+              890
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          520,
+          1100
+        ],
+        "end_pt": [
+          390,
+          838
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
       "id": "04_pick_self",
       "kind": "app",
       "kicker": "3 · ADD YOURSELF FIRST",
       "title": "Pick your own name",
       "screenshot": "03_pick_list_open.png",
-      "voiceover": "Under Add Contributor, open the list. It shows everyone in your SBU. Pick your own name first.",
+      "voiceover": "It shows everyone in your SBU. Pick your own name first.",
       "timed_boxes": [
         {
-          "start_frac": 0.2,
-          "end_frac": 0.7,
+          "start_frac": 0.0,
+          "end_frac": 0.52,
           "boxes": [
             [
               46,
@@ -151,7 +183,7 @@
           ]
         },
         {
-          "start_frac": 0.72,
+          "start_frac": 0.55,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -177,28 +209,62 @@
       }
     },
     {
+      "id": "04b_self_add",
+      "kind": "app",
+      "kicker": "3 · ADD YOURSELF FIRST",
+      "title": "Type your share: 60 %",
+      "screenshot": "03b_self_filled.png",
+      "voiceover": "Type your share, sixty, and tap plus Add Contributor.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.42,
+          "boxes": [
+            [
+              46,
+              870,
+              734,
+              986
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.44,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              46,
+              978,
+              734,
+              1073
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          520,
+          1200
+        ],
+        "end_pt": [
+          390,
+          1026
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
       "id": "05_self_60",
       "kind": "app",
       "kicker": "3 · ADD YOURSELF FIRST",
       "title": "Your share: 60 %",
       "screenshot": "04_self_added.png",
-      "voiceover": "Type your share, sixty, and tap plus Add Contributor. The total at the top shows sixty percent. It is shown in amber color, because it does not add up to one hundred percent yet.",
+      "voiceover": "The total at the top shows sixty percent. It is shown in orange color, because it does not add up to one hundred percent yet.",
       "timed_boxes": [
         {
-          "start_frac": 0.0,
-          "end_frac": 0.33,
-          "boxes": [
-            [
-              20,
-              702,
-              760,
-              850
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.34,
-          "end_frac": 0.92,
+          "start_frac": 0.05,
+          "end_frac": 0.95,
           "boxes": [
             [
               20,
@@ -209,7 +275,52 @@
           ]
         }
       ],
-      "pad_after": 0.22
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          520,
+          1200
+        ],
+        "end_pt": [
+          390,
+          974
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05b_pick_fahad",
+      "kind": "app",
+      "kicker": "4 · ADD YOUR COLLEAGUE",
+      "title": "Pick your team mate",
+      "screenshot": "04b_fahad_list_open.png",
+      "voiceover": "Now pick your team mate Fa-had.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.4,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              46,
+              1238,
+              734,
+              1370
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          520,
+          1500
+        ],
+        "end_pt": [
+          390,
+          1304
+        ],
+        "duration_sec": 0.65
+      }
     },
     {
       "id": "06_fahad_40",
@@ -217,23 +328,11 @@
       "kicker": "4 · ADD YOUR COLLEAGUE",
       "title": "Then Fahad at 40 %",
       "screenshot": "05_fahad_filled.png",
-      "voiceover": "Now pick you team mate Fa-had, type forty, and tap plus Add Contributor again.",
+      "voiceover": "Type forty, and tap plus Add Contributor again.",
       "timed_boxes": [
         {
-          "start_frac": 0.19,
-          "end_frac": 0.31,
-          "boxes": [
-            [
-              46,
-              910,
-              734,
-              1026
-            ]
-          ]
-        },
-        {
-          "start_frac": 0.31,
-          "end_frac": 0.47,
+          "start_frac": 0.0,
+          "end_frac": 0.29,
           "boxes": [
             [
               46,
@@ -244,7 +343,7 @@
           ]
         },
         {
-          "start_frac": 0.5,
+          "start_frac": 0.31,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -333,10 +432,10 @@
       "kicker": "6 · DONE",
       "title": "Fahad now shares the credit",
       "screenshot": "07_splits_saved.png",
-      "voiceover": "The Splits tab now shows you at sixty percent and Fa-had at forty.",
+      "voiceover": "The Splits tab now shows you at sixty percent and Fa-had at forty. So now, for this twenty five lakh rupee Opportunity, Fa-had will get credit for ten lakh rupees, and you get to keep fifteen lakh rupees.",
       "timed_boxes": [
         {
-          "start_frac": 0.2,
+          "start_frac": 0.07,
           "end_frac": 1.0,
           "boxes": [
             [
@@ -384,11 +483,11 @@
         "Once Won, only the General Manager can change it."
       ],
       "bullet_fracs": [
-        0.3,
-        0.55,
-        0.78
+        0.35,
+        0.48,
+        0.79
       ],
-      "voiceover": "So, now we learnt how to give a colleague a split. Key points to remember. Agree the share with your colleague first. Set the split before the Opportunity is Won. After that, only the General Manager can change it.",
+      "voiceover": "So, now we learnt how to give a revenue share on an opportunity to a team mate using split. Key points to remember. Agree the share with your team mate first. Setup the share using split feature on the Opportunity. Please do it before the Opportunity is marked as Won. Once it is marked as Won, only the General Manager can change it.",
       "pad_after": 0.55
     }
   ]

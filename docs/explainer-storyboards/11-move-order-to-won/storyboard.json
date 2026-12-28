@@ -1,0 +1,998 @@
+{
+  "id": "11-move-order-to-won",
+  "title": "Mark an Opportunity Won",
+  "footer_label": "Move an Opportunity: Order to Won",
+  "output_filename": "11-Move-Order-To-Won-enIN.mp4",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+12%",
+  "source_size": [
+    780,
+    1688
+  ],
+  "scenes": [
+    {
+      "id": "00_intro",
+      "kind": "intro",
+      "kicker": "Cabio Sales OS",
+      "title": "Mark an Opportunity Won",
+      "body": "For Sales Staff and Managers",
+      "voiceover": "In this video, we will see how to take an Opportunity from Order, to Delivery and Installation, then Payment Pending, and finally mark it as Won."
+    },
+    {
+      "id": "01_why",
+      "kind": "why",
+      "kicker": "THE IDEA",
+      "title": "Won means fully paid",
+      "bullets": [
+        "The PO is not the finish line",
+        "Deliver, install, collect payment",
+        "Then mark it Won"
+      ],
+      "voiceover": "Getting the PO is not the finish line. The machine has to be delivered and installed, and the full payment collected. Only then is the Opportunity Won."
+    },
+    {
+      "id": "02_overview_order",
+      "kind": "app",
+      "kicker": "1 · OPEN THE OPPORTUNITY",
+      "title": "At Order, tap Edit",
+      "screenshot": "01_overview_order.png",
+      "voiceover": "This Opportunity is at the Order stage, and the PO has now arrived. On the Overview tab, tap Edit.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.186,
+          "end_frac": 0.652,
+          "boxes": [
+            [
+              124,
+              256,
+              338,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.652,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              656,
+              718,
+              756
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          532,
+          862
+        ],
+        "end_pt": [
+          642,
+          712
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03a_open_stage",
+      "kind": "app",
+      "kicker": "2 · TO DELIVERY & INSTALLATION",
+      "title": "Open the Stage list",
+      "screenshot": "02_edit_open.png",
+      "voiceover": "Open the Stage list,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          103,
+          590
+        ],
+        "end_pt": [
+          213,
+          440
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "03b_pick_delivery",
+      "kind": "app",
+      "kicker": "2 · TO DELIVERY & INSTALLATION",
+      "title": "Pick the new stage",
+      "screenshot": "03_stage_list.png",
+      "voiceover": "and pick Delivery and Installation.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              20,
+              1144,
+              419,
+              1276
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5,
+      "tap": {
+        "start_pt": [
+          109,
+          1366
+        ],
+        "end_pt": [
+          219,
+          1216
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "04a_po_empty",
+      "kind": "app",
+      "kicker": "2 · TO DELIVERY & INSTALLATION",
+      "title": "Fill the PO details",
+      "screenshot": "04b_po_empty.png",
+      "voiceover": "Now fill in the PO Number, and the PO Date.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.324,
+          "end_frac": 0.647,
+          "boxes": [
+            [
+              36,
+              1246,
+              744,
+              1362
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.647,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              1358,
+              744,
+              1474
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3
+    },
+    {
+      "id": "04b_po_filled",
+      "kind": "app",
+      "kicker": "2 · TO DELIVERY & INSTALLATION",
+      "title": "Both filled? Tap Save",
+      "screenshot": "04_edit_delivery.png",
+      "voiceover": "Both are needed for this stage. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.618,
+          "boxes": [
+            [
+              36,
+              1246,
+              744,
+              1474
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.618,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "05_why_delivery",
+      "kind": "app",
+      "kicker": "3 · WHY THIS CHANGE?",
+      "title": "Say why it moved",
+      "screenshot": "05_why_delivery.png",
+      "voiceover": "As before, say why: the PO was received, and delivery is being arranged. Then tap Follow up.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.161,
+          "end_frac": 0.732,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.732,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              224,
+              272,
+              488,
+              379
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.22,
+      "tap": {
+        "start_pt": [
+          246,
+          481
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "06_follow_up_delivery",
+      "kind": "app",
+      "kicker": "4 · FOLLOW UP",
+      "title": "Next: the installation",
+      "screenshot": "06_follow_up_delivery.png",
+      "voiceover": "The next step is to complete the installation. Set its due date, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.525,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.525,
+          "end_frac": 0.757,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.757,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07a_overview_delivery",
+      "kind": "app",
+      "kicker": "5 · NOW DELIVERY & INSTALLATION",
+      "title": "See the PO details",
+      "screenshot": "07_overview_delivery.png",
+      "voiceover": "The PO details are now on the Overview tab. Tap Activity.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.041,
+          "end_frac": 0.638,
+          "boxes": [
+            [
+              392,
+              922,
+              568,
+              1022
+            ],
+            [
+              60,
+              1028,
+              228,
+              1130
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.638,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              284,
+              560,
+              500,
+              672
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          282,
+          772
+        ],
+        "end_pt": [
+          392,
+          622
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07b_activity",
+      "kind": "app",
+      "kicker": "5 · NOW DELIVERY & INSTALLATION",
+      "title": "Your note is saved",
+      "screenshot": "07b_activity_delivery.png",
+      "voiceover": "Your note is saved here, with the date and your name. Now tap Next Actions.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.608,
+          "boxes": [
+            [
+              20,
+              784,
+              760,
+              1068
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.608,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              492,
+              560,
+              752,
+              672
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          512,
+          772
+        ],
+        "end_pt": [
+          622,
+          622
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "07c_next_actions",
+      "kind": "app",
+      "kicker": "5 · NOW DELIVERY & INSTALLATION",
+      "title": "Your new next step",
+      "screenshot": "07c_next_actions_delivery.png",
+      "voiceover": "The old one is closed, and the installation is the new next step.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              20,
+              828,
+              760,
+              1118
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.5
+    },
+    {
+      "id": "07d_overview_again",
+      "kind": "app",
+      "kicker": "5 · NOW DELIVERY & INSTALLATION",
+      "title": "Once installed, tap Edit",
+      "screenshot": "07_overview_delivery.png",
+      "voiceover": "Go back to Overview. When the machine is delivered and installed, tap Edit again.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.351,
+          "boxes": [
+            [
+              20,
+              560,
+              292,
+              672
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.701,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              718,
+              718,
+              818
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          532,
+          924
+        ],
+        "end_pt": [
+          642,
+          774
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08a_open_stage",
+      "kind": "app",
+      "kicker": "6 · TO PAYMENT PENDING",
+      "title": "Change the Stage again",
+      "screenshot": "08a_edit_open.png",
+      "voiceover": "Change the Stage to Payment Pending.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.217,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          103,
+          590
+        ],
+        "end_pt": [
+          213,
+          440
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08b_pick_payment",
+      "kind": "app",
+      "kicker": "6 · TO PAYMENT PENDING",
+      "title": "Pick Payment Pending",
+      "screenshot": "08c_stage_list.png",
+      "voiceover": "This tells everyone that delivery and installation are done.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              20,
+              1240,
+              419,
+              1372
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          109,
+          1462
+        ],
+        "end_pt": [
+          219,
+          1312
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "08c_save_payment",
+      "kind": "app",
+      "kicker": "6 · TO PAYMENT PENDING",
+      "title": "Now tap Save",
+      "screenshot": "08_edit_payment.png",
+      "voiceover": "Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ],
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.9,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "09_why_payment",
+      "kind": "app",
+      "kicker": "7 · WHY THIS CHANGE?",
+      "title": "Say why again",
+      "screenshot": "09_why_payment.png",
+      "voiceover": "Say why: the machine was installed, and the staff were trained. Then tap Follow up.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.065,
+          "end_frac": 0.681,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.681,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              224,
+              272,
+              488,
+              379
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          246,
+          481
+        ],
+        "end_pt": [
+          356,
+          331
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "10_follow_up_payment",
+      "kind": "app",
+      "kicker": "8 · FOLLOW UP",
+      "title": "Next: the full payment",
+      "screenshot": "10_follow_up_payment.png",
+      "voiceover": "The next step is to collect the full payment. Set its due date, and tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.516,
+          "boxes": [
+            [
+              36,
+              375,
+              744,
+              491
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.516,
+          "end_frac": 0.752,
+          "boxes": [
+            [
+              36,
+              487,
+              744,
+              603
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.752,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "11_overview_payment",
+      "kind": "app",
+      "kicker": "9 · FULL PAYMENT RECEIVED",
+      "title": "All paid? Tap Edit",
+      "screenshot": "11_overview_payment.png",
+      "voiceover": "An advance or a part payment is not enough. When the full payment is received, tap Edit.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.769,
+          "boxes": [
+            [
+              124,
+              256,
+              474,
+              324
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.769,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              566,
+              718,
+              718,
+              818
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          532,
+          924
+        ],
+        "end_pt": [
+          642,
+          774
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "12a_open_status",
+      "kind": "app",
+      "kicker": "10 · MARK IT WON",
+      "title": "Open the Status list",
+      "screenshot": "12a_edit_open.png",
+      "voiceover": "This time, leave the Stage as it is. Open the Status list,",
+      "timed_boxes": [
+        {
+          "start_frac": 0.183,
+          "end_frac": 0.611,
+          "boxes": [
+            [
+              36,
+              376,
+              390,
+              492
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.611,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              390,
+              376,
+              744,
+              492
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          457,
+          590
+        ],
+        "end_pt": [
+          567,
+          440
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "12b_pick_won",
+      "kind": "app",
+      "kicker": "10 · MARK IT WON",
+      "title": "Pick Won",
+      "screenshot": "12_status_list.png",
+      "voiceover": "and pick Won.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              390,
+              856,
+              744,
+              988
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.8,
+      "tap": {
+        "start_pt": [
+          457,
+          1078
+        ],
+        "end_pt": [
+          567,
+          928
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "13a_tick",
+      "kind": "app",
+      "kicker": "10 · MARK IT WON",
+      "title": "Confirm the full payment",
+      "screenshot": "13a_won_picked.png",
+      "voiceover": "Tick, I confirm full payment has been received.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              40,
+              514,
+              686,
+              634
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          20,
+          730
+        ],
+        "end_pt": [
+          91,
+          580
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "13b_payment_note",
+      "kind": "app",
+      "kicker": "10 · MARK IT WON",
+      "title": "Add a note, then Save",
+      "screenshot": "13_edit_won.png",
+      "voiceover": "You can add a payment note as well. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.627,
+          "boxes": [
+            [
+              62,
+              622,
+              718,
+              784
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.627,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.4,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "14_why_won",
+      "kind": "app",
+      "kicker": "11 · WHY THIS CHANGE?",
+      "title": "One last note",
+      "screenshot": "14_why_won.png",
+      "voiceover": "Write one last note: the full payment was received. For a Won Opportunity, a follow up is optional. Tap Save.",
+      "timed_boxes": [
+        {
+          "start_frac": 0.0,
+          "end_frac": 0.418,
+          "boxes": [
+            [
+              36,
+              599,
+              744,
+              807
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.418,
+          "end_frac": 0.825,
+          "boxes": [
+            [
+              224,
+              272,
+              467,
+              379
+            ]
+          ]
+        },
+        {
+          "start_frac": 0.825,
+          "end_frac": 1.0,
+          "boxes": [
+            [
+              591,
+              1559,
+              744,
+              1668
+            ]
+          ]
+        }
+      ],
+      "pad_after": 0.3,
+      "tap": {
+        "start_pt": [
+          557,
+          1479
+        ],
+        "end_pt": [
+          667,
+          1619
+        ],
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "id": "16_outcome",
+      "kind": "outcome",
+      "kicker": "BEST PRACTICE",
+      "title": "Things to remember",
+      "bullets": [
+        "Enter the PO Number and PO Date.",
+        "Mark Won only after full payment.",
+        "Check stage and split before Won."
+      ],
+      "voiceover": "The Opportunity is now Won. Key points to remember. Enter the PO Number and PO Date as soon as the PO arrives. Mark it Won only after the full payment. And check the split first, because once it is Won, you can't change the stage or the status, and only the General Manager can change the split."
+    }
+  ],
+  "held_scenes": [
+    {
+      "id": "15_overview_won",
+      "kind": "app",
+      "kicker": "12 · DONE",
+      "title": "The Opportunity is Won",
+      "screenshot": "14_overview_won.png",
+      "voiceover": "Congratulations! The status is now Won, and the Overview tab shows who confirmed the payment, and when."
+    }
+  ]
+}

@@ -102,9 +102,10 @@ about any line older than 14 days (Basheer, 2026-10-16).
   Imaging given out above the SBU target, Critical Care not fully given
   out, Shruthi's plan far above target, ten brands with no target. Detail:
   Progress-Archive 26 Dec.
-- **Haroon** (sent 2026-12-20): is the brand "Electrogenics", not
-  ELECTROSCIENCE, and its exact spelling; is "Murkz" the same machine as
-  BREATHE - i? Detail: Progress-Archive 20 Dec.
+- **Haroon** (sent 2026-12-28; brand name ELECTROGENICS confirmed): is
+  BREATHE - i the "Breath.ei"; do we sell Murk's and the PM 7 monitor;
+  which machine are the SUT and Orchid Opportunities for? Detail:
+  Progress-Archive 28 Dec.
 - **Shruthi and Fazal** (asked 2026-12-26): which taluks each covers in
   Kodagu and Chikkamagaluru. Detail:
   `docs/Zone-Hierarchy-Territory-Data-2026-08.md`, "Update 2026-12-26".

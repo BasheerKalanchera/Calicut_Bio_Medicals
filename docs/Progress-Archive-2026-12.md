@@ -2749,6 +2749,7 @@ activity saved (note "0077 permission check", permanent on Dev).
   The help catch-up plan was handed from Plan & Chore 1 to 2 with Basheer's yes.
 - Opportunity page, Project page and Next Actions help agreed (14 of 24 done). Found while writing it: a
   refused delete on the Documents tab shows no message; in the Backlog.
+
 ## 26 Dec — Preparing the 27 Dec UAT move (Build & Test)
 - Libraries users run updated (`e79968b`), checked on Dev; fresh-install check
   passed. Upload script takes `--env uat` (`f5c0702`); UAT dry run listed six
@@ -2808,6 +2809,116 @@ activity saved (note "0077 permission check", permanent on Dev).
 - `cabio_uat_2026-12-28_0634.dump`, 1,265,828 bytes, 577 entries (27 Dec: 1,269,348 bytes, 575 entries);
   Basheer's yes. 13 Dec dump pruned, 14 kept. Copied to Google Drive (Basheer).
 
+## 28 Dec — Brand ELECTROGENICS: name confirmed, product names asked (Plan & Chore 2)
+- Haroon confirmed the brand name; exact spelling ELECTROGENICS (Basheer, 28 Dec). Replaces ELECTROSCIENCE.
+- Website read (https://electrogenics.co.in/products/): Breath.ei (neonatal CPAP; Bubble CPAP, HFNC), Murk's
+  (T-Piece Resuscitator, a separate product) and Breath.ei PM 7 Series (patient monitor). No "BREATHE - i" or "Murkz" there.
+- `scripts/rename_brand.py` written, not run, not committed. Practice run by default; renames the brand, optionally one model,
+  and rebuilds the product name. No screen can rename a brand or model. The UAT guard stopped the first Dev dry run:
+  the question must name the script.
+- Proposed, not yet agreed: model BREATHE - i becomes Breath.ei, category unchanged; Murk's added on the Product Catalog
+  screen (new category T-Piece Resuscitator); then the product corrected on the SUT and Orchid Opportunities.
+- WhatsApp message sent to Haroon by Basheer (28 Dec; drafted in chat, no file). **Awaited:** (1) is BREATHE - i the
+  Breath.ei, and rename it; (2) does Cabio sell Murk's; (3) which machine the SUT Hospital and Orchid Hospital
+  Opportunities are for; (4) does Cabio sell the PM 7 monitor.
+
+## 28 Dec — Help Pages screen comes first, plan changed (Plan & Chore 2)
+- Basheer: build the Help Pages screen, try the agreed texts in it on Dev, correct, then finish the other texts (help
+  catch-up plan D23; help editor plan D13).
+- New layout (help editor plan D5, Basheer): one list of screens with Edit and Preview, or Add and "No help yet"; writing on
+  its own page, with Preview there too; Add opens with the heading "What this page is for" filled in.
+- The 14 agreed texts load with the build, not only when all 24 are agreed (D9, Basheer). Test plan rewritten: 32 steps,
+  sections A–G; F is Basheer's trial.
+- Not taken: the app suggesting a help text by reading its own code (needs a paid AI service; Basheer didn't pick it up).
+- Product Catalog and User Directory help drafted from the code and shown in chat. Later the same day Basheer
+  approved both for loading as drafts: the first load is now 16 texts, he corrects wording on the Help Pages screen after the
+  E2E, and Plan & Chore copies it into section 7 of the help catch-up plan. **That section holds the copy that counts**; below
+  is the text as first shown.
+- Help text or video (Basheer asked; he remembered help only for screens without a video, no such decision found in the docs):
+  both. My Work and Target & Coverage Planning get a short help pointing to their videos, as a trial; the rest decided after
+  it. 26 texts now, 18 in the first load (help catch-up plan D24).
+- Plan reviewer on the changed Help Pages plan: 5 findings, all confirmed in the code or agreed texts (Audit Log readability;
+  internal note in New Stakeholder; `?` in the shared pop-up; the missed product-change "Why this change?"; load entries in the
+  Audit Log), 6 small ones. Corrections shown to Basheer, waiting for his yes. In full, for the help editor plan and its test plan:
+  1. Audit Log: add `help_page` to `_TABLE_SPECS` in `backend/app/domains/audit/repository.py` (label = title), update
+     `test_audit_log_service.py:146`; `formatField` in `AuditLogScreen.tsx` shows the sections readably, as `work_handover`
+     does; test step 24 checks the name and readable old/new text.
+  2. Loading: leave out every bracketed note standing on its own in section 7 (New Stakeholder has "Removing NPS Score is
+     proposed…"); P7 compares only title, sections and manager box.
+  3. The 8 pop-ups: `?` built once in the shared `components/FormModal.tsx` as an optional help setting: `type="button"`, help
+     panel above the pop-up (drawer 1200, pop-up 1300) and outside the form, focus hold released; test step 27 says "beside
+     the name" (there is no close button there).
+  4. "Why this change?" second version, after a GM/Admin changes products of a Won or Lost Opportunity
+     (`CloseReminderModal.tsx:67-74, 533-559`, opened from `OpportunityDetailScreen.tsx:501-507`): list it in sections 3 (a2)
+     and 6, same help key (the agreed text already covers both); test step as Haroon: open it, `?`, Cancel.
+  5. Audit Log entries from loading: first load goes in before the trigger is switched on, so none; the second load's entries
+     ("Direct database access (no logged-in user)") are expected, say so in section G.
+  Small: (a) outdated references (`AddHospitalModal.tsx` is now `AddCustomerModal.tsx` 212–215; `DemoApp.tsx` 389, 637,
+  1091); (b) New Opportunity opened inside Close Next Action (`CloseReminderModal.tsx:806-818`) added to (a2); (c) joining
+  wrapped lines keeps paragraph breaks and bullets; (d) the "every menu screen is in the list" test excepts Help Pages;
+  (e) help added to BR-ORG-05's list for Marketing Users in the build, with its own router (`main.py:176`); (f) manager box
+  length limit, and Save refused when a section has only a heading or only text (D8).
+  Basheer asked for points 4, 5 and the small ones to be explained (done, 28 Dec); he then refreshed the session without
+  answering yes or no.
+- **Corrections approved and made the same day (Basheer).** Two differ from the list above: point 4, the products version of
+  "Why this change?" gets its own help, not the same key, because one shared text would confuse (help editor plan D14); small
+  point (d), no exception for Help Pages: it goes on its own list and gets its own help, for the Admin (D15). Now 28 texts
+  (help catch-up plan D25): 19 load first, 9 to write after the trial; the list has 37 rows. Test plan: 34 steps (new: 8, New
+  Opportunity from inside Close Next Action; 18, the products version). Not committed.
+- Build message (build steps 1–3, then stop for the trial; Dev only) given to Build & Test by Basheer himself, 28 Dec.
+
+**DRAFT — Product Catalog — Help** (`catalog`)
+
+**What this page is for**
+Every product Cabio sells, in both SBUs. Use it to check a product's details and price, or to open a brochure or video for a customer.
+
+**Finding a product**
+- Type a product, brand or SBU in the search box. The list updates as you type.
+- Press **Imaging** or **Critical Care** to see only that SBU's products, or **All** for both.
+- Press a product to open its page.
+
+**On the product's page**
+- **Product Details**: brand, model, category, type (New Equipment, Refurbished or Accessory) and description.
+- **Prices**: the full price and the lowest price for your role. If a price is missing, it hasn't been entered yet.
+- **Collateral Links**: brochures, videos and images. Press one to open it in a new tab.
+
+**Using a product in an Opportunity**
+- You can look at both SBUs' products, but you can only add products from the Opportunity's own SBU.
+- If you enter a price below your lowest, the Opportunity shows a warning. You can still save.
+
+**Manager box (General Manager and Admin):**
+- **+ Add** creates a product, and **Edit** on its page changes it. If a brand, model or category isn't listed, add it there. Check the spelling first: it can't be corrected on this screen.
+- Each model can have only one active product.
+- **Prices** are in ₹ Lakhs. Fill all three lowest prices or none; they need the Full price too. Each price must be equal to or below the one before it: Full, Rep's, Area Manager's, CEO's, Cost.
+- The first time you enter a product's **Cost**, it is also filled in on its Won sales that had no cost, for the Margin Report.
+- **+ Add Link** adds a brochure, video or image link. Deleting a link can't be undone.
+- **Deactivate** stops a product being picked for new Opportunity lines and marketing leads. Those already using it carry on as before, and you see how many there are before you confirm.
+- **Show inactive** lists deactivated products. **Reactivate** brings one back, unless the same model already has another active product.
+
+**DRAFT — User Directory — Help** (`users`; Admin and General Manager only; no manager box)
+
+**What this page is for**
+Everyone who uses Sales OS, with their role, SBU, zones and manager. These decide what each person can see and do, so keep them correct.
+
+**Adding or changing a person**
+- **Add User** creates a person. Their sign-in must be created in Supabase first; paste its ID in **Supabase User UUID**.
+- Press a person's name to change their details.
+- **SBU** is needed for everyone except Admin, General Manager and Marketing User.
+- **Zone** is the person's main zone. Use **+ Add another zone** if they cover more than one.
+- **Manager** must be from the same SBU, or an Admin or General Manager.
+- Before you change someone's SBU, move their open Opportunities to a person in the old SBU. The app doesn't check this for you.
+
+**Handing over work**
+- Press 📤 on the person's row when they are leaving, or when a colleague is taking over their work.
+- Choose who takes it, and untick anything that should stay. Check the blue box, then press **Move**. There is no undo.
+- Open Opportunities, projects, marketing leads and next actions can move. Past visits and calls, Won and Lost Opportunities, completed projects and targets stay with the person.
+- Work can't move to someone in the other SBU, but an Admin or General Manager can take work from both.
+
+**When someone leaves**
+- Hand over their work first. Deactivating doesn't move it.
+- Press 🚫 to deactivate. They can't sign in or be picked for new work. You see their open work before you confirm.
+- **Show Inactive** lists deactivated people. Press ↩️ to bring one back; it happens at once.
+
 ## 28 Dec — Weekly Harness review, rule 59 done (Plan & Chore 1)
 - Review (tracker, "Reviews" 28 Dec line): commit check left off, decision about 4 Jan (Basheer); P104 and P119 marked
   built; per-message reminder now says to name the exact script when asking to touch UAT.
@@ -2832,6 +2943,14 @@ activity saved (note "0077 permission check", permanent on Dev).
   open work left; the 206 meetings and 49 calls stay in Ravi's name. Om has Ravi's four zones added. Om now holds 375 open
   next actions, 191 due today or overdue, with 33 places holding more than one; Jan–Mar target ₹55 L set, no plan yet.
   Ravi's login still active.
+
+## 2026-12-28 — Video 10, wording and "orange" (Plan & Chore 2)
+- Basheer's storyboard edits built: opening line says "team mate"; the "Share the credit fairly" card cut to one bullet, the ₹25 lakh example dropped. "Amber" was mispronounced; from six samples he chose the word "orange" (the total on the screen is orange). Two slips fixed with his yes: "team mates helps", "pick your team mate". Then his longer line on "Open the Splits tab" (40 % shared with Fahad), highlights re-timed, and a missing screen added: "+ Add Contributor" being pressed for Demo Rep at 60 (new scene `04b_self_add`). Captured on Dev as Demo Rep, then Cancel; nothing saved, the split still reads 60/40 after a refresh. Last, the "Fahad now shares the credit" screen now says the amounts (Fahad ₹10 lakh, you ₹15 lakh of ₹25 lakh; wording agreed with Basheer). First and last cards reworded by him ("revenue share", "team mate"). He spotted that the names list was open before the dropdown was pressed: two screens added, captured on Dev without saving (`03b_open_list`, form with the list closed; `05b_pick_fahad`, Fahad picked from the list); split still 60/40 afterwards. Draft MP4 2 min 6 s, 14 scenes; approved by Basheer 28 Dec and copied to `Desktop\Cabio\Explainers`. Lesson for later videos: capture every press as its own screen (dropdown closed, list open, form filled, result).
+
+## 2026-12-28 — Video 11, Order to Won: draft built, not yet marked Won (Plan & Chore 2)
+- Basheer agreed the script and asked for the video without the Won step first, since saved activities can't be redone.
+- Dev, as Demo Rep, on "SonoScape ultrasound for the new wing" (Demo Hospital, Mangaluru): save 1 to Delivery & Installation (PO-2026-118, PO Date 24 Dec 2026; Visit; next action "Complete the installation", 11 Jan 2027); save 2 to Payment Pending (Visit; next action "Collect the full payment", 25 Jan 2027). The Won form was filled for screenshots and cancelled; the app still shows Payment Pending, Active, 9 activities.
+- Basheer liked the first cut (22 scenes, 2 min 17 s). On his yes, the Activity and Next Actions tabs were added after save 1, and "Then tap Follow up" at Payment Pending: 25 scenes, 2 min 34 s, new frames checked. Decided the same day (Basheer): don't mark it Won on Dev, so the Won screens can be captured again later; the key points card opens with "The Opportunity is now Won." and the last screen (`15_overview_won`) stays in the storyboard's `held_scenes`, unused.
 
 ## 28 Dec — Help wording in living docs, People changes guide (Plan & Chore 1)
 - The built-in help file went in `2e46fcd`. Reworded the two living places that still sent the reader to it: the Backlog's
