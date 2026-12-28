@@ -23,10 +23,14 @@ session edits this note._
 - Step 1 applied to Dev (`alembic current` = 0078, 19 rows, rights only for
   `cabio_app`, schema regenerated). 2096 tests pass, 10 skipped, ruff clean.
   Committed and pushed: `9272503` (partial checkpoint).
-- Step 2 (screens) built 28 Dec, commit awaiting Basheer's yes: tsc clean,
-  130 tests pass, lint 0 errors. Not yet seen in a browser.
-- Next: check in before step 3 (load `cabio-e2e-testing`; `/code-review` high
-  on steps 1-2, neither reviewed yet; test plan sections A-E).
+- Step 2 (screens) built 28 Dec, committed and pushed `2e46fcd` (partial
+  checkpoint): tsc clean, 130 tests pass, lint 0 errors. Not yet seen in a
+  browser.
+- Step 3 started: `/code-review` high on `9272503`+`2e46fcd` done; its five
+  code findings and three follow-ups fixed (135 frontend, 2097 backend tests
+  pass). `fix:` commit awaiting Basheer's yes. Note to Plan & Chore (docs
+  still naming `helpContent.tsx`) shown with it.
+- Next: restart Dev backend, then test plan sections A-E.
 - Plan & Chore's uncommitted docs are not to be staged. Only steps 1-3, then
   Basheer's trial; no step 5; nothing to UAT.
 

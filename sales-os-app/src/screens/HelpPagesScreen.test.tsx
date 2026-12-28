@@ -3,9 +3,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HelpPagesScreen from "./HelpPagesScreen";
-import { saveHelpPage } from "../services/helpPages";
+import { listHelpPages, saveHelpPage } from "../services/helpPages";
 import { getNavSections, MARKETING_NAV_SECTIONS } from "../utils/navSections";
 import { HELP_SCREEN_GROUPS, POPUP_SCREENS } from "../utils/helpScreens";
 
@@ -59,7 +59,7 @@ describe("Help Pages screen list", () => {
     const user = userEvent.setup();
     open();
     await user.click(await screen.findByRole("button", { name: "Add help: Insights Dashboard" }));
-    expect((screen.getByLabelText("Title") as HTMLInputElement).value).toBe("Insights Dashboard — Help");
+    expect(((await screen.findByLabelText("Title")) as HTMLInputElement).value).toBe("Insights Dashboard — Help");
     expect((screen.getByLabelText("Heading") as HTMLInputElement).value).toBe("What this page is for");
 
     fireEvent.change(screen.getByLabelText("Text"), { target: { value: "Numbers at a glance." } });
@@ -75,4 +75,62 @@ describe("Help Pages screen list", () => {
       manager_note: null,
     });
   }, 20000); // a whole screen with MUI fields is slow to drive in jsdom
+
+  it("edits the help as it stands now, not as the app first loaded it", async () => {
+    const user = userEvent.setup();
+    open();
+    await screen.findByTestId("help-row-customers");
+    vi.mocked(listHelpPages).mockResolvedValueOnce([
+      { view_id: "customers", title: "Rewritten since", sections: [{ heading: "H", body: "B" }], manager_note: null },
+    ]);
+    await user.click(row("customers").getByRole("button", { name: "Edit help: Account Management" }));
+    expect(((await screen.findByLabelText("Title")) as HTMLInputElement).value).toBe("Rewritten since");
+  }, 20000);
+
+  it("does not open old help when it cannot be re-read, and keeps the list", async () => {
+    const user = userEvent.setup();
+    open();
+    await screen.findByTestId("help-row-customers");
+    vi.mocked(listHelpPages).mockRejectedValueOnce(new Error("offline"));
+    await user.click(row("customers").getByRole("button", { name: "Edit help: Account Management" }));
+    expect(await screen.findByText(/could not be opened/)).toBeTruthy();
+    expect(screen.queryByLabelText("Title")).toBeNull();
+    expect(screen.getByTestId("help-row-customers")).toBeTruthy();
+  }, 20000);
+
+  it("warns once if the help changed while the draft was open, then saves", async () => {
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole("button", { name: "Edit help: Account Management" }));
+    await screen.findByLabelText("Title");
+    const theirs = [{ view_id: "customers", title: "Theirs", sections: [{ heading: "H", body: "B" }], manager_note: null }];
+    vi.mocked(listHelpPages).mockResolvedValueOnce(theirs).mockResolvedValueOnce(theirs);
+
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText(/Someone else has changed this help/)).toBeTruthy();
+    expect(saveHelpPage).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await vi.waitFor(() => expect(saveHelpPage).toHaveBeenCalledTimes(1));
+  }, 20000);
+
+  it("fails with a message when there is no connection, instead of waiting", async () => {
+    const user = userEvent.setup();
+    open();
+    await screen.findByTestId("help-row-customers");
+    onlineManager.setOnline(false);
+    vi.mocked(listHelpPages).mockRejectedValueOnce(new Error("offline"));
+    await user.click(row("customers").getByRole("button", { name: "Edit help: Account Management" }));
+    expect(await screen.findByText(/could not be opened/)).toBeTruthy();
+    onlineManager.setOnline(true);
+  }, 20000);
+
+  it("locks the page while a save is running", async () => {
+    const user = userEvent.setup();
+    vi.mocked(saveHelpPage).mockImplementationOnce(() => new Promise(() => {}));
+    open();
+    await user.click(await screen.findByRole("button", { name: "Edit help: Account Management" }));
+    await user.click(await screen.findByRole("button", { name: "Save" }));
+    expect((screen.getByRole("group") as HTMLFieldSetElement).disabled).toBe(true);
+  }, 20000);
 });

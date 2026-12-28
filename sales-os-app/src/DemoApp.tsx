@@ -767,11 +767,11 @@ export default function DemoApp() {
             <AuditLogScreen onSelectOpportunity={handleSelectOpportunity} onSelectAccount={handleSelectAccount} />
           </Box>
 
-          {/* Help Pages — Admin/GM only; mounted only while open, so it always
-              starts on the list. */}
-          {view === "helpPages" && (
-            <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-              <HelpPagesScreen />
+          {/* Help Pages — Admin/GM only; hidden when not active, so half-written
+              help is still there after a look at another screen. */}
+          {ADMIN_ROLES.has((userProfile as { role_name?: string } | null)?.role_name ?? "") && (
+            <Box sx={{ flex: 1, overflow: "hidden", display: view === "helpPages" ? "flex" : "none", flexDirection: "column" }}>
+              <HelpPagesScreen active={view === "helpPages"} />
             </Box>
           )}
 

@@ -2,7 +2,9 @@
 
 import uuid
 
-from app.core.exceptions import AuthorizationError, ValidationError
+from sqlalchemy.exc import IntegrityError
+
+from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
 from app.domains.help.models import HelpPage
 from app.domains.help.repository import HelpPageRepository
 from app.domains.help.schemas import HelpPageSave
@@ -72,16 +74,23 @@ class HelpPageService:
 
         page = self.repository.get_by_view_id(view_id)
         if page is None:
-            return self.repository.create(
-                HelpPage(
-                    view_id=view_id,
-                    title=title,
-                    sections=sections,
-                    manager_note=manager_note,
-                    created_by=user_id,
-                    updated_by=user_id,
+            try:
+                return self.repository.create(
+                    HelpPage(
+                        view_id=view_id,
+                        title=title,
+                        sections=sections,
+                        manager_note=manager_note,
+                        created_by=user_id,
+                        updated_by=user_id,
+                    )
                 )
-            )
+            except IntegrityError as exc:
+                # Another save added this screen's help between the read and the insert.
+                raise ConflictError(
+                    "Someone else has just saved help for this screen. "
+                    "Copy your text, go back to the list and open it again."
+                ) from exc
         # A save that changes nothing writes nothing, so the Audit Log stays quiet.
         if (page.title, page.sections, page.manager_note) != (title, sections, manager_note):
             page.title, page.sections, page.manager_note = title, sections, manager_note

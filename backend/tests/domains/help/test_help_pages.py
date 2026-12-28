@@ -12,9 +12,10 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.exc import IntegrityError
 
 from app.api.dependencies import get_current_user
-from app.core.exceptions import AuthorizationError, ValidationError
+from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
 from app.db.session import get_db
 from app.domains.audit.repository import _TABLE_SPECS, AuditLogRepository
 from app.domains.help.models import HelpPage
@@ -133,6 +134,14 @@ def test_unchanged_save_writes_nothing():
     service, repo = _service(existing)
     _save(service, _data())
     repo.update.assert_not_called()
+
+
+def test_two_first_saves_at_once_give_a_readable_message():
+    service, repo = _service()
+    repo.create.side_effect = IntegrityError("insert", {}, Exception("duplicate key"))
+    with pytest.raises(ConflictError) as refused:
+        _save(service, _data())
+    assert refused.value.message.startswith("Someone else has just saved help for this screen.")
 
 
 def test_audit_log_names_the_page():
