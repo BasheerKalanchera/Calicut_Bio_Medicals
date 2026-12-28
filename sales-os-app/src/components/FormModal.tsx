@@ -9,6 +9,7 @@ import {
   Alert,
 } from "@mui/material";
 import useIsPhone from "../hooks/useIsPhone";
+import FormHelp from "./FormHelp";
 import { SilentModalError } from "../lib/formErrors";
 
 // A half-filled date box reads as "no date" to its screen, so saving would blank
@@ -56,6 +57,8 @@ interface FormModalProps {
   // Greys out only the main (submit) button -- Cancel stays usable. For a pop-up
   // that must show something first (e.g. the Product Deactivate counts).
   submitDisabled?: boolean;
+  // A help_page view_id: puts a `?` in the title bar once that help exists.
+  helpKey?: string;
 }
 
 export default function FormModal({
@@ -70,7 +73,9 @@ export default function FormModal({
   secondaryAction,
   busy = false,
   submitDisabled = false,
+  helpKey,
 }: FormModalProps) {
+  const [helpOpen, setHelpOpen] = useState(false);
   const [submittingSelf, setSubmitting] = useState(false);
   const submitting = submittingSelf || busy;
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +84,7 @@ export default function FormModal({
 
   useEffect(() => {
     if (isOpen) setError(null);
+    else setHelpOpen(false);
   }, [isOpen]);
 
   // Blocks a second press that lands before the re-render disabling the
@@ -122,9 +128,13 @@ export default function FormModal({
       fullWidth
       fullScreen={phone}
       maxWidth={false}
-      disableEnforceFocus={disableEnforceFocus}
+      // The help panel needs the focus while it is open over this pop-up.
+      disableEnforceFocus={disableEnforceFocus || helpOpen}
       slotProps={{ paper: { sx: { maxWidth: phone ? "none" : maxWidth } } }}
     >
+      {helpKey && (
+        <FormHelp helpKey={helpKey} isOpen={helpOpen} onOpen={() => setHelpOpen(true)} onClose={() => setHelpOpen(false)} />
+      )}
       <Box
         component="form"
         ref={formRef}
@@ -159,7 +169,7 @@ export default function FormModal({
         // a full-screen phone pop-up, so the buttons sit at the bottom.
         sx={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0, overflow: "hidden" }}
       >
-        <DialogTitle component="h3">{title}</DialogTitle>
+        <DialogTitle component="h3" sx={helpKey ? { pr: 8 } : undefined}>{title}</DialogTitle>
         {error && (
           // Deliberately outside DialogContent -- a sibling flex item, not part of the
           // scrollable fields area, so the error stays visible without scrolling up to it.

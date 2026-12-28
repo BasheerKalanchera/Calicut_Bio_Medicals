@@ -440,7 +440,7 @@ export default function QuickLeadModal({
 
   return (
     <>
-      <FormModal isOpen={isOpen} onClose={closeForm} title="New Opportunity" onSubmit={handleSubmit} submitLabel="Create" disableEnforceFocus={showItemsModal || showAddCustomer || showFirstActivity}>
+      <FormModal isOpen={isOpen} onClose={closeForm} title="New Opportunity" helpKey="popup_newOpportunity" onSubmit={handleSubmit} submitLabel="Create" disableEnforceFocus={showItemsModal || showAddCustomer || showFirstActivity}>
         {(marketingLeadContextNote || marketingLeadEventName || marketingLeadSourceName) && (
           <Box sx={{ p: 1.5, borderRadius: "0.75rem", bgcolor: "green.50", border: 1, borderColor: "green.200" }}>
             <Typography sx={{ typography: "tiny", fontWeight: 900, color: "green.600",textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.5 }}>

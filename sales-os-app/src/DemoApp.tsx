@@ -14,7 +14,9 @@ import Customer360Screen from "./screens/Customer360Screen";
 import ProductCatalogScreen from "./screens/ProductCatalogScreen";
 import ProjectDirectoryScreen from "./screens/ProjectDirectoryScreen";
 import HelpDrawer from "./components/HelpDrawer";
-import { HELP_CONTENT } from "./utils/helpContent";
+import HelpPagesScreen from "./screens/HelpPagesScreen";
+import useHelpPages from "./hooks/useHelpPages";
+import { getNavSections, MARKETING_NAV_SECTIONS } from "./utils/navSections";
 import OpportunityPipelineScreen from "./screens/OpportunityPipelineScreen";
 import OpportunityDetailScreen from "./screens/OpportunityDetailScreen";
 import NextActionsScreen from "./screens/NextActionsScreen";
@@ -51,96 +53,6 @@ const MARKETING_ROLE = "Marketing User";
 
 const SIDEBAR_COLLAPSE_STORAGE_KEY = "cabio_sidebar_collapsed_sections";
 const DEFAULT_COLLAPSED_NAV_SECTIONS: Record<string, boolean> = { REPORTS: true, ADMINISTRATION: true };
-
-// Product Catalog sits in a different nav section depending on the role:
-// Admin/GM manage it (Administration, alongside the other admin screens),
-// everyone else only browses it (Sales Execution, a day-to-day activity) --
-// see getNavSections below.
-const CATALOG_NAV_ITEM = { id: "catalog", label: "Product Catalog", icon: "📦" };
-// Always the last item under Sales Execution (Training Videos plan D12).
-const TRAINING_VIDEOS_NAV_ITEM = { id: "trainingVideos", label: "Training Videos", icon: "🎬" };
-
-const SALES_EXECUTION_ITEMS = [
-  // Weekly Follow-up plan D19: first on the menu. Marketing Users have
-  // their own menu (MARKETING_NAV_SECTIONS) and don't get it.
-  { id: "myWork",        label: "My Work",            icon: "🗓️" },
-  { id: "customers",     label: "Account Management", icon: "🏥" },
-  { id: "opportunities", label: "Opportunity Pipeline", icon: "📈" },
-  { id: "marketingLeadQueue", label: "Marketing Lead Queue", icon: "📥" },
-  { id: "nextActions",   label: "Next Actions",       icon: "✅" },
-  { id: "insights", label: "Insights Dashboard", icon: "📊" },
-  { id: "targetPlanning", label: "Target & Coverage Planning", icon: "🎯" },
-];
-
-// Insights-Dashboard-Implementation-Plan.md's Dashboard-vs-Reports split
-// (2026-09-11): a Dashboard is small at-a-glance tiles (Insights, above);
-// a Report is a full standalone screen of specific records -- Daily
-// Activity Report fits this exactly (moved here 2026-09-11, previously
-// sat under Sales Execution before the split existed). No role gate on
-// any of these -- the backend's TEAM_SCOPE_BUILDERS scoping already
-// produces the right per-role slice (a rep sees their own, a manager
-// sees their team's).
-const REPORTS_SECTION = {
-  title: "REPORTS",
-  items: [
-    { id: "dailyActivity", label: "Daily Activity Report", icon: "📋" },
-    { id: "stagnantOpportunities", label: "Stagnant Opportunities", icon: "🥶" },
-    { id: "noActivityCustomers", label: "Customer with No Activity", icon: "💤" },
-    { id: "opportunitiesOnHold", label: "Opportunities On Hold", icon: "⏸️" },
-    { id: "productPerformance", label: "Product Performance", icon: "🏆" },
-    { id: "pipelineReport", label: "Pipeline Report", icon: "🧭" },
-    { id: "salesReport", label: "Sales Report", icon: "💰" },
-    { id: "salesLossReport", label: "Sales Loss Report", icon: "📉" },
-  ],
-};
-
-// Reports only Admin/GM see: cost and margin are theirs alone (Margin Report
-// plan D9).
-const ADMIN_REPORTS_SECTION = {
-  ...REPORTS_SECTION,
-  items: [...REPORTS_SECTION.items, { id: "marginReport", label: "Margin Report", icon: "🧮" }],
-};
-
-// Admin/GM get an Administration section (Product Catalog management, plus
-// the other admin-only screens); every other role never sees this section
-// at all -- it would otherwise show up with only Product Catalog under it,
-// mislabeling a plain browse action as an "Administration" task.
-function getNavSections(isAdmin: boolean) {
-  if (isAdmin) {
-    return [
-      { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, TRAINING_VIDEOS_NAV_ITEM] },
-      ADMIN_REPORTS_SECTION,
-      {
-        title: "ADMINISTRATION",
-        items: [
-          CATALOG_NAV_ITEM,
-          { id: "users",       label: "User Directory",  icon: "👥" },
-          { id: "territories", label: "Territory Map",   icon: "🗺️" },
-          { id: "auditLog",    label: "Audit Log",       icon: "📜" },
-          { id: "rateCustomers", label: "Rate Customers", icon: "⭐" },
-          { id: "brandTargetTracking", label: "Brand Target Tracking", icon: "🏷️" },
-        ],
-      },
-    ];
-  }
-  return [
-    { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, CATALOG_NAV_ITEM, TRAINING_VIDEOS_NAV_ITEM] },
-    REPORTS_SECTION,
-  ];
-}
-
-// Marketing User has zero pipeline visibility (docs/Lead-Management-
-// Implementation-Plan.md) -- rather than adding one nav item to the normal
-// sections above, their whole sidebar is replaced with just this. Every
-// other view (customers, opportunities, catalog, ...) stays unreachable
-// since nothing in their nav links to it -- the always-mounted screens
-// underneath are simply never shown display:flex for this role.
-const MARKETING_NAV_SECTIONS = [
-  {
-    title: "MARKETING",
-    items: [{ id: "marketingLeads", label: "Marketing Leads", icon: "📥" }],
-  },
-];
 
 export default function DemoApp() {
   const { userProfile, signOut } = useAuth();
@@ -387,6 +299,8 @@ export default function DemoApp() {
   // Project 360 is a sub-state of "customers" (Account Management), not its
   // own top-level view -- distinguish it here so Help shows the right topic.
   const helpViewId = view === "customers" && projectDetailMode ? "projectDetail" : view;
+  const { pages: helpPages } = useHelpPages();
+  const helpPage = helpPages[helpViewId];
 
   function handleReviewLoginReminders() {
     const endOfToday = new Date();
@@ -634,7 +548,7 @@ export default function DemoApp() {
                 }}
               />
             )}
-            {HELP_CONTENT[helpViewId] && (
+            {helpPage && (
               <IconButton
                 onClick={() => setShowHelp(true)}
                 aria-label="Help"
@@ -852,6 +766,14 @@ export default function DemoApp() {
           <Box sx={{ flex: 1, overflow: "hidden", display: view === "auditLog" ? "flex" : "none", flexDirection: "column" }}>
             <AuditLogScreen onSelectOpportunity={handleSelectOpportunity} onSelectAccount={handleSelectAccount} />
           </Box>
+
+          {/* Help Pages — Admin/GM only; mounted only while open, so it always
+              starts on the list. */}
+          {view === "helpPages" && (
+            <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <HelpPagesScreen />
+            </Box>
+          )}
 
           {/* Rate Hospitals — always mounted, hidden when not active; nav entry is Admin/GM-gated.
               active gates its query so it doesn't fetch in the background. */}
@@ -1088,7 +1010,7 @@ export default function DemoApp() {
         projectName={projectDetailMode ? selectedProject?.name : undefined}
         currentUserId={(userProfile as any)?.id}
       />
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} viewId={helpViewId} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} page={helpPage} />
     </Box>
   );
 }

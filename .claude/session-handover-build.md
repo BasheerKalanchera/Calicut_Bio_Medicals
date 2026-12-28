@@ -19,7 +19,18 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — UAT move done 27 Dec (plan steps 1-7 and 9); iPhone check open
+## NOW — Help Pages (`docs/In-App-Help-Editor-Implementation-Plan.md`), step 1 (28 Dec)
+- Step 1 applied to Dev (`alembic current` = 0078, 19 rows, rights only for
+  `cabio_app`, schema regenerated). 2096 tests pass, 10 skipped, ruff clean.
+  Committed and pushed: `9272503` (partial checkpoint).
+- Step 2 (screens) built 28 Dec, commit awaiting Basheer's yes: tsc clean,
+  130 tests pass, lint 0 errors. Not yet seen in a browser.
+- Next: check in before step 3 (load `cabio-e2e-testing`; `/code-review` high
+  on steps 1-2, neither reviewed yet; test plan sections A-E).
+- Plan & Chore's uncommitted docs are not to be staged. Only steps 1-3, then
+  Basheer's trial; no step 5; nothing to UAT.
+
+## UAT move done 27 Dec (plan steps 1-7 and 9); iPhone check open
 Plan: `docs/UAT-Promotion-2026-12-27-Plan.md`. Next: (1) a team member with an
 iPhone plays a training video (step 8 / test step 15: full screen, else drop
 `playsInline` there; a stalled connection spins, left as is). Basheer sent
@@ -29,7 +40,8 @@ Manual "Training Videos" section. Before UAT is ever restored: re-run video
 rule (Backlog).
 **"Plan your quarter for Managers" video** (`cc15fab`): on UAT and checked by
 Basheer 27 Dec; records committed and pushed (`5416e67`). Nothing more to do
-on the video; only the iPhone check above is open.
+on the video; only the iPhone check above is open. Wound up 27 Dec: retro and
+this note pushed (`997b082`).
 
 ## Done — Brand year-start question built and pushed (18 Dec)
 - Plan & Chore's small fix (D88) shipped: `3acc2e0`, then wording and red

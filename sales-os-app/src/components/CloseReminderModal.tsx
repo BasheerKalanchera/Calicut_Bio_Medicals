@@ -536,6 +536,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
         isOpen={isOpen}
         onClose={onClose}
         title="Why this change?"
+        helpKey="popup_whyThisChangeProducts"
         onSubmit={handleSubmit}
         submitLabel="Save"
       >
@@ -565,6 +566,7 @@ export default function CloseReminderModal({ isOpen, onClose, reminder: reminder
         isOpen={isOpen}
         onClose={onClose}
         title={firstActivity ? "First activity" : stageChange ? "Why this change?" : "Close Next Action"}
+        helpKey={firstActivity ? "popup_firstActivity" : stageChange ? "popup_whyThisChange" : "popup_closeNextAction"}
         onSubmit={handleSubmit}
         submitLabel={firstActivity ? "Create" : stageChange ? "Save" : "Complete"}
         submitDisabled={!typesLoaded || closingTypes.length === 0}

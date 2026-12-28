@@ -1272,7 +1272,7 @@ export default function Customer360Screen({ accountId, initialAccount = null, on
       </FormModal>
 
       {/* Create Stakeholder */}
-      <FormModal isOpen={showCreateStakeholder} onClose={() => setShowCreateStakeholder(false)} title="New Stakeholder" onSubmit={handleCreateStakeholder} submitLabel="Create">
+      <FormModal isOpen={showCreateStakeholder} onClose={() => setShowCreateStakeholder(false)} title="New Stakeholder" helpKey="popup_newStakeholder" onSubmit={handleCreateStakeholder} submitLabel="Create">
         <TextField label="Name *" value={newSName} onChange={(e) => setNewSName(e.target.value)} placeholder="Enter stakeholder name" autoFocus fullWidth size="small" sx={{ mt: 1.5 }} />
         <TextField label="Designation" value={newSDesignation} onChange={(e) => setNewSDesignation(e.target.value)} placeholder="e.g. Chief Radiologist" fullWidth size="small" />
         <TextField label="Email" type="email" value={newSEmail} onChange={(e) => setNewSEmail(e.target.value)} placeholder="e.g. doctor@hospital.com" fullWidth size="small" />

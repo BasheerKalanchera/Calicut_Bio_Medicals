@@ -77,3 +77,5 @@ export type MarginGroupBy = MarginSummaryResponse["group_by"];
 export type SalesLossRow = components["schemas"]["SalesLossRow"];
 export type SalesLossResponse = components["schemas"]["SalesLossResponse"];
 export type TrainingVideoResponse = components["schemas"]["TrainingVideoResponse"];
+export type HelpPageResponse = components["schemas"]["HelpPageResponse"];
+export type HelpPageSave = components["schemas"]["HelpPageSave"];

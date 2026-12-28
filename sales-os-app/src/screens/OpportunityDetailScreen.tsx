@@ -1924,7 +1924,7 @@ export default function OpportunityDetailScreen({ opportunityId, initialOpportun
       </Box>
 
       {/* Edit Opportunity modal */}
-      <FormModal isOpen={showEditOpp} onClose={closeEdit} title="Edit Opportunity" onSubmit={handleUpdateOpp} disableEnforceFocus={!!changeNoteReminders}>
+      <FormModal isOpen={showEditOpp} onClose={closeEdit} title="Edit Opportunity" helpKey="popup_editOpportunity" onSubmit={handleUpdateOpp} disableEnforceFocus={!!changeNoteReminders}>
         <TextField label="Name *" value={editName} onChange={(e) => setEditName(e.target.value)} autoFocus fullWidth size="small" sx={{ mt: 1.5 }} />
         <TextField select label="Project" value={editProjectId} onChange={(e) => setEditProjectId(e.target.value)} fullWidth size="small" slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}>
           <MenuItem value="">No project</MenuItem>

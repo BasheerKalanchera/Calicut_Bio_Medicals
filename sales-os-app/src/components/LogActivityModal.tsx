@@ -290,6 +290,7 @@ export default function LogActivityModal({
       isOpen={isOpen && !closingReminders}
       onClose={onClose}
       title="Log Activity"
+      helpKey="popup_logActivity"
       onSubmit={handleSubmit}
       submitLabel={mustClose ? "Close next action" : "Log"}
       submitDisabled={!typesLoaded}

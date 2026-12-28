@@ -43,6 +43,7 @@ const TABLE_OPTIONS = [
   { value: "brand", label: "Brand" },
   { value: "model", label: "Model" },
   { value: "category", label: "Category" },
+  { value: "help_page", label: "Help Page" },
 ];
 
 // "What happened" filter and tags (Audit-Trail-Redesign plan, Basheer 2026-09-30).
@@ -121,9 +122,18 @@ function formatHandoverItems(v: unknown): string | null {
   return lines.length > 0 ? lines.join("\n") : "Nothing moved";
 }
 
+// A help page's `sections` field: each heading, then its text as typed.
+function formatHelpSections(v: unknown): string | null {
+  if (!Array.isArray(v)) return null;
+  return (v as { heading?: string; body?: string }[])
+    .map((s) => `${s.heading ?? ""}\n${s.body ?? ""}`)
+    .join("\n\n");
+}
+
 // Readable text for one field of a logged row; falls back to the raw value.
 function formatField(table: string, field: string, v: unknown): string {
   if (table === "work_handover" && field === "items") return formatHandoverItems(v) ?? formatValue(v);
+  if (table === "help_page" && field === "sections") return formatHelpSections(v) ?? formatValue(v);
   return formatValue(v);
 }
 

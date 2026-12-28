@@ -213,6 +213,7 @@ export default function AddCustomerModal({ isOpen, onClose, onCreated, onExistin
         isOpen={isOpen && !isBlocked}
         onClose={handleClose}
         title="New Customer"
+        helpKey="popup_newCustomer"
         onSubmit={handleCreateAccount}
         submitLabel="Create"
         busy={forceSaving}
