@@ -1,6 +1,6 @@
 """
 Help pages: who may save (D1), what is refused (D8), create then change, the
-Audit Log label (D7) and the texts loaded by migrations 0078 and 0079 (D9). Repository
+Audit Log label (D7) and the texts loaded by migrations 0078, 0079 and 0080 (D9). Repository
 is mocked; the table's own write rules are checked on Dev (test plan).
 """
 
@@ -37,6 +37,7 @@ def _migration(name: str):
 
 PAGES = _migration("0078_help_page").PAGES
 AGREED = _migration("0079_help_page_agreed_text").PAGES
+MORE = _migration("0080_help_page_more_texts").PAGES
 
 
 def _service(existing: HelpPage | None = None) -> tuple[HelpPageService, MagicMock]:
@@ -205,7 +206,15 @@ def test_29_agreed_texts_cover_the_first_19():
     assert {p["view_id"] for p in PAGES} <= {p["view_id"] for p in AGREED}
 
 
-@pytest.mark.parametrize("loaded", PAGES + AGREED, ids=[p["view_id"] for p in PAGES + AGREED])
+def test_0080_brings_the_total_to_38():
+    first = {p["view_id"] for p in AGREED}
+    more = {p["view_id"] for p in MORE}
+    assert len(MORE) == len(more) == 11
+    assert more & first == {"insights", "helpPages"}  # Basheer's corrections
+    assert len(first | more) == 38
+
+
+@pytest.mark.parametrize("loaded", PAGES + AGREED + MORE, ids=[p["view_id"] for p in PAGES + AGREED + MORE])
 def test_every_loaded_text_can_be_saved_again_unchanged(loaded):
     service, _ = _service()
     data = HelpPageSave(**{k: loaded[k] for k in ("title", "sections", "manager_note")})
@@ -218,6 +227,6 @@ def test_every_loaded_text_can_be_saved_again_unchanged(loaded):
 
 
 def test_no_working_note_was_loaded():
-    everything = str(PAGES + AGREED)
+    everything = str(PAGES + AGREED + MORE)
     for note in ("Manual checked", "Sources (", "(Added 2026", "Removing NPS Score"):
         assert note not in everything

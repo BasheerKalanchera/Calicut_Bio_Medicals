@@ -1,0 +1,427 @@
+[
+  {
+    "view_id": "insights",
+    "title": "Insights Dashboard — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "How you are doing against your target, and what your open Opportunities are worth. Look here at the start of the week to see where you stand. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "How do I see how I am doing against my target?",
+        "body": "- Open **Target vs Actuals**. It is the first tab.\n- Under **View**, choose **Quarter** or **Year**. Use the arrows to move to another quarter or year.\n- **Target** is the target set for you. **Won (paid)** is what you have won in that period.\n- In the **Quarter** view, **Won %** shows how much of your plan you have won. In the **Year** view, it shows how much of your target so far you have won."
+      },
+      {
+        "heading": "What is the difference between \"PO received\" and \"Won (paid)\"?",
+        "body": "- **PO received** counts Opportunities whose purchase order is dated in that period.\n- **Won (paid)** counts Opportunities marked Won in that period."
+      },
+      {
+        "heading": "Why does it say \"No approved plan\"?",
+        "body": "Your plan for that quarter is not started, still a draft, or was rejected. Open **Target & Coverage Planning** and send it for approval. Once you send it, your plan is counted, even before it is approved."
+      },
+      {
+        "heading": "Why is my purchase order not counted?",
+        "body": "The PO date may be missing. If a note says some Opportunities have no PO date, open yours and fill it in."
+      },
+      {
+        "heading": "How do I see which customers and brands my figures come from?",
+        "body": "- In the **Quarter** view, press your name.\n- **By customer** and **By brand** show what you planned and what you have won.\n- The back arrow takes you back. Names can't be pressed in the **Year** view."
+      },
+      {
+        "heading": "What does the Year view show?",
+        "body": "- The financial year, April to March, added up so far.\n- For 2026-27, counting starts from October–December 2026."
+      },
+      {
+        "heading": "What do the two figures on the Pipeline tab mean?",
+        "body": "- **Active Pipeline Value** is the total value of your Active Opportunities.\n- **Weighted Forecast** also takes the chance of winning into account. ₹10 Lakhs with a 60% chance counts as ₹6 Lakhs.\n- On Hold, Won and Lost Opportunities are not counted."
+      },
+      {
+        "heading": "Can I see the pipeline in another way?",
+        "body": "- Yes. Use the drop-down to group it by Stage, Rep, SBU, Zone, Product or Brand.\n- The bars here can't be pressed. To see the Opportunities behind a bar, open **Pipeline Report**."
+      }
+    ],
+    "manager_note": "- **Target vs Actuals** lists your people under you. Your own row shows the team's Won, with your own beside it. Press a name to see that person's customers and brands.\n- In the Company, SBU and **Your team** rows, **Won %** is always measured against the target, not the plan.\n- If an Opportunity is shared, an Area Manager's total counts only their team members' shares.\n- **Team Activity** shows how many activities each person logged in the last 30 days. Manager Notes are not counted, and a person with none is not listed.\n- **Overdue** shows each person's next actions that are due today or earlier, and their Active Opportunities past the closing date. Press a red figure to open that person's My Work. **Back to Insights** brings you back.\n- On **Overdue**, use **Sort by** to change the order. **Inactive account** means the person can no longer sign in but still has open work.\n- Admin and GM can also choose the **SBU** and see a Company row."
+  },
+  {
+    "view_id": "helpPages",
+    "title": "Help Pages — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Write and change the help people see when they press **?** on a screen. Only Admin and GM can open this page."
+      },
+      {
+        "heading": "How do I change the help for a screen?",
+        "body": "- Find the screen in the list and press **Edit**.\n- Make your changes, then press **Preview** to see how they will look.\n- Press **Save**."
+      },
+      {
+        "heading": "What does \"No help yet\" mean?",
+        "body": "Nobody has written help for that screen. Press **Add** to write it."
+      },
+      {
+        "heading": "How do I add, move or remove a section?",
+        "body": "- Press **Add section** for a new one. It needs both a heading and text.\n- Use **Move up** and **Move down** to change the order.\n- Press **Remove** to take one out."
+      },
+      {
+        "heading": "How will people see the sections?",
+        "body": "- The first section is always open. Use it to say what the screen is for. In Product Catalog (Admin and GM), all sections stay closed, as they come after the general Product Catalog help.\n- The others show only their headings, and open when pressed. So write each heading as a question people would ask."
+      },
+      {
+        "heading": "How do I make words bold or add bullet points?",
+        "body": "- For bold, type two stars before the words and two stars after them.\n- For a bullet point, start the line with a dash and a space."
+      },
+      {
+        "heading": "What is \"Tip for managers\"?",
+        "body": "Extra help for managers. It shows at the end under \"If you're a Manager\". You can leave it blank."
+      },
+      {
+        "heading": "How long can the help be?",
+        "body": "Up to 20 sections. A heading can have 100 characters, and the text of a section 2,000."
+      },
+      {
+        "heading": "How do I leave without saving?",
+        "body": "Press **Cancel** or **Back to the list**. Your changes are not kept."
+      },
+      {
+        "heading": "What if someone else changed the same help?",
+        "body": "You see a warning. Press **Save** again to replace their version with yours, or **Cancel** to keep theirs."
+      },
+      {
+        "heading": "Who sees the help?",
+        "body": "Everyone who can open that screen. Help for screens that only Admin and GM use goes only to them"
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "marketingLeadQueue",
+    "title": "Marketing Lead Queue — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Leads that marketing has passed to you. Turn each one into an Opportunity, or discard it with a reason."
+      },
+      {
+        "heading": "How do I turn a lead into an Opportunity?",
+        "body": "- Press **Convert**. The New Opportunity form opens, with the marketing lead's details in a green box.\n- Fill in the rest and save. The lead is then marked **CONVERTED**.\n- If you close the form without saving, the lead stays in your queue."
+      },
+      {
+        "heading": "What if the lead says \"Unknown account\"?",
+        "body": "Marketing did not choose a customer. Read the note for the name, then choose or add the customer in the New Opportunity form."
+      },
+      {
+        "heading": "When should I discard a lead?",
+        "body": "When it will not be followed up, for example a duplicate. Press **Discard**, type the **Reason** and press **Discard** again. Marketing can see the reason."
+      },
+      {
+        "heading": "Can I undo Convert or Discard?",
+        "body": "No."
+      },
+      {
+        "heading": "How do I ask marketing about a lead?",
+        "body": "Press **Add comment** or **Comments** under the lead, type your message and press **Post**."
+      },
+      {
+        "heading": "Where did my lead go?",
+        "body": "Once you convert or discard it, it moves to **Team Marketing Leads**, lower on the page. If it is not there, a manager may have given it to someone else."
+      },
+      {
+        "heading": "What do the tags mean?",
+        "body": "- **NEW**: the salesperson has not seen it yet.\n- **SEEN**: they have seen it.\n- **CONVERTED**: it is now an Opportunity.\n- **DISCARDED**: it will not be followed up."
+      }
+    ],
+    "manager_note": "- **Team Marketing Leads** also shows your team's leads. You can convert or discard one for them.\n- Press **Reassign** to give a lead to someone else, for example when a person is on leave. They get a notification.\n- An Area Manager can reassign only to people who report to them.\n- Look for leads that stay **NEW** or **SEEN** for many days."
+  },
+  {
+    "view_id": "trainingVideos",
+    "title": "Training Videos — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Short videos that show how to use the app. Names and figures in them are examples only."
+      },
+      {
+        "heading": "How do I watch a video?",
+        "body": "- Press its title and wait for it to load.\n- Press **▶ Play**. It opens in full screen where your phone or browser allows it.\n- Press **Close** to go back to the list."
+      },
+      {
+        "heading": "What if a video doesn't load?",
+        "body": "Check your internet connection and press **Try again**."
+      },
+      {
+        "heading": "Why did the video stop?",
+        "body": "It stops when you leave this page. Open the page again to watch it."
+      }
+    ],
+    "manager_note": "Videos tagged **Managers** are for managers only. Your team does not see them."
+  },
+  {
+    "view_id": "dailyActivity",
+    "title": "Daily Activity Report — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Everything logged for one day: visits, calls, meetings, notes and other activities, with the latest first."
+      },
+      {
+        "heading": "How do I see another day?",
+        "body": "Change the **Date**. The page opens on today."
+      },
+      {
+        "heading": "What does each entry show?",
+        "body": "The type of activity, the time, the customer, the Opportunity or project if there is one, who logged it and what they wrote."
+      },
+      {
+        "heading": "How do I open the customer or Opportunity?",
+        "body": "Press its name."
+      },
+      {
+        "heading": "Why is there \"—\" instead of a customer?",
+        "body": "The activity is not about a customer, for example a training."
+      },
+      {
+        "heading": "Why is my activity not here?",
+        "body": "Check the **Date**. An activity shows under its own date, not the day you typed it in."
+      },
+      {
+        "heading": "Whose activities do I see?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- You also see your team's activities. Choose a name in **Team Member** to see one person's.\n- Admin and GM see everyone's.\n- \"No activity logged on this day.\" for one person may mean leave, or that they have not entered their work yet. Ask before you assume."
+  },
+  {
+    "view_id": "stagnantOpportunities",
+    "title": "Stagnant Opportunities — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Active Opportunities that nobody has visited, called, met or emailed for many days. Use it to decide whom to contact next."
+      },
+      {
+        "heading": "How do I change the number of days?",
+        "body": "Type it in **Not visited for (days)**. It starts at 30."
+      },
+      {
+        "heading": "What takes an Opportunity off this list?",
+        "body": "Logging a visit, call, meeting or email on that Opportunity. A note does not."
+      },
+      {
+        "heading": "I visited the customer. Why is it still here?",
+        "body": "The visit was probably logged on the customer only, or on another Opportunity. Choose the Opportunity when you log an activity."
+      },
+      {
+        "heading": "What does \"last touched\" mean?",
+        "body": "The date of the last visit, call, meeting or email. If there was none, it is the date the Opportunity was created."
+      },
+      {
+        "heading": "What do the colours mean?",
+        "body": "Red means the Opportunity has been idle for at least one and a half times the days you typed. With 30 days, that is 45 or more."
+      },
+      {
+        "heading": "Why is an On Hold Opportunity not here?",
+        "body": "Only Active ones are listed. See Opportunities On Hold."
+      },
+      {
+        "heading": "Whose Opportunities do I see?",
+        "body": "Your own. The longest idle is first. Press one to open it."
+      }
+    ],
+    "manager_note": "- You also see your team's. Use **Rep** to see one person's.\n- Admin and GM see everyone's.\n- For each red one, ask what the next step is. If there is none, consider On Hold or Lost."
+  },
+  {
+    "view_id": "noActivityCustomers",
+    "title": "Customer with No Activity — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Customers in your zones that your SBU has not contacted for 90 days or more, or has never contacted."
+      },
+      {
+        "heading": "What do the two numbers mean?",
+        "body": "- **Gone quiet**: the last contact was 90 or more days ago.\n- **Never contacted**: no contact has been logged yet."
+      },
+      {
+        "heading": "What counts as contact?",
+        "body": "A visit, call, meeting or email logged by anyone in your SBU. A note does not count."
+      },
+      {
+        "heading": "How do I take a customer off the list?",
+        "body": "Contact them and log the visit, call, meeting or email."
+      },
+      {
+        "heading": "Why is a customer here when the other SBU visits them?",
+        "body": "Only your own SBU's contact counts."
+      },
+      {
+        "heading": "What does the table show?",
+        "body": "The last activity and who logged it, the days silent, and how many Active Opportunities and installed assets the customer has. Press the customer's name to open it."
+      },
+      {
+        "heading": "How do I find one customer?",
+        "body": "Type the name in **Search customers...**. If you see the **Zone** box, you can also choose a zone. It includes the smaller zones under it."
+      },
+      {
+        "heading": "Can I change the 90 days?",
+        "body": "No, it is fixed."
+      }
+    ],
+    "manager_note": "- An Area Manager also sees the customers in their team's zones. An SBU Manager sees all zones.\n- Use **Rep** to see the list for one person's zones.\n- For Admin and GM, contact by either SBU counts, unless they choose a **Rep**.\n- Start with customers that have Active Opportunities or installed assets but have gone quiet."
+  },
+  {
+    "view_id": "opportunitiesOnHold",
+    "title": "Opportunities On Hold — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "All Opportunities that are On Hold, why, and when each should restart. The longest on hold is first."
+      },
+      {
+        "heading": "What does each line show?",
+        "body": "The customer, owner, stage, hold reason, the date it should restart (**Reactivates**) and the days on hold."
+      },
+      {
+        "heading": "Does an Opportunity restart by itself on that date?",
+        "body": "No. It stays On Hold until someone changes it."
+      },
+      {
+        "heading": "How do I restart one?",
+        "body": "Press it to open it, then edit it and set **Status** back to Active."
+      },
+      {
+        "heading": "What if the customer needs more time?",
+        "body": "Open the Opportunity, edit it and choose a later **Reactivation Date**."
+      },
+      {
+        "heading": "How do I put an Opportunity On Hold?",
+        "body": "Not from this page. Open the Opportunity and change its **Status**."
+      },
+      {
+        "heading": "Whose Opportunities do I see?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- You also see your team's. Admin and GM see everyone's.\n- Look for lines where the **Reactivates** date has passed. Ask the owner to restart it, choose a new date or mark it Lost."
+  },
+  {
+    "view_id": "territories",
+    "title": "Territory Map — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "The list of zones and the smaller zones inside them. Zones decide where each customer belongs and which area each person covers."
+      },
+      {
+        "heading": "How do I see the smaller zones?",
+        "body": "Press ▶ next to a zone."
+      },
+      {
+        "heading": "How do I see who covers each zone?",
+        "body": "Press **Show Coverage**. Names and roles appear under each zone. Press **Hide Coverage** to remove them."
+      },
+      {
+        "heading": "How do I add a zone?",
+        "body": "- Press ➕ next to the zone it belongs under, or press **Add Zone** and choose the **Parent Zone**.\n- Type the **Zone Name**, choose a **Zone Level** if you use one, and press **Create**.\n- Tick **This is a top-level zone (no parent)** only if it belongs under no other zone."
+      },
+      {
+        "heading": "It says the name already exists. What do I do?",
+        "body": "- If it exists under another zone, this is only a warning. Check that it is not the same place added twice.\n- Two zones under the same parent can't have the same name."
+      },
+      {
+        "heading": "How do I rename or move a zone?",
+        "body": "Press ✏️, change the name or **Parent Zone**, and press **Save**. Moving a zone can change which customers people see."
+      },
+      {
+        "heading": "What happens when I deactivate a zone?",
+        "body": "- Press 🚫. The app shows how many customers and people are in it.\n- They carry on as before, but the zone can't be chosen for anything new.\n- Press ↩️ to bring it back."
+      },
+      {
+        "heading": "Can I delete a zone?",
+        "body": "No. Deactivate it instead."
+      },
+      {
+        "heading": "How do I give a person a zone?",
+        "body": "Do that in User Directory."
+      },
+      {
+        "heading": "When do I press Refresh Territory Visibility?",
+        "body": "Rarely. The app does this itself when you add or move a zone. Press it if someone can't see customers in a zone they hold."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "auditLog",
+    "title": "Audit Log — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Who added, changed or removed something in the app, and when. Use it to find out how a record came to be the way it is."
+      },
+      {
+        "heading": "How do I find a change?",
+        "body": "- Choose the type of record in **All Tables**. Customers are under **Account**.\n- Choose Added, Changed or Removed in **What happened**.\n- Set **From** and **To** for the dates."
+      },
+      {
+        "heading": "How do I read a change?",
+        "body": "Each line shows the old value, an arrow, then the new value in bold. Some field names look technical because they are the app's own names."
+      },
+      {
+        "heading": "How do I see everything in an added or removed record?",
+        "body": "Press **Show all fields** on that entry. The button also shows the number of fields."
+      },
+      {
+        "heading": "How do I open the record?",
+        "body": "Press the name of the customer or Opportunity. Other records can't be opened from here."
+      },
+      {
+        "heading": "What does \"Direct database access (no logged-in user)\" mean?",
+        "body": "The change was not made by someone using the app. It was made directly in the database, for example during a data correction."
+      },
+      {
+        "heading": "Are visits and calls recorded here?",
+        "body": "No. See the Daily Activity Report for those."
+      },
+      {
+        "heading": "Can I undo a change from here?",
+        "body": "No. Open the record and correct it. The correction is also recorded."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "rateCustomers",
+    "title": "Rate Customers — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Rate how much business each customer could bring: High, Medium or Low. The page opens with customers not rated yet."
+      },
+      {
+        "heading": "How do I rate a customer?",
+        "body": "- Choose the rating in **Business Potential**.\n- If you like, write why in **Why this rating?**\n- Press **Save** on that row. Each row is saved separately."
+      },
+      {
+        "heading": "Why did the customer disappear after I saved?",
+        "body": "The list shows only customers not rated yet. Choose **All ratings** in **Rating** to see everyone."
+      },
+      {
+        "heading": "How do I change a rating?",
+        "body": "Choose **All ratings**, search for the customer, change the rating and press **Save**."
+      },
+      {
+        "heading": "How do I find customers in one area?",
+        "body": "Choose a **Zone**. The list shows only customers not rated yet. To see rated ones too, choose **All ratings** in **Rating**."
+      },
+      {
+        "heading": "Who can see the rating?",
+        "body": "Everyone sees the rating. Only Admin and GM see the notes."
+      },
+      {
+        "heading": "What is the rating used for?",
+        "body": "Target planning. If someone plans ₹0 for a rated customer, the app warns them: red for High, yellow for Medium or Low. They can still submit the plan."
+      }
+    ],
+    "manager_note": null
+  }
+]
