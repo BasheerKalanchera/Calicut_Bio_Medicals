@@ -3,11 +3,13 @@
 **Status:** Approved 2026-10-22 (Basheer). Steps 1 and 2 built and on Dev,
 28 Dec 2026 (`9272503`, `2e46fcd`, review fixes `6341b4b`, bullets fix
 `5c624d5`); D16 (`2e13600`, `0fb598b`) and D17 (`43de5ad`) built 29 Dec;
-E2E on Dev under way (Build & Test). Not on UAT.
-**Reviewed up to:** `43de5ad`.
+step 5, all 29 texts loaded on Dev (`dd85e16`, database 0079), 29 Dec;
+the last 9 and two corrections loaded as database 0080 (`5514c23`), 29 Dec;
+E2E on Dev complete, 43 of 43, 29 Dec. Not on UAT.
+**Reviewed up to:** `5514c23`.
 **Changed 2026-12-28 (Basheer):** new layout (D5), 19 of the 28 texts
 loaded from the start (D9), and a trial on Dev before the other texts are
-written (D13). Reaches UAT in its own move, once all 29 texts are loaded
+written (D13). Reaches UAT in its own move, once all the texts are loaded
 (parent plan D15, Basheer, 2026-10-24).
 **Plan review:** architect-reviewer, 2026-12-28, 5 findings and 6 small
 ones, all checked in the code and corrected here with Basheer's yes; D14
@@ -169,7 +171,8 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   & Coverage Planning is back, parent plan D24), plus Training Videos and
   Customer with No Activity. Recount at build.
   **With D16 (2026-12-29): 38 rows; 29 have help and 9 don't after the
-  second load.**
+  second load.** **All 38 have help after the third load (database 0080,
+  parent plan D26, 2026-12-29).**
   Pop-up
   titles "Log Activity", "Close Next Action", "New Opportunity", "New
   Customer" — `LogActivityModal.tsx:292`, `CloseReminderModal.tsx:567`,
@@ -254,11 +257,12 @@ copy that matters; at Production go-live it is copied across from UAT
    says the format is right. *Commit of any fixes.*
 5. **All 29 texts loaded.** Plan & Chore writes the other 9 texts in
    the agreed format; then database update (b) (D9b); Basheer runs it on
-   Dev; test plan section G. *Commit.*
-6. **UAT move** (parent plan step 5), in its own move: both database
+   Dev; test plan section G. *Commit.* Then database update (c), `0080`: the
+   9 screens that had no help, with Basheer's two corrections (2026-12-29).
+6. **UAT move** (parent plan step 5), in its own move: all three database
    updates run on UAT; post-commit checklist.
 
-Steps 1–4 use texts already in section 7; step 5 waits for the other 9.
+Steps 1–4 use texts already in section 7; step 5 waited for the other 9.
 
 ## 3. What could be affected
 

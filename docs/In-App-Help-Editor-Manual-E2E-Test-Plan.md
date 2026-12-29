@@ -13,13 +13,13 @@ below come from the plan (D5, D6, D8). Before the run, Build & Test
 replaces each with the exact words in the built code (P6).
 
 **When each part runs:** sections A–E after the build; section F is
-Basheer's trial, straight after; section G only when all 29 texts are
+Basheer's trial, straight after; section G only when all 38 texts are
 loaded (plan step 5).
 
 **What this test saves on Dev:** help text for Insights Dashboard (new)
 and a one-word change to Opportunity Pipeline's help, changed back in the
 same step. Audit Log entries for these saves stay on Dev permanently.
-Insights Dashboard's test help is replaced when all 29 texts load (G).
+Insights Dashboard's test help is replaced when the agreed texts load (G).
 
 ## Checked against live data
 
@@ -105,7 +105,7 @@ cancelled.
 20. [Complex: cross-role, after reload] As Vivek (private window), reload, open **Insights Dashboard**, press **?**. **Expected:** "Test heading", Refresh in bold, two bullets, and an "If you're a Manager" box with "Test manager tip." — **Pass** 28 Dec (Claude, as Vivek): All as expected.
 21. [Complex: unsaved preview] As Haroon, **Edit** Insights Dashboard, add a section "Second heading" with the text "Second text", move it up, press **Preview**. **Expected:** it shows first. Close, press **Cancel**, then **Preview** on the list. **Expected:** "Second heading" isn't there. — **Pass** 28 Dec (Claude, as Haroon).
 22. [Complex: safety check] As Haroon, **Edit** Insights Dashboard, add a line `<b>not bold</b>` to the text, **Save**. As Vivek, reload, press **?**. **Expected:** the line shows exactly as typed, angle brackets included, not in bold. — **Pass** 28 Dec (Claude, as Vivek): The line shows with its angle brackets, not bold.
-23. [Complex: refusal message] As Haroon, press **Add** on **Audit Log** and press **Save** without typing. **Expected:** refused with "Help needs at least one section with a heading and some text." Fill the text, press **Add section**, give the new section a heading only, **Save**. **Expected:** refused with "Section 2 needs both a heading and some text. Fill in the missing part, or remove the section." **Cancel**; Audit Log still shows **Add** and "No help yet". — **Pass** 28 Dec (Claude, as Haroon): Both messages as written; Audit Log still "No help yet".
+23. [Complex: refusal message] As Haroon, press **Add** on **Audit Log** and press **Save** without typing. **Expected:** refused with "Help needs at least one section with a heading and some text." Fill the text, press **Add section**, give the new section a heading only, **Save**. **Expected:** refused with "Section 2 needs both a heading and some text. Fill in the missing part, or remove the section." **Cancel**; Audit Log still shows **Add** and "No help yet". — **Pass** 28 Dec (Claude, as Haroon): Both messages as written; Audit Log still "No help yet". (From database 0080 every row has help, so this can't be re-run on Audit Log as written.)
 24. [Complex: two-person edit] As Abdul Latheef P, **Edit** Opportunity Pipeline, change one word under Search and filters, **Save**. As Vivek, reload, **?**: the changed word shows. Abdul Latheef changes it back, **Save**; Vivek reloads and sees the original. — **Pass** 28 Dec, with Abdul Latheef P's login only (Basheer: one login is enough): "narrow" changed to "shorten", seen through **?** on Opportunity Pipeline, changed back and saved. Vivek's view of a changed text not checked.
 
 ## E — Audit Log (as Haroon)
@@ -118,14 +118,17 @@ cancelled.
 27. [Complex: phone layout] As Haroon, **Help Pages** at 390, 768 and 1280 px: go down the whole list, open **Preview** on one row, and open **Edit** on Customer 360 down to **Save** and **Cancel**; then open **User Directory**, press **?** and scroll to the end; then the same on **Why this change?** (products), opened as in step 18. **Expected:** nothing runs past the screen; every button can be pressed; long names don't push the buttons out of line. — **Pass** 28 Dec (Claude, as Haroon): Measured in a frame at all three widths, nothing past the screen edge. Products pop-up opened on "test usg oder with Buyback" (Al Shifa Hospital Perinthalmanna) and cancelled; quantity still 1.
 28. [Complex: phone layout] As Vivek, at 390, 768 and 1280 px, press **?** on Account Management, Customer 360, Opportunity Pipeline, Opportunity page, Project page, Next Actions, Product Catalog, My Work and Target & Coverage Planning, and scroll each to the end. On the last two, open **Training Videos** and find each video the help names for Sales Staff. **Expected:** easy to read, bullets lined up, nothing cut off. — **Pass** 28 Dec (Claude, as Vivek): Measured in a frame at all three widths; nothing past the screen. The three videos named for Sales Staff are on Training Videos.
 29. [Complex: phone layout] As Vivek, at 390, 768 and 1280 px, press **?** on each of the 8 pop-ups (opened as in step 6), and scroll each to the end. **Expected:** as step 28; the **?** fits in the title bar beside the name. — **Pass** 28 Dec (Claude, as Vivek): All 8 pop-ups, each opened once and measured at all three widths; all cancelled, nothing saved.
-30. [Complex: Basheer's judgement] For each of the 19 texts, Basheer says: right length or too long; clear or not; anything missing. For My Work and Target & Coverage Planning: is pointing to the video enough, and should other texts get the same line? Layout corrections go to Build & Test. Basheer corrects wording on the **Help Pages** screen; Claude copies the corrected texts into section 7 of the help catch-up plan. **Ends when** Basheer says the format is right for the remaining texts. —
+30. [Complex: Basheer's judgement] For each of the 38 texts, Basheer says: right length or too long; clear or not; anything missing. For My Work and Target & Coverage Planning: is pointing to the video enough, and should other texts get the same line? Layout corrections go to Build & Test. Basheer corrects wording on the **Help Pages** screen; Claude copies the corrected texts into section 7 of the help catch-up plan. **Ends when** Basheer says the format is right for the remaining texts. — **Pass** 29 Dec (Basheer): "All looks good", after one correction on Customer with No Activity (copied into section 7).
 
-## G — All 29 texts loaded (plan step 5)
+## G — All 38 texts loaded (plan step 5)
 
-31. [Complex: read-only DB check] Claude confirms Dev's `alembic current` is the second help migration, the schema doc is regenerated, and all 29 texts match section 7 word for word. The Audit Log now has Help Page entries by "Direct database access (no logged-in user)": expected, they are from this load. —
-32. [Simple] As Haroon, **Help Pages**. **Expected:** 29 rows with **Edit** and **Preview**, 9 with **Add** and "No help yet", 38 in all; Insights Dashboard's **Preview** shows its agreed text, not the step 19 test text; **?** on Help Pages itself shows its own help. —
-33. [Simple] As Vivek, press **?** on Insights Dashboard, Pipeline Report and Product Catalog. **Expected:** each shows its agreed text; **Daily Activity Report** has no **?**. —
-34. [Simple] As Marketing User, **Marketing Leads**, press **?**. **Expected:** the agreed Marketing Leads help. —
+Built: `dd85e16` (database 0079) and database 0080 (the last 9). Restart the
+Dev backend first.
+
+31. [Complex: read-only DB check] Claude confirms Dev's `alembic current` is 0080, the schema doc needs no change (data only), and all 38 texts match section 7 word for word. The Audit Log now has Help Page entries by "Direct database access (no logged-in user)": expected, they are from this load. — **Pass** 29 Dec (Claude): database at 0080; the load only adds data; 38 of 38 texts on Dev match section 7, leaving out two working notes in section 7 that are not part of the text. Audit Log not opened.
+32. [Simple] As Haroon, **Help Pages**. **Expected:** all 38 rows with **Edit** and **Preview**, none with **Add**; Insights Dashboard's **Preview** shows its agreed text, not the step 19 test text; **?** on Help Pages itself shows its own help. — **Pass** 29 Dec (Claude, as Haroon): 38 Edit, 38 Preview, no Add; Insights Dashboard Preview shows the agreed text; Help Pages shows its own help.
+33. [Simple] As Vivek, press **?** on Insights Dashboard, Pipeline Report and Product Catalog. **Expected:** each shows its agreed text; **Daily Activity Report** now has a **?** with its agreed text. — **Pass** 29 Dec (Claude, as Vivek): all four panels opened with the agreed title and opening text; Product Catalog shows no Admin part.
+34. [Simple] As Marketing User, **Marketing Leads**, press **?**. **Expected:** the agreed Marketing Leads help. — **Pass** 29 Dec (Claude, as Marketing User): the panel opens with the agreed title, opening text and questions.
 
 ## H — Product Catalog's Admin and GM help (plan D16, added 2026-12-29)
 

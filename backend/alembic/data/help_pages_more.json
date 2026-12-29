@@ -243,15 +243,11 @@
       },
       {
         "heading": "What counts as contact?",
-        "body": "A visit, call, meeting or email logged by anyone in your SBU. A note does not count."
+        "body": "A visit, call, meeting or email logged by anyone in your SBU. A visit by the other SBU does not count, and neither does a note."
       },
       {
         "heading": "How do I take a customer off the list?",
         "body": "Contact them and log the visit, call, meeting or email."
-      },
-      {
-        "heading": "Why is a customer here when the other SBU visits them?",
-        "body": "Only your own SBU's contact counts."
       },
       {
         "heading": "What does the table show?",
