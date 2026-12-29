@@ -29,7 +29,7 @@ MAX_TITLE = 100
 MAX_HEADING = 100
 MAX_BODY = 2000
 MAX_MANAGER_NOTE = 2000
-MAX_SECTIONS = 12
+MAX_SECTIONS = 20
 
 NOTHING_TO_SAVE = "Help needs at least one section with a heading and some text."
 

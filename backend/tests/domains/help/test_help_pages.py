@@ -1,6 +1,6 @@
 """
 Help pages: who may save (D1), what is refused (D8), create then change, the
-Audit Log label (D7) and the texts loaded by migration 0078 (D9a). Repository
+Audit Log label (D7) and the texts loaded by migrations 0078 and 0079 (D9). Repository
 is mocked; the table's own write rules are checked on Dev (test plan).
 """
 
@@ -27,15 +27,16 @@ from app.main import app
 USER = uuid.uuid4()
 
 
-def _migration():
-    path = Path(__file__).parents[3] / "alembic" / "versions" / "0078_help_page.py"
-    spec = importlib.util.spec_from_file_location("help_page_0078", path)
+def _migration(name: str):
+    path = Path(__file__).parents[3] / "alembic" / "versions" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-PAGES = _migration().PAGES
+PAGES = _migration("0078_help_page").PAGES
+AGREED = _migration("0079_help_page_agreed_text").PAGES
 
 
 def _service(existing: HelpPage | None = None) -> tuple[HelpPageService, MagicMock]:
@@ -104,7 +105,7 @@ def test_wholly_empty_section_is_dropped():
         _data([("h" * 101, "Text")]),
         _data([("Heading", "b" * 2001)]),
         _data(manager_note="m" * 2001),
-        _data([("Heading", "Text")] * 13),
+        _data([("Heading", "Text")] * 21),
     ],
 )
 def test_limits_refused(data):
@@ -199,7 +200,12 @@ def test_19_texts_loaded():
     assert len({p["view_id"] for p in PAGES}) == 19
 
 
-@pytest.mark.parametrize("loaded", PAGES, ids=[p["view_id"] for p in PAGES])
+def test_29_agreed_texts_cover_the_first_19():
+    assert len({p["view_id"] for p in AGREED}) == len(AGREED) == 29
+    assert {p["view_id"] for p in PAGES} <= {p["view_id"] for p in AGREED}
+
+
+@pytest.mark.parametrize("loaded", PAGES + AGREED, ids=[p["view_id"] for p in PAGES + AGREED])
 def test_every_loaded_text_can_be_saved_again_unchanged(loaded):
     service, _ = _service()
     data = HelpPageSave(**{k: loaded[k] for k in ("title", "sections", "manager_note")})
@@ -212,6 +218,6 @@ def test_every_loaded_text_can_be_saved_again_unchanged(loaded):
 
 
 def test_no_working_note_was_loaded():
-    everything = str(PAGES)
+    everything = str(PAGES + AGREED)
     for note in ("Manual checked", "Sources (", "(Added 2026", "Removing NPS Score"):
         assert note not in everything

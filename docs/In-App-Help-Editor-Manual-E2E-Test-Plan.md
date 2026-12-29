@@ -141,7 +141,7 @@ Product Catalog's general help has no manager box (step 4 passed with one).
 
 ## I — One heading at a time (plan D17, added 2026-12-29)
 
-Screen change only, not yet committed; no backend restart needed. Run before
+Built: `43de5ad`. Screen change only; no backend restart needed. Run before
 G. Nothing is saved. From this section on, only the first heading is open
 when the panel opens. Headings below are those seen on Dev in steps 1 and 36.
 

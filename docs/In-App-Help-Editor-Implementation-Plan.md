@@ -2,8 +2,9 @@
 
 **Status:** Approved 2026-10-22 (Basheer). Steps 1 and 2 built and on Dev,
 28 Dec 2026 (`9272503`, `2e46fcd`, review fixes `6341b4b`, bullets fix
-`5c624d5`); E2E on Dev under way (Build & Test). Not on UAT.
-**Reviewed up to:** `6341b4b`.
+`5c624d5`); D16 (`2e13600`, `0fb598b`) and D17 (`43de5ad`) built 29 Dec;
+E2E on Dev under way (Build & Test). Not on UAT.
+**Reviewed up to:** `43de5ad`.
 **Changed 2026-12-28 (Basheer):** new layout (D5), 19 of the 28 texts
 loaded from the start (D9), and a trial on Dev before the other texts are
 written (D13). Reaches UAT in its own move, once all 29 texts are loaded
@@ -369,7 +370,7 @@ Code search 2026-10-22 for `HELP_CONTENT`, `helpContent` and `HelpDrawer`:
   (Admin/GM, service-layer role check as `AuditLogService._require_admin`
   plus RLS; upsert; D8 validation, half-filled sections included; title
   ≤100, heading ≤100, body ≤2000, manager box ≤2000
-  characters, ≤12 sections — limits to confirm at build against the
+  characters, ≤20 sections (12 until 2026-12-29, when two agreed texts had 14; Basheer) — limits to confirm at build against the
   longest agreed text, so every loaded text can be saved again).
   Marketing Users must be able to read it (BR-ORG-05): in `main.py`
   register the router without `closed`, and add its path to

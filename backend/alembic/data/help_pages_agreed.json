@@ -1,0 +1,1089 @@
+[
+  {
+    "view_id": "customers",
+    "title": "Account Management — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Your list of customers and projects. Start here to find a customer and open its page, to add a customer Cabio hasn't worked with before, or to see the tenders and building projects under way."
+      },
+      {
+        "heading": "How do I find a customer?",
+        "body": "- On the **Customers** tab, type the name in **Search customers...**. The list changes as you type.\n- To see only one zone, pick it in the **Zone** box.\n- Press a customer to open its page.\n- The list shows 50 customers at a time. If there are more, press **Next** at the bottom.\n- The tags under each name show its zone, parent customer, payer behaviour and customer type."
+      },
+      {
+        "heading": "How do I add a new customer?",
+        "body": "- On the **Customers** tab, press **+ Add**.\n- Fill in **Name** and **Zone**. Your own zone is already filled in.\n- **Parent Customer**, **Payer Behavior** and **Customer Type** are optional.\n- Press **Create**. The new customer's page opens, so you can add an Opportunity or log a visit straight away."
+      },
+      {
+        "heading": "Why does it ask \"Did you mean …?\"",
+        "body": "A customer with a similar name is already in the list.\n- If it's the same customer, press **Use this one instead** to open it.\n- Press **Create Anyway** only if yours really is a different customer."
+      },
+      {
+        "heading": "Why does it say \"No territory assigned yet\"?",
+        "body": "You can't add a customer until you have a territory. Ask your manager to set one up for you."
+      },
+      {
+        "heading": "How do I find a project?",
+        "body": "- Open the **Projects** tab. It lists tenders and building projects, each with its customer, status and owner.\n- Type a project or customer name in **Search by project or customer...**.\n- Press a project to open its page. You'll find its Overview, Opportunities, Activity and Next Actions there."
+      },
+      {
+        "heading": "How do I add a project?",
+        "body": "- On the **Projects** tab, press **+ Add**.\n- Fill in **Account** (the customer), **Name**, **Status** and **Owner**. **Bid Submission Date** is optional.\n- Press **Create**.\n- To add an Opportunity to it, open the project and go to its **Opportunities** tab."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "customer360",
+    "title": "Customer 360 — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Everything Cabio knows about one customer, in one place: your contacts there, visits and calls, next actions, projects, Opportunities and the equipment they already have. Check it before a visit or call, and update it afterwards so the next person sees the full picture."
+      },
+      {
+        "heading": "What do I see at the top?",
+        "body": "- The customer's name, zone, payment behaviour and Business Potential.\n- How many Stakeholders, Projects and Opportunities it has.\n- The back arrow takes you back to where you came from."
+      },
+      {
+        "heading": "How do I see or change the customer's details?",
+        "body": "- Open **Overview**. It shows the zone, Payer Behavior, Business Potential, Customer Type and Parent Customer.\n- Branches are listed under **Child Accounts**. Press a parent or branch name to open its page.\n- Press **Edit** to change the name, zone, parent, payer behaviour or customer type.\n- You can't change Business Potential here. Admin and GM set it on Rate Customers."
+      },
+      {
+        "heading": "Why does it ask \"Did you mean …?\" when I change the name?",
+        "body": "A customer with a similar name is already in the list.\n- If it's the same customer, press **Use this one instead** to open it.\n- Press **Change Anyway** only if yours really is a different customer."
+      },
+      {
+        "heading": "How do I see past visits and calls, or log a new one?",
+        "body": "- Open **Activity**. The newest is at the top.\n- Press **+ Log** to add a visit, call or other activity.\n- Press **Comments** under an entry to read the discussion, or **Add comment** to start one.\n- Press **↻ Refresh** to load the latest entries."
+      },
+      {
+        "heading": "What still has to be done for this customer?",
+        "body": "- Open **Next Actions**. **Pending** shows the open ones and **Completed** shows the finished ones.\n- When you've done one of yours, press **Mark to complete**.\n- Press an Opportunity's name to open it."
+      },
+      {
+        "heading": "How do I add or change a contact?",
+        "body": "- Open **Stakeholders** and press **+ Add**.\n- To correct a contact, press **Edit** next to it. A contact can't be deleted.\n- Tick **Different WhatsApp number?** only if their WhatsApp number isn't their phone number.\n- **Sentiment** is how they feel about us: Promoter, Neutral or Detractor.\n- **NPS Score** is a number from -100 to 100.\n- The button next to a contact shows how many Opportunities they are linked to, for example **2 Opportunities**. Press it to see the list, then press one to open it."
+      },
+      {
+        "heading": "How do I see or add a project?",
+        "body": "- Open **Projects**. It lists the customer's tenders and building projects, with status, owner and bid date.\n- Press **+ Add** for a new one, or **Edit** to change one. Press a project to open it."
+      },
+      {
+        "heading": "How do I see or add an Opportunity?",
+        "body": "- Open **Opportunities**. You see the Active ones first, with stage, status, owner, value and **Win %** (the chance of winning).\n- Press **Show All** to include On Hold, Won and Lost. **Show Active Only** takes you back.\n- Press **+ Add** for a new one. This customer is already filled in.\n- To change one, press it. Its own page opens, and you make the change there."
+      },
+      {
+        "heading": "What does \"Reactivation Overdue\" mean?",
+        "body": "The Opportunity is On Hold, and the date to restart it has passed."
+      },
+      {
+        "heading": "How do I record equipment the customer already has?",
+        "body": "- Open **Installed Base** and press **+ Add**.\n- Pick our product. For another company's equipment, tick **Competitor Equipment** and type its name.\n- **Department** and **Installation Date** are optional.\n- Press **Edit** to change an entry. Another company's equipment is marked **COMPETITOR**.\n- This list helps you spot customers who may need an upgrade or service."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "opportunities",
+    "title": "Opportunity Pipeline — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "All the Opportunities you can see, arranged by stage: your own, those where you share the sale with a colleague, and your team's if you are a manager. To change one, press it to open its page."
+      },
+      {
+        "heading": "What do Kanban and List do?",
+        "body": "- **Kanban** shows one column for each stage, from Lead to Payment Pending. The number beside a stage is how many Opportunities are in it.\n- Press a stage button along the top to jump to that column. This is handy on a phone.\n- **List** shows every Opportunity one below the other, with its stage on it. Use it to go through many quickly."
+      },
+      {
+        "heading": "Which Opportunities come first?",
+        "body": "- High Priority ones, then those with the highest chance of winning."
+      },
+      {
+        "heading": "What do the tags on an Opportunity mean?",
+        "body": "- **High Priority**: it has passed the Demo stage, or someone marked it High Priority.\n- **Reactivation Overdue**: it is On Hold, and the date to restart it has passed.\n- Active, On Hold, Won or Lost is its status.\n- The amount is its value in Lakhs. The name at the end is the owner."
+      },
+      {
+        "heading": "How do I find an Opportunity?",
+        "body": "- Type its name or the customer's name in **Search by opportunity or customer...**. Press **×** to clear it.\n- To see one person's Opportunities, pick their name in the **Owner** box. People who have left are under **Inactive Owners**.\n- To see one zone, pick it in the **Zone** box. The areas inside that zone are included."
+      },
+      {
+        "heading": "Why do I see only some Opportunities?",
+        "body": "- Check the search, **Owner** and **Zone** boxes. One of them may still be filled in.\n- If you came from a report, a line at the top starts with **Showing:** and says what is shown. Press **Clear filter** to see everything, or the back arrow to return to the report."
+      }
+    ],
+    "manager_note": "- To see your whole team's Opportunities, leave the **Owner** box on **All Owners**.\n- Before a one-to-one, pick that person in the **Owner** box to go through theirs."
+  },
+  {
+    "view_id": "opportunityDetail",
+    "title": "Opportunity page — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Everything about one Opportunity: how far the sale has got, what is being sold, who is involved and what happens next. Keep it up to date, because your manager and the reports read from here."
+      },
+      {
+        "heading": "What do I see at the top?",
+        "body": "- The stage, the status, **Win Prob** (the chance of winning), **Value** in Lakhs and **Owner**.\n- **High Priority**: it has passed the Demo stage, or someone marked it High Priority.\n- **Reactivation Overdue**: it is On Hold, and the date to restart it has passed."
+      },
+      {
+        "heading": "How do I change the stage, status, value or dates?",
+        "body": "- Open **Overview** and press **Edit**. You can change the owner there too.\n- Overview also shows the PO details, lead source and project. If the Opportunity is On Hold or Lost, it shows the reason."
+      },
+      {
+        "heading": "Why do I see \"Win Probability is 50% or more but there's no expected closure date - add one.\"?",
+        "body": "- You expect to win, but the Opportunity doesn't say when. Open **Overview**, press **Edit** and fill in **Expected Closure Date**."
+      },
+      {
+        "heading": "How do I log a visit or call?",
+        "body": "- Open **Activity** and press **+ Log**.\n- To read or reply to comments on an entry, open **Comments** under it."
+      },
+      {
+        "heading": "What still has to be done?",
+        "body": "- Open **Next Actions**. **Pending** shows everyone's open ones and **Completed** shows the finished ones.\n- When you've done one of yours, press **Mark to complete**. You can't close a colleague's."
+      },
+      {
+        "heading": "How do I add the products the customer is buying?",
+        "body": "- Open **Products** and press **+ Add**. If there are products already, press **Edit**.\n- Choose **Add Product** or **Add Accessory**, and pick the item.\n- Fill in **Qty**, **Price ₹L** and **Disc ₹L** (the discount), and press the add button below them.\n- Add any other items the same way, then press **Save**. Nothing is kept until you do.\n- The Opportunity's value is then worked out from its products."
+      },
+      {
+        "heading": "What if the customer is giving us an old machine?",
+        "body": "- Open **Products**, press **+ Add** or **Edit**, and choose **Buyback**.\n- Describe the machine, fill in **Credit ₹L**, press **− Add Buyback**, then **Save**. The credit is taken off the total."
+      },
+      {
+        "heading": "Why do I see \"Below your lowest\" under the price?",
+        "body": "- After the discount, your price is less than the lowest price set for you on that product. Check the price and discount.\n- It is only a warning. You can still save."
+      },
+      {
+        "heading": "Why can't I change the products?",
+        "body": "- The Opportunity is Won or Lost. Ask the General Manager or Admin to change them."
+      },
+      {
+        "heading": "How do I share the credit with a colleague?",
+        "body": "- Open **Splits** and press **+ Add** or **Edit**.\n- Pick the colleague, fill in **Split %** and press **+ Add Contributor**. Then press **Save**.\n- If you see \"Splits must total 100%\", change the percentages until they add up to 100."
+      },
+      {
+        "heading": "Why can't I change the split?",
+        "body": "- Only the owner, the owner's managers, the General Manager or Admin can change it.\n- Once the Opportunity is Won, only the General Manager can. Once it is Lost, nobody can."
+      },
+      {
+        "heading": "How do I add the doctors and other contacts involved?",
+        "body": "- Open **Stakeholders**, press **+ Link** and pick the contact. If the contact isn't in the list, add them on the customer's page first.\n- **Influence Level** is how much say they have. **Decision Role** is their part in the decision, for example \"Approver\".\n- To change these later, press **Edit** next to the contact.\n- Press **×** to take a contact off this Opportunity. They stay on the customer's page."
+      },
+      {
+        "heading": "How do I add a PO copy, quote or photo?",
+        "body": "- Open **Documents** and press **+ Add**. The file must be a PNG, JPEG or PDF of up to 4 MB.\n- Press the eye button to open a file.\n- Press **×** to delete one. You will be asked to confirm, as this can't be undone. Only the owner, the General Manager or Admin can delete."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "projectDetail",
+    "title": "Project page — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "One tender or building project at a customer, with all its Opportunities. Use it to see how the whole project is going."
+      },
+      {
+        "heading": "How do I change the project's name, status or bid date?",
+        "body": "- Press **Edit** at the top. You can change the owner there too.\n- The customer can't be changed."
+      },
+      {
+        "heading": "How do I add an Opportunity to this project?",
+        "body": "- Open **Opportunities** and press **+ Add**. The customer and project are already filled in.\n- To open an Opportunity that is already there, press it."
+      },
+      {
+        "heading": "How do I log a visit or call about the project?",
+        "body": "- Open **Activity** and press **+ Log**."
+      },
+      {
+        "heading": "Why can't I find an activity here?",
+        "body": "- It may have been logged on one of the project's Opportunities. Open that Opportunity's page and look under **Activity**."
+      },
+      {
+        "heading": "What still has to be done?",
+        "body": "- Open **Next Actions**. It shows everyone's next actions on this project and on its Opportunities.\n- **Pending** shows the open ones and **Completed** shows the finished ones.\n- When you've done one of yours, press **Mark to complete**. You can't close a colleague's."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "nextActions",
+    "title": "Next Actions — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Your own to-do list: every next action given to you, across all your customers. Check it each morning."
+      },
+      {
+        "heading": "What do I have to do today?",
+        "body": "- **Pending** shows your open next actions, with the earliest due date first.\n- **Overdue** in red means it was due on an earlier day. One due today is not overdue yet.\n- Press the customer's or Opportunity's name to open its page."
+      },
+      {
+        "heading": "How do I close a next action?",
+        "body": "- Press **Mark to complete**.\n- Write what was done, then set the follow-up and its due date.\n- If the Opportunity is Won or Lost, you can leave the follow-up empty."
+      },
+      {
+        "heading": "Why can't I find a next action?",
+        "body": "- Check **Due from** and **Due to**. Only next actions due between those dates are shown. Clear both dates to see everything.\n- It may be finished already. Press **Completed** to see finished ones, latest first, with what was done.\n- It may be a colleague's. This page shows only yours."
+      },
+      {
+        "heading": "Where can I see a colleague's next actions?",
+        "body": "- Open the customer's, project's or Opportunity's page, then its **Next Actions** tab.\n- You can read them there, but only your colleague can close them."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "myWork",
+    "title": "My Work — Help",
+    "sections": [
+      {
+        "heading": "How do I learn this screen?",
+        "body": "Open **Training Videos** in the menu and watch **My Work for Sales Staff**."
+      }
+    ],
+    "manager_note": "Watch **My Work for Managers**."
+  },
+  {
+    "view_id": "targetPlanning",
+    "title": "Target & Coverage Planning — Help",
+    "sections": [
+      {
+        "heading": "How do I learn this screen?",
+        "body": "Open **Training Videos** in the menu and watch these two:\n- **Your target for the quarter**\n- **Plan your quarter for Sales Staff**"
+      }
+    ],
+    "manager_note": "Watch **Plan your quarter for Managers**."
+  },
+  {
+    "view_id": "catalog",
+    "title": "Product Catalog — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Every product Cabio sells, in both SBUs. Use it to check a product's details and price, or to open a brochure or video for a customer."
+      },
+      {
+        "heading": "How do I find a product?",
+        "body": "- Type the product, brand or SBU in the search box.\n- Press **Imaging** or **Critical Care** to see only that SBU's products, or **All** for both.\n- Press a product to open it."
+      },
+      {
+        "heading": "How do I check the price?",
+        "body": "- Open the product and look under **Prices**. You see the full price and the lowest price for your role.\n- If a price is missing, it hasn't been entered yet."
+      },
+      {
+        "heading": "Can I sell below my lowest price?",
+        "body": "- The Opportunity shows a warning, but you can still save."
+      },
+      {
+        "heading": "Where are the brochures and videos?",
+        "body": "- Open the product and look under **Collateral Links**. Press one to open it."
+      },
+      {
+        "heading": "Why can't I add a product to my Opportunity?",
+        "body": "- You can look at both SBUs' products here, but an Opportunity takes only its own SBU's products."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "catalogAdmin",
+    "title": "Product Catalog (Admin and GM) — Help",
+    "sections": [
+      {
+        "heading": "How do I add or change a product?",
+        "body": "- Press **+ Add** for a new one. To change one, open it and press **Edit**.\n- Each model can have only one active product."
+      },
+      {
+        "heading": "What if the brand, model or category isn't in the list?",
+        "body": "- Add it on the same screen, for example with **+ Add new brand**.\n- Check the spelling first. It can't be corrected on this screen."
+      },
+      {
+        "heading": "How do I fill in the prices?",
+        "body": "- Enter them in ₹ Lakhs.\n- Fill in all three lowest prices or none. If you fill them in, the full price is needed too.\n- Each price must be the same as or below the one before it, in this order: Full, Rep's, Area Manager's, CEO's, Cost."
+      },
+      {
+        "heading": "What happens when I enter the cost?",
+        "body": "- The first time, it is also filled in on that product's Won sales that had no cost. The Margin Report uses it."
+      },
+      {
+        "heading": "How do I add a brochure or video?",
+        "body": "- Open the product, press **+ Add Link**, fill in the boxes and press **Add Link**.\n- If you remove a link, you can't get it back."
+      },
+      {
+        "heading": "What happens when I deactivate a product?",
+        "body": "- It can't be picked for new Opportunity products or marketing leads. Those already using it carry on as before.\n- You see how many are using it before you confirm."
+      },
+      {
+        "heading": "How do I bring a product back?",
+        "body": "- Press **Show inactive**, then **Reactivate**. It won't work if the same model already has another active product."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "users",
+    "title": "User Directory — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Everyone who uses Sales OS, with their role, SBU, zones and manager. These decide what each person can see and do, so keep them correct."
+      },
+      {
+        "heading": "How do I add a new person?",
+        "body": "- Their sign-in must be created in Supabase first. Copy the ID it gives.\n- Press **Add User** and paste the ID in **Supabase User UUID**.\n- Fill in their name, role, SBU, zone and manager, then press **Create**."
+      },
+      {
+        "heading": "How do I change someone's details?",
+        "body": "- Press their name, make the change and press **Save**."
+      },
+      {
+        "heading": "Why can't I see the SBU box?",
+        "body": "- Admin, General Manager and Marketing User don't belong to one SBU. Everyone else needs one."
+      },
+      {
+        "heading": "What if a person covers more than one zone?",
+        "body": "- Put their main zone in **Zone**, then press **+ Add another zone** for each of the others."
+      },
+      {
+        "heading": "Who can I pick as their manager?",
+        "body": "- Someone from the same SBU, or an Admin or General Manager."
+      },
+      {
+        "heading": "What should I do before changing someone's SBU?",
+        "body": "- Move their open Opportunities to a person in the old SBU first. The app doesn't check this for you."
+      },
+      {
+        "heading": "How do I hand over a person's work?",
+        "body": "- Press 📤 next to their name and pick who takes it under **Hand over to**.\n- Untick anything that should stay with them.\n- For **Customer-level next actions**, choose **All**, **Only overdue**, **Only not yet due** or **None**.\n- Check the list in the blue box, then press **Move**. This can't be undone."
+      },
+      {
+        "heading": "What moves and what stays?",
+        "body": "- Open Opportunities, open projects, open marketing leads and next actions can move.\n- Past visits and calls, Won and Lost Opportunities, completed projects and targets stay with the person."
+      },
+      {
+        "heading": "Can work go to someone in the other SBU?",
+        "body": "- No. But an Admin or General Manager can take work from both."
+      },
+      {
+        "heading": "What do I do when someone leaves?",
+        "body": "- Hand over their work first. Deactivating them doesn't move it.\n- Then press 🚫 next to their name. You see the open work they still have before you confirm.\n- They can't sign in after that, or be picked for new work."
+      },
+      {
+        "heading": "How do I bring someone back?",
+        "body": "- Press **Show Inactive**, then ↩️ next to their name. It happens at once."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "insights",
+    "title": "Insights Dashboard — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "How you are doing against your target, and what your open Opportunities are worth. Look here at the start of the week to see where you stand. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "How do I see how I am doing against my target?",
+        "body": "- Open **Target vs Actuals**. It is the first tab.\n- Under **View**, choose **Quarter** or **Year**. Use the arrows to move to another quarter or year.\n- **Target** is the target set for you. **Won (paid)** is what you have won in that period.\n- In the **Quarter** view, **Won %** shows how much of your plan you have won. In the **Year** view, it shows how much of your target so far you have won."
+      },
+      {
+        "heading": "What is the difference between \"PO received\" and \"Won (paid)\"?",
+        "body": "- **PO received** counts Opportunities whose purchase order is dated in that period.\n- **Won (paid)** counts Opportunities marked Won in that period."
+      },
+      {
+        "heading": "Why does it say \"No approved plan\"?",
+        "body": "Your plan for that quarter is not started, still a draft, or was rejected. Open Target Planning and send it for approval. Once you send it, your plan is counted, even before it is approved."
+      },
+      {
+        "heading": "Why is my purchase order not counted?",
+        "body": "The PO date may be missing. If a note says some Opportunities have no PO date, open yours and fill it in."
+      },
+      {
+        "heading": "How do I see which customers and brands my figures come from?",
+        "body": "- In the **Quarter** view, press your name.\n- **By customer** and **By brand** show what you planned and what you have won.\n- The back arrow takes you back. Names can't be pressed in the **Year** view."
+      },
+      {
+        "heading": "What does the Year view show?",
+        "body": "- The financial year, April to March, added up so far.\n- For 2026-27, counting starts from October–December 2026."
+      },
+      {
+        "heading": "What do the two figures on the Pipeline tab mean?",
+        "body": "- **Active Pipeline Value** is the total value of your Active Opportunities.\n- **Weighted Forecast** also takes the chance of winning into account. ₹10 Lakhs with a 60% chance counts as ₹6 Lakhs.\n- On Hold, Won and Lost Opportunities are not counted."
+      },
+      {
+        "heading": "Can I see the pipeline in another way?",
+        "body": "- Yes. Use the drop-down to group it by Stage, Rep, SBU, Zone, Product or Brand.\n- The bars here can't be pressed. To see the Opportunities behind a bar, open **Pipeline Report**."
+      }
+    ],
+    "manager_note": "- **Target vs Actuals** lists your people under you. Your own row shows the team's Won, with your own beside it. Press a name to see that person's customers and brands.\n- In the Company, SBU and **Your team** rows, **Won %** is always measured against the target, not the plan.\n- If an Opportunity is shared, an Area Manager's total counts only their team members' shares.\n- **Team Activity** shows how many activities each person logged in the last 30 days. Manager Notes are not counted, and a person with none is not listed.\n- **Overdue** shows each person's next actions that are due today or earlier, and their Active Opportunities past the closing date. Press a red figure to open that person's My Work. **Back to Insights** brings you back.\n- On **Overdue**, use **Sort by** to change the order. **Inactive account** means the person can no longer sign in but still has open work.\n- Admin and GM can also choose the **SBU** and see a Company row."
+  },
+  {
+    "view_id": "pipelineReport",
+    "title": "Pipeline Report — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "What your Active Opportunities are worth, grouped the way you want, with the list behind every bar. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "What do the two figures at the top mean?",
+        "body": "- **Active Pipeline Value** is the total value of your Active Opportunities.\n- **Weighted Forecast** also takes the chance of winning into account. ₹10 Lakhs with a 60% chance counts as ₹6 Lakhs.\n- On Hold, Won and Lost Opportunities are not counted."
+      },
+      {
+        "heading": "How do I change the grouping?",
+        "body": "- Use the drop-down. You can choose Product, Brand, Stage, Rep, SBU or Zone.\n- Each bar shows the value, the weighted value and the number of Opportunities."
+      },
+      {
+        "heading": "How do I see the Opportunities behind a bar?",
+        "body": "- Press the bar, then press an Opportunity to open it.\n- The back arrow takes you back to the bars."
+      },
+      {
+        "heading": "Why don't the bars add up to the number of Opportunities?",
+        "body": "An Opportunity with two products is counted once under each product. The figures at the top count its value only once."
+      },
+      {
+        "heading": "What is the \"Trade-Ins / Returns\" row?",
+        "body": "Old equipment we take back from customers. Its value is deducted from the total."
+      },
+      {
+        "heading": "What is the \"No products yet\" row?",
+        "body": "Opportunities with no products added, so their value shows as 0. Open them and add the products."
+      },
+      {
+        "heading": "Why does one zone include another zone's figures?",
+        "body": "Some zones have smaller zones under them. The bigger zone's figures include those."
+      },
+      {
+        "heading": "Whose Opportunities do I see?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- You also see your team's Opportunities. Admin and GM see everyone's.\n- Choose **Rep** to compare people, or **Stage** to see where Opportunities are held up."
+  },
+  {
+    "view_id": "salesReport",
+    "title": "Sales Report — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "What you have won in a month, a quarter or since the start, and how often you win. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "How do I choose the dates?",
+        "body": "- Use **Period**: **This Month**, **This Quarter** or **All Time**. The dates are shown beside it.\n- An Opportunity is counted by the date it was closed."
+      },
+      {
+        "heading": "What do the four figures at the top mean?",
+        "body": "- **Revenue Won** is the total value of the Opportunities you won.\n- **Opportunities Won** is how many you won.\n- **Win Rate** is how many you won out of all that were won or lost. With 3 won and 1 lost, it is 75%.\n- **Avg Opportunity Size** is the average value of one you won."
+      },
+      {
+        "heading": "How do I see my sales by product, brand or zone?",
+        "body": "- Use **Group by**: Rep, Zone, SBU, Product or Brand.\n- Press a bar to see the Won Opportunities behind it, for the same dates."
+      },
+      {
+        "heading": "What is the \"Trade-Ins / Returns\" row?",
+        "body": "Old equipment we took back from customers. Its value is deducted from the sales."
+      },
+      {
+        "heading": "Why is a Won Opportunity missing?",
+        "body": "- It may have been closed on a date outside the period you chose. Try **All Time**.\n- It may have no products. Opportunities without products are not counted here."
+      },
+      {
+        "heading": "Whose sales do I see?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- You also see your team's sales. Admin and GM see everyone's.\n- Keep **Group by** on **Rep** to compare people."
+  },
+  {
+    "view_id": "salesLossReport",
+    "title": "Sales Loss Report — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Which Opportunities were lost, why, and to whom. Use it to learn what to do differently next time."
+      },
+      {
+        "heading": "How do I choose what to see?",
+        "body": "- **Period** is **This Month**, **This Quarter** or **All Time**, by the date the Opportunity was closed.\n- **Zone** includes any smaller zones under it.\n- **Loss Reason** shows only one reason.\n- On a phone, press **Filters** to find these. The **Showing** line tells you what is chosen."
+      },
+      {
+        "heading": "What does the Summary tab show?",
+        "body": "- **By Loss Reason**: how many were lost for each reason, and their value.\n- **By Competitor**: which companies we lost to.\n- Press a row to see only those Opportunities in **Details**. Press × on the tag to see all of them again."
+      },
+      {
+        "heading": "What does the Details tab show?",
+        "body": "- Each lost Opportunity, newest first, with the stage it was lost at, the reason, the competitor and the value.\n- Press one to open it."
+      },
+      {
+        "heading": "Why is the competitor blank?",
+        "body": "The competitor shows only when the loss reason is Competitor Won."
+      },
+      {
+        "heading": "Why does the value show \"—\"?",
+        "body": "No value was entered for that Opportunity. If it had no products, the report uses its indicative value."
+      },
+      {
+        "heading": "What does \"No reason\" mean?",
+        "body": "The Opportunity was marked Lost without a loss reason."
+      },
+      {
+        "heading": "Whose Opportunities do I see?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- You also see your team's lost Opportunities. Use **Owner** to see one person's. People who can no longer sign in are under Inactive Owners at the bottom of that list.\n- Admin and GM see everyone's, and can also choose the **SBU**.\n- Look at **Stage lost at** in **Details**. Losses at a late stage are the ones to discuss first."
+  },
+  {
+    "view_id": "marginReport",
+    "title": "Margin Report — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "What Cabio earned on Won Opportunities: the selling price, the cost and the margin between them. Only Admin and GM can see this page. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "How do I choose what to see?",
+        "body": "- **Period** is **This Month**, **This Quarter** or **All Time**, by the date the Opportunity was closed.\n- **Group by** is Product, Brand, SBU, Zone or Rep."
+      },
+      {
+        "heading": "What do the columns mean?",
+        "body": "- **Sold for** is the selling price.\n- **Cost** is what the products cost Cabio.\n- **Margin** is Sold for minus Cost.\n- **Margin %** is the margin as a part of the selling price. Sold for ₹10 Lakhs at a cost of ₹8 Lakhs is 20%.\n- A loss is in red with a minus sign."
+      },
+      {
+        "heading": "Which cost is used?",
+        "body": "The cost saved on the sale when it was won. Changing a cost in Product Catalog later doesn't change that sale."
+      },
+      {
+        "heading": "What does \"cost filled in later\" mean?",
+        "body": "The product had no cost when the sale was won. It was added afterwards."
+      },
+      {
+        "heading": "How do I see the sales behind a row?",
+        "body": "Press the row. You see its Won Opportunities for the same period, including any with no cost entered."
+      },
+      {
+        "heading": "What is \"No cost entered — not in the margin\"?",
+        "body": "- These products were sold, but we don't have their cost. They are left out of the margin.\n- Press one to see its sales.\n- To fix it, enter the product's cost in Product Catalog. The first cost you enter also fills in its Won sales that have none."
+      },
+      {
+        "heading": "Are trade-ins included?",
+        "body": "No. A line on the page shows their value, but they are not in the margin."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "productPerformance",
+    "title": "Product Performance — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "How each product, brand or SBU is selling: how many were sold, for how much, and how often we win or lose with it. Amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "How do I choose what to see?",
+        "body": "Use the box at the top: **By Product**, **By Brand** or **By SBU**."
+      },
+      {
+        "heading": "What do the figures mean?",
+        "body": "- **Qty Sold (Won)** is the number of units in Won Opportunities.\n- **Revenue (Won)** is what they were sold for.\n- **Avg Selling Price** is the average price of one unit.\n- **All Opportunities** counts every Opportunity with that product: Active, On Hold, Won and Lost.\n- **Won** and **Lost** show how many of them were won and lost."
+      },
+      {
+        "heading": "How do I see the Opportunities behind a figure?",
+        "body": "Press **All Opportunities**, **Won** or **Lost**. The first three figures can't be pressed."
+      },
+      {
+        "heading": "Which dates does it cover?",
+        "body": "Everything since the start. You can't choose a period here. For a month or quarter, use **Sales Report** and group it by Product."
+      },
+      {
+        "heading": "Are trade-ins included?",
+        "body": "No. Old equipment taken back is not counted here, so the revenue can be higher than in Sales Report."
+      },
+      {
+        "heading": "Whose Opportunities are counted?",
+        "body": "Your own."
+      }
+    ],
+    "manager_note": "- Your team's Opportunities are counted too. Admin and GM see everyone's.\n- A product with many Opportunities but few Won is worth discussing with your team. Sales Loss Report shows the reasons."
+  },
+  {
+    "view_id": "brandTargetTracking",
+    "title": "Brand Target Tracking — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Set each brand's yearly target and see how the team is doing against it, quarter by quarter. Only Admin and GM can see this page. All amounts are in ₹ Lakhs."
+      },
+      {
+        "heading": "Where do I start?",
+        "body": "- Choose the year with the arrows, and the **SBU**.\n- Fill in the **Seasonal pattern** first, then set each brand's target."
+      },
+      {
+        "heading": "What is the seasonal pattern?",
+        "body": "- How the year's sales are usually spread over the four quarters.\n- Enter a percentage for each quarter. Together they must be 100%, or **Save pattern** can't be pressed.\n- If you change it later, the brands that follow it are worked out again."
+      },
+      {
+        "heading": "How do I set a brand's target?",
+        "body": "- Press **Set target** next to the brand.\n- Choose the month its year starts in under **Year starts in**.\n- Enter **Brand's own yearly figure**, the target the brand gave us.\n- Enter **Stretch (%)** if we want to aim higher. **Stretched target** shows the result.\n- Tick **This brand has its own seasonal pattern** only if it differs from the SBU's.\n- Press **Save**."
+      },
+      {
+        "heading": "Can I change the month a brand's year starts?",
+        "body": "No, not after the first save. That is why the app asks you to confirm it. Press **Go back** if the month is wrong."
+      },
+      {
+        "heading": "How do I change a yearly target later?",
+        "body": "Press **Revise**. Only the current quarter and later ones change. Quarters that have ended keep their targets."
+      },
+      {
+        "heading": "What do I see when I open a brand?",
+        "body": "Press the arrow beside it. For each quarter you see:\n- **Target**: our target, including the stretch.\n- **Brands Billing to Cabio**: for information only. You can't change it here.\n- **Team committed**: the total from plans waiting for approval or approved.\n- **Gap**: how much of the target the team has not yet planned. Green means they have planned more than the target.\n- **Won (paid)**: what has been won. It shows a dash for quarters before October–December 2026."
+      },
+      {
+        "heading": "How do I change only one quarter?",
+        "body": "- Press **Change** next to it. It is then marked \"changed by hand\".\n- It keeps that figure even if you change the yearly target or the pattern.\n- The other quarters are not adjusted, so check that the year still adds up."
+      },
+      {
+        "heading": "Where is the SBU's target?",
+        "body": "You don't enter it. It is the total of its brands' targets, and Insights Dashboard compares the SBU's sales with it."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "marketingLeads",
+    "title": "Marketing Leads — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Pass on people and companies who showed interest, for example at a conference, to the right salesperson. You can then see what happened to each lead."
+      },
+      {
+        "heading": "How do I add a lead?",
+        "body": "- Press **+ New Marketing Lead**.\n- Choose the **Account**, the **SBU** and the **Lead Source**.\n- In **Assign To**, choose the salesperson who should follow it up.\n- Write what they are interested in under **Note**, then press **Create**."
+      },
+      {
+        "heading": "What if the customer is not in the list?",
+        "body": "Leave **Account** blank. Write the customer's name, place and phone number in **Note**."
+      },
+      {
+        "heading": "Why can't I choose a product or a person?",
+        "body": "Choose the **SBU** first. If you change the SBU later, choose the product and person again."
+      },
+      {
+        "heading": "When do I fill in Event Name?",
+        "body": "The box appears only when the lead source is a conference. Enter the name of the event."
+      },
+      {
+        "heading": "What happens after I press Create?",
+        "body": "The salesperson gets a notification and sees the lead in their Marketing Lead Queue."
+      },
+      {
+        "heading": "What do the tags mean?",
+        "body": "- **NEW**: the salesperson has not seen it yet.\n- **SEEN**: they have seen it.\n- **CONVERTED**: it is now an Opportunity.\n- **DISCARDED**: it will not be followed up. The reason is shown."
+      },
+      {
+        "heading": "How do I ask about a lead or add something to it?",
+        "body": "Press **Add comment** or **Comments** under the lead, type your message and press **Post**."
+      },
+      {
+        "heading": "Can I change or delete a lead?",
+        "body": "No. If something is wrong, add a comment so the salesperson knows."
+      },
+      {
+        "heading": "Whose leads do I see?",
+        "body": "Only the ones you added."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "helpPages",
+    "title": "Help Pages — Help",
+    "sections": [
+      {
+        "heading": "What this page is for",
+        "body": "Write and change the help people see when they press **?** on a screen. Only Admin and GM can open this page."
+      },
+      {
+        "heading": "How do I change the help for a screen?",
+        "body": "- Find the screen in the list and press **Edit**.\n- Make your changes, then press **Preview** to see how they will look.\n- Press **Save**."
+      },
+      {
+        "heading": "What does \"No help yet\" mean?",
+        "body": "Nobody has written help for that screen. Press **Add** to write it."
+      },
+      {
+        "heading": "How do I add, move or remove a section?",
+        "body": "- Press **Add section** for a new one. It needs both a heading and text.\n- Use **Move up** and **Move down** to change the order.\n- Press **Remove** to take one out."
+      },
+      {
+        "heading": "How will people see the sections?",
+        "body": "- The first section is always open. Use it to say what the screen is for.\n- The others show only their headings, and open when pressed. So write each heading as a question people would ask."
+      },
+      {
+        "heading": "How do I make words bold or add bullet points?",
+        "body": "- For bold, type two stars before the words and two stars after them.\n- For a bullet point, start the line with a dash and a space."
+      },
+      {
+        "heading": "What is \"Tip for managers\"?",
+        "body": "Extra help for managers. It shows at the end under \"If you're a Manager\". You can leave it blank."
+      },
+      {
+        "heading": "How long can the help be?",
+        "body": "Up to 20 sections. A heading can have 100 characters, and the text of a section 2,000."
+      },
+      {
+        "heading": "How do I leave without saving?",
+        "body": "Press **Cancel** or **Back to the list**. Your changes are not kept."
+      },
+      {
+        "heading": "What if someone else changed the same help?",
+        "body": "You see a warning. Press **Save** again to replace their version with yours, or **Cancel** to keep theirs."
+      },
+      {
+        "heading": "Who sees the help?",
+        "body": "Everyone who can open that screen. Help for screens that only Admin and GM use goes only to them, and so does **Product Catalog (Admin and GM)**."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_logActivity",
+    "title": "Log Activity — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Record each visit, call, email or meeting with a customer: what happened, and what you'll do next. Your manager and colleagues read it, and the next person to work with the customer starts from it. You can also log training, events and help you gave a colleague."
+      },
+      {
+        "heading": "How do I log a visit or call?",
+        "body": "- **Select account**: pick the customer. It's already filled in if you came from the page of a customer, project or Opportunity.\n- **Type**: Visit, Call, Email, Meeting or Note.\n- **Date & Time**: when it happened. Change it if you're logging something from earlier.\n- **Opportunity (optional)**: pick the one you talked about. If there was none, leave it on **None — customer-level**. If you came from an Opportunity's page, it's already linked.\n- **Notes**: what was discussed and agreed.\n- Fill in the **Next Action** tab, then press **Log**."
+      },
+      {
+        "heading": "What do I write as the next action?",
+        "body": "- Visit, Call, Email, Meeting and Note all need one.\n- **Next Action**: what you'll do next, for example \"Call to confirm demo date\".\n- **Next Action Due Date**: it starts as tomorrow. Change it to the real date.\n- **Assign Next Action To**: leave it on **Me (default)**, or pick a colleague.\n- It shows in **Next Actions** for whoever has to do it."
+      },
+      {
+        "heading": "Why do I see a yellow box?",
+        "body": "You already have an open next action on this Opportunity. Finish that one first. Until then, the **Date & Time** and **Notes** boxes and the **Next Action** tab are hidden.\n- Press **Close next action** and write what happened there. This takes the place of a new entry.\n- If you haven't picked an Opportunity, the app looks for an open next action on the project or the customer instead.\n- If you're logging for a colleague, it looks for theirs."
+      },
+      {
+        "heading": "How do I log for a colleague?",
+        "body": "Pick their name under **Logged For**. For your own work, leave it on **Me (default)**."
+      },
+      {
+        "heading": "How do I log training or an event?",
+        "body": "- Pick the **Type**: Conference/Expo, OEM/Product Training, Certification, Sales Training, Seminar/Trade Show or Other Development.\n- **Outcome/Learning**: what you got out of it.\n- For Other Development, also write a **Description**.\n- Adding a customer is optional, and you don't need a next action."
+      },
+      {
+        "heading": "How do I log help I gave a colleague?",
+        "body": "- Pick **Relationship Support** as the **Type**. For example, you introduced them to a contact you know.\n- Pick the customer, then the **Related Opportunity**. It can be in any SBU or zone.\n- **Description**: what you did. You don't need a next action.\n- This doesn't change who owns the Opportunity or who gets credit for the sale."
+      }
+    ],
+    "manager_note": "To write a note to someone in your team:\n- Pick **Manager Note** as the **Type**, and the person under **This Note Is For**.\n- Tick **Urgent — notify immediately** to pop it up on their screen. Otherwise they just get a notification.\n- You don't need a next action."
+  },
+  {
+    "view_id": "popup_closeNextAction",
+    "title": "Close Next Action — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Use it when you've done a next action. Say what was done and set the next step, so that every customer and Opportunity always has something planned."
+      },
+      {
+        "heading": "How do I close a next action?",
+        "body": "- The grey box at the top shows the one you are closing.\n- On the **Details** tab, choose the **Type** (Visit, Call, Email, Meeting or Note) and check the **Date & Time**.\n- Write **What was done?**.\n- On the **Follow-up** tab, write the next step in **Follow-up next action** and check the **Due Date**. It starts at tomorrow.\n- Press **Complete**."
+      },
+      {
+        "heading": "Why is the follow-up already filled in?",
+        "body": "- It starts with the words of the next action you are closing. Change it to the real next step."
+      },
+      {
+        "heading": "Who will do the follow-up?",
+        "body": "- You, unless you pick a colleague under **Assign To**."
+      },
+      {
+        "heading": "Can I close without a follow-up?",
+        "body": "- Yes, if the Opportunity is Won or Lost. Leave the follow-up box empty.\n- Otherwise a follow-up is needed."
+      },
+      {
+        "heading": "I finished more than one next action in the same visit. What do I do?",
+        "body": "- Tick the others you finished under **Also close**.\n- If you came here from Log Activity, you may see **Next actions to close** instead. Tick at least one."
+      },
+      {
+        "heading": "The visit led to a new Opportunity. What do I do?",
+        "body": "- If the next action isn't on an Opportunity, open the **Follow-up** tab and tick **This visit produced a new Opportunity**. You don't need a follow-up then.\n- Press **Complete** and fill in the New Opportunity screen. The next action closes once the Opportunity is saved.\n- If the next action was on a project, the new Opportunity is added to that project."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_whyThisChange",
+    "title": "Why this change? — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "You changed the stage or status of an Opportunity. Write the reason here, so that anyone who opens it later knows why it moved."
+      },
+      {
+        "heading": "What do I fill in?",
+        "body": "- On the **Details** tab, write **Why the change?**.\n- On the **Follow-up** tab, write the next step in **Follow-up next action** and check the **Due Date**.\n- Press **Save**. Your change is saved only then."
+      },
+      {
+        "heading": "Why does it say it is closing my next action?",
+        "body": "- You have an open next action on this Opportunity. Saving the change closes it, and your follow-up takes its place.\n- If you have more than one, pick which one to close under **Next action to close**."
+      },
+      {
+        "heading": "Why does it say \"this is saved as a Note\"?",
+        "body": "- You have no open next action on this Opportunity. Your reason is saved as a Note, and you set a next action now."
+      },
+      {
+        "heading": "Do I always need a follow-up?",
+        "body": "- If the Opportunity is now Won or Lost, no. Leave the follow-up box empty.\n- If it is now On Hold, yes. The **Due Date** starts at the re-activation date. You can make it earlier, but not later.\n- For any other change, yes."
+      },
+      {
+        "heading": "What if I press Cancel?",
+        "body": "- You go back to the Edit screen. Your change is not saved yet."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_whyThisChangeProducts",
+    "title": "Why this change? (products) — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "You changed the products on an Opportunity that is already Won or Lost. Write the reason here, so that anyone can see later why it changed."
+      },
+      {
+        "heading": "What do I write?",
+        "body": "- Who asked for the change, and why. For example, \"The PO shows 2 units, not 1\".\n- Press **Save**. The products are changed only then."
+      },
+      {
+        "heading": "Where can I see the reason later?",
+        "body": "- On the Opportunity's page, under **Activity**. It is saved as a Note."
+      },
+      {
+        "heading": "What if I press Cancel?",
+        "body": "- You go back to the products. Your change is not saved yet."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_firstActivity",
+    "title": "First activity — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Every new Opportunity starts with the conversation that led to it, and a next action. Fill in both here."
+      },
+      {
+        "heading": "What do I fill in?",
+        "body": "- On the **Details** tab, choose the **Type**, check the **Date & Time** and write **What happened?**.\n- On the **Follow-up** tab, write the next step in **Follow-up next action** and check the **Due Date**.\n- Press **Create**. The Opportunity, this activity and the next action are saved together."
+      },
+      {
+        "heading": "Why is some of it already filled in?",
+        "body": "- If you came from a marketing lead, its note is filled in for you.\n- If you came from closing a next action, what you wrote there is filled in for you.\n- You can change any of it."
+      },
+      {
+        "heading": "Who will do the next action?",
+        "body": "- The Opportunity's owner, unless you pick someone else under **Assign To**."
+      },
+      {
+        "heading": "Is my Opportunity saved if I press Cancel?",
+        "body": "- No. You go back to the New Opportunity screen and nothing is saved."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_newOpportunity",
+    "title": "New Opportunity — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Use it when a customer shows real interest in buying something. The Opportunity is then tracked from the first conversation to the order."
+      },
+      {
+        "heading": "How do I create an Opportunity?",
+        "body": "- Give it a **Name** you will recognise, for example \"SonoScape P60 for radiology\".\n- Pick the customer under **Account**. If you started from a customer or a project, it is already filled in.\n- If it is part of a tender or building project, pick it under **Project**. Otherwise leave it as None.\n- Pick the **Stage** and the **Owner**.\n- Check **Win Probability %**. It fills in when you pick the stage, and you can change it.\n- Press **Create**. The **First activity** screen opens. Fill it in and press **Create** there to save everything."
+      },
+      {
+        "heading": "What if the customer isn't in the list?",
+        "body": "- Press **+ Add Customer** and add them. You come back here with the new customer already picked."
+      },
+      {
+        "heading": "What else is needed as the stage goes up?",
+        "body": "- **Qualified or later:** a **Lead Source**, at least one product and a value.\n- **Demo or later:** the **Demo Start Date**.\n- **Negotiation or later:** the **Expected Closure Date**.\n- **Delivery & Installation or later:** the **PO Number** and **PO Date**. The PO Date can't be a future date."
+      },
+      {
+        "heading": "How do I add products?",
+        "body": "- Press **+ Add Products**, add each one and press **Done**.\n- The value is then worked out for you and shows \"(auto)\"."
+      },
+      {
+        "heading": "Why is it asking for an expected closure date so early?",
+        "body": "- The win probability is 50% or more. Add the date, or lower the figure if the sale isn't that sure yet."
+      },
+      {
+        "heading": "The customer is buying the same thing again. Do I need demo dates?",
+        "body": "- No. Pick **REPEAT_ORDER** as the **Lead Source**. The demo dates are not asked for, and nor is the closure date from Negotiation onwards."
+      },
+      {
+        "heading": "Someone referred this customer. Where do I put their name?",
+        "body": "- Pick **REFERRAL** as the **Lead Source**, then pick your colleague under **Referred By**.\n- If the person isn't Cabio staff, tick **External referrer (not Cabio staff)** and type the name."
+      },
+      {
+        "heading": "What is Fast-Track?",
+        "body": "- Use it when your manager has agreed to skip the demo and closure date steps.\n- Tick **Fast-Track this Opportunity**, then pick who agreed under **Approved By** and a **Reason**. That person is notified.\n- You can pick the owner's own manager or a General Manager."
+      }
+    ],
+    "manager_note": "- If you are an Admin or the General Manager, also pick the **SBU** the Opportunity belongs to. Everyone else creates in their own SBU."
+  },
+  {
+    "view_id": "popup_editOpportunity",
+    "title": "Edit Opportunity — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Keep an Opportunity up to date as the sale moves: its stage, status, value, dates and owner."
+      },
+      {
+        "heading": "What is the difference between stage and status?",
+        "body": "- **Stage** is how far the sale has got, such as Demo or Negotiation.\n- **Status** is whether it is Active, On Hold, Won or Lost."
+      },
+      {
+        "heading": "How do I move it to the next stage?",
+        "body": "- Pick the new **Stage**, fill in what that stage needs and press **Save**.\n- The **Why this change?** screen opens. Your change is saved only after you fill that in."
+      },
+      {
+        "heading": "What does each stage need?",
+        "body": "- **Qualified:** a **Lead Source**, at least one product and a value.\n- **Demo:** the **Demo Start Date**.\n- **Negotiation:** the **Expected Closure Date**.\n- **Delivery & Installation:** the **PO Number** and **PO Date**. The PO Date can't be a future date.\n- If the **Lead Source** is **REPEAT_ORDER**, the demo and closure dates are not needed at these stages."
+      },
+      {
+        "heading": "How do I add or change products?",
+        "body": "- Not on this screen. Go back to the Opportunity's page and open **Products**. The value is worked out from them.\n- Once it is Won or Lost, only a General Manager or Admin can change them."
+      },
+      {
+        "heading": "How do I put it On Hold?",
+        "body": "- Set **Status** to On Hold, then pick a **Hold Reason** and a future **Reactivation Date**."
+      },
+      {
+        "heading": "How do I mark it Lost?",
+        "body": "- Set **Status** to Lost and pick a **Loss Reason**.\n- If a competitor won, type the **Competitor Name**. Add the **Competing product** if you know it."
+      },
+      {
+        "heading": "Why can't I pick Won?",
+        "body": "- Won opens only after the Opportunity is saved at **Payment Pending**. Save that first, then press **Edit** again.\n- Set **Status** to Won and tick **I confirm full payment has been received**. It also needs a product, the **PO Number** and the **PO Date**."
+      },
+      {
+        "heading": "Can I reopen a Won or Lost Opportunity?",
+        "body": "- No. If the customer comes back, create a new one."
+      },
+      {
+        "heading": "Why did the win probability change by itself?",
+        "body": "- It moves to the new stage's usual figure. If you had typed your own figure, that is kept."
+      },
+      {
+        "heading": "Why is it asking for an expected closure date?",
+        "body": "- The win probability is 50% or more. Add the date, or lower the figure if the sale isn't that sure yet."
+      },
+      {
+        "heading": "Someone referred this customer. Where do I put their name?",
+        "body": "- Pick **REFERRAL** as the **Lead Source**, then pick your colleague under **Referred By**.\n- If the person isn't Cabio staff, tick **External referrer (not Cabio staff)** and type the name."
+      },
+      {
+        "heading": "What does High Priority do?",
+        "body": "- Tick it to mark an Opportunity as important. After the Demo stage, every Opportunity is high priority automatically."
+      },
+      {
+        "heading": "What is Fast-Track?",
+        "body": "- Use it when your manager has agreed to skip the demo and closure date steps.\n- Tick **Fast-Track this Opportunity**, then pick who agreed under **Approved By** and a **Reason**.\n- You can pick the owner's own manager or a General Manager.\n- If you untick it later, the approval is removed and the skipped dates are needed again."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_newStakeholder",
+    "title": "New Stakeholder — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Add a person you work with at this customer, such as a doctor, a purchase officer or a biomedical engineer."
+      },
+      {
+        "heading": "What do I have to fill in?",
+        "body": "- Only the **Name**. The rest can be added later with **Edit**.\n- **Designation** is their job, for example \"Chief Radiologist\"."
+      },
+      {
+        "heading": "How do I know if they are already added?",
+        "body": "- Look through the customer's **Stakeholders** list first. The app doesn't stop you adding the same person twice."
+      },
+      {
+        "heading": "Do I need to type their WhatsApp number?",
+        "body": "- Only if it is different from their phone number. Tick **Different WhatsApp number?** and type it.\n- Otherwise their phone number is used for WhatsApp too."
+      },
+      {
+        "heading": "What are NPS Score and Sentiment?",
+        "body": "- Both show how the person feels about Cabio. You can leave them blank.\n- **NPS Score** is a whole number from -100 to 100.\n- **Sentiment** is Promoter (happy with us), Neutral or Detractor (unhappy with us)."
+      },
+      {
+        "heading": "How do I connect them to an Opportunity?",
+        "body": "- Open the Opportunity, go to **Stakeholders** and press **+ Link**."
+      },
+      {
+        "heading": "I made a mistake. Can I delete the contact?",
+        "body": "- No, a contact can't be deleted. Press **Edit** on the contact and correct it."
+      }
+    ],
+    "manager_note": null
+  },
+  {
+    "view_id": "popup_newCustomer",
+    "title": "New Customer — Help",
+    "sections": [
+      {
+        "heading": "What this screen is for",
+        "body": "Add a new customer, such as a hospital, clinic, diagnostic centre, medical college or dealer. You can then log visits, add contacts and create Opportunities for them."
+      },
+      {
+        "heading": "What should I do before adding one?",
+        "body": "- Search for the customer in **Account Management**. They may already be there under a slightly different name."
+      },
+      {
+        "heading": "What do I have to fill in?",
+        "body": "- Only the **Name** and **Zone**. Your own zone is already filled in.\n- To pick another zone, type its first two letters. You see only the zones in your own territory."
+      },
+      {
+        "heading": "What are the other boxes for?",
+        "body": "- **Parent Customer:** the main hospital or group, if this one is a branch of it.\n- **Payer Behavior:** how well they pay.\n- **Customer Type:** what kind of customer they are, such as Clinic or Dealer."
+      },
+      {
+        "heading": "It says \"Did you mean …?\" What do I do?",
+        "body": "- A customer with a similar name is already in the app.\n- If it is the same customer, press **Use this one instead**.\n- If yours really is a different one, such as a branch in another town, press **Create Anyway**.\n- If you change anything on the screen, press **Create** again."
+      },
+      {
+        "heading": "Why does it say the name already exists?",
+        "body": "- Two customers can't have exactly the same name. If yours is a different one, add the town to its name."
+      },
+      {
+        "heading": "Why does it say \"No territory assigned yet\"?",
+        "body": "- You can't add a customer until you have a territory. Ask your manager to get one set up for you."
+      },
+      {
+        "heading": "What happens after I press Create?",
+        "body": "- If you came from **Account Management**, the new customer's page opens.\n- If you were creating an Opportunity, you go back to it with the new customer already picked."
+      }
+    ],
+    "manager_note": null
+  }
+]
