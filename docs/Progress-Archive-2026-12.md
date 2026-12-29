@@ -2979,6 +2979,7 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Before step 19 the tab showed the sign-in screen; Claude had not pressed Sign out; cause not known.
 - Not from Help: on a 1920 px window the Opportunity page can sit 80 px sideways with the left edge cut off (tab row
   `pr: "50vw"`, `OpportunityDetailScreen.tsx:1860`). Seen only after automated clicks; not in the Backlog.
+
 ## 29 Dec — UAT backup (Plan & Chore 1)
 - `cabio_uat_2026-12-29_0554.dump`, 1,284,335 bytes, 577 entries; `cabio_uat_2026-12-14_0627.dump` pruned, 14 kept;
   Drive copy done (Basheer).
@@ -3031,6 +3032,23 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
   is of their plan in the Quarter view and of the target in the Year view; Company, SBU and team rows are always of the target.
 - "Overdue" counting actions due today: no new Backlog entry; already decided 8 Dec (Backlog "Due today is not overdue").
 
+## 29 Dec — Help panel opens one heading at a time (Build & Test)
+- Shipped `43de5ad` (plan D17): the first section is open and the other headings open when pressed. One exception asked for by
+  Plan & Chore 1: a text with only one section and a manager part (My Work, Target & Coverage Planning) shows that part open.
+  Preview leaves out empty sections. E2E steps 39-45 all passed on Dev.
+- Code review: nothing to fix before commit. Left as is: Help Pages Preview likely vanishes without sliding shut (older than
+  this change); in Preview a section with text but no heading shows as a blank closed row (Save refuses it anyway).
+- Next: load all 29 help texts on Dev by the second help update. Dev still shows mostly the older wording (21 screens with help).
+
+## 29 Dec — All 29 help texts loaded on Dev (Build & Test)
+- Shipped `dd85e16`: database version 0079 loads the 29 texts of section 7. Applied to Dev by Basheer; all 29 rows match the
+  file (read-only check, 29 Dec). Not on UAT.
+- The limit on sections in one help text went from 12 to 20: Opportunity page and Edit Opportunity have 14, so they could not
+  have been saved on Help Pages. Plan & Chore 1 changed the matching line in the Help Pages text.
+- Code review: nothing important. Running 0079 again would replace later screen edits (noted in the file). Left as is: the Help
+  Pages text says the first section is always open, which is not so for the Product Catalog Admin part.
+- Next: E2E step 30 (Basheer reads the texts), then steps 31-34.
+
 ## 29 Dec — Help texts for the last 9 screens agreed (Plan & Chore 1)
 - Basheer asked for help on the 9 screens that had none, and agreed the texts after one outside review, with one change (Rate
   Customers: how to see rated customers in a zone). Saved in section 7 of the help catch-up plan, 38 there now; new decision D26
@@ -3041,3 +3059,17 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Two texts corrected by Basheer on Dev's Help Pages screen (29 Dec) copied into section 7: Insights Dashboard (one answer) and
   Help Pages (two answers). Read-only check on Dev, 29 Dec: all 29 texts there now match section 7.
 
+## 29 Dec — Help load 0080, Daily Activity cap, plan pop-up wording (Build & Test)
+- Database 0080 written (the last 9 help texts and Basheer's two corrections); not yet run or committed.
+- Daily Activity Report showed only the latest 100 entries of a day, without saying so. Basheer asked for an urgent fix; screen
+  part built on Dev, not committed; two review fixes await Basheer's yes.
+- Message from Plan & Chore 2 (passed on by Basheer): reword the two "brands and customers don't match" messages on the Target &
+  Coverage Planning plan pop-up. Plan shown, awaiting yes.
+- Still waiting from the 27 Dec UAT move: a team member with an iPhone plays a training video (full screen, else drop
+  `playsInline` there). Still to do next week: User Manual "Training Videos" section; re-run the video rule before any UAT restore (Backlog).
+
+## 29 Dec — Help Pages step 5 shipped on Dev (Build & Test)
+- All 38 help texts are on Dev (database 0080, `5514c23`). E2E complete: 43 of 43 passed, 2 steps dropped.
+- Basheer reviewed the texts and changed one (Customer with No Activity); it is in the load file and Dev (`f3df2fb`).
+  Read-only check before that change: 38 of 38 matched section 7; section 7 was then updated with it (not yet committed).
+- Not on UAT: step 6 of the help editor plan, its own move, needs Basheer's yes.

@@ -442,3 +442,24 @@ asked whose files they were and brought Plan & Chore 1's answer.
 - What worked: the whole Help Pages E2E driven by Claude, 27 of 34 steps
   passed, one real bug found and fixed (`5c624d5`).
 - No new tool check proposed; no tracker change.
+
+## 29 Dec 2026 — 20 corrections
+- Sessions: 3 (05:51 to wind-up), 85 typed messages (`day_messages.py build`);
+  corrections counted by judgement.
+- Did not follow me and had to ask (11): which login; what the six text
+  corrections were; "6 Not clear"; details of step 2; why a screen change with
+  two texts; the one-section sentence; the database update; "the small test";
+  the wrong screen name in a text; which were the 9 screens; what the Daily
+  Activity changes were.
+- Missed or got wrong (4): the old Product Catalog help still showed manager
+  details; the Admin-only rule was applied to one screen, not all; only 21 of
+  the revised texts showed on Dev; asked whether I had followed Plan &
+  Chore's updated note.
+- My way of working was harder than it needed to be (3): texts too long to
+  review by hand; all 29 left for Basheer to review; asked for a Vivek login
+  where Haroon's would do.
+- Other (2): a follow-up question on the Help Pages wording; proposed adding
+  back a sentence removed on purpose.
+- What worked: Help Pages finished on Dev, all 38 texts, E2E 43 of 43; the
+  Daily Activity 100-entry cap found and fixed (not yet committed).
+- No new tool check proposed; no tracker change.

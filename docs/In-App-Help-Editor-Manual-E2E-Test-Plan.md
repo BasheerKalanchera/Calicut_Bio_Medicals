@@ -122,7 +122,7 @@ cancelled.
 
 ## G — All 38 texts loaded (plan step 5)
 
-Built: `dd85e16` (database 0079) and database 0080 (the last 9). Restart the
+Built: `dd85e16` (database 0079) and `5514c23`, `f3df2fb` (database 0080, the last 9). Restart the
 Dev backend first.
 
 31. [Complex: read-only DB check] Claude confirms Dev's `alembic current` is 0080, the schema doc needs no change (data only), and all 38 texts match section 7 word for word. The Audit Log now has Help Page entries by "Direct database access (no logged-in user)": expected, they are from this load. — **Pass** 29 Dec (Claude): database at 0080; the load only adds data; 38 of 38 texts on Dev match section 7, leaving out two working notes in section 7 that are not part of the text. Audit Log not opened.
