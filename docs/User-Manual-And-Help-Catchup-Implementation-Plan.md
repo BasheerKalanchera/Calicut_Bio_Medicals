@@ -338,6 +338,8 @@ Wording brought in line with the Customer Wording plan on 2026-11-18: "hospital"
 **Checked against the screens' code on 2026-12-26** (`1729954`): 8 of the 11
 entries corrected and "form" changed to "screen" in all — Basheer, 2026-12-26.
 The line numbers under Sources are from the original dates.
+**Reworded 2026-12-29** (Basheer, after two reviews of the 19 texts): shorter
+wording and small additions. Help Pages on Dev is not yet updated to match.
 
 ### Account Management (`customers`) — agreed 2026-10-22 (Basheer)
 
@@ -354,7 +356,8 @@ with before, or to see the tenders and building projects under way.
 same day.)
 
 **Customers tab**
-- Lists every customer you can see. Click a customer to open its page.
+- Lists every customer you can see. Press a customer to open its page. The
+  list shows 50 customers a page; use **Prev** and **Next**.
 - Type in **Search customers...** to find a customer by name. The list
   updates as you type.
 - Pick a zone from **All Zones** to see only that zone's customers.
@@ -362,26 +365,26 @@ same day.)
   behaviour and customer type.
 
 **Add a customer**
-- Click **+ Add**. Fill in **Name** and **Zone**; your own zone is filled
+- Press **+ Add**. Fill in **Name** and **Zone**; your own zone is filled
   in for you. Parent Customer, Payer Behavior and Customer Type are
-  optional. Click **Create**.
+  optional. Press **Create**.
 - When it's saved, the new customer's page opens straight away, so you
   can add an Opportunity or log a visit.
 - If a customer with a similar name already exists, the screen asks "Did
-  you mean …?". Click **Use this one instead** to open the existing
+  you mean …?". Press **Use this one instead** to open the existing
   customer. Use **Create Anyway** only if it really is a different
   customer.
-- If you have no territory yet, the screen won't open. Ask your manager to
-  set one up for you.
+- If you have no territory yet, you can't add a customer. Ask your manager
+  to set one up.
 
 **Projects tab**
 - Tenders and building projects at customers. Each one shows its
   customer, status and owner.
 - Search by project name or customer name in **Search by project or
   customer...**.
-- **+ Add** creates a project: Account, Name, Status and Owner, plus an
-  optional Bid Submission Date.
-- Click a project to open its page: Overview, Opportunities, Activity and
+- **+ Add** creates a project. Fill in Account, Name, Status and Owner;
+  Bid Submission Date is optional.
+- Press a project to open its page: Overview, Opportunities, Activity and
   Next Actions. Add an Opportunity from its **Opportunities** tab.
 
 Sources (2026-10-22): `DemoApp.tsx:641–700`,
@@ -398,12 +401,8 @@ Potential notes covered under Overview).
 **Title:** Customer 360 — Help
 
 **What this page is for**
-This is everything Cabio knows about one customer, in one place. It
-shows who you deal with there and what they think of us, what you've
-done at the customer, the tenders and projects it has, every
-Opportunity with it, and the equipment already installed, both ours and
-competitors'. Check it before a visit or call to catch up quickly, and
-update it afterwards so the next person sees the full picture.
+Everything Cabio knows about one customer. Check it before a visit or
+call, and update it afterwards.
 
 **Top of the page**
 - The customer's name, zone, payment behaviour and Business Potential,
@@ -413,11 +412,11 @@ update it afterwards so the next person sees the full picture.
 **Overview**
 - The customer's details: zone, Payer Behavior, Business Potential,
   Customer Type and Parent Customer. If it has branches, they're listed
-  under **Child Accounts**. Click a parent or branch name to open its
+  under **Child Accounts**. Press a parent or branch name to open its
   page.
 - **Edit** changes the name, zone, parent, payer behaviour and customer
   type. If the new name looks like a customer already in the directory,
-  you'll see "Did you mean …?". Click **Use this one instead** to open
+  you'll see "Did you mean …?". Press **Use this one instead** to open
   that customer. Use **Change Anyway** only if it really is a different
   customer.
 - Admin and GM set Business Potential on Rate Customers. You can't
@@ -431,7 +430,7 @@ update it afterwards so the next person sees the full picture.
 
 **Next Actions**
 - The next actions at this customer. **Pending** shows the open ones,
-  **Completed** the finished ones. Click an Opportunity to open it.
+  **Completed** the finished ones. Press an Opportunity to open it.
 
 **Stakeholders**
 - The customer's contacts, each with designation, phone, email,
@@ -440,11 +439,11 @@ update it afterwards so the next person sees the full picture.
   their WhatsApp number isn't their phone number. **Edit** changes a
   contact.
 - The **N Opportunities** button lists the Opportunities this contact is
-  linked to. Click one to open it.
+  linked to. Press one to open it.
 
 **Projects**
 - The customer's tenders and building projects, each with status, owner
-  and bid date. **+ Add** creates one, **Edit** changes one, and clicking
+  and bid date. **+ Add** creates one, **Edit** changes one, and pressing
   a project opens it.
 
 **Opportunities**
@@ -454,15 +453,14 @@ update it afterwards so the next person sees the full picture.
   value. A red **Reactivation Overdue** tag means an On Hold Opportunity
   has passed its date to restart.
 - **+ Add** opens the New Opportunity screen with this customer already
-  filled in. Click an Opportunity, or its **Edit**, to open its page;
+  filled in. Press an Opportunity, or its **Edit**, to open its page;
   changes are made there.
 
 **Installed Base**
 - Equipment already at the customer. **+ Add** records one: pick our
-  product, or tick **Competitor Equipment** and type its name.
-  Department and Installation Date are optional. Competitor equipment is
-  marked **COMPETITOR**. **Edit** changes one. Useful for spotting upgrade
-  and service leads.
+  product, or tick **Competitor Equipment** and type its name. Department
+  and Installation Date are optional. Competitor equipment is marked
+  **COMPETITOR**. **Edit** changes one.
 
 Sources (2026-10-22): `Customer360Screen.tsx:83–88, 162–262, 264–417,
 475–556, 559–612, 924–978, 996–1000, 1106–1143, 1347–1354`;
@@ -485,10 +483,10 @@ which are stuck.
 
 You see:
 - your own Opportunities
-- Opportunities where you share the sale with a colleague
+- Opportunities whose credit you share with a colleague
 - your team's Opportunities, if you are a manager
 
-To change an Opportunity, click it to open its page.
+To change an Opportunity, press it to open its page.
 
 **Kanban and List**
 - **Kanban** (the usual view): one column per stage, in order: Lead,
@@ -509,7 +507,7 @@ To change an Opportunity, click it to open its page.
   marked High Priority by hand.
 - **Reactivation Overdue**: an On Hold Opportunity has passed its date
   to restart.
-- Click a card to open the Opportunity's page.
+- Press a card to open the Opportunity's page.
 
 **Search and filters**
 - Type in **Search by opportunity or customer...** to narrow the list as
@@ -517,12 +515,13 @@ To change an Opportunity, click it to open its page.
 - **All Owners**: pick a person to see only their Opportunities. People
   who have left are under **Inactive Owners**, so their Opportunities
   can still be found.
-- **All Zones**: pick a zone to see only that zone, including the areas
-  within it.
+- **All Zones**: pick a zone to see only that zone, including its smaller
+  areas.
 
 **Arriving from a report**
-- Clicking a bar or figure on a report opens Opportunity Pipeline showing only those
-  Opportunities. A **Showing: …** line says what is shown and how many.
+- Pressing a bar or figure on a report opens Opportunity Pipeline showing
+  only those Opportunities. A **Showing: …** line says what is shown and
+  how many.
 - **Clear filter** shows everything again; the back arrow returns to the
   report.
 
@@ -572,15 +571,15 @@ date, because your manager and the reports read from here.
   colleague's.
 
 **Products**
-- What the customer is buying. Press **+ Add**, or **Edit** if there are
-  products already.
+- What the customer is buying. Press **+ Add** for the first product;
+  after that, press **Edit**.
 - Choose **Add Product**, **Add Accessory** or **Buyback**. Fill in the
   quantity, price and discount, add the line, then press **Save**.
 - **Buyback** is an old machine the customer is trading in. Its credit is
   taken off the total.
 - Once products are saved, the Opportunity's value is worked out from them.
-- Where prices are set for a product, they show under the price boxes. A
-  yellow notice warns you if you go below the lowest price.
+- A product's set prices, if any, show under the price boxes. A yellow
+  notice warns you if you go below the lowest price.
 - Once the Opportunity is Won or Lost, only a General Manager or Admin can
   change the products.
 
@@ -598,12 +597,14 @@ date, because your manager and the reports read from here.
 - If a contact isn't in the list, add them on the customer's page first.
 - **×** takes a contact off this Opportunity. They stay on the customer's
   page.
+- Press **Edit** on a linked contact to change their role or notes.
 
 **Documents**
 - PO copies, quotes and photos. **+ Add** uploads a PNG, JPEG or PDF of up
   to 4 MB.
-- The eye button opens a file. **×** deletes it, and this can't be undone.
-  Only the owner, a General Manager or Admin can delete.
+- The eye button opens a file. **×** deletes it after asking you to
+  confirm, and this can't be undone. Only the owner, a General Manager or
+  Admin can delete.
 
 Sources (2026-12-26, `1729954`): `OpportunityDetailScreen.tsx:94–102,
 204–1226, 1783–1925`; `OpportunityItemAddRow.tsx:77–159`;
@@ -672,8 +673,8 @@ customers. Check it each morning.
 - Press the customer's or Opportunity's name to open its page.
 
 **Closing a next action**
-- Press **Mark to complete**, write what was done, and set the follow-up
-  with its due date.
+- Press **Mark to complete**, write what was done, and enter your next
+  step (the follow-up) and its due date.
 - On a Won or Lost Opportunity, you can leave the follow-up empty.
 
 **A colleague's next actions**
@@ -737,8 +738,8 @@ details and price, or to open a brochure or video for a customer.
   Refurbished or Accessory) and description.
 - **Prices**: the full price and the lowest price for your role. If a
   price is missing, it hasn't been entered yet.
-- **Collateral Links**: brochures, videos and images. Press one to open it
-  in a new tab.
+- **Collateral Links**: brochures, videos, images and other links. Press
+  one to open it in a new tab.
 
 **Using a product in an Opportunity**
 - You can look at both SBUs' products, but you can only add products from
@@ -768,11 +769,12 @@ adds it where it is missing (UAT).
 
 **Prices**
 - Prices are in ₹ Lakhs.
-- Fill all three lowest prices or none. They need the Full price too.
-- Each price must be equal to or below the one before it: Full, Rep's,
-  Area Manager's, CEO's, Cost.
-- The first time you enter a product's **Cost**, it is also filled in on
-  its Won sales that had no cost, for the Margin Report.
+- Fill Rep's, Area Manager's and CEO's prices together or not at all. If
+  you fill them, fill Full price too.
+- Prices go from high to low: Full, Rep's, Area Manager's, CEO's, Cost.
+  Two may be equal.
+- When you first enter **Cost**, past Won sales with no cost get it too
+  (used in the Margin Report).
 
 **Links and inactive products**
 - **+ Add Link** adds a brochure, video, image or other link. Removing a
@@ -799,8 +801,8 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These
 decide what each person can see and do, so keep them correct.
 
 **Adding or changing a person**
-- **Add User** creates a person. Their sign-in must be created in Supabase
-  first; paste its ID in **Supabase User UUID**.
+- **Add User** creates a person. First create their sign-in in Supabase
+  (our login service). Copy its ID into **Supabase User UUID**.
 - Press a person's name to change their details.
 - **SBU** is needed for everyone except Admin, General Manager and
   Marketing User.
@@ -808,13 +810,15 @@ decide what each person can see and do, so keep them correct.
   cover more than one.
 - **Manager** must be from the same SBU, or an Admin or General Manager.
 - Before you change someone's SBU, move their open Opportunities to a
-  person in the old SBU. The app doesn't check this for you.
+  person in the old SBU. The app won't remind you.
 
 **Handing over work**
 - Press 📤 on the person's row when they are leaving, or when a colleague
   is taking over their work.
 - Choose who takes it, and untick anything that should stay. Check the
-  blue box, then press **Move**. There is no undo.
+  summary in the blue box, then press **Move**. There is no undo.
+- For customer-level next actions, choose All, Only overdue, Only not yet
+  due or None.
 - Open Opportunities, projects, marketing leads and next actions can move.
   Past visits and calls, Won and Lost Opportunities, completed projects
   and targets stay with the person.
@@ -845,8 +849,7 @@ the code); this help assumes the fix.
 **What this screen is for**
 Use it to record each contact with a customer: a visit, call, email or
 meeting. Write down what happened and what you'll do next. Your manager
-and colleagues read these records, and the next person to deal with the
-customer starts from them. You can also record training and events you
+and colleagues read these. You can also record training and events you
 attended, help you gave a colleague on their Opportunity, or a note to
 someone in your team.
 
@@ -854,7 +857,7 @@ someone in your team.
 - **Select account**: the customer. It's filled in for you when you open
   the screen from a customer's page or an Opportunity's page.
 - **Type**: Visit, Call, Email, Meeting or Note for work with a customer.
-  The other types are explained below.
+  For training, events or helping a colleague, see below.
 - **Date & Time**: when it happened. It starts at the current time;
   change it if you're logging something from earlier.
 - **Logged For**: who the activity is for. Leave it on **Me** unless
@@ -879,8 +882,8 @@ someone in your team.
 - If you have a next action still open on this Opportunity, the screen
   shows it in a yellow box. The button changes to **Close next action**.
 - Close that next action and say what happened. You can't log a new
-  activity on top of it. The same applies when you're logging for a
-  colleague who has an open next action there.
+  activity on top of it. This also applies to a colleague you're logging
+  for.
 - With no Opportunity picked, the same applies to an open next action on
   the project, or on the customer.
 
@@ -918,18 +921,16 @@ a new Opportunity"). Manager box: none.
 **Title:** Close Next Action — Help
 
 **What this screen is for**
-A next action is a promise to do something by a date. Close it when
-you've done it: say what happened and set the next step. That way every
-Opportunity always has one next step planned, and your manager can see
-what was done.
+A next action is a promise to do something by a date. Close it when you've
+done it: say what happened and set the next step.
 
 **What you're closing**
 - The grey box at the top shows the next action and its due date.
 - Other open next actions you have on the same Opportunity (or, with no
   Opportunity, on the same project or customer) are listed under **Also
   close**. Tick any you finished in the same visit or call.
-- When the screen opens from Log Activity with several open, tick at least
-  one under **Next actions to close**.
+- Opened from Log Activity with more than one open? Tick at least one
+  under **Next actions to close**.
 
 **Details tab**
 - **Type**: Visit, Call, Email, Meeting or Note.
@@ -937,18 +938,18 @@ what was done.
 - **What was done?**: required.
 
 **Follow-up tab**
-- Required: every closed next action sets the next one. The box starts
-  with the text of the one you're closing; change it to the real next
-  step.
+- Required: every closed next action sets a follow-up (your next action).
+  The box starts with the text of the one you're closing; change it to the
+  real next step.
 - **Due Date** starts at tomorrow. **Assign To** stays on **Me** unless a
   colleague will do it.
 - **Won or Lost:** the follow-up is optional; leave it empty to close
   with no follow-up.
-- **A next action with no Opportunity, at a customer or on a project:** you can tick
-  **This visit produced a new Opportunity** instead of setting a
-  follow-up. Press **Complete** and fill in the New Opportunity screen; the
-  next action closes once the Opportunity is saved. From a project, the
-  new Opportunity is added to that project.
+- **No Opportunity yet?** For a next action at a customer or on a project,
+  you can tick **This visit produced a new Opportunity** instead of
+  setting a follow-up. Press **Complete** and fill in the New Opportunity
+  screen; the next action closes once the Opportunity is saved. From a
+  project, the new Opportunity is added to that project.
 
 Sources (2026-10-25): `CloseReminderModal.tsx:80–90, 146–168, 333–354,
 426–463, 546–614`; `ReminderRow.tsx:98`; `OpportunityDetailScreen.tsx:282–345`
@@ -967,10 +968,10 @@ reading its history knows why it moved. The screen appears when you press
 **Save** after changing the stage or status.
 
 **What to fill in**
-- If you have an open next action on this Opportunity, the change closes
-  it. With more than one, pick which under **Next action to close**.
-  Write **Why the change?** and set the follow-up.
-- If you have none, your reason is saved as a Note, and you set a next
+- **If you have an open next action** here, saving closes it (if more than
+  one, pick under **Next action to close**). Write **Why the change?** and
+  set the follow-up (your next action).
+- **If you have none**, your reason is saved as a Note, and you set a next
   action now.
 - **On Hold:** the follow-up must be due on or before the re-activation
   date.
@@ -1012,12 +1013,11 @@ next action. The screen appears when you press **Create** on the New
 Opportunity screen.
 
 **What to fill in**
-- **Type**, **Date & Time** and **What happened?** (required). When you
-  convert a marketing lead, its note is filled in for you. When you create
-  the Opportunity while closing a next action, the type, date and what
-  happened are filled in for you.
-- **Follow-up:** the next action and its due date, both required. It
-  goes to the Opportunity's owner unless you change **Assign To**.
+- **Type**, **Date & Time** and **What happened?** (required). Some of
+  this is already filled in if you came from a marketing lead (the note)
+  or from closing a next action (type, date and note).
+- **Follow-up:** your next action and its due date, both required. It goes
+  to the Opportunity's owner unless you change **Assign To**.
 - **Create** saves the Opportunity, this activity and the next action
   together. **Cancel** takes you back to the New Opportunity screen with
   nothing saved.
@@ -1036,25 +1036,23 @@ Manager box: the SBU choice for Admin and General Manager.
 
 **What this screen is for**
 Use it when a customer shows real interest in buying something, so the
-Opportunity is tracked from the first conversation to the order. The
-same screen opens from **+ Lead** in the top bar, **+ Add** on a
-customer's Opportunities tab, **+ Add** on a project's Opportunities tab,
-**Convert** on a marketing lead, and **This visit produced a new
-Opportunity** when you close a next action.
+Opportunity is tracked from the first conversation to the order.
 
 **The basics**
+**Name**, **Account**, **Stage**, **Owner** and **Win Probability %** must
+be filled in.
 - **Name**: a short name you'll recognise, for example "SonoScape P60
   for radiology".
 - **Account**: the customer. It's already filled and locked if you
   started from a customer or a project. If the customer isn't in the app
   yet, use **+ Add Customer**.
 - **Project** (optional): link it to one of the customer's projects.
-- **Stage**: how far along it is. Choosing a stage fills **Win
-  Probability %** with that stage's usual chance; you can change it.
+- **Stage**: how far along it is. Choosing a stage fills **Win Probability
+  %** with that stage's usual chance of winning; you can change it.
 - **Owner**: who is responsible for it.
-- **Lead Source** (optional): where it came from. For a referral, tick
-  **External referrer (not Cabio staff)** and type the name, or leave it
-  unticked and pick a colleague.
+- **Lead Source** (optional): where it came from. For a referral, pick the
+  colleague, or tick **External referrer (not Cabio staff)** and type the
+  name.
 
 **Value and products**
 - From Qualified onwards, **Indicative Value (Lakhs)** is needed.
@@ -1068,8 +1066,9 @@ Opportunity** when you close a next action.
   filled.
 - Order or later: **PO Number** and **PO Date**. PO Date is needed from
   Delivery & Installation onwards and can't be a future date.
-- For a **Repeat Order** lead source, the demo dates aren't asked for,
-  and from Negotiation onwards nor is the closing date.
+- For a **REPEAT_ORDER** lead source, the demo dates aren't asked for, nor
+  is the closing date from Negotiation onwards. Before Negotiation, a
+  chance of 50 % or more still needs it.
 
 **Fast-Track**
 Tick **Fast-Track this Opportunity** to skip the demo and closing-date
@@ -1107,17 +1106,17 @@ value, dates and who owns it. Open the Opportunity, **Overview** tab →
 **Stage and Status**
 - **Stage** is how far the sale has got; **Status** is whether it is
   Active, On Hold, Won or Lost.
-- Changing the stage moves **Win Probability %** to the new stage's
-  usual chance, if it was still at the old stage's usual chance. A
-  figure you typed yourself is kept.
+- Changing the stage updates **Win Probability %** (chance of winning),
+  unless you typed your own figure.
 - **On Hold** needs a **Hold Reason** and a **Reactivation Date** in the
   future.
 - **Lost** needs a **Loss Reason**; for "Competitor Won", also the
   **Competitor Name**, and the **Competing product** if you know it.
-- **Won** comes in two saves: first save it at **Payment Pending** (Won
-  is greyed out until then), then set Won, tick **I confirm full
-  payment has been received**, and add an optional **Payment Note**.
-  Won needs a PO Number and PO Date.
+- **Won**, step 1: save at **Payment Pending** (Won is greyed out until
+  then).
+- **Won**, step 2: set Won and tick **I confirm full payment has been
+  received**. **Payment Note** is optional. Won needs a PO Number and PO
+  Date.
 - Won and Lost are final: the Opportunity can't be reopened or its stage
   changed. If the customer comes back, create a new one.
 
@@ -1127,9 +1126,9 @@ change?** screen opens; nothing is saved until you fill it in. **Cancel**
 brings you back here.
 
 **Other fields**
-- **Name**, **Project**, **Owner** and **Lead Source** can be changed
-  any time. For a referral, tick **External referrer (not Cabio staff)**
-  and type the name, or leave it unticked and pick a colleague.
+- **Name**, **Project**, **Owner** and **Lead Source** can be changed any
+  time. For a referral, pick the colleague, or tick **External referrer
+  (not Cabio staff)** and type the name.
 - **Indicative Value (₹ Lakhs)** is needed from Qualified onwards. Once
   products are added it is worked out from them and can't be typed.
   Products are changed on the **Products** tab, not on this screen. Once
@@ -1142,8 +1141,9 @@ brings you back here.
 - **Demo Start Date** and **Demo End Date** from Demo onwards.
 - **Expected Closure Date** from Negotiation onwards — or earlier once
   the chance is 50 % or more, and then it must be filled.
-- For a **Repeat Order** lead source, the demo dates aren't asked for,
-  and from Negotiation onwards nor is the closing date.
+- For a **REPEAT_ORDER** lead source, the demo dates aren't asked for, nor
+  is the closing date from Negotiation onwards. Before Negotiation, a
+  chance of 50 % or more still needs it.
 - **PO Number** and **PO Date** from Order onwards. PO Date is needed to
   move to Delivery & Installation and to mark Won, and can't be a
   future date.
@@ -1179,11 +1179,9 @@ Opportunities and keep a note of how they feel about Cabio.
   adding the same person twice.
 
 **How to reach them**
-- **Email** must be a proper email address, or left blank.
-- **Phone**: their mobile number.
-- Tick **Different WhatsApp number?** only if they use another number
-  for WhatsApp. Left unticked, their phone number is saved as their
-  WhatsApp number too.
+- **Email** (optional).
+- **Phone**: their mobile number. It is saved as their WhatsApp number
+  too, unless you tick **Different WhatsApp number?**.
 
 **How they feel about Cabio**
 - **NPS Score**: a whole number from -100 to 100.
@@ -1224,8 +1222,8 @@ creating Opportunities for them.
 **Check first**
 - Search **Account Management** before adding. The customer may already
   be there under a slightly different name.
-- If you haven't been given a territory yet, this screen won't open. Ask
-  your manager to set one up.
+- If you have no territory yet, you can't add a customer. Ask your manager
+  to set one up.
 
 **What to fill in**
 - **Name** and **Zone** — you must fill in both. Your own zone is
@@ -1233,11 +1231,8 @@ creating Opportunities for them.
   letters; you'll only see zones in your own territory.
 - **Parent Customer** — the main customer or group, if this customer is
   a branch of it.
-- **Payer Behavior** — how reliably they pay: Good, Average, Problematic
-  or Unknown.
-- **Customer Type** — Multispeciality Hospital, Specialty Hospital,
-  Diagnostic Center, Clinic, Dealer, Medical College Hospital,
-  Government Hospital or Other.
+- **Customer Type** and **Payer Behavior** (how reliably they pay) are
+  optional.
 
 **If you see "Did you mean …?"**
 - A customer with a similar name is already listed in the same zone.
