@@ -155,7 +155,12 @@ function EditPage({ target, saved, onDone }: { target: HelpScreen; saved: HelpPa
           </Button>
         </Box>
       </Box>
-      <HelpDrawer isOpen={preview} onClose={() => setPreview(false)} page={toPage(draft)} />
+      {/* Saving drops wholly empty sections, so Preview leaves them out too. */}
+      <HelpDrawer
+        isOpen={preview}
+        onClose={() => setPreview(false)}
+        page={toPage({ ...draft, sections: draft.sections.filter((s) => s.heading.trim() || s.body.trim()) })}
+      />
     </>
   );
 }

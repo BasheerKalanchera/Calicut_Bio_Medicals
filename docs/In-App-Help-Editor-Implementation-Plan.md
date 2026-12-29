@@ -134,6 +134,18 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   (1) server sends that help to those two roles only (built);
   (2) Help Pages row (38 rows in all) and the joined `?` panel (built); (3) Basheer adds the Admin
   text on Dev and empties the Product Catalog manager box
+- D17. **The `?` panel opens one heading at a time,** on every screen, pop-up
+  and Preview. The first section is always open; every other heading, and
+  "If you're a Manager", is closed until pressed, and several can be open
+  together. Each closed or open row has a right or down arrow and is at least
+  44px tall. Under the first section it says "Press a question to open it.",
+  only where there is another heading to press (the manager row does not
+  count). Preview leaves out wholly empty sections. On Product Catalog, all
+  headings under "For Admin and GM" are closed. No change to the database,
+  the editor or the saved texts — Basheer, 2026-12-29 (note from Plan &
+  Chore 1). **One exception:** where a text has only one section and a
+  manager part (My Work, Target & Coverage Planning), "If you're a Manager"
+  is shown open, as a heading with nothing to press — Basheer, 2026-12-29.
 
 ## Figures and sources
 
