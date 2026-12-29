@@ -9,7 +9,7 @@ export interface HelpScreen {
   // What a new page is titled, before " — Help".
   titleName: string;
   popup?: boolean;
-  // A record page, listed under the screen it opens from.
+  // A record page or a second text, listed under the screen it belongs to.
   child?: boolean;
 }
 
@@ -25,7 +25,13 @@ const screen = (id: string, label: string, extra: Partial<HelpScreen> = {}): Hel
   ...extra,
 });
 
-const RECORD_PAGES: Record<string, HelpScreen[]> = {
+// D16: Product Catalog's second text, which the server sends to Admin and
+// General Manager only. The `?` panel on Product Catalog shows it below the
+// general help.
+export const CATALOG_ADMIN_HELP_ID = "catalogAdmin";
+
+const EXTRA_ROWS: Record<string, HelpScreen[]> = {
+  catalog: [screen(CATALOG_ADMIN_HELP_ID, "Product Catalog (Admin and GM)", { child: true })],
   customers: [
     screen("customer360", "Customer 360", { child: true }),
     screen("projectDetail", "Project page", { child: true }),
@@ -51,7 +57,7 @@ const titleCase = (text: string) => text.toLowerCase().replace(/\b\w/g, (c) => c
 export const HELP_SCREEN_GROUPS: HelpScreenGroup[] = [
   ...[...getNavSections(true), ...MARKETING_NAV_SECTIONS].map((section) => ({
     title: titleCase(section.title),
-    screens: section.items.flatMap((item) => [screen(item.id, item.label), ...(RECORD_PAGES[item.id] ?? [])]),
+    screens: section.items.flatMap((item) => [screen(item.id, item.label), ...(EXTRA_ROWS[item.id] ?? [])]),
   })),
   { title: "Pop-ups", screens: POPUP_SCREENS },
 ];

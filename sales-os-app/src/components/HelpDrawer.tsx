@@ -8,9 +8,36 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   page: HelpPageSave | null | undefined;
+  // Shown below `page` in the same panel. The server sends it to Admin and
+  // General Manager only, so for everyone else there is nothing to pass.
+  adminPage?: HelpPageSave | null;
 }
 
-export default function HelpDrawer({ isOpen, onClose, page }: Props) {
+function HelpBody({ page }: { page: HelpPageSave }) {
+  return (
+    <>
+      {page.sections.map((section, i) => (
+        <Box key={i}>
+          <Typography sx={{ typography: "body3", fontWeight: 800, color: "gray.800", mb: 0.5 }}>
+            {section.heading}
+          </Typography>
+          <HelpText text={section.body ?? ""} />
+        </Box>
+      ))}
+
+      {page.manager_note && (
+        <Box sx={{ mt: 1, pt: 1.5, borderTop: 1, borderColor: "gray.100" }}>
+          <Typography sx={{ typography: "caption2", fontWeight: 800, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.5 }}>
+            If you're a Manager
+          </Typography>
+          <HelpText text={page.manager_note} />
+        </Box>
+      )}
+    </>
+  );
+}
+
+export default function HelpDrawer({ isOpen, onClose, page, adminPage }: Props) {
   if (!page) return null;
 
   return (
@@ -30,21 +57,14 @@ export default function HelpDrawer({ isOpen, onClose, page }: Props) {
       </Box>
 
       <Box sx={{ px: 2, py: 2, overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }}>
-        {page.sections.map((section, i) => (
-          <Box key={i}>
-            <Typography sx={{ typography: "body3", fontWeight: 800, color: "gray.800", mb: 0.5 }}>
-              {section.heading}
-            </Typography>
-            <HelpText text={section.body ?? ""} />
-          </Box>
-        ))}
+        <HelpBody page={page} />
 
-        {page.manager_note && (
-          <Box sx={{ mt: 1, pt: 1.5, borderTop: 1, borderColor: "gray.100" }}>
-            <Typography sx={{ typography: "caption2", fontWeight: 800, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em", mb: 0.5 }}>
-              If you're a Manager
+        {adminPage && (
+          <Box sx={{ mt: 1, pt: 1.5, borderTop: 1, borderColor: "gray.100", display: "flex", flexDirection: "column", gap: 2 }}>
+            <Typography sx={{ typography: "caption2", fontWeight: 800, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              For Admin and GM
             </Typography>
-            <HelpText text={page.manager_note} />
+            <HelpBody page={adminPage} />
           </Box>
         )}
       </Box>

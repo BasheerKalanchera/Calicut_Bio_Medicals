@@ -15,6 +15,7 @@ import ProductCatalogScreen from "./screens/ProductCatalogScreen";
 import ProjectDirectoryScreen from "./screens/ProjectDirectoryScreen";
 import HelpDrawer from "./components/HelpDrawer";
 import HelpPagesScreen from "./screens/HelpPagesScreen";
+import { CATALOG_ADMIN_HELP_ID } from "./utils/helpScreens";
 import useHelpPages from "./hooks/useHelpPages";
 import { getNavSections, MARKETING_NAV_SECTIONS } from "./utils/navSections";
 import OpportunityPipelineScreen from "./screens/OpportunityPipelineScreen";
@@ -1010,7 +1011,12 @@ export default function DemoApp() {
         projectName={projectDetailMode ? selectedProject?.name : undefined}
         currentUserId={(userProfile as any)?.id}
       />
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} page={helpPage} />
+      <HelpDrawer
+        isOpen={showHelp}
+        onClose={() => setShowHelp(false)}
+        page={helpPage}
+        adminPage={helpViewId === "catalog" ? helpPages[CATALOG_ADMIN_HELP_ID] : undefined}
+      />
     </Box>
   );
 }

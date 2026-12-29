@@ -38,11 +38,12 @@ describe("Help Pages screen list", () => {
     expect(listed).toContain("helpPages");
   });
 
-  it("has the record pages and pop-ups, 37 rows in all, each once", () => {
+  it("has the record pages, pop-ups and the Admin catalog text, 38 rows in all, each once", () => {
+    expect(listed[listed.indexOf("catalog") + 1]).toBe("catalogAdmin");
     for (const id of ["customer360", "opportunityDetail", "projectDetail"]) expect(listed).toContain(id);
     expect(POPUP_SCREENS).toHaveLength(9);
-    expect(listed).toHaveLength(37);
-    expect(new Set(listed).size).toBe(37);
+    expect(listed).toHaveLength(38);
+    expect(new Set(listed).size).toBe(38);
   });
 
   it("offers Edit and Preview where there is help, and Add where there is none", async () => {

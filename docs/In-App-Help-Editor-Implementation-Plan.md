@@ -129,7 +129,7 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   a Manager" boxes are unchanged. Admin and General Manager see both
   catalog parts in one `?` panel — Basheer, 2026-12-29. Build:
   (1) server sends that help to those two roles only (built);
-  (2) Help Pages row and the joined `?` panel; (3) Basheer adds the Admin
+  (2) Help Pages row (38 rows in all) and the joined `?` panel (built); (3) Basheer adds the Admin
   text on Dev and empties the Product Catalog manager box
 
 ## Figures and sources
