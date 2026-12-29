@@ -517,8 +517,9 @@ colleague.
 
 ### Manage zones
 **Territory Map** → **Add Zone** or, on a zone, **Add child zone**, **Edit
-zone**, **Deactivate**. **Refresh Territory Visibility** updates who can
-see what after zone changes.
+zone**, **Deactivate**. The app updates who can see what by itself when you
+add or move a zone. Press **Refresh Territory Visibility** only if someone
+can't see customers in a zone they hold.
 
 ### Rate customers
 **Rate Customers** → set each customer's **Business Potential** (High,
@@ -827,7 +828,7 @@ In zone views, a zone's figures include the zones under it.
 - **User Directory**: add, edit, deactivate and reactivate users; set
   role, SBU, zones and manager; hand over a person's work.
 - **Territory Map**: zones and their parents; add, edit or deactivate a
-  zone. **Refresh Territory Visibility** after changes.
+  zone. **Refresh Territory Visibility** is rarely needed (see Manage zones).
 - **Audit Log**: who added, changed or removed what, and when.
 - **Rate Customers**: set each customer's Business Potential (High,
   Medium, Low) with a reason.

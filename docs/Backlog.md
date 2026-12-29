@@ -426,6 +426,12 @@ date (Basheer, 2026-10-14).
 - **Possible fix:** a time limit on these requests, then a message and the page unlocked with the text kept. A save that timed out may still have reached the server, so the message should say so.
 - **Technical:** `services/helpPages.ts` sets no `timeout`, nor does the shared `lib/api.ts`, so other screens' requests have no limit either. Found by reading the code, not seen in use.
 
+### Territory Map: choosing "No level" for a zone doesn't save — not started (Basheer, 2026-12-29)
+
+- **What happens:** in Edit Zone, changing **Zone Level** to **No level** and pressing **Save** gives no error, but the old level stays. Changing from one level to another works.
+- **Effect:** small. Only Admin and GM open this screen, and the level doesn't decide who sees which customers.
+- **Technical:** `update_zone` in `backend/app/domains/reference/service.py` sets the level only when it is not empty, so an empty level reads as "leave as it is". The parent zone had the same problem and was fixed there with `model_fields_set`; the same fix fits. Found by reading the code, not tried on screen.
+
 ### "Account" → "Customer" in screen text — parked until Basheer checks with Haroon, not started (Basheer, 2026-11-17; parked 2026-11-18)
 
 - **Found (17 Nov, during the Customer Wording E2E):** the live app still says "Account" in about 27 lines of screen text across 12 files (hand count from a search of `sales-os-app/src`, excluding the generated `types/api.ts` and the old prototype `App.jsx`). The Customer Wording plan only covered "hospital" and "deal", so these were left out on purpose, to keep that build small.

@@ -2971,6 +2971,7 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - UAT move 20 Dec, closed: UAT on `676c2b0`, database 0074; backup `cabio_uat_2026-12-20_0634.dump`, on Drive; look-only
   check 10 of 10 (Basheer). User Manual approved and pushed `97d2f36`; Discard line corrected `dd7cd60`; library warnings
   checked, the update is in the Backlog.
+
 ## 28 Dec — Help Pages E2E on Dev, second part (Build & Test)
 - Steps 14-23 and 25-29 passed (Claude driving, as Haroon and Vivek): 27 of 34, 10 and 11 dropped. Left: step 30
   (Basheer's judgement); 31-34 after all 28 texts load. No new Help bug. The Insights Dashboard test help stays on Dev
@@ -2978,6 +2979,28 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Before step 19 the tab showed the sign-in screen; Claude had not pressed Sign out; cause not known.
 - Not from Help: on a 1920 px window the Opportunity page can sit 80 px sideways with the left edge cut off (tab row
   `pr: "50vw"`, `OpportunityDetailScreen.tsx:1860`). Seen only after automated clicks; not in the Backlog.
+## 29 Dec — UAT backup (Plan & Chore 1)
+- `cabio_uat_2026-12-29_0554.dump`, 1,284,335 bytes, 577 entries; `cabio_uat_2026-12-14_0627.dump` pruned, 14 kept;
+  Drive copy done (Basheer).
+
+## 29 Dec — Targets and plans, third check (Plan & Chore 1)
+- Arun's meeting with Basheer (28 Dec, 7 pm) was held and went well (Basheer).
+- UAT look-up for 2026-Q4 repeated (`uat_q4_planning_progress.py`, 26 Dec scratchpad; Basheer's yes; read-only,
+  rolled back, 06:51; amounts kept out of this file). Ravi Kumar left out. Basheer shared this table with the team
+  and wants the same format from now on:
+
+| January–March 2027 | 27 Dec | 29 Dec |
+|---|---|---|
+| Targets set | 10 of 11 | 10 of 11 (Vivek missing) |
+| Plans approved | 1 (Fahad) | 1 (Fahad) |
+| Plans waiting for approval | 1 (Shruthi) | 0 |
+| Plans rejected | 0 | 1 (Shruthi, 28 Dec) |
+| Plans in draft | 2 (Fazal, Naeem) | 3 (Fazal, Naeem, Om) |
+| Not started | 7 | 6 (Arun, Nishad, Vivek, Abijith, Dhanushma, Gopika) |
+
+- Why Shruthi's plan was rejected: not looked up. Outside the 11: Haroon's two own plans approved 28 Dec. Also changed
+  28 Dec: Shruthi's target, SonoScape's quarter target. Brands: 9 with a target, 10 without, as before.
+
 ## 29 Dec — ELECTROGENICS: Haroon's answers on the products (Plan & Chore 2)
 - Haroon's answers (via Basheer, 29 Dec): (1) BREATHE - i is the Breath.ei; rename the model. (2) Cabio sells Murk's; add
   the Murk's T-Piece Resuscitator to the Product Catalog. (3) SUT Hospital and Orchid Hospital Opportunities: change the
@@ -3000,4 +3023,21 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Basheer asked whether Sales Staff can plan above their target: yes, above or below (BR-PL-05); the approver decides. Trying it
   on Dev, Basheer was stopped by the message that brands and customers don't add up, which reads like a target limit. New wording
   agreed; Basheer passed it to Build & Test, 29 Dec (Backlog "Plan pop-up: clearer message when brands and customers don't add up").
+
+## 29 Dec — The last 9 help texts agreed (Plan & Chore 1)
+- Basheer agreed the 9 texts for screens with no help, after one outside review; saved in section 7 of the help catch-up plan
+  (29 of 29 there). Not loaded into Help Pages, not committed.
+- One mistake corrected (Insights Dashboard): **Target** is the target set for you, not what you planned. **Won %** for a person
+  is of their plan in the Quarter view and of the target in the Year view; Company, SBU and team rows are always of the target.
+- "Overdue" counting actions due today: no new Backlog entry; already decided 8 Dec (Backlog "Due today is not overdue").
+
+## 29 Dec — Help texts for the last 9 screens agreed (Plan & Chore 1)
+- Basheer asked for help on the 9 screens that had none, and agreed the texts after one outside review, with one change (Rate
+  Customers: how to see rated customers in a zone). Saved in section 7 of the help catch-up plan, 38 there now; new decision D26
+  replaces D22's dropped list. Not loaded on Dev, not committed.
+- User Manual corrected in two places: Refresh Territory Visibility is rarely needed, because adding or moving a zone already
+  updates who sees what (in the code since 11 Aug, `1e8bb5a`; read in the code, not tried on screen).
+- New Backlog entry: Territory Map, choosing "No level" for a zone doesn't save.
+- Two texts corrected by Basheer on Dev's Help Pages screen (29 Dec) copied into section 7: Insights Dashboard (one answer) and
+  Help Pages (two answers). Read-only check on Dev, 29 Dec: all 29 texts there now match section 7.
 
