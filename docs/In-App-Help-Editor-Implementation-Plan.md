@@ -117,6 +117,20 @@ Chore (parent plan step 3a) and loaded at step 4 below.
 - D15. **Help Pages is on its own list and gets its own help,** for the
   Admin and General Manager. The text is written with the others after the
   trial; until then its row shows "No help yet" — Basheer, 2026-12-28
+- D16. **Product Catalog has two help texts:** one for everyone (finding a
+  product, what is on its page, using it in an Opportunity) and one for
+  Admin and General Manager (adding and editing products, prices and Cost,
+  links, deactivating — today's manager box). Each has its own row on Help
+  Pages. **The server sends help for anything only Admin and General
+  Manager can open to those two roles alone,** so other staff neither see
+  it nor receive it: the catalog's Admin text, User Directory, "Why this
+  change?" (products), Territory Map, Audit Log, Rate Customers, Brand
+  Target Tracking, Help Pages and Margin Report. Other screens' "If you're
+  a Manager" boxes are unchanged. Admin and General Manager see both
+  catalog parts in one `?` panel — Basheer, 2026-12-29. Build:
+  (1) server sends that help to those two roles only (built);
+  (2) Help Pages row and the joined `?` panel; (3) Basheer adds the Admin
+  text on Dev and empties the Product Catalog manager box
 
 ## Figures and sources
 
@@ -273,7 +287,7 @@ Code search 2026-10-22 for `HELP_CONTENT`, `helpContent` and `HelpDrawer`:
   pages are long formatted text with sections, so they get their own
   screen.
 - **Help per role** (different text for a rep and a manager): the manager
-  tip (D4) covers what's needed today.
+  tip (D4) covers what's needed, except on Product Catalog (D16).
 - **Version history with "restore"**: the Audit Log keeps every earlier
   version (D3); restoring is done by copying the old text back.
 - **Images or links in help**: D2; screenshots were rejected in the

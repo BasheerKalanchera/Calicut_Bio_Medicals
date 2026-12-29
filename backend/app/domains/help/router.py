@@ -21,7 +21,8 @@ def list_help_pages(
     current_user: UserProfile = Depends(get_current_user),
     service: HelpPageService = Depends(_get_service),
 ) -> APIResponse[list[HelpPageResponse]]:
-    return APIResponse(data=[HelpPageResponse.model_validate(p) for p in service.list_pages()])
+    pages = service.list_pages(current_user.role.role_name)
+    return APIResponse(data=[HelpPageResponse.model_validate(p) for p in pages])
 
 
 @router.put("/{view_id}")

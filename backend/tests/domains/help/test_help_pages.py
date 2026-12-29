@@ -164,6 +164,36 @@ def test_marketing_user_reads_but_cannot_save():
         app.dependency_overrides.clear()
 
 
+ADMIN_ONLY = [
+    "auditLog",
+    "brandTargetTracking",
+    "catalogAdmin",
+    "helpPages",
+    "marginReport",
+    "popup_whyThisChangeProducts",
+    "rateCustomers",
+    "territories",
+    "users",
+]
+
+
+@pytest.mark.parametrize(
+    "role, sent",
+    [
+        ("Admin", ["catalog", *ADMIN_ONLY]),
+        ("General Manager", ["catalog", *ADMIN_ONLY]),
+        ("SBU Manager", ["catalog"]),
+        ("Area Manager", ["catalog"]),
+        ("Sales Staff", ["catalog"]),
+        ("Marketing User", ["catalog"]),
+    ],
+)
+def test_admin_screen_help_sent_only_to_admin_and_gm(role, sent):
+    service, repo = _service()
+    repo.list_all.return_value = [HelpPage(view_id=v) for v in ["catalog", *ADMIN_ONLY]]
+    assert [p.view_id for p in service.list_pages(role)] == sent
+
+
 def test_19_texts_loaded():
     assert len(PAGES) == 19
     assert len({p["view_id"] for p in PAGES}) == 19

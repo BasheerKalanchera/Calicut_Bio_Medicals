@@ -11,6 +11,19 @@ from app.domains.help.schemas import HelpPageSave
 
 # D1. Defence in depth on top of the table's own write rules (0078).
 _HELP_EDITOR_ROLES = {"Admin", "General Manager"}
+# D16. Help for what only those roles can open is sent to them alone, whether
+# or not it is written yet. An Admin/GM-only screen added later goes here too.
+_ADMIN_ONLY_VIEW_IDS = {
+    "catalogAdmin",
+    "users",
+    "popup_whyThisChangeProducts",
+    "territories",
+    "auditLog",
+    "rateCustomers",
+    "brandTargetTracking",
+    "helpPages",
+    "marginReport",
+}
 
 MAX_TITLE = 100
 MAX_HEADING = 100
@@ -57,8 +70,11 @@ class HelpPageService:
     def __init__(self, repository: HelpPageRepository):
         self.repository = repository
 
-    def list_pages(self) -> list[HelpPage]:
-        return self.repository.list_all()
+    def list_pages(self, role_name: str) -> list[HelpPage]:
+        pages = self.repository.list_all()
+        if role_name in _HELP_EDITOR_ROLES:
+            return pages
+        return [p for p in pages if p.view_id not in _ADMIN_ONLY_VIEW_IDS]
 
     def save_page(self, view_id: str, data: HelpPageSave, *, user_id: uuid.UUID, role_name: str) -> HelpPage:
         if role_name not in _HELP_EDITOR_ROLES:
