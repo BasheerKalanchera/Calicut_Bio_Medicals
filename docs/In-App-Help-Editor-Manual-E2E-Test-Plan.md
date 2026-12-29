@@ -13,13 +13,13 @@ below come from the plan (D5, D6, D8). Before the run, Build & Test
 replaces each with the exact words in the built code (P6).
 
 **When each part runs:** sections A–E after the build; section F is
-Basheer's trial, straight after; section G only when all 28 texts are
+Basheer's trial, straight after; section G only when all 29 texts are
 loaded (plan step 5).
 
 **What this test saves on Dev:** help text for Insights Dashboard (new)
 and a one-word change to Opportunity Pipeline's help, changed back in the
 same step. Audit Log entries for these saves stay on Dev permanently.
-Insights Dashboard's test help is replaced when all 28 texts load (G).
+Insights Dashboard's test help is replaced when all 29 texts load (G).
 
 ## Checked against live data
 
@@ -43,7 +43,8 @@ not the design doc (for the Help Pages screen, from the built code at P6).
   `help_e2e_users_out.txt`, session 307018f2).
 - 37 rows, 19 with help, 18 without; 28 and 9 after the second load —
   implementation plan, "Figures and sources", recounted 2026-12-28 from
-  the `DemoApp.tsx` menu lists.
+  the `DemoApp.tsx` menu lists. With D16 (2026-12-29): 38 rows, 29 and 9
+  after the second load.
 - Agreed titles, section headings and manager boxes — help catch-up plan,
   section 7, read 2026-12-28.
 - Test help text "Test heading" / "Click **Refresh** to reload." / bullets
@@ -119,9 +120,21 @@ cancelled.
 29. [Complex: phone layout] As Vivek, at 390, 768 and 1280 px, press **?** on each of the 8 pop-ups (opened as in step 6), and scroll each to the end. **Expected:** as step 28; the **?** fits in the title bar beside the name. — **Pass** 28 Dec (Claude, as Vivek): All 8 pop-ups, each opened once and measured at all three widths; all cancelled, nothing saved.
 30. [Complex: Basheer's judgement] For each of the 19 texts, Basheer says: right length or too long; clear or not; anything missing. For My Work and Target & Coverage Planning: is pointing to the video enough, and should other texts get the same line? Layout corrections go to Build & Test. Basheer corrects wording on the **Help Pages** screen; Claude copies the corrected texts into section 7 of the help catch-up plan. **Ends when** Basheer says the format is right for the remaining texts. —
 
-## G — All 28 texts loaded (plan step 5)
+## G — All 29 texts loaded (plan step 5)
 
-31. [Complex: read-only DB check] Claude confirms Dev's `alembic current` is the second help migration, the schema doc is regenerated, and all 28 texts match section 7 word for word. The Audit Log now has Help Page entries by "Direct database access (no logged-in user)": expected, they are from this load. —
-32. [Simple] As Haroon, **Help Pages**. **Expected:** 28 rows with **Edit** and **Preview**, 9 with **Add** and "No help yet"; Insights Dashboard's **Preview** shows its agreed text, not the step 19 test text; **?** on Help Pages itself shows its own help. —
+31. [Complex: read-only DB check] Claude confirms Dev's `alembic current` is the second help migration, the schema doc is regenerated, and all 29 texts match section 7 word for word. The Audit Log now has Help Page entries by "Direct database access (no logged-in user)": expected, they are from this load. —
+32. [Simple] As Haroon, **Help Pages**. **Expected:** 29 rows with **Edit** and **Preview**, 9 with **Add** and "No help yet", 38 in all; Insights Dashboard's **Preview** shows its agreed text, not the step 19 test text; **?** on Help Pages itself shows its own help. —
 33. [Simple] As Vivek, press **?** on Insights Dashboard, Pipeline Report and Product Catalog. **Expected:** each shows its agreed text; **Daily Activity Report** has no **?**. —
 34. [Simple] As Marketing User, **Marketing Leads**, press **?**. **Expected:** the agreed Marketing Leads help. —
+
+## H — Product Catalog's Admin and GM help (plan D16, added 2026-12-29)
+
+Built: `2e13600`, `0fb598b`. Run before G. The Admin text is added on Dev by
+hand (help catch-up plan, section 7). Restart the Dev backend first. From
+this section on, Help Pages has 38 rows (steps 14 and 15 passed on 37), and
+Product Catalog's general help has no manager box (step 4 passed with one).
+
+35. [Simple] As Haroon, **Help Pages**, press **Preview** on **Product Catalog (Admin and GM)**. **Expected:** the row is just under Product Catalog; the preview shows "Adding and changing products", "Prices", "Links and inactive products" and no manager box. — **Pass** 29 Dec (Basheer).
+36. [Complex: two texts in one panel] As Haroon, **Product Catalog**, press **?**. **Expected:** What this page is for, Finding a product, On the product's page, Using a product in an Opportunity; no "If you're a Manager" box; a line, **For Admin and GM**, then the three sections of step 35. — **Pass** 29 Dec (Claude, as Haroon).
+37. [Complex: phone layout] As Haroon, at 390, 768 and 1280 px: **Product Catalog**, **?**, scroll to the end; then **Help Pages**, the two Product Catalog rows. **Expected:** nothing cut off or past the screen; buttons in line. — **Pass** 29 Dec (Claude, as Haroon): measured in a frame at all three widths, nothing past the screen edge; panel scrolls to its end.
+38. [Complex: other role] As Vivek, reload, **Product Catalog**, press **?**. **Expected:** the four general sections only: no **For Admin and GM**, no manager box. — **Pass** 29 Dec (Claude, as Vivek).

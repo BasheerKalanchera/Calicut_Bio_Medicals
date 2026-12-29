@@ -746,26 +746,45 @@ details and price, or to open a brochure or video for a customer.
 - If you enter a price below your lowest, the Opportunity shows a warning.
   You can still save.
 
-**Manager box (General Manager and Admin):**
-- **+ Add** creates a product, and **Edit** on its page changes it. If a
-  brand, model or category isn't listed, add it there. Check the spelling
-  first: it can't be corrected on this screen.
+No manager box: what only Admin and General Manager can do is in the text
+below (help editor plan D16).
+
+Sources (2026-12-28): `ProductCatalogScreen.tsx`, `productPrices.ts`;
+BR-CAT-01, 04, 05, 06, 07.
+
+### Product Catalog (Admin and GM) (`catalogAdmin`) — agreed 2026-12-29 (Basheer), added on Dev by hand
+
+Sent to Admin and General Manager only; their `?` panel on Product Catalog
+shows it below the help above. Not in the first load, so the second load
+adds it where it is missing (UAT).
+
+**Title:** Product Catalog (Admin and GM) — Help
+
+**Adding and changing products**
+- **+ Add** creates a product, and **Edit** on its page changes it.
+- If a brand, model or category isn't listed, add it there. Check the
+  spelling first: it can't be corrected on this screen.
 - Each model can have only one active product.
-- **Prices** are in ₹ Lakhs. Fill all three lowest prices or none; they
-  need the Full price too. Each price must be equal to or below the one
-  before it: Full, Rep's, Area Manager's, CEO's, Cost.
+
+**Prices**
+- Prices are in ₹ Lakhs.
+- Fill all three lowest prices or none. They need the Full price too.
+- Each price must be equal to or below the one before it: Full, Rep's,
+  Area Manager's, CEO's, Cost.
 - The first time you enter a product's **Cost**, it is also filled in on
   its Won sales that had no cost, for the Margin Report.
-- **+ Add Link** adds a brochure, video or image link. Deleting a link
-  can't be undone.
+
+**Links and inactive products**
+- **+ Add Link** adds a brochure, video, image or other link. Removing a
+  link can't be undone.
 - **Deactivate** stops a product being picked for new Opportunity lines
   and marketing leads. Those already using it carry on as before, and you
   see how many there are before you confirm.
 - **Show inactive** lists deactivated products. **Reactivate** brings one
   back, unless the same model already has another active product.
 
-Sources (2026-12-28): `ProductCatalogScreen.tsx`, `productPrices.ts`;
-BR-CAT-01, 04, 05, 06, 07.
+Sources (2026-12-29): the manager box drafted 2026-12-28 for `catalog`,
+split under headings.
 
 ### User Directory (`users`) — draft, approved for loading 2026-12-28 (Basheer); wording to be agreed after the trial
 

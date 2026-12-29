@@ -6,7 +6,7 @@
 **Reviewed up to:** `6341b4b`.
 **Changed 2026-12-28 (Basheer):** new layout (D5), 19 of the 28 texts
 loaded from the start (D9), and a trial on Dev before the other texts are
-written (D13). Reaches UAT in its own move, once all 28 texts are loaded
+written (D13). Reaches UAT in its own move, once all 29 texts are loaded
 (parent plan D15, Basheer, 2026-10-24).
 **Plan review:** architect-reviewer, 2026-12-28, 5 findings and 6 small
 ones, all checked in the code and corrected here with Basheer's yes; D14
@@ -83,7 +83,10 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   Target & Coverage Planning texts that point to their videos (parent plan
   D24); (b) once the trial (D13) is
   over and all 28 texts are agreed (parent plan D22, D24, D25), a second update
-  loads all 28 from section 7. After the UAT move, help changes are made only on
+  loads all 28 from section 7, plus D16's Admin catalog text (29 in all),
+  and empties the Product Catalog manager box. The first load does not
+  reach UAT without the second: on its own it shows the Admin instructions
+  to every role (Basheer, 2026-12-29). After the UAT move, help changes are made only on
   the editor screen, never by a database update — Basheer, 2026-10-22;
   (a) changed from "today's 8 help pages" to the agreed texts plus the
   two drafts and two video pointers — Basheer, 2026-12-28
@@ -152,6 +155,8 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   second (D9b) 28 have help and 9 don't: 7 of the 8 dropped by D22 (Target
   & Coverage Planning is back, parent plan D24), plus Training Videos and
   Customer with No Activity. Recount at build.
+  **With D16 (2026-12-29): 38 rows; 29 have help and 9 don't after the
+  second load.**
   Pop-up
   titles "Log Activity", "Close Next Action", "New Opportunity", "New
   Customer" — `LogActivityModal.tsx:292`, `CloseReminderModal.tsx:567`,
@@ -202,7 +207,7 @@ help lives in the database:
 - Every save shows in the Audit Log, with who changed which screen's help.
 - The user manual (PDF) is not affected; it stays a separate document.
 
-**Environments:** built, tested and tried out on Dev. The table and the 28
+**Environments:** built, tested and tried out on Dev. The table and the 29
 agreed texts reach UAT together, in their own move (the database updates
 run there as part of it). From then on, UAT's help is the
 copy that matters; at Production go-live it is copied across from UAT
@@ -234,7 +239,7 @@ copy that matters; at Production go-live it is copied across from UAT
    corrections: Basheer, on the Help Pages screen; Plan & Chore copies them
    into parent plan section 7. Ends when Basheer
    says the format is right. *Commit of any fixes.*
-5. **All 28 texts loaded.** Plan & Chore writes the other 9 texts in
+5. **All 29 texts loaded.** Plan & Chore writes the other 9 texts in
    the agreed format; then database update (b) (D9b); Basheer runs it on
    Dev; test plan section G. *Commit.*
 6. **UAT move** (parent plan step 5), in its own move: both database
@@ -334,7 +339,8 @@ Code search 2026-10-22 for `HELP_CONTENT`, `helpContent` and `HelpDrawer`:
   agreed entries, the `catalog` and `users` drafts, and the `myWork` and
   `targetPlanning` video pointers, all from parent plan
   section 7, and the trigger last; (b) `00NN_help_page_agreed_text` — upsert of all
-  28 from section 7 (D9b). From section 7 take only the title, sections and
+  29 from section 7 (D9b, D16: `catalogAdmin` included, and `catalog`'s
+  manager box set to empty). From section 7 take only the title, sections and
   manager box: leave out "Manual checked", "Sources" and "(Added …)" notes,
   and every bracketed note standing on its own (New Stakeholder has
   "(Removing NPS Score is proposed…)").
