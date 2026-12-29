@@ -102,10 +102,6 @@ about any line older than 14 days (Basheer, 2026-10-16).
   Imaging given out above the SBU target, Critical Care not fully given
   out, Shruthi's plan far above target, ten brands with no target. Detail:
   Progress-Archive 26 Dec.
-- **Haroon** (sent 2026-12-28; brand name ELECTROGENICS confirmed): is
-  BREATHE - i the "Breath.ei"; do we sell Murk's and the PM 7 monitor;
-  which machine are the SUT and Orchid Opportunities for? Detail:
-  Progress-Archive 28 Dec.
 - **Shruthi and Fazal** (asked 2026-12-26): which taluks each covers in
   Kodagu and Chikkamagaluru. Detail:
   `docs/Zone-Hierarchy-Territory-Data-2026-08.md`, "Update 2026-12-26".
@@ -586,6 +582,16 @@ needs a short plan and a build. Whether it's needed before January 2027
 is not decided.
 (Today: `set_annual` reads only that year's `sbu_seasonal_pattern`;
 `brand_annual_target.pct_*` is per brand per year.)
+
+### Plan pop-up: clearer message when brands and customers don't add up — not started, for Build & Test (Basheer, 2026-12-29)
+Target & Coverage Planning, plan pop-up, on Submit for approval. Basheer, trying a plan above target on Dev, found that "Add ₹10.00L
+more before submitting" can read like a target limit. Wording only; the rule stays (a plan may be above or below the target).
+- Customers higher: "Your customers add up to ₹50.00L, but your brands add up to ₹40.00L. Add ₹10.00L more under Split by Brand so that
+  both match." Then, only when the plan is above the person's target: "You can plan above your target."
+- Brands higher: "Your brands add up to ₹50.00L, but your customers add up to ₹40.00L. Raise your customer amounts by ₹10.00L, or reduce
+  the brand amounts, so that both match."
+- A manager's message keeps "Own Plan". Code: `TargetPlanDialog.tsx`, the two messages in `save`. Also update step 14 of
+  `docs/Plan-vs-Actuals-Tracking-Manual-E2E-Test-Plan.md`, which quotes the old text.
 
 ### Cap the General Manager's plan at the part of the target not passed on — not started (Basheer, 2026-12-15)
 

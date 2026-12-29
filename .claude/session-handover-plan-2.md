@@ -7,16 +7,12 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_28 Dec: wound up for the day; docs batch shown to Basheer (check `git log` for it). `scripts/rename_brand.py` left out: not
-run yet, commit it after its Dev dry run. 6341b4b is recorded in the help editor plan, so Plan & Chore 1 need not send that message.
+_29 Dec: wound up for the day; retro addendum written.
 Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's last working day; Supabase active users recheck._
 
 ## In progress
-- **NOW — Help Pages screen before the remaining help texts (Basheer, 28 Dec; archive 28 Dec).** Help editor plan
-  (D5, D8, D9, D13–D15), its test plan (34 steps) and the help catch-up plan (D23–D25) changed, not committed. Plan reviewer's
-  points approved and corrected 28 Dec. Build message given to Build & Test by Basheer himself, 28 Dec (not through the
-  mailbox). Built 28 Dec; E2E under way (Build & Test). **Next:** Basheer's trial after the E2E (test plan section F); copy the corrected texts into section 7.
-  After the trial: the other 9 texts (Help Pages included); Insights Dashboard's can point to the two "Review your quarter" videos. First load = 19 of 28 texts: 15 agreed, 2 drafts (Product Catalog, User Directory), 2 video pointers (My Work, Target & Coverage Planning; D24).
+- **Help Pages:** all 38 texts on Dev and E2E complete, 29 Dec (Build & Test; archive 29 Dec). The UAT move is
+  Build & Test's and needs Basheer's yes. Nothing left here.
 - **Training Videos page:** on UAT since 27 Dec; only the iPhone check is open (Build & Test).
 - **Plan visibility fix:** parked 26 Dec (Basheer); `docs/Plan-Visibility-Implementation-Plan.md` stays Draft.
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
@@ -49,9 +45,10 @@ Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's las
 - **User Manual** (A2–A4, "Target & Coverage Planning"): after the UAT move, not
   urgent; the videos help the team more (Basheer, 19 Dec, to Plan & Chore 1). Re-draft
   from the screen code; its "warning still calls it short" line changes with fix 1.
-- **Brand ELECTROSCIENCE → ELECTROGENICS** (confirmed 28 Dec; archive 28 Dec): four product questions sent to
-  Haroon 28 Dec, awaited. `scripts/rename_brand.py` written, not run, not committed. **Next, on his reply:** dry run on
-  Dev (question must name the script), then Dev, then UAT, each on Basheer's yes; then Murk's, SUT and Orchid.
+- **Brand ELECTROGENICS (archive 29 Dec):** done and checked on Dev and UAT. **Next:** Basheer to confirm the second message to
+  Haroon went (Murk's is on UAT, enter its prices; is "world's first" in the description fine?). Asked 29 Dec, no answer yet; then this closes.
+- **Plan pop-up wording:** passed to Build & Test by Basheer, 29 Dec (Backlog entry). Not known: whether the Dev test plan
+  (Vivek, ₹40 L raised to ₹50 L) was submitted; if so, it needs putting back.
 - **Progress entries:** 18, 19, 20 and 21 Dec were shown to Basheer (saved conversations, checked 26 Dec); 25 and 22 Dec
   shown 26 Dec. 23 and 24 Dec: trainings only, no entry made.
 - **In-app guidance experiment (9 Dec):** 4 small changes (Customer 360

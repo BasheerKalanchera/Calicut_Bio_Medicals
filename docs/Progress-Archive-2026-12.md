@@ -2978,3 +2978,26 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Before step 19 the tab showed the sign-in screen; Claude had not pressed Sign out; cause not known.
 - Not from Help: on a 1920 px window the Opportunity page can sit 80 px sideways with the left edge cut off (tab row
   `pr: "50vw"`, `OpportunityDetailScreen.tsx:1860`). Seen only after automated clicks; not in the Backlog.
+## 29 Dec — ELECTROGENICS: Haroon's answers on the products (Plan & Chore 2)
+- Haroon's answers (via Basheer, 29 Dec): (1) BREATHE - i is the Breath.ei; rename the model. (2) Cabio sells Murk's; add
+  the Murk's T-Piece Resuscitator to the Product Catalog. (3) SUT Hospital and Orchid Hospital Opportunities: change the
+  product from BREATHE - i to Murk's. (4) The PM 7 patient monitor is not sold; not added. Nothing changed in the data yet.
+- Murk's is added on UAT without prices; Haroon enters the prices there once it is available (Basheer, 29 Dec).
+- WhatsApp message sent to Haroon by Basheer (29 Dec; drafted in chat, no file): the changes above, and how to enter Murk's prices once told it is in. **Awaited:** nothing yet; Basheer messages Haroon when Murk's is on UAT.
+- Dev: practice run, then `scripts/rename_brand.py --apply` committed (Basheer's yes to each, 29 Dec): brand ELECTROGENICS, model Breath.ei, one product renamed, no Opportunities on it; 3 audit log records, by Abdul Latheef P.
+- Dev: Murk's added on the Product Catalog screen by Basheer (Haroon's login) and checked read-only, 29 Dec: "ELECTROGENICS Murk's T-Piece Resuscitator", Critical Care, New Equipment, active, no prices, one new category, no duplicates. Next: UAT.
+- UAT: practice run, then `scripts/rename_brand.py --apply` committed (Basheer's yes to each, 29 Dec): the same three names;
+  3 audit log records, by Basheer K. No fresh backup: this morning's 05:54 one was judged enough (Basheer asked; names can be put back by the script).
+- The 5 Opportunities on it (read-only look-up, Basheer's yes): SUT Hospital, Trivandrum (Vivek; Demo) and Orchid Hospital,
+  Changaramkulam (Nishad K V; Qualified) are the two for Murk's, both Active; one of the other three is Won. Their names say "cpap",
+  but both are priced well below the other three, which fits Haroon's answer. Proposed, not yet agreed: Vivek and Nishad change the product themselves.
+- UAT: Murk's added by Basheer on the Product Catalog screen, no prices; checked read-only (Basheer's yes), 29 Dec: correct, no duplicates.
+- Basheer changes the product on the SUT and Orchid Opportunities himself, not the owners. Manager Notes sent by Basheer to Vivek and Nishad K V on
+  UAT, 29 Dec. Checked read-only on UAT (his yes), 29 Dec: both show Murk's, quantity 1, prices kept at 1.50 and 1.60; the other three stay on Breath.ei at 2.60.
+- WhatsApp message on the new name and Murk's sent to the team by Basheer, 29 Dec (drafted in chat, no file); no answers awaited. No Manager Notes on the
+  other three Opportunities: only the product's name changed there.
+- `scripts/rename_brand.py` committed and pushed, `ed4d4e8` (29 Dec).
+- Basheer asked whether Sales Staff can plan above their target: yes, above or below (BR-PL-05); the approver decides. Trying it
+  on Dev, Basheer was stopped by the message that brands and customers don't add up, which reads like a target limit. New wording
+  agreed; Basheer passed it to Build & Test, 29 Dec (Backlog "Plan pop-up: clearer message when brands and customers don't add up").
+
