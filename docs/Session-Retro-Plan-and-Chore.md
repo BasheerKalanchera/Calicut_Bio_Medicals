@@ -275,7 +275,7 @@ Counted from `day_messages.py plan 2026-12-29` (3 sessions, 75 messages, to 21:5
 - Commits without his clear yes (being watched until about 4 Jan): none seen; Plan & Chore 2's `ed4d4e8` followed "COMMIT + push" (14:54). Build & Test's commits not checked here.
 No new guard fits (wording and judgement), so no tracker line. No live data harmed. Done (Plan & Chore 1): UAT backup (Drive); targets and plans re-checked on UAT; all 38 help texts written as questions and agreed; User Manual line on Refresh Territory Visibility corrected.
 
-## 30 Dec 2026 — 9 corrections
+## 30 Dec 2026 — 10 corrections
 
 Counted from `day_messages.py plan 2026-12-30` (3 sessions, 53 messages, to 20:39). Written by Plan & Chore 1. For Plan & Chore 2, from his messages only; its replies were not read, and it was still running.
 - Plan & Chore 1 (6): the People changes drafts were only in an old chat, so he had to ask where they were (07:34); two points about the "How do I…?" page not in plain words (08:19), and one still not clear after I explained it again (08:35); my explanation of target and plan for Latheef Bhai was "still technical" (08:50); in the video, "salesperson" was mispronounced and one sentence didn't sound right (11:58); he had to say yes twice for the evening UAT check, because I had suggested it without naming the script and the UAT guard refused it (19:28, 19:34; also on 27 and 29 Dec).
@@ -283,3 +283,5 @@ Counted from `day_messages.py plan 2026-12-30` (3 sessions, 53 messages, to 20:3
 - Not counted: his choices while shaping the video, the page and the scorecard; his own typing slip on the video (19:34).
 - Commits without his clear yes (being watched until about 4 Jan): none; Plan & Chore made no commit today before this batch. Build & Test's commits not checked here.
 No new guard fits (wording, and a badly put question), so no tracker line. For the double yes, tomorrow's UAT question is written out in the handover note with the script's name. No live data harmed. Done (Plan & Chore 1): UAT backup (Drive); targets and plans checked twice on UAT (read-only), evening table shared with the team by Basheer; video 17 "How our quarter works" made, approved and sent for review.
+
+**Addendum, Plan & Chore 2 (56 messages, to 20:48) — 1 more correction (heading changed from 9 to 10):** on the My Scorecard preview, the "Copy name" button I added was "useless"; he wanted the Opportunity and customer names to look clickable (20:46). Design choice, no guard fits. No live data harmed; the one scorecard check on UAT was read-only, with his yes. Done (Plan & Chore 2): Nishad's plan reviewed, scorecard trial and My Scorecard preview.

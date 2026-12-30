@@ -3153,6 +3153,33 @@ Afterwards:
 - Seen in the same UAT count: 5 entries dated in 2027 (Jan 3, May 1, Oct 1),
   probably mistyped dates. Not looked into.
 
+## 30 Dec — Nishad's plan reviewed, Vivek's Dev plan, Naeem's new joiner (Plan & Chore 2)
+- Nishad K V's January–March 2027 plan on UAT (`nishad_plan_check.py`, session scratchpad; Basheer's yes; read-only, rolled back,
+  08:35; amounts kept out of this file): submitted 30 Dec 08:26, waiting for Haroon's approval. It equals the target in total and for
+  all 7 brands; 7 customers. Two of them, KMCT and KIMS Alshifa, are also on Haroon's own sent plan, so the same sales may be counted twice.
+- WhatsApp message sent to Nishad by Basheer, 30 Dec (drafted in chat, no file): check the two shared customers with Haroon, visits to
+  Hawit, objectives for the top customers. Nishad replied that he will work with Haroon to update the plan. Approved by the evening check (19:35, Plan & Chore 1).
+- Vivek's test plan on Dev (read-only check, 30 Dec): Basheer put it back to ₹40 L on 29 Dec; still waiting for approval on Dev (Arun Adarsh's login).
+- New Sales Staff joining under Naeem, no time to onboard before 31 Dec (Basheer). Suggested, not yet decided: add her in the User Directory now,
+  Naeem sets her a target and shows it under My Team, she plans in January; fallback, Naeem plans it all as his own and revises later.
+
+## 30 Dec — My Scorecard: UAT trial and preview (Plan & Chore 2)
+- Why: Haroon wants follow-ups inside the app, not on WhatsApp and phone. Basheer's aim: the 20% of best practices that give 80% of the
+  benefit in closing Opportunities; the app points out blind spots, as a helping hand and not a chore.
+- UAT trial (`scorecard_trial.py`; Basheer's yes; read-only, rolled back, 19:25; customer names and amounts kept out of this file):
+  223 open Opportunities, 12 owners. No contact person 213; next action overdue 149; no visit or similar in 30 days 104; closing date
+  passed or missing at 50% and above 99; no product or value 60.
+- Compared with the best-kept Opportunities, not Won with Lost (Basheer: losses can have outside causes). Moved to a later stage in 60 days:
+  24 of 101 with customer contact in 30 days, 3 of 104 without; 27 of 155 with product and value, 0 of 50 without. The other three
+  habits showed little difference. A hint, not proof: the app's own stage rules play a part.
+- Stage behind the notes (Basheer's idea; notes read by Claude): 28 clear, of which 5 say the order is received and 23 have the final price or
+  terms given, or a PO awaited, before Negotiation. 5 more have a negotiation meeting awaited.
+- Also seen, not raised with the owners: a possible duplicate Opportunity between two owners, one whose note says the order is lost but is still open, and
+  two values that look too high. Some "quiet" Opportunities may have visits logged only on the customer; the real tab should count those.
+- Preview page for 12 people, new joiners Abijith and Gopika included (Basheer). Basheer: "This is good." Layout checked in a picture; clicks not tested.
+  It has real customer names: not to be forwarded. Page, scripts and result: `C:\Backups\CabioUAT\data_consistency_reports\drafts\my-scorecard-30-dec\`.
+- **Awaited:** Basheer shows it to Haroon on 31 Dec and asks whether it can be a tab on My Work. A plan comes before any build.
+
 ## 30 Dec — "How our quarter works", animated video, first draft (Plan & Chore 1)
 - Why: Latheef Bhai is still unclear how Opportunities count against the plan, and how plan differs from target (Basheer, 30 Dec). The driving example didn't work for Latheef Bhai (Basheer used it on the call), so the video tells it as collecting ₹50,000 for a school: planned column, received column (made-up names and figures).
 - Draft: `C:\Users\Basheer\Desktop\Cabio\Explainers\drafts\17-quarter-cycle\17-How-Our-Quarter-Works-enIN.mp4`, 2 min 35 s, drawn by `build_animation.py` in the same folder (no app screens; same voice as the others). Pictures checked; the voice not listened to by Claude.

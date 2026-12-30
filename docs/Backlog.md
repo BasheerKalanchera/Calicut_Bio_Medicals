@@ -1459,6 +1459,26 @@ Follow-up, Main Competitor, Won with PI No., Lost with Reason.
   check, 12 Dec); UAT not queried. From the 12 Dec code review of the
   Target Plan Fixes (`planning/service.py`, team roll-up).
 
+- **Follow-ups, personal scorecard and leaderboard inside the app (Haroon's
+  request via Basheer, and Basheer's ideas; 30 Dec 2026; not started; preview
+  page made, Basheer shows it to Haroon 31 Dec; a plan is needed before any
+  build).** Three parts, scorecard first: (1) **Personal scorecard**, proposed as a
+  "My Scorecard" tab on My Work. Aim (Basheer): the 20% of best practices that
+  give 80% of the benefit in closing Opportunities; a helping hand, not a
+  chore; new joiners included; Opportunity and customer names open the record.
+  Claude's suggestions, not yet decided: three suggestions at a time, each with
+  its reason; "Not yet" hides one for a week; no scores or red marks; the app
+  never moves a stage itself; managers use "Showing". First checks: stage behind
+  the notes, no recent customer contact, product and value missing. In the
+  trial Claude read the notes by hand; how the app would do that is open.
+  Trial and preview: Progress-Archive 30 Dec. (2) **Manager's message to a person**,
+  instead of WhatsApp and phone: no customer needed (a Manager Note needs one
+  today), optionally linked to a target, plan, customer or Opportunity, with a
+  reply, due date and Done. (3) **Leaderboard**: best practice first, Won
+  against target later. To decide: which checks; whether it goes on My Work;
+  whether people see each other's results (training plan D21 shares figures
+  privately); whether phone notifications or email are needed.
+
 - **Show who a Manager Note is for (Basheer, 23 Nov 2026; not started, no
   design yet).** On the Customer 360 and Opportunity Activity tabs a Manager
   Note shows only the manager who wrote it, never the rep it is about; the
