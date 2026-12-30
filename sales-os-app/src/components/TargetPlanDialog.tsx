@@ -39,11 +39,13 @@ import BrandSplitRows from "./BrandSplitRows";
 import {
   brandHint,
   brandTargets,
+  brandsOverHint,
   formatLakhs2,
   managerSplits,
   mergeSplits,
   passedOnByBrand,
   planTopLine,
+  splitMismatchMessage,
   startingSplits,
   unsplitTeamAmount,
   wholePlan,
@@ -299,12 +301,13 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
     if (brands.length > 0) {
       if (submit && (editSplits.length + teamSplits.length === 0 || !splitBalanced)) {
         throw new Error(
-          splitGap < 0
-            ? `Add customers for ${formatLakhs2(-splitGap)} more, or reduce the brand amounts`
-            : (splitsTeam
-                ? `Your "Own Plan" brand amounts add up to ${formatLakhs2(splitTotal)}, but your customers add up to ${formatLakhs2(hospitalsTotal)}. `
-                : `Your brand amounts add up to ${formatLakhs2(splitTotal)}, but the plan total is now ${formatLakhs2(total)}. `)
-              + `Add ${formatLakhs2(splitGap)} more before submitting.`,
+          splitMismatchMessage({
+            customers: splitTarget,
+            brands: splitTotal,
+            planTotal: total,
+            target: teamTargets?.compare_to_lakhs,
+            splitsTeam,
+          }),
         );
       }
       brand_splits = splitsTeam
@@ -516,7 +519,7 @@ export default function TargetPlanDialog({ sbuId, period, existing, onClose, onS
               {splitBalanced
                 ? "Fully allocated"
                 : splitGap < 0
-                  ? `Add customers for ${formatLakhs2(-splitGap)} more, or reduce the brand amounts`
+                  ? brandsOverHint(-splitGap)
                   : `${formatLakhs2(splitGap)} still to allocate`}
             </Typography>
           </Box>

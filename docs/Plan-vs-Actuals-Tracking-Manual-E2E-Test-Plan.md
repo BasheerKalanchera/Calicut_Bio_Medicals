@@ -161,7 +161,7 @@ Steps 1–38 follow `docs/Hospital-Wise-Target-Planning-Manual-E2E-Test-Plan.md`
 ### Submit (as Vivek)
 
 13. [Simple] Reopen the draft: KIMS **₹30** (Weekly, objective Demo new ventilator), Test hospital 2 **₹15** (Monthly), Test hospital 3 **₹0** (Quarterly). **Expected:** total ₹45.00L; KIMS's red warning goes; Test hospital 3's yellow stays; no change-note box. — **Pass** 2026-10-13 (run by Basheer, as Vivek).
-14. [Simple] Brand split **EDAN ₹40**, **Submit for approval**. **Expected:** blocked: "Your brand amounts add up to ₹40.00L, but the plan total is now ₹45.00L. Add ₹5.00L more before submitting." EDAN **₹45**, Submit → **Pending Approval**. — **Pass** 2026-10-13 (run by Basheer, as Vivek; plan submitted on Dev).
+14. [Simple] Brand split **EDAN ₹40**, **Submit for approval**. **Expected:** blocked: "Your brand amounts add up to ₹40.00L, but the plan total is now ₹45.00L. Add ₹5.00L more before submitting." EDAN **₹45**, Submit → **Pending Approval**. — **Pass** 2026-10-13 (run by Basheer, as Vivek; plan submitted on Dev). Message wording changed 30 Dec; it now reads "Your customers add up to ₹45.00L, but your brands add up to ₹40.00L. Add ₹5.00L more under Split by Brand so that both match." (plus "You can plan above your target." only when ₹45.00L is above the target). New wording checked on Dev 2026-12-30 (run by Claude in the browser, as Arun; every Submit was blocked, pop-up closed without saving): brands short, brands short with plan above target, brands over — **Pass** 3 of 3.
 
 ### Same-SBU overlap
 

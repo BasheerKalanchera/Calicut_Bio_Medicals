@@ -10,12 +10,41 @@ import {
   planSplitLines,
   planTopLine,
   repsBrandLines,
+  splitMismatchMessage,
   startingSplits,
   unsplitTeamAmount,
   wholePlan,
 } from "./brandPlan";
 
 const brand = (id: string, amount: string) => ({ brand_id: id, brand_name: id, amount_lakhs: amount });
+
+describe("splitMismatchMessage", () => {
+  const base = { customers: 45, brands: 40, planTotal: 45, target: "50", splitsTeam: false };
+  const short = "Your customers add up to ₹45.00L, but your brands add up to ₹40.00L. "
+    + "Add ₹5.00L more under Split by Brand so that both match.";
+
+  it("asks for more under the brands when they are short", () => {
+    expect(splitMismatchMessage(base)).toBe(short);
+    expect(splitMismatchMessage({ ...base, target: null })).toBe(short);
+    expect(splitMismatchMessage({ ...base, target: undefined })).toBe(short);
+  });
+
+  it("says planning above the target is fine only when the plan is above it", () => {
+    expect(splitMismatchMessage({ ...base, target: "45" })).toBe(short);
+    expect(splitMismatchMessage({ ...base, target: "44" })).toBe(`${short} You can plan above your target.`);
+  });
+
+  it("names Own Plan for a manager", () => {
+    expect(splitMismatchMessage({ ...base, splitsTeam: true })).toContain('but your "Own Plan" brands add up to ₹40.00L.');
+  });
+
+  it("asks to raise the customers when the brands are more", () => {
+    expect(splitMismatchMessage({ ...base, brands: 52, target: "10" })).toBe(
+      "Your brands add up to ₹52.00L, but your customers add up to ₹45.00L. "
+        + "Raise your customer amounts by ₹7.00L, or reduce the brand amounts, so that both match.",
+    );
+  });
+});
 
 describe("brandTargets", () => {
   it("is the person's own targets when nothing is passed on", () => {

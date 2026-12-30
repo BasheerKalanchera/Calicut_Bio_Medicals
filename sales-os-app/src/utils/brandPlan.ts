@@ -10,6 +10,32 @@ export function formatLakhs2(v: number) {
   return `₹${v.toFixed(2)}L`;
 }
 
+// The short line under the brand split when the brands add up to more than the
+// customers.
+export const brandsOverHint = (excess: number) =>
+  `Raise customer amounts by ${formatLakhs2(excess)}, or reduce the brand amounts`;
+
+// Why Submit is blocked when the customer and brand amounts differ.
+export function splitMismatchMessage(m: {
+  customers: number;
+  brands: number;
+  planTotal: number;
+  // The person's target (for the General Manager, the SBU's), if there is one.
+  target: string | null | undefined;
+  splitsTeam: boolean;
+}) {
+  const gap = roundToPrecision(m.customers - m.brands, 2);
+  if (gap < 0) {
+    return `Your brands add up to ${formatLakhs2(m.brands)}, but your customers add up to ${formatLakhs2(m.customers)}. `
+      + `Raise your customer amounts by ${formatLakhs2(-gap)}, or reduce the brand amounts, so that both match.`;
+  }
+  const brandsName = m.splitsTeam ? `your "Own Plan" brands` : "your brands";
+  const aboveTarget = m.target != null && m.planTotal > Number(m.target);
+  return `Your customers add up to ${formatLakhs2(m.customers)}, but ${brandsName} add up to ${formatLakhs2(m.brands)}. `
+    + `Add ${formatLakhs2(gap)} more under Split by Brand so that both match.`
+    + (aboveTarget ? " You can plan above your target." : "");
+}
+
 export interface BrandTarget {
   brand_id: string;
   brand_name: string;
