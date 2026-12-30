@@ -3074,6 +3074,70 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
   Read-only check before that change: 38 of 38 matched section 7; section 7 was then updated with it (not yet committed).
 - Not on UAT: step 6 of the help editor plan, its own move, needs Basheer's yes.
 
+## 30 Dec — UAT backup (Plan & Chore 1)
+- UAT backup `cabio_uat_2026-12-30_0638.dump` (577 entries, 1,298,348 bytes); 15 Dec dump pruned, 14 kept. Drive copy done (Basheer).
+
+## 30 Dec — Targets and plans, fourth check (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 06:40; amounts kept
+  out of this file). First run from `scripts/`; works. Ravi Kumar left out.
+
+| January–March 2027 | 29 Dec | 30 Dec |
+|---|---|---|
+| Targets set | 10 of 11 (Vivek missing) | 10 of 11 (Vivek missing) |
+| Plans approved | 1 (Fahad) | 2 (Fahad, Shruthi) |
+| Plans waiting for approval | 0 | 0 |
+| Plans rejected | 1 (Shruthi) | 0 |
+| Plans in draft | 3 (Fazal, Naeem, Om) | 3 (Fazal, Naeem, Om) |
+| Not started | 6 (Arun, Nishad, Vivek, Abijith, Dhanushma, Gopika) | 6 (the same) |
+
+- Drafts last changed: Fazal and Naeem 26 Dec, Om 28 Dec. Brands: 9 with a target, 10 without, as before.
+- Sent by Basheer, 30 Dec: a short progress note to the whole team group, then five direct WhatsApp messages (drafted in
+  chat, no file): Arun (Vivek's target first, then own plan), Fazal (finish draft; Gopika's plan), Naeem (finish draft),
+  Nishad (start plan), Shruthi (Om's, Abijith's and Dhanushma's plans). **Awaited:** plans submitted by 31 Dec; no replies needed.
+
+## 30 Dec — People changes guide: the 28 Dec drafts, kept here for review (Plan & Chore 1)
+- Basheer wrote on 28 Dec that he didn't like the drafts; on 30 Dec he said he hadn't had time to review them properly and
+  asked where they were. They were only in the 28 Dec chat; copied from there word for word (his yes). Not agreed, not in the User Manual.
+
+**Draft 1, Admin and General Manager part: "When someone leaves, joins or moves"**
+
+Someone leaves
+1. Ask their manager who takes over, which zones, which customer follow-ups should move, and the last working day.
+2. Add the person's zones to whoever takes over. Keep that person's own main zone.
+3. Hand over the work (see "Hand over a person's work").
+4. If people report to the one leaving, open each of them and change **Manager**. The hand-over doesn't do this.
+5. Ask the manager whether the target of the person taking over should change. The old target doesn't move.
+6. After the last working day, press 🚫. If the pop-up still shows open work, hand over again first.
+
+Someone joins
+1. Create their sign-in in Supabase, then use **Add User**.
+2. Set role, SBU, zones and manager.
+3. Hand over any work they are taking from a colleague.
+4. Ask their manager to set their target.
+
+Someone moves
+- **New zones:** add the new zones, hand over work that stays behind, then remove the old zones. The hand-over moves whole groups; to move only some Opportunities, change the owner on each.
+- **New manager:** change **Manager**. The new manager then approves their plans.
+- **Other SBU:** hand over their work first, to someone in the old SBU. Then change SBU, zones and manager.
+
+**Draft 2, Area Manager part: "When someone in your team leaves, joins or moves"**
+
+Only the Admin or General Manager can make these changes. Tell them:
+- who takes over, and which zones
+- which customer follow-ups should move: all, only overdue, only not yet due, or none
+- the last working day
+
+Afterwards:
+- Go through the next actions with the person taking over, and close what is no longer needed.
+- Set or change their target, and ask them to update their plan.
+
+**Direction changed the same day (Basheer, 30 Dec); goes into a new implementation plan next:**
+- The guide goes in the app, not the User Manual: questions that open one at a time, on the Training Videos page, which is
+  renamed (new name still open; he finds "Help & Training" old school and suggests "How do I?"). Questions first, videos below.
+- Basheer and Haroon can correct the answers themselves on the Help Pages screen, without a release.
+- First load: only the four people-changes questions (three for Admin/GM, one for Area and SBU Managers); more later.
+- Raised by Basheer, not decided: drop the User Manual and move everything there.
+
 ## 30 Dec — Daily Activity report: entries past 100 (Build & Test, `8963bfa`)
 - The report stopped at a day's first 100 entries without saying so. A
   read-only UAT count (Basheer approved) found 3,776 entries over 152 dates,
@@ -3089,8 +3153,34 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Seen in the same UAT count: 5 entries dated in 2027 (Jan 3, May 1, Oct 1),
   probably mistyped dates. Not looked into.
 
+## 30 Dec — "How our quarter works", animated video, first draft (Plan & Chore 1)
+- Why: Latheef Bhai is still unclear how Opportunities count against the plan, and how plan differs from target (Basheer, 30 Dec). The driving example didn't work for Latheef Bhai (Basheer used it on the call), so the video tells it as collecting ₹50,000 for a school: planned column, received column (made-up names and figures).
+- Draft: `C:\Users\Basheer\Desktop\Cabio\Explainers\drafts\17-quarter-cycle\17-How-Our-Quarter-Works-enIN.mp4`, 2 min 35 s, drawn by `build_animation.py` in the same folder (no app screens; same voice as the others). Pictures checked; the voice not listened to by Claude.
+- Awaited: Basheer's view, then Latheef Bhai's. Meant as an onboarding video for everyone on the renamed Training Videos page. The number 17 is provisional; not yet in the Explainer Videos plan.
+- Second round, same day: Basheer shared a review of the draft. Taken: heading stays "Won" once changed, title matches the voice, caption overlap at 1:00 removed. Not taken: "Won = PO received" (against BR-OP-17, Won = fully paid) and "plan more than your target" (a new message to the team). School version rebuilt (2 min 36 s). Basheer also asked for a hospital version to compare: `17-How-Our-Quarter-Works-Hospital-enIN.mp4`, same folder, 2 min 51 s, drawn by `build_hospital.py`; colour-named made-up hospitals, same figures in ₹ Lakhs. Basheer expects Latheef Bhai to follow the hospital one.
+- Third round, same day: a review of the hospital version. Taken: a line explaining "Unplanned". Not taken: "becomes smaller" (the script already says "become") and softening "Opportunities do not go into the plan" (the point Latheef Bhai is stuck on). Basheer also asked for the app part to show target set, planning, execution and real-time review: the one app scene became four drawn ones (My Targets; My Plans; Opportunity Pipeline; Target vs Actuals, "any day"), labels checked against the screens, which are the same on UAT. Hospital version now 3 min 37 s. School version not changed.
+- Fourth round, same day (Basheer's yes): another review. Taken: Won = delivered, installed and paid in full (story and app part); the approved plan is "your promise for these three months"; plan = how much you expect from each hospital, Opportunity = the work to get it; a Lost Opportunity adds nothing to Won; unplanned business still counts; bigger Target vs Actuals table. Not taken: "the approved plan stays fixed", because a plan can be revised with a reason and a fresh approval (BR-PL-08). Basheer also asked for "salesperson" to sound right (now spelt "sales person" for the voice) and for "do the hospitals buy by themselves?" to be reworded (now "the plan is ready. But a plan does not sell a machine"). Now 3 min 55 s. The two drawing scripts are only on the Desktop; Claude suggested saving the chosen one under `docs/explainer-storyboards/`, not answered.
+- State of the "How do I…?" page before its plan is written (30 Dec). **Agreed by Basheer:** rename the Training Videos page (not "Help & Training"); he and Haroon can edit the answers on Help Pages without a release; only the four people-changes questions go in first; other finished videos go there too. **Claude's suggestions, not answered:** the exact name "How do I…?"; help texts grouped by screen with search, from one single copy; written steps for My Work and Target & Coverage Planning; which roles see each question, checked on the server; rename only after the plans are in (31 Dec); User Manual retired last, after checking it for gaps, sign-in help, Marketing Users (no access to the page), and the UAT-move step and video scripts that use it.
+- For the page plan: Basheer suggested showing the help texts of the 38 screens there instead of the User Manual's how-to topics. Claude agreed, with the manual retired last. Not yet written as a plan.
+- Evening, 30 Dec: Basheer approved the hospital version. The MP4 moved from the drafts folder to `Desktop\Cabio\Explainers`, same name; listed as video 17 in the Explainer Videos plan (D34). School version and the drawing scripts stay in the drafts folder. Basheer has sent the video to Latheef Bhai and the team for review. **Awaited:** their comments.
+
 ## 30 Dec — Plan pop-up: brands and customers don't match (Build & Test, `f856ee7`)
 - The message on Submit now gives both totals and says which side to change; "You can plan above your target" shows only when the plan is above it. What blocks a submit is unchanged.
 - Dev check 3 of 3 passed (run by Claude in the browser as Arun Adarsh; both pop-ups cancelled, nothing saved). Not on UAT.
 - Seen at 500 px width, not part of this change and not in Backlog: on a customer row in the pop-up, the ✕ sits on its own line.
 
+## 30 Dec — Targets and plans, fifth check, evening (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 19:35; amounts kept
+  out of this file). Ravi Kumar left out. Basheer shared this table with the team the same evening, to encourage the rest to finish.
+
+| January–March 2027 | 30 Dec, 06:40 | 30 Dec, 19:35 |
+|---|---|---|
+| Targets set | 10 of 11 (Vivek missing) | 11 of 11 |
+| Plans approved | 2 (Fahad, Shruthi) | 3 (Fahad, Shruthi, Nishad) |
+| Plans waiting for approval | 0 | 2 (Arun, Om) |
+| Plans rejected | 0 | 0 |
+| Plans in draft | 3 (Fazal, Naeem, Om) | 2 (Fazal, Naeem) |
+| Not started | 6 (Arun, Nishad, Vivek, Abijith, Dhanushma, Gopika) | 4 (Vivek, Abijith, Dhanushma, Gopika) |
+
+- Arun's submitted plan is far above the target; worth Haroon's check before approval. KMCT and KIMS Alshifa are still on both
+  Haroon's and Nishad's approved plans. Basheer leaves both points to Haroon (30 Dec); Nishad has discussed the plan with Haroon. Don't raise them again. Fazal's and Naeem's drafts last changed 26 Dec. Brands: 9 with a target, 10 without, as before.

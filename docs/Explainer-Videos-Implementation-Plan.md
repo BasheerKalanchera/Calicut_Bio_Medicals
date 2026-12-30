@@ -226,10 +226,15 @@
   builds both (D32). Filmed as the app works today: a new Opportunity gets
   no automatic 100 % split (Backlog, BR-FIN-05), so the rep taps + Add,
   adds themselves at 60 % and Fahad (D12) at 40 % — Basheer, 2026-12-21
+- D34. New video 17, "How our quarter works", on how targets, plans and
+  Opportunities fit together. It is drawn, not made from app screens, and
+  told with made-up hospitals. The hospital version of 30 Dec (3 min 55 s,
+  `17-How-Our-Quarter-Works-Hospital-enIN.mp4`) is approved; the school
+  version stays a draft — Basheer, 2026-12-30
 
 ## Figures and sources
 
-- 20 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day; 18 with 15b, D28, 17 Dec; 19 with 15c, D29, 17 Dec; 20 with 16b, D30, 17 Dec)
+- 21 videos — counted from the list in section 1 (12 until D19 added video 13, 10 Dec; 16 since D23, 11 Dec; 17 with 14b, D23 changed the same day; 18 with 15b, D28, 17 Dec; 19 with 15c, D29, 17 Dec; 20 with 16b, D30, 17 Dec; 21 with 17, D34, 30 Dec)
 - 8 workflows — Basheer, 3 Dec 2026
 - 88 next actions closed or changed vs 31 activities logged directly, one
   week — UAT server log, 24 Nov–1 Dec (Progress-Archive 1 Dec)
@@ -282,6 +287,7 @@ real customer appears.
 | 15c | The General Manager's own plan: the part Haroon keeps and sells himself, approved by Latheef Bhai (D29; not shared with the team) | Haroon |
 | 16 | Review your team's quarter, then check next quarter's targets and plans (D23, D24, D30) | Managers |
 | 16b | Review your quarter, then revise the next plan (D24, D30) | Sales Staff |
+| 17 | How our quarter works: target, plan, Opportunities and the review, as an animated story (D34) | Everyone |
 
 **The trial video (My Work, Rep):** what the screen shows when a Rep signs
 in — the summary tiles (my customers this quarter, high priority, closing
