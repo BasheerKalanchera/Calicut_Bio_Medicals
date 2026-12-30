@@ -19,26 +19,25 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — Daily Activity 100-entry fix
+## NOW — Territory Map "No level" fix (Basheer, 30 Dec: "do this next")
+- **Next:** Basheer, 30 Dec evening: fix it tomorrow. The change is
+  explained, **not yet approved, no code touched**.
+  `backend/app/domains/reference/service.py` `update_zone`: set `zone_level`
+  when it is in `data.model_fields_set` (as the parent zone does), plus two
+  tests in `test_zone_service.py`. Then Basheer's Dev check, own `fix:`
+  commit, remove the Backlog entry.
+- Asked, 30 Dec: Won/Lost Overview Edit is refused for Admin/GM too (only
+  products can be changed by them); what should be editable is undecided.
+  Sales Loss Owner box 100-user limit: later (Basheer).
+- Docs batch (this note, Progress-Archive 30 Dec, Backlog) needs Basheer's
+  yes (30 Dec retro written, same batch).
+- Plan pop-up mismatch wording (`f856ee7`) and Daily Activity Prev/Next
+  (`8963bfa`) are pushed, 30 Dec. Left for both: the UAT move (needs
+  Basheer's yes).
 - Help Pages is complete on Dev (E2E 43 of 43, `f3df2fb`, pushed; Dev database
   0080). Left: its UAT move (help editor plan step 6, needs Basheer's yes);
-  section 7 change is in the uncommitted catch-up plan (docs batch).
-- **Daily Activity (Basheer "yes", 29 Dec):** screen loads every page and
-  shows the count; the two review fixes made. 2146 backend and 142 screen
-  tests, tsc, lint pass; not committed. **Next: Basheer checks on Dev**
-  (backend restarted), then own `fix:` commit. UAT needs a separate yes.
-- **Plan & Chore 2 wording fix (Basheer passed it on 29 Dec), waiting on
-  Basheer's yes to the plan:** `TargetPlanDialog.tsx` `save()` two messages
-  (~296-309) and label (~519). 1: "Your customers add up to X, but your
-  brands add up to Y. Add Z more under Split by Brand so that both match."
-  (manager: "Own Plan"); add "You can plan above your target." only when
-  total > `teamTargets.compare_to_lakhs` (not loaded/null: leave out; GM:
-  SBU target). 2: "Your brands add up to X, but your customers add up to Y.
-  Raise your customer amounts by Z, or reduce the brand amounts, so that
-  both match." Label: "Raise customer amounts by Z, or reduce the brand
-  amounts". Wording builder in `utils/brandPlan.ts` + test; update step 14
-  of `docs/Plan-vs-Actuals-Tracking-Manual-E2E-Test-Plan.md`, keep its 13
-  Oct pass. Own `fix:` commit.
+  section 7 change committed (`708c07f`). Build & Test docs batch `280e01c`
+  pushed 29 Dec.
 - Not from Help, not in Backlog: Opportunity page can sit 80 px sideways on a
   1920 px window (`OpportunityDetailScreen.tsx:1860`, `pr: "50vw"`).
 

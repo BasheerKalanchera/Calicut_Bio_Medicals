@@ -463,3 +463,20 @@ asked whose files they were and brought Plan & Chore 1's answer.
 - What worked: Help Pages finished on Dev, all 38 texts, E2E 43 of 43; the
   Daily Activity 100-entry cap found and fixed (not yet committed).
 - No new tool check proposed; no tracker change.
+
+## 30 Dec 2026 — 14 corrections
+- Sessions: 2 (06:20; 19:25 to wind-up), 32 typed messages
+  (`day_messages.py build`); corrections counted by judgement.
+- Did not follow me and had to ask (7): why the General Manager's plan has no
+  "My Team" (asked five times over, 10:11–10:43); the "No level" change
+  (19:13); how a request could leave the level out (19:22).
+- Missed or got wrong (4): Daily Activity first loaded every entry before
+  showing any; Prev and Next not proposed; the count line scrolled away;
+  Basheer had to raise the plan pop-up wording before the commit.
+- My way of working was harder than it needed to be (2): a test needing more
+  than 100 activities, which Dev does not have; the no-repeats check across
+  pages left for Basheer.
+- Other (1): Basheer had to confirm which login suited the pop-up test.
+- What worked: Daily Activity Prev and Next and the plan pop-up wording
+  tested, committed and pushed.
+- No new tool check proposed; no tracker change.

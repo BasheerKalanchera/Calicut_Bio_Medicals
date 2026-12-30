@@ -3073,3 +3073,24 @@ Everyone who uses Sales OS, with their role, SBU, zones and manager. These decid
 - Basheer reviewed the texts and changed one (Customer with No Activity); it is in the load file and Dev (`f3df2fb`).
   Read-only check before that change: 38 of 38 matched section 7; section 7 was then updated with it (not yet committed).
 - Not on UAT: step 6 of the help editor plan, its own move, needs Basheer's yes.
+
+## 30 Dec — Daily Activity report: entries past 100 (Build & Test, `8963bfa`)
+- The report stopped at a day's first 100 entries without saying so. A
+  read-only UAT count (Basheer approved) found 3,776 entries over 152 dates,
+  median 23 a day, 16 days over 50 and 2 over 100 (30 Oct 113, 9 Oct 105).
+  Claude had first said UAT had nothing to test, without having counted.
+- Choice: load every page at once (built, Dev check passed) → show the first
+  100 and add the rest → **Prev/Next, 100 a page** (Basheer), as on the other
+  list screens. The count line stays fixed below the filters (Basheer).
+- Dev check passed with 5 a page on 17 Oct (14 entries). Repeats across pages
+  were checked by a read-only Dev run of the report code: 14 fetched, 14
+  different. 2146 backend (10 skipped) and 141 screen tests, tsc, lint pass.
+- UAT still has the 100-entry limit; moving the fix needs Basheer's yes.
+- Seen in the same UAT count: 5 entries dated in 2027 (Jan 3, May 1, Oct 1),
+  probably mistyped dates. Not looked into.
+
+## 30 Dec — Plan pop-up: brands and customers don't match (Build & Test, `f856ee7`)
+- The message on Submit now gives both totals and says which side to change; "You can plan above your target" shows only when the plan is above it. What blocks a submit is unchanged.
+- Dev check 3 of 3 passed (run by Claude in the browser as Arun Adarsh; both pop-ups cancelled, nothing saved). Not on UAT.
+- Seen at 500 px width, not part of this change and not in Backlog: on a customer row in the pop-up, the ✕ sits on its own line.
+

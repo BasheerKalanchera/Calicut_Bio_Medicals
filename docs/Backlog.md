@@ -483,6 +483,31 @@ and these need deciding then:
 - Plan approvals and notifications then follow the reporting line with no
   code change (D18, D69).
 
+### One planning rule at every level, General Manager included — not decided, Basheer to discuss with Haroon (2026-12-30)
+Target & Coverage Planning, plan pop-up. Today an Area Manager commits own
+selling plus "My Team", and only that figure is counted; the reps' plans are
+compared with it. A General Manager plans own selling only, and it is counted
+beside the managers' plans (BR-PL-13; Target Plan Fixes D2, D5; Brand Targets
+per Person D24). Basheer asked why the two differ, since Haroon as an Area
+Manager would do the same job. No recorded reason was found for stopping at
+the managers' level.
+
+Idea: the General Manager also commits own plus "My Team", pre-filled from
+the targets passed to the managers; only the top figure is counted, and the
+managers' plans are compared with it.
+- Changes totals on Brand Target Tracking, Team Plans and Target vs Actuals.
+- The SBU total would show nothing committed until the General Manager's
+  plan is sent, and a manager committing less than their share would show as
+  a mismatch, not a lower total.
+- Deciding question: is Haroon expected to commit one figure for the whole
+  SBU to Latheef Bhai?
+- Lighter option if not: a view-only "My Team" on the General Manager's
+  pop-up showing the managers' plans, totals unchanged.
+- Also check before a second General Manager is hired (e.g. a Sales GM under
+  Haroon): approvals, passing targets down and the "left for you" figure
+  with two General Managers (not checked). Related: "Reporting line when
+  Haroon moves to CEO" above.
+
 ### Target Planning: GM can't change a target set below them on screen — parked until an SBU Manager is appointed (2026-10-24)
 
 Annual Target plan D32/D45 say Admin and GM may change anyone's target.
@@ -588,16 +613,6 @@ needs a short plan and a build. Whether it's needed before January 2027
 is not decided.
 (Today: `set_annual` reads only that year's `sbu_seasonal_pattern`;
 `brand_annual_target.pct_*` is per brand per year.)
-
-### Plan pop-up: clearer message when brands and customers don't add up — not started, for Build & Test (Basheer, 2026-12-29)
-Target & Coverage Planning, plan pop-up, on Submit for approval. Basheer, trying a plan above target on Dev, found that "Add ₹10.00L
-more before submitting" can read like a target limit. Wording only; the rule stays (a plan may be above or below the target).
-- Customers higher: "Your customers add up to ₹50.00L, but your brands add up to ₹40.00L. Add ₹10.00L more under Split by Brand so that
-  both match." Then, only when the plan is above the person's target: "You can plan above your target."
-- Brands higher: "Your brands add up to ₹50.00L, but your customers add up to ₹40.00L. Raise your customer amounts by ₹10.00L, or reduce
-  the brand amounts, so that both match."
-- A manager's message keeps "Own Plan". Code: `TargetPlanDialog.tsx`, the two messages in `save`. Also update step 14 of
-  `docs/Plan-vs-Actuals-Tracking-Manual-E2E-Test-Plan.md`, which quotes the old text.
 
 ### Cap the General Manager's plan at the part of the target not passed on — not started (Basheer, 2026-12-15)
 
