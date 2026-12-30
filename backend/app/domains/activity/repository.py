@@ -196,7 +196,7 @@ class ActivityRepository(BaseRepository[Activity]):
             )
         )
         stmt = self._apply_daily_report_scope(stmt, current_user, user_id)
-        stmt = stmt.order_by(Activity.activity_date.desc()).offset(offset).limit(limit)
+        stmt = stmt.order_by(Activity.activity_date.desc(), Activity.id).offset(offset).limit(limit)
         return list(self.db.scalars(stmt).unique().all())
 
     def count_by_date(

@@ -10,6 +10,8 @@ import type { ActivityReportRow } from "../types/api-aliases";
 import { formatTime } from "../utils/dates";
 import { DateBox } from "../components/DateBox";
 
+const PAGE_SIZE = 100;
+
 interface UserOption { id: string; display_name: string }
 
 function ReportRow({
@@ -130,6 +132,7 @@ export default function DailyActivityReportScreen({
 }) {
   const [reportDate, setReportDate] = useState<Dayjs>(dayjs());
   const [userFilter, setUserFilter] = useState<string>("");
+  const [page, setPage] = useState(1);
 
   const { data: users = [] } = useQuery({
     queryKey: ["users", "reps", "scoped"],
@@ -140,11 +143,19 @@ export default function DailyActivityReportScreen({
   const dateKey = reportDate.format("YYYY-MM-DD");
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["activityReport", dateKey, userFilter],
-    queryFn: () => listActivityReport({ report_date: dateKey, user_id: userFilter || undefined, page_size: 100 }),
+    queryKey: ["activityReport", dateKey, userFilter, page],
+    queryFn: () =>
+      listActivityReport({ report_date: dateKey, user_id: userFilter || undefined, page, page_size: PAGE_SIZE }),
   });
 
   const rows = data?.items ?? [];
+  const total = data?.total ?? 0;
+  const totalPages = data?.total_pages ?? 1;
+  const first = (page - 1) * PAGE_SIZE + 1;
+  const countLabel =
+    totalPages > 1
+      ? `${first}–${first + rows.length - 1} of ${total} entries`
+      : total === 1 ? "1 entry" : `${total} entries`;
 
   return (
     <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column", bgcolor: "background.default" }}>
@@ -152,7 +163,11 @@ export default function DailyActivityReportScreen({
         <DateBox
           label="Date"
           value={dateKey}
-          onChange={(v) => v && setReportDate(dayjs(v))}
+          onChange={(v) => {
+            if (!v) return;
+            setReportDate(dayjs(v));
+            setPage(1);
+          }}
           // The report is always for one day, so there is no Clear.
           clearable={false}
           sx={{ flex: 1 }}
@@ -161,7 +176,10 @@ export default function DailyActivityReportScreen({
           select
           label="Team Member"
           value={userFilter}
-          onChange={(e) => setUserFilter(e.target.value)}
+          onChange={(e) => {
+            setUserFilter(e.target.value);
+            setPage(1);
+          }}
           size="small"
           sx={{ flex: 1 }}
           slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
@@ -173,7 +191,15 @@ export default function DailyActivityReportScreen({
         </TextField>
       </Box>
 
-      <Box sx={{ flex: 1, overflowY: "auto", px: 2, pb: 2, pt: 1 }}>
+      {/* outside the scrolling list, so the count stays in view */}
+      {!isLoading && rows.length > 0 && (
+        <Box sx={{ px: 2, py: 0.5, flexShrink: 0, typography: "body2", color: "gray.500", fontWeight: 700 }}>
+          {countLabel}
+        </Box>
+      )}
+
+      {/* keyed by page so Prev and Next start at the top */}
+      <Box key={page} sx={{ flex: 1, overflowY: "auto", px: 2, pb: 2, pt: 1 }}>
         {isLoading && (
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", py: 6 }}>
             <Box sx={{ color: "gray.400", fontWeight: 700, typography: "body2" }}>Loading activity...</Box>
@@ -201,6 +227,19 @@ export default function DailyActivityReportScreen({
             {rows.map((row) => (
               <ReportRow key={row.id} row={row} onSelectAccount={onSelectAccount} onSelectOpportunity={onSelectOpportunity} />
             ))}
+            {totalPages > 1 && (
+              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1.5, mt: 1.5 }}>
+                <Button size="small" onClick={() => setPage((p) => p - 1)} disabled={page === 1}>
+                  Prev
+                </Button>
+                <Box sx={{ typography: "caption", color: "gray.500", fontWeight: 700 }}>
+                  Page {page} of {totalPages}
+                </Box>
+                <Button size="small" onClick={() => setPage((p) => p + 1)} disabled={page >= totalPages}>
+                  Next
+                </Button>
+              </Box>
+            )}
           </Box>
         )}
       </Box>

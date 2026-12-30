@@ -149,6 +149,15 @@ class TestListByDate:
         assert stmt._offset_clause is not None
         assert stmt._limit_clause is not None
 
+    def test_ties_are_ordered_so_pages_do_not_overlap(self):
+        mock_db = MagicMock()
+        mock_db.scalars.return_value.unique.return_value.all.return_value = []
+
+        ActivityRepository(mock_db).list_by_date(_make_current_user("Admin"), START, END)
+
+        order = [str(c) for c in mock_db.scalars.call_args.args[0]._order_by_clauses]
+        assert order == ["activity.activity_date DESC", "activity.id"]
+
 
 class TestCountByDate:
     def _run(self, current_user: MagicMock, **kwargs) -> str:
