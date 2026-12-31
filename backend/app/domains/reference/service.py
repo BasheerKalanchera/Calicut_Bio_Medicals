@@ -142,7 +142,8 @@ class ZoneAdminService:
             zone.parent_zone_id = new_parent_id
         if data.name is not None:
             zone.name = data.name
-        if data.zone_level is not None:
+        # Same present-but-null rule as the parent: "No level" is sent as null.
+        if "zone_level" in data.model_fields_set:
             zone.zone_level = data.zone_level
 
         zone = self.repository.update(zone)

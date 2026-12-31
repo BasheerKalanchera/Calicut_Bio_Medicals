@@ -117,6 +117,26 @@ class TestCreateZone:
 
 
 class TestUpdateZone:
+    def test_explicit_null_level_clears_it(self):
+        zone = _make_zone(zone_level="ZONE")
+        repo = _make_repo()
+        repo.get_by_id.return_value = zone
+        service = ZoneAdminService(repository=repo)
+
+        service.update_zone(zone.id, ZoneUpdate(zone_level=None), role_name=ADMIN)
+
+        assert zone.zone_level is None
+
+    def test_absent_level_is_left_alone(self):
+        zone = _make_zone(zone_level="ZONE")
+        repo = _make_repo()
+        repo.get_by_id.return_value = zone
+        service = ZoneAdminService(repository=repo)
+
+        service.update_zone(zone.id, ZoneUpdate(name="Renamed"), role_name=ADMIN)
+
+        assert zone.zone_level == "ZONE"
+
     def test_rename_only_does_not_rebuild_closure(self):
         zone = _make_zone()
         repo = _make_repo()
