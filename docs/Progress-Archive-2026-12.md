@@ -3234,3 +3234,9 @@ Afterwards:
   (`OpportunityService.update_opportunity`); the block on changing SBU with open Opportunities (BR-OP-18) isn't built, so the
   "app doesn't check this for you" line must change when it is.
 
+## 31 Dec — Territory Map "No level" fix (Build & Test)
+- `7527d67`, pushed. `update_zone` now clears the level when it is sent empty. 2148 tests passed, 10 skipped; code review no bugs.
+- Dev check passed (Basheer): Kannur District → Taluk, then No level (label gone), then back to District.
+- The old Backlog entry said the level decides nothing about customers' visibility; true, but the level "ZONE" is also read by the
+  duplicate-customer warning and Planning to group places.
+

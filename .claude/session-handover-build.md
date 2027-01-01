@@ -19,18 +19,13 @@ session edits this note._
   (Chrome won't go below 500 px wide, so the frame is how 390 px is measured).
 - `npm install` here needs `--legacy-peer-deps` (old TypeScript 5/6 conflict).
 
-## NOW — Territory Map "No level" fix (Basheer, 30 Dec: "do this next")
-- **Next:** Basheer, 30 Dec evening: fix it tomorrow. The change is
-  explained, **not yet approved, no code touched**.
-  `backend/app/domains/reference/service.py` `update_zone`: set `zone_level`
-  when it is in `data.model_fields_set` (as the parent zone does), plus two
-  tests in `test_zone_service.py`. Then Basheer's Dev check, own `fix:`
-  commit, remove the Backlog entry.
+## NOW — nothing being built; ask Basheer what is next
+- Territory Map "No level" fix done: `7527d67`, pushed 31 Dec, Dev check
+  passed. Left: its UAT move, with the two below (needs Basheer's yes).
 - Asked, 30 Dec: Won/Lost Overview Edit is refused for Admin/GM too (only
   products can be changed by them); what should be editable is undecided.
   Sales Loss Owner box 100-user limit: later (Basheer).
-- Docs batch (this note, Progress-Archive 30 Dec, Backlog) needs Basheer's
-  yes (30 Dec retro written, same batch).
+- Build & Test docs batch of 30 Dec, with the retro: `a3c313a`, pushed.
 - Plan pop-up mismatch wording (`f856ee7`) and Daily Activity Prev/Next
   (`8963bfa`) are pushed, 30 Dec. Left for both: the UAT move (needs
   Basheer's yes).
