@@ -4,10 +4,10 @@ import uuid
 
 from sqlalchemy.exc import IntegrityError
 
-from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
+from app.core.exceptions import AuthorizationError, ConflictError, NotFoundError, ValidationError
 from app.domains.help.models import HelpFaq, HelpPage
 from app.domains.help.repository import HelpPageRepository
-from app.domains.help.schemas import HelpFaqResponse, HelpPageSave
+from app.domains.help.schemas import HelpFaqResponse, HelpFaqSave, HelpPageSave
 
 # D1. Defence in depth on top of the table's own write rules (0078).
 _HELP_EDITOR_ROLES = {"Admin", "General Manager"}
@@ -29,12 +29,10 @@ _MARKETING_VIEW_IDS = {"marketingLeads", "trainingVideos"}
 _MANAGER_ROLES = {"Area Manager", "SBU Manager"}
 
 MAX_TITLE = 100
-MAX_HEADING = 100
-MAX_BODY = 2000
-MAX_MANAGER_NOTE = 2000
-MAX_SECTIONS = 20
+MAX_QUESTION = 100
+MAX_TEXT = 2000
 
-NOTHING_TO_SAVE = "Help needs at least one section with a heading and some text."
+NOTHING_TO_SAVE = 'Help needs "What this page is for" or at least one question.'
 
 
 def _clean(text: str | None) -> str:
@@ -46,27 +44,22 @@ def _check_length(what: str, text: str, limit: int) -> None:
         raise ValidationError(f"{what} is too long: {len(text)} characters, and the limit is {limit}.")
 
 
-def _sections(data: HelpPageSave) -> list[dict[str, str]]:
-    """D8. A section left wholly empty is dropped; a half-filled one refuses the
-    save, named by its place on the screen."""
-    pairs = [(_clean(s.heading), _clean(s.body)) for s in data.sections]
-    if not any(heading and body for heading, body in pairs):
-        raise ValidationError(NOTHING_TO_SAVE)
-    sections: list[dict[str, str]] = []
-    for number, (heading, body) in enumerate(pairs, start=1):
-        if not heading and not body:
-            continue
-        if not (heading and body):
-            raise ValidationError(
-                f"Section {number} needs both a heading and some text. "
-                "Fill in the missing part, or remove the section."
-            )
-        _check_length(f"The heading of section {number}", heading, MAX_HEADING)
-        _check_length(f"The text of section {number}", body, MAX_BODY)
-        sections.append({"heading": heading, "body": body})
-    if len(sections) > MAX_SECTIONS:
-        raise ValidationError(f"Help can have at most {MAX_SECTIONS} sections.")
-    return sections
+def _check_editor(role_name: str) -> None:
+    if role_name not in _HELP_EDITOR_ROLES:
+        raise AuthorizationError("Only Admin/General Manager can change help pages")
+
+
+def _title(text: str | None) -> str:
+    title = _clean(text)
+    if not title:
+        raise ValidationError("Help needs a title.")
+    _check_length("The title", title, MAX_TITLE)
+    return title
+
+
+def _own_questions(faqs: list[HelpFaq], view_id: str) -> list[HelpFaq]:
+    """The questions the screen's ? lists: not hidden ones, not common tasks."""
+    return [f for f in faqs if view_id in f.screens and not f.is_hidden and not f.is_common_task]
 
 
 class HelpPageService:
@@ -106,39 +99,109 @@ class HelpPageService:
         return faq.audience == "EVERYONE" or (faq.audience == "MANAGERS" and role_name in _MANAGER_ROLES)
 
     def save_page(self, view_id: str, data: HelpPageSave, *, user_id: uuid.UUID, role_name: str) -> HelpPage:
-        if role_name not in _HELP_EDITOR_ROLES:
-            raise AuthorizationError("Only Admin/General Manager can change help pages")
-        title = _clean(data.title)
-        if not title:
-            raise ValidationError("Help needs a title.")
-        _check_length("The title", title, MAX_TITLE)
-        sections = _sections(data)
+        _check_editor(role_name)
+        title = _title(data.title)
+        purpose = _clean(data.purpose) or None
+        if purpose:
+            _check_length('"What this page is for"', purpose, MAX_TEXT)
         manager_note = _clean(data.manager_note) or None
         if manager_note:
-            _check_length("The manager box", manager_note, MAX_MANAGER_NOTE)
+            _check_length("The manager box", manager_note, MAX_TEXT)
+        if not purpose and not _own_questions(self.repository.list_faqs(), view_id):
+            raise ValidationError(NOTHING_TO_SAVE)
 
         page = self.repository.get_by_view_id(view_id)
         if page is None:
-            try:
-                return self.repository.create(
-                    HelpPage(
-                        view_id=view_id,
-                        title=title,
-                        sections=sections,
-                        manager_note=manager_note,
-                        created_by=user_id,
-                        updated_by=user_id,
-                    )
-                )
-            except IntegrityError as exc:
-                # Another save added this screen's help between the read and the insert.
-                raise ConflictError(
-                    "Someone else has just saved help for this screen. "
-                    "Copy your text, go back to the list and open it again."
-                ) from exc
+            return self._create_page(
+                view_id, title=title, purpose=purpose, manager_note=manager_note, user_id=user_id
+            )
         # A save that changes nothing writes nothing, so the Audit Log stays quiet.
-        if (page.title, page.sections, page.manager_note) != (title, sections, manager_note):
-            page.title, page.sections, page.manager_note = title, sections, manager_note
+        if (page.title, page.purpose, page.manager_note) != (title, purpose, manager_note):
+            page.title, page.purpose, page.manager_note = title, purpose, manager_note
             page.updated_by = user_id
             self.repository.update(page)
         return page
+
+    def save_question_order(
+        self, view_id: str, question_order: list[uuid.UUID], *, user_id: uuid.UUID, role_name: str
+    ) -> HelpPage:
+        _check_editor(role_name)
+        page = self.repository.get_by_view_id(view_id)
+        if page is None:
+            raise NotFoundError("That screen has no help yet")
+        order = list(dict.fromkeys(str(i) for i in question_order))
+        if page.question_order != order:
+            page.question_order = order
+            page.updated_by = user_id
+            self.repository.update(page)
+        return page
+
+    def save_faq(
+        self, faq_id: uuid.UUID | None, data: HelpFaqSave, *, user_id: uuid.UUID, role_name: str
+    ) -> HelpFaq:
+        """Adds a question (no `faq_id`) or changes one. Hiding is a change."""
+        _check_editor(role_name)
+        question = _clean(data.question)
+        answer = _clean(data.answer)
+        if not question or not answer:
+            raise ValidationError("A question needs both the question and an answer.")
+        _check_length("The question", question, MAX_QUESTION)
+        _check_length("The answer", answer, MAX_TEXT)
+        screens = list(dict.fromkeys(data.screens))
+        if not screens and not data.is_common_task:
+            raise ValidationError("Choose at least one screen, or mark it as a common task.")
+        # D21, so the server and help_faq's read rule can't disagree.
+        admin_screens_only = bool(screens) and set(screens) <= _ADMIN_ONLY_VIEW_IDS
+        managers_task = data.is_common_task and data.audience == "MANAGERS"
+        if admin_screens_only and data.audience != "ADMIN_GM" and not managers_task:
+            raise ValidationError(
+                "Only Admin and General Manager can open the screens chosen, so "
+                "others would not see this. Choose Admin and General Manager, or add another screen."
+            )
+
+        faq = None
+        if faq_id is not None:
+            faq = self.repository.get_faq(faq_id)
+            if faq is None:
+                raise NotFoundError("Question not found")
+        # Only for a question the screen's ? will list, or the ? opens empty.
+        if not data.is_hidden and not data.is_common_task:
+            self._create_missing_pages(screens, data.new_page_titles, user_id=user_id)
+
+        values = {
+            "question": question,
+            "answer": answer,
+            "audience": data.audience,
+            "is_common_task": data.is_common_task,
+            "screens": screens,
+            "is_hidden": data.is_hidden,
+        }
+        if faq is None:
+            return self.repository.create(HelpFaq(**values, created_by=user_id, updated_by=user_id))
+        if any(getattr(faq, name) != value for name, value in values.items()):
+            for name, value in values.items():
+                setattr(faq, name, value)
+            faq.updated_by = user_id
+            self.repository.update(faq)
+        return faq
+
+    def _create_missing_pages(self, screens: list[str], titles: dict[str, str], *, user_id: uuid.UUID) -> None:
+        for view_id in screens:
+            if self.repository.get_by_view_id(view_id) is None:
+                self._create_page(
+                    view_id, title=_title(titles.get(view_id)), purpose=None, manager_note=None, user_id=user_id
+                )
+
+    def _create_page(self, view_id: str, *, user_id: uuid.UUID, **values: str | None) -> HelpPage:
+        try:
+            return self.repository.create(
+                HelpPage(
+                    view_id=view_id, question_order=[], created_by=user_id, updated_by=user_id, **values
+                )
+            )
+        except IntegrityError as exc:
+            # Another save added this screen's help between the read and the insert.
+            raise ConflictError(
+                "Someone else has just saved help for this screen. "
+                "Copy your text, go back to the list and open it again."
+            ) from exc

@@ -1560,6 +1560,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/help-pages/{view_id}/question-order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Help Question Order */
+        put: operations["save_help_question_order_api_v1_help_pages__view_id__question_order_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/help-faqs": {
         parameters: {
             query?: never;
@@ -1570,6 +1587,24 @@ export interface paths {
         /** List Help Faqs */
         get: operations["list_help_faqs_api_v1_help_faqs_get"];
         put?: never;
+        /** Add Help Faq */
+        post: operations["add_help_faq_api_v1_help_faqs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/help-faqs/{faq_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Help Faq */
+        put: operations["save_help_faq_api_v1_help_faqs__faq_id__put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2205,6 +2240,20 @@ export interface components {
              */
             message: string;
             data: components["schemas"]["HandoverResult"];
+        };
+        /** APIResponse[HelpFaqResponse] */
+        APIResponse_HelpFaqResponse_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            data: components["schemas"]["HelpFaqResponse"];
         };
         /** APIResponse[HelpPageResponse] */
         APIResponse_HelpPageResponse_: {
@@ -4482,6 +4531,37 @@ export interface components {
             /** Is Hidden */
             is_hidden: boolean;
         };
+        /** HelpFaqSave */
+        HelpFaqSave: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /**
+             * Audience
+             * @enum {string}
+             */
+            audience: "EVERYONE" | "MANAGERS" | "ADMIN_GM";
+            /**
+             * Is Common Task
+             * @default false
+             */
+            is_common_task: boolean;
+            /** Screens */
+            screens: string[];
+            /**
+             * Is Hidden
+             * @default false
+             */
+            is_hidden: boolean;
+            /**
+             * New Page Titles
+             * @default {}
+             */
+            new_page_titles: {
+                [key: string]: string;
+            };
+        };
         /** HelpPageResponse */
         HelpPageResponse: {
             /** View Id */
@@ -4497,29 +4577,21 @@ export interface components {
         };
         /**
          * HelpPageSave
-         * @description Lengths and completeness are checked in the service, so a refusal reads
-         *     as a plain sentence.
+         * @description One screen's title, purpose and manager tip. Lengths and completeness are
+         *     checked in the service, so a refusal reads as a plain sentence.
          */
         HelpPageSave: {
             /** Title */
             title: string;
-            /** Sections */
-            sections: components["schemas"]["HelpSection"][];
+            /** Purpose */
+            purpose?: string | null;
             /** Manager Note */
             manager_note?: string | null;
         };
-        /** HelpSection */
-        HelpSection: {
-            /**
-             * Heading
-             * @default
-             */
-            heading: string;
-            /**
-             * Body
-             * @default
-             */
-            body: string;
+        /** HelpQuestionOrderSave */
+        HelpQuestionOrderSave: {
+            /** Question Order */
+            question_order: string[];
         };
         /** InstalledAssetCreate */
         InstalledAssetCreate: {
@@ -11572,6 +11644,43 @@ export interface operations {
             };
         };
     };
+    save_help_question_order_api_v1_help_pages__view_id__question_order_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HelpQuestionOrderSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_HelpPageResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_help_faqs_api_v1_help_faqs_get: {
         parameters: {
             query?: never;
@@ -11590,6 +11699,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["APIResponse_list_HelpFaqResponse__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_help_faq_api_v1_help_faqs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HelpFaqSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_HelpFaqResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_help_faq_api_v1_help_faqs__faq_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                faq_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HelpFaqSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_HelpFaqResponse_"];
                 };
             };
             /** @description Validation Error */

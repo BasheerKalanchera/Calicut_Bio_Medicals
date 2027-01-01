@@ -1,20 +1,32 @@
 import uuid
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict
-
-
-class HelpSection(BaseModel):
-    heading: str = ""
-    body: str = ""
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 
 class HelpPageSave(BaseModel):
-    """Lengths and completeness are checked in the service, so a refusal reads
-    as a plain sentence."""
+    """One screen's title, purpose and manager tip. Lengths and completeness are
+    checked in the service, so a refusal reads as a plain sentence."""
 
     title: str
-    sections: list[HelpSection]
+    purpose: str | None = None
     manager_note: str | None = None
+
+
+class HelpQuestionOrderSave(BaseModel):
+    question_order: list[uuid.UUID]
+
+
+class HelpFaqSave(BaseModel):
+    question: str
+    answer: str
+    audience: Literal["EVERYONE", "MANAGERS", "ADMIN_GM"]
+    is_common_task: bool = False
+    screens: list[Annotated[str, StringConstraints(min_length=1, max_length=50)]]
+    is_hidden: bool = False
+    # Titles for screens that have no help yet: their row is created, or the ?
+    # wouldn't appear.
+    new_page_titles: dict[str, str] = {}
 
 
 class HelpPageResponse(BaseModel):

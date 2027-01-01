@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -14,6 +16,9 @@ class HelpPageRepository(BaseRepository[HelpPage]):
 
     def list_faqs(self) -> list[HelpFaq]:
         return list(self.db.scalars(select(HelpFaq).order_by(HelpFaq.created_at, HelpFaq.id)).all())
+
+    def get_faq(self, faq_id: uuid.UUID) -> HelpFaq | None:
+        return self.db.get(HelpFaq, faq_id)
 
     def get_by_view_id(self, view_id: str) -> HelpPage | None:
         return self.db.scalars(select(HelpPage).where(HelpPage.view_id == view_id)).first()

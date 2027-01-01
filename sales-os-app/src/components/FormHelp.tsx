@@ -1,6 +1,7 @@
 import { Box, IconButton } from "@mui/material";
 import HelpDrawer from "./HelpDrawer";
 import useHelpPages from "../hooks/useHelpPages";
+import { hasHelp } from "../utils/helpContent";
 
 // The `?` in a pop-up's title bar, and the panel it opens. FormModal places it
 // outside its <form>, so nothing here can submit or touch the form.
@@ -14,7 +15,7 @@ interface Props {
 export default function FormHelp({ helpKey, isOpen, onOpen, onClose }: Props) {
   const { pages, reload } = useHelpPages();
   const page = pages[helpKey];
-  if (!page) return null;
+  if (!hasHelp(page)) return null;
 
   return (
     <>

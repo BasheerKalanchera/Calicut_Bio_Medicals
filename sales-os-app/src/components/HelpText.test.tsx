@@ -18,6 +18,14 @@ describe("HelpText", () => {
     expect(box.querySelectorAll("p")).toHaveLength(2);
   });
 
+  it("draws numbered steps with the typed numbers, bullets sitting under their step", () => {
+    const box = draw("**Before**\n1. first\n2. second\n- a\n- b\n\n**After**\n5. fifth");
+    const lists = [...box.querySelectorAll("ol")];
+    expect(lists).toHaveLength(2);
+    expect([...box.querySelectorAll("ol > li")].map((li) => li.getAttribute("value"))).toEqual(["1", "2", "5"]);
+    expect([...lists[0].querySelectorAll("li li")].map((li) => li.textContent)).toEqual(["a", "b"]);
+  });
+
   it("shows anything else as typed, and lets no web code through", () => {
     const text = '# A title <img src="x" onerror="alert(1)"> _word_';
     const box = draw(text);

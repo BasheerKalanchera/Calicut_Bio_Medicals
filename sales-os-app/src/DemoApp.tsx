@@ -14,6 +14,7 @@ import Customer360Screen from "./screens/Customer360Screen";
 import ProductCatalogScreen from "./screens/ProductCatalogScreen";
 import ProjectDirectoryScreen from "./screens/ProjectDirectoryScreen";
 import HelpDrawer from "./components/HelpDrawer";
+import { hasHelp } from "./utils/helpContent";
 import HelpPagesScreen from "./screens/HelpPagesScreen";
 import { CATALOG_ADMIN_HELP_ID } from "./utils/helpScreens";
 import useHelpPages from "./hooks/useHelpPages";
@@ -549,7 +550,7 @@ export default function DemoApp() {
                 }}
               />
             )}
-            {helpPage && (
+            {hasHelp(helpPage) && (
               <IconButton
                 onClick={() => {
                   reloadHelp();

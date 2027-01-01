@@ -1,42 +1,138 @@
 import { useEffect, useState } from "react";
-import { Alert, Box, Button, Paper, Typography } from "@mui/material";
+import { useQueryClient } from "@tanstack/react-query";
+import { Alert, Box, Button, IconButton, InputAdornment, Paper, Tab, Tabs, TextField, Typography } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
+import ClearIcon from "@mui/icons-material/Clear";
 import HelpDrawer from "../components/HelpDrawer";
+import { Header } from "../components/helpPages/EditorParts";
+import QuestionEditor from "../components/helpPages/QuestionEditor";
+import QuestionList from "../components/helpPages/QuestionList";
+import ScreenEditor from "../components/helpPages/ScreenEditor";
+import { OPEN_FAILED, readFaqs, readPages } from "../components/helpPages/shared";
 import useHelpPages from "../hooks/useHelpPages";
-import { HELP_SCREEN_GROUPS } from "../utils/helpScreens";
+import { HELP_SCREEN_GROUPS, type HelpScreen } from "../utils/helpScreens";
+import { matchesSearch } from "../utils/helpSearch";
+import type { HelpFaqResponse } from "../types/api-aliases";
 
-// Every screen's `?` help (In-App Help Editor plan D1). Editing is switched off
-// until the two editing tabs arrive (How do I page plan, step 3).
-
-function Header({ title }: { title: string }) {
-  return (
-    <Box sx={{ px: 2, py: 1.5, bgcolor: "background.paper", borderBottom: 1, borderColor: "gray.100", flexShrink: 0 }}>
-      <Typography component="h2" sx={{ typography: "h5", fontWeight: 800, color: "gray.800", letterSpacing: "-0.025em" }}>
-        {title}
-      </Typography>
-    </Box>
-  );
-}
+// Admin/GM write the help here, by screen or question by question (How do I
+// page plan D13). The server holds the rules: who may save, what is complete.
 
 /** `active`: false while another screen is showing; this one stays mounted. */
 export default function HelpPagesScreen({ active = true }: { active?: boolean }) {
-  const { pages, isLoading, isError, hasData, reload } = useHelpPages();
+  const { pages, savedPages, faqs, isLoading, isError, hasData, reload } = useHelpPages();
+  const client = useQueryClient();
+  const [tab, setTab] = useState<"screens" | "faqs">("screens");
+  const [screen, setScreen] = useState<HelpScreen | null>(null);
+  const [question, setQuestion] = useState<{ saved: HelpFaqResponse | null; screens: string[] } | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [openFailed, setOpenFailed] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const found = (faqs ?? []).filter((f) => matchesSearch(search, f.question, f.answer));
 
   useEffect(() => {
     if (active) reload();
   }, [active, reload]);
 
+  if (!active && openFailed) setOpenFailed(false); // don't greet the next visit with it
+
+  // Help is kept while the app is open, so re-read it before editing: saving an
+  // old copy would wipe what someone else has written since.
+  async function open(show: (fresh: HelpFaqResponse[]) => void) {
+    setOpening(true);
+    setOpenFailed(false);
+    try {
+      const [, fresh] = await Promise.all([readPages(client), readFaqs(client)]);
+      show(fresh);
+    } catch {
+      setOpenFailed(true);
+    } finally {
+      setOpening(false);
+    }
+  }
+  const editQuestion = (faq: HelpFaqResponse) =>
+    open((fresh) => setQuestion({ saved: fresh.find((f) => f.id === faq.id) ?? faq, screens: [] }));
+
+  const questionEditor = question && (
+    <QuestionEditor key={question.saved?.id ?? "new"} saved={question.saved} screens={question.screens} onDone={() => setQuestion(null)} />
+  );
+
+  if (screen) {
+    return (
+      <>
+        {/* Stays mounted under the question editor, so unsaved text is kept. */}
+        <Box sx={{ display: question ? "none" : "contents" }}>
+          <ScreenEditor
+            target={screen}
+            saved={savedPages?.find((p) => p.view_id === screen.id)}
+            faqs={faqs ?? []}
+            onEditQuestion={editQuestion}
+            onAddQuestion={() => setQuestion({ saved: null, screens: [screen.id] })}
+            opening={opening}
+            openFailed={openFailed}
+            onDone={() => {
+              setOpenFailed(false);
+              setScreen(null);
+            }}
+          />
+        </Box>
+        {questionEditor}
+      </>
+    );
+  }
+  if (questionEditor) return questionEditor;
+
   return (
     <>
       <Header title="Help Pages" />
+      <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ borderBottom: 1, borderColor: "divider", flexShrink: 0 }}>
+        <Tab value="screens" label="By screen" />
+        <Tab value="faqs" label="FAQs" />
+      </Tabs>
       <Box sx={{ flex: 1, overflowY: "auto", minHeight: 0, p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
         {isLoading && <Typography variant="body2">Loading...</Typography>}
         {isError && !hasData && <Alert severity="error">The help pages could not be loaded. Reload the app.</Alert>}
-        {isError && hasData && (
+        {isError && hasData && !openFailed && (
           <Alert severity="warning">The latest help could not be loaded, so this list may be out of date.</Alert>
         )}
-        <Alert severity="info">Editing help is switched off while the questions are moved to their new place.</Alert>
+        {openFailed && <Alert severity="error">{OPEN_FAILED}</Alert>}
+        {hasData && tab === "faqs" && (
+          <>
+            <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { sm: "center" }, gap: 1 }}>
+              <TextField
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search questions and answers"
+                size="small"
+                sx={{ flex: 1 }}
+                slotProps={{
+                  htmlInput: { "aria-label": "Search questions and answers" },
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: search ? (
+                      <InputAdornment position="end">
+                        <IconButton size="small" aria-label="Clear search" onClick={() => setSearch("")}>
+                          <ClearIcon fontSize="small" />
+                        </IconButton>
+                      </InputAdornment>
+                    ) : null,
+                  },
+                }}
+              />
+              <Button variant="contained" disabled={opening} onClick={() => setQuestion({ saved: null, screens: [] })}>Add question</Button>
+            </Box>
+            {search.trim() && found.length === 0 && (
+              <Typography variant="body2">No question matches your search.</Typography>
+            )}
+            <QuestionList faqs={found} onEdit={editQuestion} opening={opening} />
+          </>
+        )}
         {hasData &&
+          tab === "screens" &&
           HELP_SCREEN_GROUPS.map((group) => (
             <Box component="section" key={group.title}>
               <Typography component="h3" sx={{ typography: "tiny", fontWeight: 900, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.2em", mb: 1 }}>
@@ -54,7 +150,7 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
                       <Typography variant="body2" sx={{ flex: 1, minWidth: 0, pl: s.child ? 2 : 0 }}>{s.label}</Typography>
                       {/* Fixed widths, so Add and Edit start at the same place on every row. */}
                       <Box sx={{ width: 64, flexShrink: 0 }}>
-                        <Button size="small" disabled aria-label={`${hasHelp ? "Edit" : "Add"} help: ${s.label}`}>
+                        <Button size="small" onClick={() => open(() => setScreen(s))} disabled={opening} aria-label={`${hasHelp ? "Edit" : "Add"} help: ${s.label}`}>
                           {hasHelp ? "Edit" : "Add"}
                         </Button>
                       </Box>

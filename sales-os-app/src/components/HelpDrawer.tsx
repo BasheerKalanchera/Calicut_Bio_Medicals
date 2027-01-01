@@ -2,7 +2,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Box, Drawer, IconButton,
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import type { ReactNode } from "react";
 import HelpText from "./HelpText";
-import type { HelpPageSave } from "../types/api-aliases";
+import type { HelpContent } from "../utils/helpContent";
 
 // The `?` panel. Shows one screen's help from the database; the Help Pages
 // screen also passes it unsaved text for Preview. The first section is always
@@ -11,10 +11,10 @@ import type { HelpPageSave } from "../types/api-aliases";
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  page: HelpPageSave | null | undefined;
+  page: HelpContent | null | undefined;
   // Shown below `page` in the same panel. The server sends it to Admin and
   // General Manager only, so for everyone else there is nothing to pass.
-  adminPage?: HelpPageSave | null;
+  adminPage?: HelpContent | null;
 }
 
 const headingSx = { typography: "body3", fontWeight: 800, color: "gray.800" } as const;
@@ -42,7 +42,7 @@ function HelpRow({ heading, children }: { heading: ReactNode; children: ReactNod
   );
 }
 
-function HelpBody({ page, firstOpen = false }: { page: HelpPageSave; firstOpen?: boolean }) {
+function HelpBody({ page, firstOpen = false }: { page: HelpContent; firstOpen?: boolean }) {
   const first = firstOpen ? page.sections[0] : undefined;
   const rows = page.sections.slice(first ? 1 : 0);
   // With only one section there is nothing else to choose between, so the

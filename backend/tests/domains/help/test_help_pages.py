@@ -16,13 +16,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError
 
 from app.api.dependencies import get_current_user
-from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
+from app.core.exceptions import AuthorizationError, ConflictError, NotFoundError, ValidationError
 from app.db.session import get_db
 from app.domains.audit.repository import _TABLE_SPECS, AuditLogRepository
 from app.domains.help.models import HelpFaq, HelpPage
 from app.domains.help.repository import HelpPageRepository
-from app.domains.help.router import EDITING_OFF
-from app.domains.help.schemas import HelpPageSave
+from app.domains.help.schemas import HelpFaqSave, HelpPageSave
 from app.domains.help.service import NOTHING_TO_SAVE, HelpPageService
 from app.main import app
 
@@ -43,23 +42,34 @@ MORE = _migration("0080_help_page_more_texts").PAGES
 COPY = _migration("0081_help_faq")
 
 
-def _service(existing: HelpPage | None = None) -> tuple[HelpPageService, MagicMock]:
+def _service(existing: HelpPage | None = None, faqs=()) -> tuple[HelpPageService, MagicMock]:
     repo = MagicMock(spec=HelpPageRepository)
     repo.get_by_view_id.return_value = existing
-    repo.create.side_effect = lambda page: page
+    repo.list_faqs.return_value = list(faqs)
+    repo.create.side_effect = lambda obj: obj
     return HelpPageService(repo), repo
 
 
-def _data(sections=None, title="Pipeline — Help", manager_note=None) -> HelpPageSave:
-    if sections is None:
-        sections = [("What this page is for", "Text")]
-    return HelpPageSave(
-        title=title, sections=[{"heading": h, "body": b} for h, b in sections], manager_note=manager_note
-    )
+def _data(title="Pipeline — Help", purpose="Text", manager_note=None) -> HelpPageSave:
+    return HelpPageSave(title=title, purpose=purpose, manager_note=manager_note)
 
 
 def _save(service: HelpPageService, data: HelpPageSave, role: str = "Admin") -> HelpPage:
     return service.save_page("insights", data, user_id=USER, role_name=role)
+
+
+def _question(**values) -> HelpFaqSave:
+    return HelpFaqSave(
+        **{"question": "How?", "answer": "So.", "audience": "EVERYONE", "screens": ["insights"], **values}
+    )
+
+
+def _save_faq(service, data, faq_id=None, role="Admin"):
+    return service.save_faq(faq_id, data, user_id=USER, role_name=role)
+
+
+def _page(**values) -> HelpPage:
+    return HelpPage(**{"view_id": "insights", "title": "T", "purpose": "P", "question_order": [], **values})
 
 
 @pytest.mark.parametrize("role", ["Admin", "General Manager"])
@@ -73,46 +83,36 @@ def test_admin_and_gm_save(role):
 @pytest.mark.parametrize("role", ["SBU Manager", "Area Manager", "Sales Staff", "Marketing User"])
 def test_other_roles_refused(role):
     service, repo = _service()
-    with pytest.raises(AuthorizationError):
-        _save(service, _data(), role)
+    for attempt in (
+        lambda: _save(service, _data(), role),
+        lambda: _save_faq(service, _question(), role=role),
+        lambda: service.save_question_order("insights", [], user_id=USER, role_name=role),
+    ):
+        with pytest.raises(AuthorizationError):
+            attempt()
+    repo.create.assert_not_called()
+    repo.update.assert_not_called()
+
+
+def test_screen_with_no_purpose_and_no_question_refused():
+    service, repo = _service(faqs=[_faq("task", screens=["insights"], common=True)])
+    with pytest.raises(ValidationError) as refused:
+        _save(service, _data(purpose=" "))
+    assert refused.value.message == NOTHING_TO_SAVE
     repo.create.assert_not_called()
 
 
-@pytest.mark.parametrize("sections", [[], [("", "")], [("Heading only", "  ")]])
-def test_no_complete_section_refused(sections):
-    service, _ = _service()
-    with pytest.raises(ValidationError) as refused:
-        _save(service, _data(sections))
-    assert refused.value.message == NOTHING_TO_SAVE
-
-
-@pytest.mark.parametrize("half", [("Heading only", ""), ("", "Text only")])
-def test_half_filled_section_refused_by_number(half):
-    service, _ = _service()
-    with pytest.raises(ValidationError) as refused:
-        _save(service, _data([("One", "Text"), half]))
-    assert refused.value.message.startswith("Section 2 needs both a heading and some text.")
-
-
-def test_wholly_empty_section_is_dropped():
-    service, _ = _service()
-    page = _save(service, _data([("One", "Text"), ("", "")], manager_note="   "))
-    assert page.sections == [{"heading": "One", "body": "Text"}]
-    assert page.manager_note is None
+def test_screen_with_questions_needs_no_purpose():
+    service, _ = _service(faqs=[_faq("q", screens=["insights"])])
+    page = _save(service, _data(purpose="", manager_note="   "))
+    assert (page.purpose, page.manager_note) == (None, None)
 
 
 @pytest.mark.parametrize(
     "data",
-    [
-        _data(title=" "),
-        _data(title="t" * 101),
-        _data([("h" * 101, "Text")]),
-        _data([("Heading", "b" * 2001)]),
-        _data(manager_note="m" * 2001),
-        _data([("Heading", "Text")] * 21),
-    ],
+    [_data(title=" "), _data(title="t" * 101), _data(purpose="p" * 2001), _data(manager_note="m" * 2001)],
 )
-def test_limits_refused(data):
+def test_screen_limits_refused(data):
     service, repo = _service()
     with pytest.raises(ValidationError):
         _save(service, data)
@@ -120,7 +120,7 @@ def test_limits_refused(data):
 
 
 def test_second_save_changes_the_same_row():
-    existing = HelpPage(view_id="insights", title="Old", sections=[], manager_note=None)
+    existing = _page(title="Old")
     service, repo = _service(existing)
     page = _save(service, _data())
     assert page is existing
@@ -130,13 +130,7 @@ def test_second_save_changes_the_same_row():
 
 
 def test_unchanged_save_writes_nothing():
-    existing = HelpPage(
-        view_id="insights",
-        title="Pipeline — Help",
-        sections=[{"heading": "What this page is for", "body": "Text"}],
-        manager_note=None,
-    )
-    service, repo = _service(existing)
+    service, repo = _service(_page(title="Pipeline — Help", purpose="Text"))
     _save(service, _data())
     repo.update.assert_not_called()
 
@@ -147,6 +141,85 @@ def test_two_first_saves_at_once_give_a_readable_message():
     with pytest.raises(ConflictError) as refused:
         _save(service, _data())
     assert refused.value.message.startswith("Someone else has just saved help for this screen.")
+
+
+def test_add_question():
+    service, repo = _service(_page())
+    faq = _save_faq(service, _question(question=" How? ", screens=["insights", "insights"]))
+    assert (faq.question, faq.screens, faq.created_by) == ("How?", ["insights"], USER)
+    repo.create.assert_called_once_with(faq)
+
+
+def test_question_on_a_screen_with_no_help_creates_its_page():
+    service, repo = _service()
+    _save_faq(service, _question(new_page_titles={"insights": "Insights — Help"}))
+    page = repo.create.call_args_list[0].args[0]
+    assert (page.view_id, page.title) == ("insights", "Insights — Help")
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"question": " "},
+        {"answer": ""},
+        {"question": "q" * 101},
+        {"answer": "a" * 2001},
+        {"screens": []},
+        {"screens": ["users"]},
+        {"screens": ["users"], "audience": "MANAGERS"},
+        {"screens": ["users"], "is_common_task": True},
+    ],
+)
+def test_question_refused(values):
+    service, repo = _service(_page())
+    with pytest.raises(ValidationError):
+        _save_faq(service, _question(**values))
+    repo.create.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"screens": [], "is_common_task": True},
+        {"screens": ["users"], "audience": "ADMIN_GM"},
+        {"screens": ["users"], "audience": "MANAGERS", "is_common_task": True},
+        {"screens": ["users", "catalog"]},
+    ],
+)
+def test_question_allowed(values):
+    service, repo = _service(_page())
+    _save_faq(service, _question(**values))
+    repo.create.assert_called_once()
+
+
+def test_unchanged_question_writes_nothing_and_hide_writes():
+    existing = _faq("How?", screens=["insights"])
+    service, repo = _service(_page())
+    repo.get_faq.return_value = existing
+    _save_faq(service, _question(answer="A"), faq_id=existing.id)
+    repo.update.assert_not_called()
+    _save_faq(service, _question(answer="A", is_hidden=True), faq_id=existing.id)
+    assert (existing.is_hidden, existing.updated_by) == (True, USER)
+    repo.update.assert_called_once_with(existing)
+
+
+def test_missing_question_or_screen():
+    service, repo = _service()
+    repo.get_faq.return_value = None
+    with pytest.raises(NotFoundError):
+        _save_faq(service, _question(), faq_id=uuid.uuid4())
+    with pytest.raises(NotFoundError):
+        service.save_question_order("insights", [], user_id=USER, role_name="Admin")
+
+
+def test_question_order_saved_once():
+    page = _page()
+    service, repo = _service(page)
+    ids = [uuid.uuid4(), uuid.uuid4()]
+    for _ in range(2):
+        service.save_question_order("insights", ids, user_id=USER, role_name="Admin")
+    assert page.question_order == [str(i) for i in ids]
+    repo.update.assert_called_once_with(page)
 
 
 def test_audit_log_names_the_page():
@@ -164,12 +237,14 @@ def test_marketing_user_reads_but_cannot_save():
         client = TestClient(app)
         assert client.get("/api/v1/help-pages").status_code == 200
         assert client.get("/api/v1/help-faqs").status_code == 200
-        body = {"title": "T", "sections": [{"heading": "H", "body": "B"}]}
-        assert client.put("/api/v1/help-pages/insights", json=body).status_code == 403
-        # Step 2: nobody can save until Help Pages writes questions (step 3).
-        user.role.role_name = "Admin"
-        refused = client.put("/api/v1/help-pages/insights", json=body)
-        assert refused.is_client_error and refused.json()["message"] == EDITING_OFF
+        question = {"question": "Q", "answer": "A", "audience": "EVERYONE", "screens": ["insights"]}
+        for method, url, body in (
+            ("put", "/api/v1/help-pages/insights", {"title": "T", "purpose": "P"}),
+            ("put", "/api/v1/help-pages/insights/question-order", {"question_order": []}),
+            ("post", "/api/v1/help-faqs", question),
+            ("put", f"/api/v1/help-faqs/{uuid.uuid4()}", question),
+        ):
+            assert getattr(client, method)(url, json=body).status_code == 403, url
         db.add.assert_not_called()
     finally:
         app.dependency_overrides.clear()
@@ -225,14 +300,23 @@ def test_0080_brings_the_total_to_38():
 
 @pytest.mark.parametrize("loaded", PAGES + AGREED + MORE, ids=[p["view_id"] for p in PAGES + AGREED + MORE])
 def test_every_loaded_text_can_be_saved_again_unchanged(loaded):
-    service, _ = _service()
-    data = HelpPageSave(**{k: loaded[k] for k in ("title", "sections", "manager_note")})
-    page = _save(service, data)
-    assert (page.title, page.sections, page.manager_note) == (
-        loaded["title"],
-        loaded["sections"],
-        loaded["manager_note"],
+    view_id = loaded["view_id"]
+    purpose, questions = COPY.split_sections(view_id, loaded["sections"])
+    audience = "ADMIN_GM" if view_id in COPY._ADMIN_ONLY_VIEW_IDS else "EVERYONE"
+    faqs = [_faq(q["heading"], screens=[view_id]) for q in questions]
+    service, _ = _service(faqs=faqs)
+    page = service.save_page(
+        view_id,
+        _data(title=loaded["title"], purpose=purpose, manager_note=loaded["manager_note"]),
+        user_id=USER,
+        role_name="Admin",
     )
+    assert (page.title, page.purpose, page.manager_note) == (loaded["title"], purpose, loaded["manager_note"])
+    for q in questions:
+        data = _question(question=q["heading"], answer=q["body"], audience=audience, screens=[view_id])
+        service, _ = _service(_page(view_id=view_id))
+        saved = _save_faq(service, data)
+        assert (saved.question, saved.answer) == (q["heading"], q["body"])
 
 
 def test_no_working_note_was_loaded():
@@ -320,3 +404,10 @@ def test_audit_log_shows_a_question_order_as_titles():
     data = {"question_order": [str(second), str(first)]}
     shown = AuditLogRepository._diff_display("help_page", data, names)
     assert shown == {"question_order": "1. Who sees this?\n2. How do I start?"}
+
+
+@pytest.mark.parametrize("flag", ["is_hidden", "is_common_task"])
+def test_a_question_the_screen_wont_list_creates_no_page(flag):
+    service, repo = _service()
+    _save_faq(service, _question(new_page_titles={"insights": "Insights — Help"}, **{flag: True}))
+    assert [type(c.args[0]) for c in repo.create.call_args_list] == [HelpFaq]

@@ -80,3 +80,4 @@ export type TrainingVideoResponse = components["schemas"]["TrainingVideoResponse
 export type HelpPageResponse = components["schemas"]["HelpPageResponse"];
 export type HelpFaqResponse = components["schemas"]["HelpFaqResponse"];
 export type HelpPageSave = components["schemas"]["HelpPageSave"];
+export type HelpFaqSave = components["schemas"]["HelpFaqSave"];
