@@ -3211,6 +3211,66 @@ Afterwards:
 
 - Arun's submitted plan is far above the target; worth Haroon's check before approval. KMCT and KIMS Alshifa are still on both
   Haroon's and Nishad's approved plans. Basheer leaves both points to Haroon (30 Dec); Nishad has discussed the plan with Haroon. Don't raise them again. Fazal's and Naeem's drafts last changed 26 Dec. Brands: 9 with a target, 10 without, as before.
+
+## 31 Dec — UAT backup (Plan & Chore 1)
+- `cabio_uat_2026-12-31_0631.dump`, 1,319,718 bytes, 577 entries; Basheer's yes. 16 Dec dump pruned, 14 kept. Copied to Google Drive (Basheer).
+  Docker didn't close within 30 seconds after the backup, so the script forced it.
+
+## 31 Dec — Targets and plans, sixth check, morning (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 06:34; amounts kept
+  out of this file). Ravi Kumar left out.
+
+| January–March 2027 | 30 Dec, 19:35 | 31 Dec, 06:34 |
+|---|---|---|
+| Targets set | 11 of 11 | 11 of 11 |
+| Plans approved | 3 (Fahad, Shruthi, Nishad) | 4 (Fahad, Shruthi, Nishad, Om) |
+| Plans waiting for approval | 2 (Arun, Om) | 2 (Arun, Vivek) |
+| Plans rejected | 0 | 0 |
+| Plans in draft | 2 (Fazal, Naeem) | 2 (Fazal, Naeem) |
+| Not started | 4 (Vivek, Abijith, Dhanushma, Gopika) | 3 (Abijith, Dhanushma, Gopika) |
+
+- Vivek's submitted plan is far above the target, like Arun's. Fazal's and Naeem's drafts last changed 26 Dec. Brands: 9 with a target, 10 without, as before.
+
+## 31 Dec — Arun's and Vivek's plans, note to Arun (Plan & Chore 1)
+- Both plans, waiting for approval, are far above target. Details read on UAT (`uat_plan_details_vivek_arun.py`, session
+  scratchpad; Basheer's yes; read-only, rolled back, 06:43; amounts kept out of this file).
+- Basheer: don't judge a plan by the open Opportunities at each hospital, because it can include business still to come; and
+  aiming well above target is fine.
+- WhatsApp note sent to Arun by Basheer (drafted in chat, no file): go through Vivek's plan before approving it; is Vivek's
+  Medion figure a typing slip; add new business as Opportunities with closing dates. Arun replied: will work with Vivek and
+  fix it today. **Awaited:** both plans corrected, 31 Dec; look at the next targets and plans check.
+- Checked in the code: on Target vs Actuals, Quarter view, a person's row shows Won as % of plan, but the person's own page
+  shows % of target; the team, SBU and Company rows and the Year view use target.
+
+## 31 Dec — Nandana TK added on UAT (Plan & Chore 1)
+
+- Basheer created the sign-in and added Nandana TK in the User Directory, 12:13: Sales Staff, Imaging, Malappuram only
+  (not Wayanad), reports to Naeem.
+- Read-only UAT check (`uat_nandana_check.py`, scratchpad, Basheer's yes, 12:21): all details right, active, one entry; the
+  only person reporting to Naeem. Active people covering Malappuram: Naeem and Nandana (Imaging), Nishad K V (Critical Care).
+- Gopika covers Kasaragod, Kannur and Kozhikode under Fazal, not Malappuram (Basheer); the check agrees on Malappuram.
+- **Open:** test of Nandana's sign-in; January–March target from Naeem; whether Naeem shows Nandana's share under My Team for now.
+- **Update, same day:** sign-in tested by Basheer, works. Nandana sees all customers on the Customers screen: expected, that list has
+  no zone or SBU limit for anyone (code read). Basheer sent Naeem a note: set Nandana's target, show that share under My Team in
+  Naeem's own plan (due today); Nandana enters a plan in January, after training. **Awaited:** both, at the next targets and plans check.
+
+## 31 Dec — Targets and plans, seventh check, midday (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 12:36; amounts kept
+  out of this file). Ravi Kumar left out; Nandana TK, added today, now counted, so 12 people.
+
+| January–March 2027 | 31 Dec, 06:34 | 31 Dec, 12:36 |
+|---|---|---|
+| Targets set | 11 of 11 | 11 of 12 (Nandana missing) |
+| Plans approved | 4 (Fahad, Shruthi, Nishad, Om) | 7 (Fahad, Shruthi, Nishad, Om, Arun, Vivek, Naeem) |
+| Plans waiting for approval | 2 (Arun, Vivek) | 0 |
+| Plans rejected | 0 | 0 |
+| Plans in draft | 2 (Fazal, Naeem) | 1 (Fazal) |
+| Not started | 3 (Abijith, Dhanushma, Gopika) | 4 (Abijith, Dhanushma, Gopika, Nandana) |
+
+- Arun's and Vivek's plans were approved with the same totals and number of customers as this morning; brand amounts (Vivek's
+  Medion figure) not looked at. Naeem's approved plan has nothing under My Team. Fazal's draft last changed 26 Dec. Brands: 9
+  with a target, 10 without, as before.
+
 ## 31 Dec — "How do I…?" page: decisions and plan draft (Plan & Chore 2)
 - Basheer asked how SAP, Salesforce, Zoho and MS Dynamics do in-app help (public documents read; SAP's page and some Salesforce
   pages wouldn't open). Salesforce and Dynamics articles can belong to several categories. Basheer chose option B: one FAQ table,
@@ -3234,9 +3294,39 @@ Afterwards:
   (`OpportunityService.update_opportunity`); the block on changing SBU with open Opportunities (BR-OP-18) isn't built, so the
   "app doesn't check this for you" line must change when it is.
 
+## 31 Dec — Fazal's targets and plan checked (Plan & Chore 1)
+- `uat_fazal_plan_check.py` (scratchpad) run on UAT (Basheer's yes; read-only, rolled back, 13:15; amounts kept out of this
+  file). Basheer had asked Fazal to correct a confusion.
+- Today, 13:08: Fazal lowered Fahad's and Gopika's January–March targets; with Fazal's own share they now fit Fazal's target from
+  Haroon. 13:12: Fazal's plan sent for approval, waiting with Haroon.
+- **Found:** the plan's My Team amount still equals the reps' old targets added up, not the new ones. AJ Hospital is on both
+  Fazal's and Fahad's plans, E10 named in both; KMC Attavar is on both for different items.
+- Basheer sent Fazal a note (drafted in chat, no file) on correcting My Team through Revise. **Awaited:** the corrected plan, then
+  Haroon's approval; look at the evening targets and plans check.
+
 ## 31 Dec — Territory Map "No level" fix (Build & Test)
 - `7527d67`, pushed. `update_zone` now clears the level when it is sent empty. 2148 tests passed, 10 skipped; code review no bugs.
 - Dev check passed (Basheer): Kannur District → Taluk, then No level (label gone), then back to District.
 - The old Backlog entry said the level decides nothing about customers' visibility; true, but the level "ZONE" is also read by the
   duplicate-customer warning and Planning to group places.
 
+## 31 Dec — Targets and plans, eighth check, afternoon (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 16:22; amounts kept
+  out of this file). Ravi Kumar left out.
+
+| January–March 2027 | 31 Dec, 12:36 | 31 Dec, 16:22 |
+|---|---|---|
+| Targets set | 11 of 12 (Nandana missing) | 11 of 12 (Nandana missing) |
+| Plans approved | 7 (Fahad, Shruthi, Nishad, Om, Arun, Vivek, Naeem) | 8 (the same 7 and Gopika) |
+| Plans waiting for approval | 0 | 2 (Fazal, Abijith) |
+| Plans rejected | 0 | 0 |
+| Plans in draft | 1 (Fazal) | 0 |
+| Not started | 4 (Abijith, Dhanushma, Gopika, Nandana) | 2 (Dhanushma, Nandana) |
+
+- **Abijith's plan looks typed in rupees, not lakhs** (the total is his target × 1,00,000); waiting with Shruthi, not to be approved.
+- Fazal corrected My Team to the new targets; waiting with Haroon. AJ Hospital is still on both Fazal's and Fahad's plans, amounts
+  unchanged. Aster MIMS Kasaragod is on both Fazal's and Haroon's. Arun's, Vivek's and Naeem's totals unchanged.
+- **Gopika's plan looked at, 16:32** (`uat_fazal_plan_check.py`, Basheer's yes, read-only; amounts kept out): 8 customers, all
+  SonoScape, adds up, approved by Fazal with a "Good coverage plan" note. No objective on any customer. Indhira Gandhi Cooperative
+  Hospital Thalassery sits under Kozhikode on UAT; Thalassery is in Kannur district: Basheer to decide on moving it. AJ Hospital:
+  E10 is still named in both Fazal's and Fahad's plans.
