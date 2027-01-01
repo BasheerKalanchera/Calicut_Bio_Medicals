@@ -11,7 +11,7 @@ from app.domains.account.models import Account, Stakeholder
 from app.domains.asset.models import InstalledAsset
 from app.domains.audit.models import AuditLog
 from app.domains.document.models import Document
-from app.domains.help.models import HelpPage
+from app.domains.help.models import HelpFaq, HelpPage
 from app.domains.marketing_lead.models import MarketingLead
 from app.domains.opportunity.models import Opportunity, OpportunityItem, OpportunityStakeholder, Split
 from app.domains.organization.models import UserProfile, UserZone, WorkHandover
@@ -107,7 +107,15 @@ _MODEL_DISPLAY_ATTR: dict[type, str] = {
     Brand: "name",
     Model: "name",
     Category: "name",
+    HelpFaq: "question",
 }
+
+
+def _question_ids(table: str, field_name: str, val: object) -> list[uuid.UUID] | None:
+    """A help page's question order is a list of ids, shown as the titles."""
+    if table != "help_page" or field_name != "question_order" or not isinstance(val, list):
+        return None
+    return [qid for qid in map(_as_uuid, val) if qid]
 
 
 @dataclass(frozen=True)
@@ -155,6 +163,7 @@ _TABLE_SPECS: dict[str, _TableSpec] = {
     "model": _TableSpec(Model, label=(("attr", "name"),)),
     "category": _TableSpec(Category, label=(("attr", "name"),)),
     "help_page": _TableSpec(HelpPage, label=(("attr", "title"),)),
+    "help_faq": _TableSpec(HelpFaq, label=(("attr", "question"),)),
     "opportunity_item": _TableSpec(
         OpportunityItem,
         label=(("fk", "product_id"), ("attr", "description")),
@@ -422,6 +431,8 @@ class AuditLogRepository(BaseRepository[AuditLog]):
                     vid = _as_uuid(val)
                     if model and vid:
                         ids_by_model.setdefault(model, set()).add(vid)
+                    if qids := _question_ids(entry.table_name, field_name, val):
+                        ids_by_model.setdefault(HelpFaq, set()).update(qids)
         for table, rows in parent_rows.items():
             for snap in rows.values():
                 self._label_fk_ids(_TABLE_SPECS[table], snap, ids_by_model, table)
@@ -471,4 +482,7 @@ class AuditLogRepository(BaseRepository[AuditLog]):
             label = names.get(model, {}).get(vid) if model and vid else None
             if label is not None:
                 display[field_name] = label
+            if qids := _question_ids(table, field_name, val):
+                titles = names.get(HelpFaq, {})
+                display[field_name] = "\n".join(f"{i}. {titles.get(q, q)}" for i, q in enumerate(qids, 1))
         return display

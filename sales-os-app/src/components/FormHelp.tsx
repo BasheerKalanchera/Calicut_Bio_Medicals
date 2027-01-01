@@ -12,7 +12,7 @@ interface Props {
 }
 
 export default function FormHelp({ helpKey, isOpen, onOpen, onClose }: Props) {
-  const { pages } = useHelpPages();
+  const { pages, reload } = useHelpPages();
   const page = pages[helpKey];
   if (!page) return null;
 
@@ -20,7 +20,10 @@ export default function FormHelp({ helpKey, isOpen, onOpen, onClose }: Props) {
     <>
       <IconButton
         type="button"
-        onClick={onOpen}
+        onClick={() => {
+          reload();
+          onOpen();
+        }}
         aria-label="Help"
         sx={{ position: "absolute", top: 12, right: 16, width: 36, height: 36, borderRadius: "0.75rem", bgcolor: "gray.50", color: "gray.600", "&:hover": { bgcolor: "gray.100" } }}
       >

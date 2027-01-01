@@ -300,7 +300,7 @@ export default function DemoApp() {
   // Project 360 is a sub-state of "customers" (Account Management), not its
   // own top-level view -- distinguish it here so Help shows the right topic.
   const helpViewId = view === "customers" && projectDetailMode ? "projectDetail" : view;
-  const { pages: helpPages } = useHelpPages();
+  const { pages: helpPages, reload: reloadHelp } = useHelpPages();
   const helpPage = helpPages[helpViewId];
 
   function handleReviewLoginReminders() {
@@ -551,7 +551,10 @@ export default function DemoApp() {
             )}
             {helpPage && (
               <IconButton
-                onClick={() => setShowHelp(true)}
+                onClick={() => {
+                  reloadHelp();
+                  setShowHelp(true);
+                }}
                 aria-label="Help"
                 sx={{ width: 40, height: 40, flexShrink: 0, borderRadius: "0.75rem", bgcolor: "gray.50", color: "gray.600", "&:hover": { bgcolor: "gray.100" }, boxShadow: shadows.sm }}
               >

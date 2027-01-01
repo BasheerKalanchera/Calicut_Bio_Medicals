@@ -5,9 +5,9 @@ import uuid
 from sqlalchemy.exc import IntegrityError
 
 from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
-from app.domains.help.models import HelpPage
+from app.domains.help.models import HelpFaq, HelpPage
 from app.domains.help.repository import HelpPageRepository
-from app.domains.help.schemas import HelpPageSave
+from app.domains.help.schemas import HelpFaqResponse, HelpPageSave
 
 # D1. Defence in depth on top of the table's own write rules (0078).
 _HELP_EDITOR_ROLES = {"Admin", "General Manager"}
@@ -24,6 +24,9 @@ _ADMIN_ONLY_VIEW_IDS = {
     "helpPages",
     "marginReport",
 }
+# A Marketing User gets help for their own screens only (BR-ORG-05).
+_MARKETING_VIEW_IDS = {"marketingLeads", "trainingVideos"}
+_MANAGER_ROLES = {"Area Manager", "SBU Manager"}
 
 MAX_TITLE = 100
 MAX_HEADING = 100
@@ -74,7 +77,33 @@ class HelpPageService:
         pages = self.repository.list_all()
         if role_name in _HELP_EDITOR_ROLES:
             return pages
+        if role_name == "Marketing User":
+            return [p for p in pages if p.view_id in _MARKETING_VIEW_IDS]
         return [p for p in pages if p.view_id not in _ADMIN_ONLY_VIEW_IDS]
+
+    def list_faqs(self, role_name: str) -> list[HelpFaqResponse]:
+        """D8, as the read rule of help_faq has it. Screens the role can't open
+        are left out of the reply, so a shared answer doesn't reveal them."""
+        faqs = self.repository.list_faqs()
+        if role_name in _HELP_EDITOR_ROLES:
+            return [HelpFaqResponse.model_validate(f) for f in faqs]
+        sent = []
+        for faq in faqs:
+            if faq.is_hidden or not self._audience_includes(faq, role_name):
+                continue
+            if role_name == "Marketing User":
+                screens = [s for s in faq.screens if s in _MARKETING_VIEW_IDS]
+                allowed = bool(screens)
+            else:
+                screens = [s for s in faq.screens if s not in _ADMIN_ONLY_VIEW_IDS]
+                allowed = bool(screens) or faq.is_common_task
+            if allowed:
+                sent.append(HelpFaqResponse.model_validate(faq).model_copy(update={"screens": screens}))
+        return sent
+
+    @staticmethod
+    def _audience_includes(faq: HelpFaq, role_name: str) -> bool:
+        return faq.audience == "EVERYONE" or (faq.audience == "MANAGERS" and role_name in _MANAGER_ROLES)
 
     def save_page(self, view_id: str, data: HelpPageSave, *, user_id: uuid.UUID, role_name: str) -> HelpPage:
         if role_name not in _HELP_EDITOR_ROLES:

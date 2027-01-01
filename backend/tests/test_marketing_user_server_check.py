@@ -33,6 +33,7 @@ OPEN_PREFIXES = (
     f"{API_PREFIX}/marketing-leads",
     f"{API_PREFIX}/notifications",
     f"{API_PREFIX}/help-pages",
+    f"{API_PREFIX}/help-faqs",
 )
 
 REFUSAL = "A Marketing User can only use Marketing Leads."

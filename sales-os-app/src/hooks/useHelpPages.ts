@@ -1,26 +1,31 @@
-import { useQuery } from "@tanstack/react-query";
-import { listHelpPages } from "../services/helpPages";
-import type { HelpPageResponse } from "../types/api-aliases";
+import { useCallback, useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { listHelpFaqs, listHelpPages } from "../services/helpPages";
+import { helpContent } from "../utils/helpContent";
+import type { HelpPageSave } from "../types/api-aliases";
 
 export const HELP_PAGES_KEY = ["helpPages"];
+const HELP_FAQS_KEY = [...HELP_PAGES_KEY, "faqs"];
 
-/** `networkMode`: with no connection, fail with a message instead of waiting silently. */
-export const HELP_PAGES_QUERY = {
-  queryKey: HELP_PAGES_KEY,
-  queryFn: listHelpPages,
-  networkMode: "always",
-} as const;
+// Help is kept while the app is open, and read again when `reload` is called:
+// each time a `?` or Help Pages is opened.
+const KEEP = { staleTime: Infinity, gcTime: Infinity, networkMode: "always" } as const;
 
-/** Every screen's help, keyed by view_id. Loaded once: someone else's edit shows
- * on the next open or reload of the app (In-App Help Editor plan D10). */
 export default function useHelpPages() {
-  const query = useQuery({
-    ...HELP_PAGES_QUERY,
-    staleTime: Infinity,
-    gcTime: Infinity,
-  });
-  const pages: Record<string, HelpPageResponse> = Object.fromEntries(
-    (query.data ?? []).map((page) => [page.view_id, page]),
-  );
-  return { pages, isLoading: query.isLoading, isError: query.isError, hasData: !!query.data };
+  const client = useQueryClient();
+  const pagesQuery = useQuery({ queryKey: HELP_PAGES_KEY, queryFn: listHelpPages, ...KEEP });
+  const faqsQuery = useQuery({ queryKey: HELP_FAQS_KEY, queryFn: listHelpFaqs, ...KEEP });
+  const pages = useMemo<Record<string, HelpPageSave>>(() => {
+    const faqs = faqsQuery.data;
+    if (!pagesQuery.data || !faqs) return {};
+    return Object.fromEntries(pagesQuery.data.map((page) => [page.view_id, helpContent(page, faqs)]));
+  }, [pagesQuery.data, faqsQuery.data]);
+  const reload = useCallback(() => void client.invalidateQueries({ queryKey: HELP_PAGES_KEY }), [client]);
+  return {
+    pages,
+    reload,
+    isLoading: pagesQuery.isLoading || faqsQuery.isLoading,
+    isError: pagesQuery.isError || faqsQuery.isError,
+    hasData: pagesQuery.data !== undefined && faqsQuery.data !== undefined,
+  };
 }

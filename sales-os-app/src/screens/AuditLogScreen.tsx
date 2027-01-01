@@ -10,6 +10,7 @@ import { formatDate, formatDateTime, formatIfStoredDate } from "../utils/dates";
 import { formatPlanningPeriod } from "../utils/formatter";
 import { DateBox } from "../components/DateBox";
 import { DATE_PAIR_BOX_SX } from "../utils/datePicker";
+import { HELP_SCREEN_GROUPS } from "../utils/helpScreens";
 
 // Mirrors the backend's own gate (AuditLogService._AUDIT_LOG_ADMIN_ROLES) and
 // the DB-level RLS policy on audit_log itself (audit_log_admin_gm_read,
@@ -44,6 +45,7 @@ const TABLE_OPTIONS = [
   { value: "model", label: "Model" },
   { value: "category", label: "Category" },
   { value: "help_page", label: "Help Page" },
+  { value: "help_faq", label: "Help Question" },
 ];
 
 // "What happened" filter and tags (Audit-Trail-Redesign plan, Basheer 2026-09-30).
@@ -130,10 +132,18 @@ function formatHelpSections(v: unknown): string | null {
     .join("\n\n");
 }
 
+// A help question's `screens`: the screens' names, not their ids.
+const HELP_SCREEN_NAMES = new Map(HELP_SCREEN_GROUPS.flatMap((g) => g.screens).map((s) => [s.id, s.label]));
+function formatHelpScreens(v: unknown): string | null {
+  if (!Array.isArray(v)) return null;
+  return v.map((id) => HELP_SCREEN_NAMES.get(String(id)) ?? String(id)).join(", ");
+}
+
 // Readable text for one field of a logged row; falls back to the raw value.
 function formatField(table: string, field: string, v: unknown): string {
   if (table === "work_handover" && field === "items") return formatHandoverItems(v) ?? formatValue(v);
   if (table === "help_page" && field === "sections") return formatHelpSections(v) ?? formatValue(v);
+  if (table === "help_faq" && field === "screens") return formatHelpScreens(v) ?? formatValue(v);
   return formatValue(v);
 }
 

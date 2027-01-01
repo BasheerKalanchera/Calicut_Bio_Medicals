@@ -11,8 +11,8 @@
 -- it is not consumed by Alembic or the application at runtime, and cannot be
 -- used as an `alembic stamp <rev>` checkpoint.
 --
--- Regenerated 2026-12-28 from the Dev database, catching up migration
--- 0078: help_page: the `?` help moves into the database, with its first 19 texts
+-- Regenerated 2027-01-01 from the Dev database, catching up migration
+-- 0081: help_faq: each help question becomes its own row
 -- See docs/Backend-Implementation-Standards.md's migration workflow.
 --
 -- Regenerate with: .\scripts\regen_physical_schema.ps1
@@ -22,7 +22,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict OqSBccsZJkHrj7delz6sh660aJpjYYpfyFLhRzdYgJPaoeCbAo0gsCc2XqfCGSj
+\restrict abw0GgpE9dttSdz1x9frmT6KEJHgQ69JteLivn2V9wRgjBwPDCKi77NWuCvarCR
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -671,6 +671,27 @@ CREATE TABLE public.gate_override_reason (
 
 
 --
+-- Name: help_faq; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.help_faq (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    question character varying(100) NOT NULL,
+    answer text NOT NULL,
+    audience character varying(20) NOT NULL,
+    is_common_task boolean DEFAULT false NOT NULL,
+    screens jsonb NOT NULL,
+    is_hidden boolean DEFAULT false NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    created_by uuid,
+    updated_by uuid,
+    CONSTRAINT ck_help_faq_audience CHECK (((audience)::text = ANY ((ARRAY['EVERYONE'::character varying, 'MANAGERS'::character varying, 'ADMIN_GM'::character varying])::text[]))),
+    CONSTRAINT ck_help_faq_placed CHECK ((is_common_task OR (jsonb_array_length(screens) > 0)))
+);
+
+
+--
 -- Name: help_page; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -678,12 +699,14 @@ CREATE TABLE public.help_page (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     view_id character varying(50) NOT NULL,
     title character varying(100) NOT NULL,
-    sections jsonb NOT NULL,
+    sections jsonb DEFAULT '[]'::jsonb NOT NULL,
     manager_note text,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     created_by uuid,
-    updated_by uuid
+    updated_by uuid,
+    purpose text,
+    question_order jsonb DEFAULT '[]'::jsonb NOT NULL
 );
 
 
@@ -1412,6 +1435,14 @@ ALTER TABLE ONLY public.gate_override_reason
 
 ALTER TABLE ONLY public.gate_override_reason
     ADD CONSTRAINT gate_override_reason_reason_code_key UNIQUE (reason_code);
+
+
+--
+-- Name: help_faq help_faq_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_faq
+    ADD CONSTRAINT help_faq_pkey PRIMARY KEY (id);
 
 
 --
@@ -2277,6 +2308,13 @@ CREATE TRIGGER trg_audit_document AFTER INSERT OR DELETE OR UPDATE ON public.doc
 
 
 --
+-- Name: help_faq trg_audit_help_faq; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_audit_help_faq AFTER INSERT OR DELETE OR UPDATE ON public.help_faq FOR EACH ROW EXECUTE FUNCTION public.audit_log_row_change();
+
+
+--
 -- Name: help_page trg_audit_help_page; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -2456,6 +2494,13 @@ CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.brand_annual_target FOR EA
 --
 
 CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.brand_vendor_target FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
+
+
+--
+-- Name: help_faq trg_updated_at; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_updated_at BEFORE UPDATE ON public.help_faq FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
 
 
 --
@@ -2798,6 +2843,22 @@ ALTER TABLE ONLY public.document
 
 ALTER TABLE ONLY public.activity
     ADD CONSTRAINT fk_activity_activity_type FOREIGN KEY (activity_type) REFERENCES public.activity_type_ref(code);
+
+
+--
+-- Name: help_faq help_faq_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_faq
+    ADD CONSTRAINT help_faq_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.user_profile(id);
+
+
+--
+-- Name: help_faq help_faq_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.help_faq
+    ADD CONSTRAINT help_faq_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.user_profile(id);
 
 
 --
@@ -3879,6 +3940,33 @@ CREATE POLICY document_select ON public.document FOR SELECT USING (((opportunity
 
 
 --
+-- Name: help_faq; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.help_faq ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: help_faq help_faq_insert; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_faq_insert ON public.help_faq FOR INSERT WITH CHECK ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])));
+
+
+--
+-- Name: help_faq help_faq_read; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_faq_read ON public.help_faq FOR SELECT USING (((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])) OR ((NOT is_hidden) AND (((audience)::text = 'EVERYONE'::text) OR (((audience)::text = 'MANAGERS'::text) AND (public.cabio_app_role_name() = ANY (ARRAY['Area Manager'::text, 'SBU Manager'::text])))) AND ((public.cabio_app_role_name() IS DISTINCT FROM 'Marketing User'::text) OR (screens ?| ARRAY['marketingLeads'::text, 'trainingVideos'::text])))));
+
+
+--
+-- Name: help_faq help_faq_update; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY help_faq_update ON public.help_faq FOR UPDATE USING ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text]))) WITH CHECK ((public.cabio_app_role_name() = ANY (ARRAY['Admin'::text, 'General Manager'::text])));
+
+
+--
 -- Name: help_page; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -4446,5 +4534,5 @@ CREATE POLICY work_handover_select ON public.work_handover FOR SELECT USING (((t
 -- PostgreSQL database dump complete
 --
 
-\unrestrict OqSBccsZJkHrj7delz6sh660aJpjYYpfyFLhRzdYgJPaoeCbAo0gsCc2XqfCGSj
+\unrestrict abw0GgpE9dttSdz1x9frmT6KEJHgQ69JteLivn2V9wRgjBwPDCKi77NWuCvarCR
 

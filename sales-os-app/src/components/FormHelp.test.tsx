@@ -7,8 +7,9 @@ import FormModal from "./FormModal";
 
 vi.mock("../services/helpPages", () => ({
   listHelpPages: vi.fn(async () => [
-    { view_id: "popup_logActivity", title: "Log Activity — Help", sections: [{ heading: "What this screen is for", body: "A visit or call." }], manager_note: null },
+    { view_id: "popup_logActivity", title: "Log Activity — Help", purpose: "A visit or call.", manager_note: null, question_order: [] },
   ]),
+  listHelpFaqs: vi.fn(async () => []),
 }));
 
 function open(helpKey?: string) {

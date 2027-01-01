@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.base import BaseRepository
-from app.domains.help.models import HelpPage
+from app.domains.help.models import HelpFaq, HelpPage
 
 
 class HelpPageRepository(BaseRepository[HelpPage]):
@@ -11,6 +11,9 @@ class HelpPageRepository(BaseRepository[HelpPage]):
 
     def list_all(self) -> list[HelpPage]:
         return list(self.db.scalars(select(HelpPage).order_by(HelpPage.view_id)).all())
+
+    def list_faqs(self) -> list[HelpFaq]:
+        return list(self.db.scalars(select(HelpFaq).order_by(HelpFaq.created_at, HelpFaq.id)).all())
 
     def get_by_view_id(self, view_id: str) -> HelpPage | None:
         return self.db.scalars(select(HelpPage).where(HelpPage.view_id == view_id)).first()

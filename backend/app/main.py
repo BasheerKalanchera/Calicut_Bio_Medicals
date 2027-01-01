@@ -182,6 +182,7 @@ def _register_routers(application: FastAPI) -> None:
     # Help is for everyone who signs in, Marketing Users included (BR-ORG-05);
     # the service lets only Admin/GM save.
     application.include_router(help_router.router, prefix="/api/v1")
+    application.include_router(help_router.faq_router, prefix="/api/v1")
     application.include_router(marketing_leads.router, prefix="/api/v1")
     application.include_router(planning_router.router, prefix="/api/v1", dependencies=closed)
     application.include_router(planning_router.brand_vendor_router, prefix="/api/v1", dependencies=closed)

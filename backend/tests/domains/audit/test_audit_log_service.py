@@ -37,6 +37,7 @@ NON_ADMIN_ROLES = ["SBU Manager", "Area Manager", "Sales Staff"]
 AUDITED_TABLES = {
     "work_handover",
     "help_page",
+    "help_faq",
     "account",
     "user_profile",
     "product",

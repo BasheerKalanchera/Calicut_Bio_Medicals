@@ -27,6 +27,17 @@ describe("HelpDrawer", () => {
     expect(open("For a colleague?")).toBe("true");
   });
 
+  it("keeps the opened question open when a question is added above it", () => {
+    const drawer = (questions: string[]) => (
+      <HelpDrawer isOpen onClose={vi.fn()} page={page("Help", [["About", "Intro."], ...questions.map((q): [string, string] => [q, "Answer."])])} />
+    );
+    const { rerender } = render(drawer(["How to log?", "For a colleague?"]));
+    fireEvent.click(screen.getByRole("button", { name: "For a colleague?" }));
+    rerender(drawer(["Who sees this?", "How to log?", "For a colleague?"]));
+    expect(open("For a colleague?")).toBe("true");
+    expect(open("How to log?")).toBe("false");
+  });
+
   it("shows the manager part open when there is only one section", () => {
     render(<HelpDrawer isOpen onClose={vi.fn()} page={page("Help", [["Learn this screen", "Watch."]], "Note.")} />);
     expect(screen.queryByText(HINT)).toBeNull();

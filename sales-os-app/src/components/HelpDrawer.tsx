@@ -63,8 +63,14 @@ function HelpBody({ page, firstOpen = false }: { page: HelpPageSave; firstOpen?:
         </Typography>
       )}
 
+      {/* Keyed by the question, not its place, so an opened answer stays open on
+          its own question when the help is re-read. The count covers a screen
+          with the same question twice. */}
       {rows.map((section, i) => (
-        <HelpRow key={i} heading={section.heading}>
+        <HelpRow
+          key={`${section.heading}#${rows.slice(0, i).filter((r) => r.heading === section.heading).length}`}
+          heading={section.heading}
+        >
           <HelpText text={section.body ?? ""} />
         </HelpRow>
       ))}

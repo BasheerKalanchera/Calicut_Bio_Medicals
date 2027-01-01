@@ -1,3 +1,5 @@
+import uuid
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -20,5 +22,18 @@ class HelpPageResponse(BaseModel):
 
     view_id: str
     title: str
-    sections: list[HelpSection]
+    purpose: str | None
     manager_note: str | None
+    question_order: list[str]
+
+
+class HelpFaqResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    question: str
+    answer: str
+    audience: str
+    is_common_task: bool
+    screens: list[str]
+    is_hidden: bool

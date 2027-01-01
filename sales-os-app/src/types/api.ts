@@ -1560,6 +1560,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/help-faqs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Help Faqs */
+        get: operations["list_help_faqs_api_v1_help_faqs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/marketing-leads": {
         parameters: {
             query?: never;
@@ -3116,6 +3133,21 @@ export interface components {
             /** Data */
             data: components["schemas"]["HandoverRecord"][];
         };
+        /** APIResponse[list[HelpFaqResponse]] */
+        APIResponse_list_HelpFaqResponse__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /** Data */
+            data: components["schemas"]["HelpFaqResponse"][];
+        };
         /** APIResponse[list[HelpPageResponse]] */
         APIResponse_list_HelpPageResponse__: {
             /**
@@ -4430,16 +4462,38 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** HelpFaqResponse */
+        HelpFaqResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Audience */
+            audience: string;
+            /** Is Common Task */
+            is_common_task: boolean;
+            /** Screens */
+            screens: string[];
+            /** Is Hidden */
+            is_hidden: boolean;
+        };
         /** HelpPageResponse */
         HelpPageResponse: {
             /** View Id */
             view_id: string;
             /** Title */
             title: string;
-            /** Sections */
-            sections: components["schemas"]["HelpSection"][];
+            /** Purpose */
+            purpose: string | null;
             /** Manager Note */
             manager_note: string | null;
+            /** Question Order */
+            question_order: string[];
         };
         /**
          * HelpPageSave
@@ -11505,6 +11559,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["APIResponse_HelpPageResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_help_faqs_api_v1_help_faqs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["APIResponse_list_HelpFaqResponse__"];
                 };
             };
             /** @description Validation Error */

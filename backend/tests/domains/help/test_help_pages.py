@@ -1,6 +1,7 @@
 """
 Help pages: who may save (D1), what is refused (D8), create then change, the
-Audit Log label (D7) and the texts loaded by migrations 0078, 0079 and 0080 (D9). Repository
+Audit Log label (D7) and the texts loaded by migrations 0078, 0079 and 0080 (D9), who gets which
+question (How do I page D8) and the copy into help_faq (0081). Repository
 is mocked; the table's own write rules are checked on Dev (test plan).
 """
 
@@ -18,8 +19,9 @@ from app.api.dependencies import get_current_user
 from app.core.exceptions import AuthorizationError, ConflictError, ValidationError
 from app.db.session import get_db
 from app.domains.audit.repository import _TABLE_SPECS, AuditLogRepository
-from app.domains.help.models import HelpPage
+from app.domains.help.models import HelpFaq, HelpPage
 from app.domains.help.repository import HelpPageRepository
+from app.domains.help.router import EDITING_OFF
 from app.domains.help.schemas import HelpPageSave
 from app.domains.help.service import NOTHING_TO_SAVE, HelpPageService
 from app.main import app
@@ -38,6 +40,7 @@ def _migration(name: str):
 PAGES = _migration("0078_help_page").PAGES
 AGREED = _migration("0079_help_page_agreed_text").PAGES
 MORE = _migration("0080_help_page_more_texts").PAGES
+COPY = _migration("0081_help_faq")
 
 
 def _service(existing: HelpPage | None = None) -> tuple[HelpPageService, MagicMock]:
@@ -160,8 +163,14 @@ def test_marketing_user_reads_but_cannot_save():
     try:
         client = TestClient(app)
         assert client.get("/api/v1/help-pages").status_code == 200
+        assert client.get("/api/v1/help-faqs").status_code == 200
         body = {"title": "T", "sections": [{"heading": "H", "body": "B"}]}
         assert client.put("/api/v1/help-pages/insights", json=body).status_code == 403
+        # Step 2: nobody can save until Help Pages writes questions (step 3).
+        user.role.role_name = "Admin"
+        refused = client.put("/api/v1/help-pages/insights", json=body)
+        assert refused.is_client_error and refused.json()["message"] == EDITING_OFF
+        db.add.assert_not_called()
     finally:
         app.dependency_overrides.clear()
 
@@ -187,7 +196,7 @@ ADMIN_ONLY = [
         ("SBU Manager", ["catalog"]),
         ("Area Manager", ["catalog"]),
         ("Sales Staff", ["catalog"]),
-        ("Marketing User", ["catalog"]),
+        ("Marketing User", []),
     ],
 )
 def test_admin_screen_help_sent_only_to_admin_and_gm(role, sent):
@@ -230,3 +239,84 @@ def test_no_working_note_was_loaded():
     everything = str(PAGES + AGREED + MORE)
     for note in ("Manual checked", "Sources (", "(Added 2026", "Removing NPS Score"):
         assert note not in everything
+
+
+def test_marketing_user_gets_their_own_screens_only():
+    service, repo = _service()
+    repo.list_all.return_value = [HelpPage(view_id=v) for v in ["catalog", "marketingLeads", "trainingVideos"]]
+    assert [p.view_id for p in service.list_pages("Marketing User")] == ["marketingLeads", "trainingVideos"]
+
+
+def _faq(question, audience="EVERYONE", screens=("catalog",), **flags) -> HelpFaq:
+    return HelpFaq(
+        id=uuid.uuid4(),
+        question=question,
+        answer="A",
+        audience=audience,
+        screens=list(screens),
+        is_common_task=flags.get("common", False),
+        is_hidden=flags.get("hidden", False),
+    )
+
+
+FAQS = [
+    _faq("everyone"),
+    _faq("managers", "MANAGERS"),
+    _faq("admin", "ADMIN_GM", ["users"]),
+    _faq("hidden", hidden=True),
+    _faq("marketing", screens=["marketingLeads", "catalog"]),
+    _faq("shared", screens=["users", "catalog"]),
+    _faq("admin screen, everyone", screens=["users"]),
+    _faq("task", screens=["users"], common=True),
+]
+
+
+def _sent(role):
+    service, repo = _service()
+    repo.list_faqs.return_value = FAQS
+    return {f.question: f.screens for f in service.list_faqs(role)}
+
+
+@pytest.mark.parametrize("role", ["Admin", "General Manager"])
+def test_admin_and_gm_get_every_question(role):
+    assert list(_sent(role)) == [f.question for f in FAQS]
+
+
+@pytest.mark.parametrize(
+    "role, sent",
+    [
+        ("SBU Manager", ["everyone", "managers", "marketing", "shared", "task"]),
+        ("Area Manager", ["everyone", "managers", "marketing", "shared", "task"]),
+        ("Sales Staff", ["everyone", "marketing", "shared", "task"]),
+        ("Marketing User", ["marketing"]),
+    ],
+)
+def test_questions_by_role(role, sent):
+    assert list(_sent(role)) == sent
+
+
+def test_screens_the_role_cannot_open_are_left_out():
+    assert _sent("Sales Staff")["shared"] == ["catalog"]
+    assert _sent("Marketing User")["marketing"] == ["marketingLeads"]
+    assert FAQS[5].screens == ["users", "catalog"]  # the stored row is untouched
+
+
+@pytest.mark.parametrize("loaded", PAGES + AGREED + MORE, ids=[p["view_id"] for p in PAGES + AGREED + MORE])
+def test_copy_keeps_every_text(loaded):
+    view_id, sections = loaded["view_id"], loaded["sections"]
+    purpose, questions = COPY.split_sections(view_id, sections)
+    first = [] if purpose is None else [{"heading": COPY.purpose_heading(view_id), "body": purpose}]
+    assert first + questions == sections
+    assert all(len(q["heading"]) <= 100 for q in questions)
+
+
+def test_copy_marks_the_same_screens_admin_only_as_the_service():
+    assert set(ADMIN_ONLY) == COPY._ADMIN_ONLY_VIEW_IDS
+
+
+def test_audit_log_shows_a_question_order_as_titles():
+    first, second = uuid.uuid4(), uuid.uuid4()
+    names = {HelpFaq: {first: "How do I start?", second: "Who sees this?"}}
+    data = {"question_order": [str(second), str(first)]}
+    shown = AuditLogRepository._diff_display("help_page", data, names)
+    assert shown == {"question_order": "1. Who sees this?\n2. How do I start?"}
