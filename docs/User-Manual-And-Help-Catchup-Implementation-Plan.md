@@ -323,6 +323,10 @@ in the manual. Next-action rules is left out while it is being built
 
 ## 7. Agreed help wording (step 3a)
 
+**No longer updated since 2026-12-31 (Basheer):** Dev's Help Pages screen
+is the main copy of the wording (`docs/How-Do-I-Page-Implementation-Plan.md`,
+D17). What follows is the record of what was first agreed.
+
 Filled screen by screen as Basheer agrees each one; loaded into the help
 table at step 3b. Order (2026-10-22): Sales Rep daily screens first
 (Account Management, Customer 360, Opportunity Pipeline, Opportunity page, Project

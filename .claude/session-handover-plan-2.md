@@ -7,18 +7,19 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_30 Dec: wound up for the day; docs batch shown to Basheer for approval (check `git log`).
-Next: Haroon's view on My Scorecard (first item below), then Naeem's new joiner.
+_1 Jan, refreshed: last docs batch `67e40ea` (30 Dec). 31 Dec batch shown to Basheer for approval 1 Jan (check `git log`): this note, the "How do I…?" plan, its 5 related docs,
+Deployment-Topology, the December archive entry. The 31 Dec retro or addendum isn't written by this session.
 Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's last working day; Supabase active users recheck._
 
 ## In progress
 - **My Scorecard (archive and Backlog 30 Dec):** Basheer shows the preview to Haroon 31 Dec and asks about a tab on My Work. Page in
   `C:\Backups\CabioUAT\data_consistency_reports\drafts\my-scorecard-30-dec\` (real customer names: don't forward or publish). **Next:** his feedback, then
   a plan (`cabio-planning`). Offered, unanswered: copy with made-up customers, messages per person, a web link for each Opportunity.
-- **Team plans, January–March (due 31 Dec; archive 30 Dec):** Nishad's is approved; the shared customers are left to Haroon (Basheer), don't raise again. **Next:** Basheer's decision on Naeem's new joiner (add her now, share under My Team).
-- **Help Pages:** all 38 texts on Dev and E2E complete, 29 Dec (Build & Test; archive 29 Dec). The UAT move is
-  Build & Test's and needs Basheer's yes. Nothing left here.
-- **Plan visibility fix:** parked 26 Dec (Basheer); `docs/Plan-Visibility-Implementation-Plan.md` stays Draft.
+- **NOW — "How do I…?" page (31 Dec; archive 31 Dec):** `docs/How-Do-I-Page-Implementation-Plan.md`, Approved 31 Dec; related
+  docs updated. Repeats are merged as the last E2E step. **NOW, step 1:** all four people-changes answers are drafted in
+  `C:\Backups\CabioUAT\data_consistency_reports\drafts\people-changes-31-dec\people-changes-answers.html`. **Waiting for Basheer's yes** on them and on
+  one more line wherever **Owner** is changed (joining, New zone): "Their open next action on it doesn't move, so ask them to close it."
+  Then add the line and write all four into the plan; then ask before step 2. Help Pages (38 texts, on Dev only) now goes to UAT together with this page (Basheer, 31 Dec).
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
   saved and pushed (`e51aa00`). Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
   plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,

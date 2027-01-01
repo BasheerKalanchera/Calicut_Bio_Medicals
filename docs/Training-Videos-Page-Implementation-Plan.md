@@ -17,8 +17,8 @@
 - D8. The page opens with only the six videos shown at the Bangalore and Kozhikode trainings: 1, 2, 14b, 15, 16 and 16b. The others are added after the team has used these six and Basheer is comfortable with how it works — Basheer, 2026-12-25
 - D9. The six go in as they are now, though the Explainer plan's D21 calls them trial runs until Phase 1 settles; they are replaced as they are refreshed — Basheer, 2026-12-25
 - D10. One line on the page: "Names and figures in these videos are examples only." All six show colleagues' names, and all but 14b show real-looking customer names (list in Figures and sources). Later remakes use Demo names only — Basheer, 2026-12-25
-- D11. The Marketing User login doesn't get the page: no video covers their work — Basheer, 2026-12-25
-- D12. The menu entry is the last item under Sales Execution, for every role that gets the page — Basheer, 2026-12-25
+- D11. The Marketing User login doesn't get the page: no video covers their work — Basheer, 2026-12-25. Changes with `docs/How-Do-I-Page-Implementation-Plan.md` (approved 2026-12-31, not built): they get the renamed page, without its Videos tab (its D5)
+- D12. The menu entry is the last item under Sales Execution, for every role that gets the page — Basheer, 2026-12-25. Changes with `docs/How-Do-I-Page-Implementation-Plan.md` (not built): the entry becomes "How do I…?", and this page becomes its Videos tab (its D1)
 - D13. Each video is stored once (per environment) and fetched straight from Supabase with the person's own login; Supabase checks their role before sending it. The app makes no shareable link, and the videos don't pass through Render. Replaces the first draft's one-hour link, which anyone could have used while it lasted — Basheer, 2026-12-25
 - D16. This way of fetching is tried on Dev first, before the page is built. If it doesn't work, the build stops and comes back to Basheer — Basheer, 2026-12-25
 - D14. The app doesn't record who watched what in this version — Basheer, 2026-12-25

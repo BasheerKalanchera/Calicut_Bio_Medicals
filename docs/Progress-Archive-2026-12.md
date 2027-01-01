@@ -3211,3 +3211,26 @@ Afterwards:
 
 - Arun's submitted plan is far above the target; worth Haroon's check before approval. KMCT and KIMS Alshifa are still on both
   Haroon's and Nishad's approved plans. Basheer leaves both points to Haroon (30 Dec); Nishad has discussed the plan with Haroon. Don't raise them again. Fazal's and Naeem's drafts last changed 26 Dec. Brands: 9 with a target, 10 without, as before.
+## 31 Dec — "How do I…?" page: decisions and plan draft (Plan & Chore 2)
+- Basheer asked how SAP, Salesforce, Zoho and MS Dynamics do in-app help (public documents read; SAP's page and some Salesforce
+  pages wouldn't open). Salesforce and Dynamics articles can belong to several categories. Basheer chose option B: one FAQ table,
+  shown by task and by screen.
+- Basheer's corrections to Claude's proposals: two tabs on the page; Marketing Users get it too; repeated questions merged in this
+  plan, not later. All decisions are in `docs/How-Do-I-Page-Implementation-Plan.md`.
+- Counted: 252 questions in 38 texts; 17 titles repeat, 10 merged and 7 retitled, so 240, and 244 with the four people-changes answers.
+- Plan written as a draft on Basheer's yes and sent to the plan reviewer. Nothing built.
+- Plan review done the same day: 5 findings and 7 small ones, all corrected in the plan. Most serious: on the UAT move, a heading changed
+  on Dev could have left an old question beside the new one; the load now makes UAT match the file, after a rehearsal on a throwaway
+  database.
+- Basheer agreed D15 and D21 to D24. Manager tips stay visible to everyone and searchable by everyone, so others can ask their manager
+  for what they need. Basheer also decided: repeated questions are merged as the last E2E step on Dev, not in the build (D11), and the
+  page's own `?` explains the whole page and is for everyone (D16). D12 agreed too, and the plan **Approved by Basheer, 31 Dec**; related
+  documents updated (help editor, Training Videos and help catch-up plans, Deployment Topology, the "not built" note on BR-ACT-12).
+- All four people-changes answers redrafted from the screen code and shown to Basheer as one HTML page with questions that open and
+  close. Basheer's changes made: "press 📤 **Hand over work…**" everywhere, and a clearer "New zone" part. **Not agreed yet.** Copy:
+  `C:\Backups\CabioUAT\data_consistency_reports\drafts\people-changes-31-dec\people-changes-answers.html`.
+- Found while drafting: zones decide which Opportunities an Area Manager sees, not Sales Staff (BR-ORG-02); 📤 is missing from a
+  deactivated person's row, so hand over first; changing an Opportunity's **Owner** doesn't move its open next action
+  (`OpportunityService.update_opportunity`); the block on changing SBU with open Opportunities (BR-OP-18) isn't built, so the
+  "app doesn't check this for you" line must change when it is.
+

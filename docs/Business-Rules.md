@@ -1035,7 +1035,7 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   2026-10-25 — see `docs/Next-Action-Rules-Implementation-Plan.md` and
   `docs/Business-Rule-Implementation-Matrix.md`.
 
-### BR-ACT-12: Who Sees Which Training Video (agreed 2026-12-25, not built)
+### BR-ACT-12: Who Sees Which Training Video (agreed 2026-12-25, built 2026-12-26, on UAT since 2026-12-27)
 * **Rule:** What a person sees on the Training Videos page depends on their
   role. Sales Staff see the videos for everyone. Area Managers and SBU
   Managers also see the managers' videos. The General Manager and Admin see
