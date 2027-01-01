@@ -990,11 +990,15 @@ class TestBrandSplits:
         repo.replace_brand_splits.assert_called_once()
 
 
+# A quarter that never ends while the tests run: an ended quarter is refused (D51).
+OPEN_PERIOD = "2099-Q1"
+
+
 def _make_brand_vendor_target(**overrides) -> MagicMock:
     defaults = {
         "id": uuid.uuid4(),
         "brand_id": uuid.uuid4(),
-        "planning_period": "2026-Q3",
+        "planning_period": OPEN_PERIOD,
         "vendor_target_amount_lakhs": Decimal("100.00"),
     }
     defaults.update(overrides)
@@ -1015,7 +1019,7 @@ class TestBrandVendorTargetService:
         service = BrandVendorTargetService(repository=repo)
         admin = _make_user("Admin")
         data = BrandVendorTargetSet(
-            brand_id=uuid.uuid4(), planning_period="2026-Q3", vendor_target_amount_lakhs=Decimal("100")
+            brand_id=uuid.uuid4(), planning_period=OPEN_PERIOD, vendor_target_amount_lakhs=Decimal("100")
         )
 
         result = service.set_vendor_target(data, current_user=admin)
@@ -1027,7 +1031,7 @@ class TestBrandVendorTargetService:
         service = BrandVendorTargetService(repository=repo)
         staff = _make_user("Sales Staff")
         data = BrandVendorTargetSet(
-            brand_id=uuid.uuid4(), planning_period="2026-Q3", vendor_target_amount_lakhs=Decimal("100")
+            brand_id=uuid.uuid4(), planning_period=OPEN_PERIOD, vendor_target_amount_lakhs=Decimal("100")
         )
 
         with pytest.raises(AuthorizationError, match="Admin/GM"):
