@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, Chip, Paper, Typography } from "@mui/material";
 import ConfirmScreens from "./ConfirmScreens";
@@ -15,12 +15,15 @@ export default function QuestionList({
   onMove,
   moving = false,
   opening = false,
+  away = false,
 }: {
   faqs: HelpFaqResponse[];
   onEdit: (faq: HelpFaqResponse) => void;
   onMove?: (index: number, by: number) => void;
   moving?: boolean;
   opening?: boolean;
+  /** The user is on another screen, or an editor covers this list. */
+  away?: boolean;
 }) {
   const client = useQueryClient();
   const [confirm, setConfirm] = useState<HelpFaqResponse | null>(null);
@@ -46,6 +49,16 @@ export default function QuestionList({
     },
   });
   const error = toggle.error ?? hide.error;
+
+  // The box floats above everything, so it must not open once the user has left.
+  if (away && asking) setAsking(false);
+  const { reset: resetToggle } = toggle;
+  const { reset: resetHide } = hide;
+  useEffect(() => {
+    if (!away) return;
+    resetToggle();
+    resetHide();
+  }, [away, resetToggle, resetHide]);
 
   return (
     <>
@@ -79,7 +92,7 @@ export default function QuestionList({
                   </>
                 )}
                 <Button size="small" onClick={() => onEdit(faq)} disabled={opening}aria-label={`Edit: ${faq.question}`}>Edit</Button>
-                <Button size="small" onClick={() => toggle.mutate(faq)} disabled={toggle.isPending || hide.isPending} aria-label={`${faq.is_hidden ? "Show" : "Hide"}: ${faq.question}`}>
+                <Button size="small" onClick={() => { resetHide(); toggle.mutate(faq); }} disabled={toggle.isPending || hide.isPending} aria-label={`${faq.is_hidden ? "Show" : "Hide"}: ${faq.question}`}>
                   {faq.is_hidden ? "Show" : "Hide"}
                 </Button>
               </Box>

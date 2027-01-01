@@ -54,6 +54,14 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
       if (mine === latestOpen.current) setOpening(false);
     }
   }
+  // Changing tab, or going to another app screen, walks away from it too.
+  useEffect(
+    () => () => {
+      latestOpen.current++;
+      setOpening(false);
+    },
+    [active, tab],
+  );
   const leaveScreen = () => {
     latestOpen.current++;
     setOpening(false);
@@ -85,6 +93,7 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
             opening={opening}
             openFailed={openFailed}
             onDone={leaveScreen}
+            away={!active || question !== null}
           />
         </Box>
         {questionEditor}
@@ -139,7 +148,7 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
             {search.trim() && found.length === 0 && (
               <Typography variant="body2">No question matches your search.</Typography>
             )}
-            <QuestionList faqs={found} onEdit={editQuestion} opening={opening} />
+            <QuestionList faqs={found} onEdit={editQuestion} opening={opening} away={!active} />
           </>
         )}
         {hasData &&

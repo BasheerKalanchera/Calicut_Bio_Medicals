@@ -29,6 +29,7 @@ export default function ScreenEditor({
   opening,
   openFailed,
   onDone,
+  away,
 }: {
   target: HelpScreen;
   saved: HelpPageResponse | undefined;
@@ -39,6 +40,7 @@ export default function ScreenEditor({
   opening: boolean;
   openFailed: boolean;
   onDone: () => void;
+  away: boolean;
 }) {
   const client = useQueryClient();
   const [opened] = useState(saved);
@@ -100,6 +102,7 @@ export default function ScreenEditor({
             faqs={questions}
             onEdit={onEditQuestion}
             opening={opening}
+            away={away}
             onMove={saved ? (index, by) => move.mutate({ index, by }) : undefined}
             moving={move.isPending}
           />

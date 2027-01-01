@@ -1019,7 +1019,7 @@ export default function DemoApp() {
         isOpen={showHelp}
         onClose={() => setShowHelp(false)}
         page={helpPage}
-        adminPage={helpViewId === "catalog" ? helpPages[CATALOG_ADMIN_HELP_ID] : undefined}
+        adminPage={helpViewId === "catalog" && hasHelp(helpPages[CATALOG_ADMIN_HELP_ID]) ? helpPages[CATALOG_ADMIN_HELP_ID] : undefined}
       />
     </Box>
   );

@@ -210,6 +210,38 @@ describe("Help Pages editing", () => {
     expect(screen.getByRole("tab", { name: "FAQs" })).toBeTruthy();
   }, 20000);
 
+  it("does not open a question after the tab has been changed", async () => {
+    const user = await faqsTab();
+    let finish = () => {};
+    vi.mocked(listHelpPages).mockImplementationOnce(() => new Promise((done) => (finish = () => done([]))));
+    await user.click(screen.getByRole("button", { name: "Edit: First?" }));
+    await user.click(screen.getByRole("tab", { name: "By screen" }));
+    finish();
+    await new Promise((done) => setTimeout(done, 50));
+    expect(screen.queryByLabelText("Answer")).toBeNull();
+  }, 20000);
+
+  it("does not ask about screens once the user has left Help Pages", async () => {
+    const user = userEvent.setup();
+    const client = new QueryClient();
+    const page = (active: boolean) => (
+      <QueryClientProvider client={client}>
+        <HelpPagesScreen active={active} />
+      </QueryClientProvider>
+    );
+    const view = render(page(true));
+    await user.click(await screen.findByRole("tab", { name: "FAQs" }));
+    let finish = () => {};
+    vi.mocked(listHelpFaqs).mockImplementationOnce(
+      () => new Promise((done) => (finish = () => done([{ ...question("d", "Task?"), screens: ["customers", "insights"] }]))),
+    );
+    await user.click(screen.getByRole("button", { name: "Hide: Task?" }));
+    view.rerender(page(false));
+    finish();
+    await new Promise((done) => setTimeout(done, 50));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  }, 20000);
+
   it("names a screen someone else has just added before a second Save takes the question off it", async () => {
     const user = await faqsTab();
     await user.click(screen.getByRole("button", { name: "Edit: First?" }));
