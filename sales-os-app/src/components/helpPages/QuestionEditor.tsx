@@ -30,14 +30,21 @@ export default function QuestionEditor({
   }));
   const [preview, setPreview] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  // Where the question is in the server's newest copy read here.
+  const [onServer, setOnServer] = useState(saved?.screens ?? []);
   const save = useGuardedSave({
     opened: faqContent(saved ?? undefined),
-    readNow: async (client) => (saved ? faqContent((await readFaqs(client)).find((f) => f.id === saved.id)) : ""),
+    readNow: async (client) => {
+      if (!saved) return "";
+      const now = (await readFaqs(client)).find((f) => f.id === saved.id);
+      if (now) setOnServer(now.screens);
+      return faqContent(now);
+    },
     write: () => saveHelpFaq(saved?.id ?? null, toFaqSave(draft)),
     onDone,
   });
   // Screens it is on now or is being taken off: a save changes all of them.
-  const touched = [...new Set([...(saved?.screens ?? []), ...draft.screens])];
+  const touched = [...new Set([...onServer, ...draft.screens])];
   const removed = touched.filter((id) => !draft.screens.includes(id));
   const change = (next: Partial<typeof draft>) => {
     if (save.isError) save.reset();
@@ -84,7 +91,8 @@ export default function QuestionEditor({
         page={{ title: "Preview", sections: [{ heading: draft.question, body: draft.answer }] }}
       />
       <ConfirmScreens
-        screens={confirm ? touched : null}
+        open={confirm}
+        screens={touched}
         removed={removed}
         action="Save"
         onCancel={() => setConfirm(false)}

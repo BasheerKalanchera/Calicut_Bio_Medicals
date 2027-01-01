@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, IconButton, InputAdornment, Paper, Tab, Tabs, TextField, Typography } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
@@ -12,6 +12,7 @@ import { OPEN_FAILED, readFaqs, readPages } from "../components/helpPages/shared
 import useHelpPages from "../hooks/useHelpPages";
 import { HELP_SCREEN_GROUPS, type HelpScreen } from "../utils/helpScreens";
 import { matchesSearch } from "../utils/helpSearch";
+import { hasHelp } from "../utils/helpContent";
 import type { HelpFaqResponse } from "../types/api-aliases";
 
 // Admin/GM write the help here, by screen or question by question (How do I
@@ -38,18 +39,31 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
 
   // Help is kept while the app is open, so re-read it before editing: saving an
   // old copy would wipe what someone else has written since.
+  // The latest open; one that was walked away from shows nothing when it ends.
+  const latestOpen = useRef(0);
   async function open(show: (fresh: HelpFaqResponse[]) => void) {
+    const mine = ++latestOpen.current;
     setOpening(true);
     setOpenFailed(false);
     try {
       const [, fresh] = await Promise.all([readPages(client), readFaqs(client)]);
-      show(fresh);
+      if (mine === latestOpen.current) show(fresh);
     } catch {
-      setOpenFailed(true);
+      if (mine === latestOpen.current) setOpenFailed(true);
     } finally {
-      setOpening(false);
+      if (mine === latestOpen.current) setOpening(false);
     }
   }
+  const leaveScreen = () => {
+    latestOpen.current++;
+    setOpening(false);
+    setOpenFailed(false);
+    setScreen(null);
+  };
+  const addQuestion = (screens: string[]) => {
+    setOpenFailed(false);
+    setQuestion({ saved: null, screens });
+  };
   const editQuestion = (faq: HelpFaqResponse) =>
     open((fresh) => setQuestion({ saved: fresh.find((f) => f.id === faq.id) ?? faq, screens: [] }));
 
@@ -67,13 +81,10 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
             saved={savedPages?.find((p) => p.view_id === screen.id)}
             faqs={faqs ?? []}
             onEditQuestion={editQuestion}
-            onAddQuestion={() => setQuestion({ saved: null, screens: [screen.id] })}
+            onAddQuestion={() => addQuestion([screen.id])}
             opening={opening}
             openFailed={openFailed}
-            onDone={() => {
-              setOpenFailed(false);
-              setScreen(null);
-            }}
+            onDone={leaveScreen}
           />
         </Box>
         {questionEditor}
@@ -123,7 +134,7 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
                   },
                 }}
               />
-              <Button variant="contained" disabled={opening} onClick={() => setQuestion({ saved: null, screens: [] })}>Add question</Button>
+              <Button variant="contained" disabled={opening} onClick={() => addQuestion([])}>Add question</Button>
             </Box>
             {search.trim() && found.length === 0 && (
               <Typography variant="body2">No question matches your search.</Typography>
@@ -140,7 +151,7 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
               </Typography>
               <Paper variant="outlined">
                 {group.screens.map((s) => {
-                  const hasHelp = !!pages[s.id];
+                  const page = pages[s.id];
                   return (
                     <Box
                       key={s.id}
@@ -150,17 +161,17 @@ export default function HelpPagesScreen({ active = true }: { active?: boolean })
                       <Typography variant="body2" sx={{ flex: 1, minWidth: 0, pl: s.child ? 2 : 0 }}>{s.label}</Typography>
                       {/* Fixed widths, so Add and Edit start at the same place on every row. */}
                       <Box sx={{ width: 64, flexShrink: 0 }}>
-                        <Button size="small" onClick={() => open(() => setScreen(s))} disabled={opening} aria-label={`${hasHelp ? "Edit" : "Add"} help: ${s.label}`}>
-                          {hasHelp ? "Edit" : "Add"}
+                        <Button size="small" onClick={() => open(() => setScreen(s))} disabled={opening} aria-label={`${page ? "Edit" : "Add"} help: ${s.label}`}>
+                          {page ? "Edit" : "Add"}
                         </Button>
                       </Box>
                       <Box sx={{ width: 96, flexShrink: 0 }}>
-                        {hasHelp ? (
+                        {hasHelp(page) ? (
                           <Button size="small" onClick={() => setPreviewId(s.id)} aria-label={`Preview help: ${s.label}`}>
                             Preview
                           </Button>
                         ) : (
-                          <Typography sx={{ typography: "caption", color: "gray.400", pl: 0.625 }}>No help yet</Typography>
+                          <Typography sx={{ typography: "caption", color: "gray.400", pl: 0.625 }}>{page ? "Nothing to show" : "No help yet"}</Typography>
                         )}
                       </Box>
                     </Box>

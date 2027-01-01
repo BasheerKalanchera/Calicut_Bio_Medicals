@@ -6,7 +6,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HelpPagesScreen from "./HelpPagesScreen";
-import { listHelpPages, saveHelpFaq, saveHelpPage, saveHelpQuestionOrder } from "../services/helpPages";
+import { listHelpFaqs, listHelpPages, saveHelpFaq, saveHelpPage, saveHelpQuestionOrder } from "../services/helpPages";
 import { getNavSections, MARKETING_NAV_SECTIONS } from "../utils/navSections";
 import { HELP_SCREEN_GROUPS, POPUP_SCREENS } from "../utils/helpScreens";
 
@@ -154,7 +154,7 @@ describe("Help Pages editing", () => {
     await vi.waitFor(() => expect(saveHelpFaq).toHaveBeenCalledWith("b", expect.objectContaining({ is_hidden: true })));
     vi.mocked(saveHelpFaq).mockClear();
     await user.click(screen.getByRole("button", { name: "Hide: Task?" }));
-    const ask = screen.getByRole("dialog");
+    const ask = await screen.findByRole("dialog");
     expect(within(ask).getByText("Insights Dashboard")).toBeTruthy();
     expect(saveHelpFaq).not.toHaveBeenCalled();
     await user.click(within(ask).getByRole("button", { name: "Hide" }));
@@ -196,6 +196,31 @@ describe("Help Pages editing", () => {
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Edit: Second?" }).disabled).toBe(true);
     fail();
     expect(await screen.findByText(/could not be opened/)).toBeTruthy();
+  }, 20000);
+
+  it("does not open a question after the screen has been left", async () => {
+    const user = await editCustomers();
+    let finish = () => {};
+    vi.mocked(listHelpPages).mockImplementationOnce(() => new Promise((done) => (finish = () => done([]))));
+    await user.click(screen.getByRole("button", { name: "Edit: First?" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    finish();
+    await new Promise((done) => setTimeout(done, 50));
+    expect(screen.queryByLabelText("Answer")).toBeNull();
+    expect(screen.getByRole("tab", { name: "FAQs" })).toBeTruthy();
+  }, 20000);
+
+  it("names a screen someone else has just added before a second Save takes the question off it", async () => {
+    const user = await faqsTab();
+    await user.click(screen.getByRole("button", { name: "Edit: First?" }));
+    await screen.findByLabelText("Answer");
+    vi.mocked(listHelpFaqs).mockResolvedValueOnce([{ ...question("b", "First?"), screens: ["customers", "insights"] }]);
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText(/Someone else has changed this help/);
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    const ask = await screen.findByRole("dialog");
+    expect(within(ask).getByText(/Insights Dashboard \(being removed\)/)).toBeTruthy();
+    expect(saveHelpFaq).not.toHaveBeenCalled();
   }, 20000);
 
   it("shows the server's reason when a save is refused", async () => {

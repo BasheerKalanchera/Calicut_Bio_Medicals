@@ -33,11 +33,23 @@ export default function QuestionList({
     },
     onSuccess: () => client.invalidateQueries({ queryKey: HELP_PAGES_KEY }),
   });
-  const toggle = (faq: HelpFaqResponse) => (faq.screens.length > 1 ? setConfirm(faq) : hide.mutate(faq));
+  const [asking, setAsking] = useState(false);
+  // Read first, so the screens named are the ones it is on now.
+  const toggle = useMutation({
+    networkMode: "always",
+    mutationFn: async (shown: HelpFaqResponse) => (await readFaqs(client)).find((f) => f.id === shown.id) ?? shown,
+    onSuccess: (fresh, shown) => {
+      if (fresh.screens.length > 1) {
+        setConfirm({ ...fresh, is_hidden: shown.is_hidden });
+        setAsking(true);
+      } else hide.mutate(shown);
+    },
+  });
+  const error = toggle.error ?? hide.error;
 
   return (
     <>
-      {hide.isError && <Alert severity="error">{errorText(hide.error)}</Alert>}
+      {error && <Alert severity="error">{errorText(error)}</Alert>}
       {faqs.length > 0 && (
         <Paper variant="outlined">
           {faqs.map((faq, i) => (
@@ -67,7 +79,7 @@ export default function QuestionList({
                   </>
                 )}
                 <Button size="small" onClick={() => onEdit(faq)} disabled={opening}aria-label={`Edit: ${faq.question}`}>Edit</Button>
-                <Button size="small" onClick={() => toggle(faq)} disabled={hide.isPending} aria-label={`${faq.is_hidden ? "Show" : "Hide"}: ${faq.question}`}>
+                <Button size="small" onClick={() => toggle.mutate(faq)} disabled={toggle.isPending || hide.isPending} aria-label={`${faq.is_hidden ? "Show" : "Hide"}: ${faq.question}`}>
                   {faq.is_hidden ? "Show" : "Hide"}
                 </Button>
               </Box>
@@ -76,12 +88,13 @@ export default function QuestionList({
         </Paper>
       )}
       <ConfirmScreens
-        screens={confirm?.screens ?? null}
+        open={asking}
+        screens={confirm?.screens ?? []}
         action={confirm?.is_hidden ? "Show" : "Hide"}
-        onCancel={() => setConfirm(null)}
+        onCancel={() => setAsking(false)}
         onConfirm={() => {
           if (confirm) hide.mutate(confirm);
-          setConfirm(null);
+          setAsking(false);
         }}
       />
     </>

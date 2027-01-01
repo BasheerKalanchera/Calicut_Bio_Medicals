@@ -550,7 +550,7 @@ export default function DemoApp() {
                 }}
               />
             )}
-            {hasHelp(helpPage) && (
+            {helpPage && (hasHelp(helpPage) || (helpViewId === "catalog" && hasHelp(helpPages[CATALOG_ADMIN_HELP_ID]))) && (
               <IconButton
                 onClick={() => {
                   reloadHelp();
