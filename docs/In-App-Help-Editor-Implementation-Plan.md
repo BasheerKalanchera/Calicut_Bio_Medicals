@@ -6,6 +6,9 @@
 step 5, all 29 texts loaded on Dev (`dd85e16`, database 0079), 29 Dec;
 the last 9 and two corrections loaded as database 0080 (`5514c23`), 29 Dec;
 E2E on Dev complete, 43 of 43, 29 Dec. Not on UAT.
+**Since 2027-01-01:** each question is saved on its own (database 0081,
+`3b09d0e`), and Help Pages on Dev has the two tabs of step 3 of
+`docs/How-Do-I-Page-Implementation-Plan.md` (`0f794c7`).
 **Reviewed up to:** `5514c23`.
 **Changed 2026-12-28 (Basheer):** new layout (D5), 19 of the 28 texts
 loaded from the start (D9), and a trial on Dev before the other texts are
@@ -27,7 +30,9 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   Administration menu. Every other role only reads help in the `?` panel —
   Basheer, 2026-10-22
 - D2. **Formatting:** a heading per section, **bold** (for button names,
-  as today) and bullet points — nothing more — Basheer, 2026-10-22
+  as today) and bullet points — nothing more — Basheer, 2026-10-22.
+  **Changed by `docs/How-Do-I-Page-Implementation-Plan.md` (on Dev,
+  2027-01-01):** numbered steps are added (its D25)
 - D3. **Record of changes:** every help save is recorded in the existing
   Audit Log (who changed which screen's help, and when) — Basheer,
   2026-10-22
@@ -77,9 +82,10 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   but no heading, naming the section: "Section 2 needs both a heading and
   some text. Fill in the missing part, or remove the section."
   When no section is complete, the first message shows. The
-  manager box gets a length limit like the other boxes. **Changes with
-  `docs/How-Do-I-Page-Implementation-Plan.md` (approved 2026-12-31,
-  not built):** a question can be hidden; still no delete (its D14).
+  manager box gets a length limit like the other boxes. **Changed by
+  `docs/How-Do-I-Page-Implementation-Plan.md` (on Dev, 2027-01-01):** a
+  question can be hidden; still no delete (its D14); no limit on the number
+  of sections (its D27).
 - D9. **Starting text, loaded in two goes, both by database updates
   (migrations) so UAT gets them automatically with the move:** (a) with the
   new table, 19 texts from parent plan section 7: the 15 agreed (6 screens
@@ -108,8 +114,8 @@ Chore (parent plan step 3a) and loaded at step 4 below.
   version. The page is locked while saving, and a half-written draft is
   kept while the editor visits other screens. Still open: no time limit on
   these requests (Backlog, "Help Pages: Save can stay locked on a very
-  weak connection"). **Changes with
-  `docs/How-Do-I-Page-Implementation-Plan.md` (not built):** each
+  weak connection"). **Changed by
+  `docs/How-Do-I-Page-Implementation-Plan.md` (on Dev, 2027-01-01):** each
   question is saved on its own, with its own warning (its D15).
 - D13. **Trial before the other texts are written:** once the screen is
   built, Basheer reads the 19 loaded texts behind `?` on Dev, on laptop and
@@ -129,8 +135,8 @@ Chore (parent plan step 3a) and loaded at step 4 below.
 - D15. **Help Pages is on its own list and gets its own help,** for the
   Admin and General Manager. The text is written with the others after the
   trial; until then its row shows "No help yet" — Basheer, 2026-12-28
-- D16. (Changes with `docs/How-Do-I-Page-Implementation-Plan.md`,
-  not built: who sees help is set for each question; its D8 and D21.)
+- D16. (Changed by `docs/How-Do-I-Page-Implementation-Plan.md`, on
+  Dev 2027-01-01: who sees help is set for each question; its D8 and D21.)
   **Product Catalog has two help texts:** one for everyone (finding a
   product, what is on its page, using it in an Opportunity) and one for
   Admin and General Manager (adding and editing products, prices and Cost,
@@ -382,7 +388,7 @@ Code search 2026-10-22 for `HELP_CONTENT`, `helpContent` and `HelpDrawer`:
   (Admin/GM, service-layer role check as `AuditLogService._require_admin`
   plus RLS; upsert; D8 validation, half-filled sections included; title
   ≤100, heading ≤100, body ≤2000, manager box ≤2000
-  characters, ≤20 sections (12 until 2026-12-29, when two agreed texts had 14; Basheer) — limits to confirm at build against the
+  characters, ≤20 sections (12 until 2026-12-29, when two agreed texts had 14; Basheer; limit removed 2027-01-01) — limits to confirm at build against the
   longest agreed text, so every loaded text can be saved again).
   Marketing Users must be able to read it (BR-ORG-05): in `main.py`
   register the router without `closed`, and add its path to

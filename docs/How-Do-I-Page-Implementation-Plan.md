@@ -1,10 +1,12 @@
 # "How do I…?" Page — Implementation Plan
 
-**Status:** Approved by Basheer, 2026-12-31. Nothing built. Step 1 (the four
-people-changes answers) in progress.
+**Status:** Approved by Basheer, 2026-12-31. Steps 1 to 3 built, 2027-01-01
+(progress in section 2); step 3 checked in a browser, at all three
+widths. Step 4 being built (not committed yet). Nothing on UAT.
 **Plan review:** architect-reviewer, 2026-12-31, 5 findings and 7 small
 ones; all corrected here, three of them decided by Basheer (D21 to D23).
-Changed after the review: D11, D16 and D24 (Basheer, 2026-12-31).
+Changed after the review: D11, D16 and D24 (Basheer, 2026-12-31); D25 to
+D27 added (Basheer, 2027-01-01).
 **Traceability rows:** none (supports the UAT rollout, like Help Pages and
 Training Videos).
 **Design / discussion:** Progress-Archive 30 Dec 2026 ("People changes
@@ -37,7 +39,7 @@ plan below) and `docs/Training-Videos-Page-Implementation-Plan.md`.
 - D9. The `?` on a screen or pop-up stays as today and gains "Related
   questions": the common tasks tagged to that screen — Basheer, 2026-12-31
 - D10. Four people-changes questions: three for Admin and General Manager,
-  one for Managers — Basheer, 2026-12-31
+  one for Managers — Basheer, 2026-12-31. Wording in 7d — Basheer, 2027-01-01
 - D11. The build copies every question as it is. Merging the repeats is the
   last E2E step on Dev, before the loading file is made: Basheer compares
   the similar questions on their real screens and decides each one. The
@@ -54,6 +56,15 @@ plan below) and `docs/Training-Videos-Page-Implementation-Plan.md`.
 - D15. Each question is saved on its own, with its own "changed since you
   opened it" warning. A screen's title, purpose and manager tip are saved
   separately from its questions — Basheer, 2026-12-31
+- D25. Help shows numbered steps: a line typed as "1. " appears as a
+  numbered step, its second line starting under the words, with a little
+  space between steps. Bullets typed straight after a step sit under it.
+  The number shown is the one typed. Sub-headings stay as bold lines. Built
+  in step 3 — Basheer, 2027-01-01
+- D26. The FAQs tab of Help Pages has a search box too. It looks in
+  questions and answers. Built in step 3 — Basheer, 2027-01-01
+- D27. No limit on the number of questions for a screen (it was 20
+  sections). The length limits stay. Built in step 3 — Basheer, 2027-01-01
 - D16. The `?` on the "How do I…?" page explains the whole page, FAQs and
   Videos, and everyone gets it, including Marketing Users. Its text is in
   7c — Basheer, 2026-12-31
@@ -92,7 +103,8 @@ plan below) and `docs/Training-Videos-Page-Implementation-Plan.md`.
   count. Merging now comes last (D11), so the page starts with 258: the 252,
   two new ones in this page's own help, and the four people-changes answers.
 - Longest screen today has 14 sections; limits are title and heading 100
-  characters, text and tip 2,000, 20 sections — same count;
+  characters, text and tip 2,000 — same count; the limit of 20 sections
+  was removed in step 3 (D27);
   `domains/help/service.py`.
 - Three screens have no "What this page is for": My Work, Target & Coverage
   Planning, Product Catalog (Admin and GM) — same count.
@@ -102,7 +114,7 @@ plan below) and `docs/Training-Videos-Page-Implementation-Plan.md`.
   Dev's is 0080 — session records, 31 Dec 2026.
 - Fast-Track example in section 1 — made-up example.
 - "Someone in the team is leaving. What do I do?" — title from the 31 Dec
-  discussion; draft answers in Progress-Archive, 30 Dec.
+  discussion; agreed answer in 7d.
 
 ## 1. In plain terms
 
@@ -156,16 +168,38 @@ The loading file (D18) carries it there once.
 
 Claude checks with Basheer before each step. Steps 1 to 5 are on Dev only.
 
+**Progress**
+- Step 1, 2027-01-01: the four answers agreed (7d).
+- Step 2, 2027-01-01: built, `3b09d0e`; Dev database 0081. 252 questions on
+  38 screens copied unchanged, every text compared before and after; `?`
+  checked by hand on Dev, 5 of 5. Editing in Help Pages was off on Dev
+  until step 3. A Marketing User now gets help for their own screens only
+  (BR-ORG-05).
+- Step 3, 2027-01-01: built, `0f794c7`; **editing in Help Pages is back on
+  Dev**, in the two tabs, with search (D26) and numbered steps (D25).
+  - A screen with nothing to list for a person shows them no `?`.
+  - Saving or hiding a question that is on several screens asks first and
+    names them. A screen it is being taken off is marked "(being removed)".
+  - Checked in a browser on Dev, 2027-01-01, without saving: both tabs,
+    search, Preview, the box naming the screens, and phone width.
+  - Help Pages' own help (7c) entered on Dev, 2027-01-01, over the ten old
+    questions: 11 saves, each text read back and the same as 7c.
+  - Checked at 390, 768 and 1280 by Claude, at Basheer's request,
+    2027-01-01: nothing cut off or past the edge. **Step 3 is done.**
+- Step 4: being built since 2027-01-01, not committed yet.
+- Steps 5 and 6: not started.
+
 1. **Wording (Plan & Chore).** Agree the four people-changes answers one at
    a time, each with its screens.
 2. **Table and move.** Create the FAQ table, copy in Dev's current wording
    unchanged, and switch the `?` to the new table. Compare every text before
    and after. *Checkpoint commit.* **Stops working on Dev until step 3:**
    editing in Help Pages (the list and Preview still work).
-3. **Help Pages.** The two tabs, who sees it, screens, common task, Hide.
+3. **Help Pages.** The two tabs, who sees it, screens, common task, Hide,
+   numbered steps in help (D25) and search on the FAQs tab (D26).
    *Checkpoint commit.* Nothing stops working.
 4. **"How do I…?" page.** The two tabs and search; the menu name, and the
-   page in the Marketing User's menu. Then enter the four answers and the
+   page in the Marketing User's menu. Then enter the four answers of 7d and the
    changed answers of 7c on the Help Pages screen, and update the User
    Manual where needed. *Checkpoint commit.* Nothing stops working.
 5. **Code review, then E2E on Dev** with a written test plan: each role, a
@@ -301,6 +335,10 @@ key. By screen uses the person's own menu (`getNavSections`,
 "How do I…?" once, not twice. Search runs in the app over the loaded questions. Also:
 `HelpDrawer`, `FormHelp`, `HelpPagesScreen`, `useHelpPages`,
 `services/helpPages.ts`, `types/api.ts`, `navSections`, `DemoApp`.
+Numbered steps (D25) go in `HelpText` (an `ol`, each item's `value` the typed
+number; bullets directly after an item nest in it), with the typing hint on
+`HelpPagesScreen`. No text in `help_pages_*.json` has a line starting with a
+number and a full stop (checked 2027-01-01), so today's help looks the same.
 
 **Audit.** `trg_audit_help_faq`; `help_faq` in `_TABLE_SPECS` (label
 `question`), in `AuditLogScreen` `TABLE_OPTIONS` ("Help Question") and in
@@ -312,7 +350,9 @@ Marketing User; admin-only screens removed from replies; the copy keeps
 every text identical; sharing one question on two screens; the load
 changes nothing on a matching database; search; each nav id has a By screen
 entry, once; Marketing User sees no Videos tab; the load removes a question
-not in the file; D21's refusal; reordering leaves the questions unchanged.
+not in the file; D21's refusal; reordering leaves the questions unchanged;
+numbered steps, including bullets under a step and numbers that carry on
+after a sub-heading (7d, first answer).
 `test_help_pages.py` saves every loaded text in the old sections form, so it
 changes in step 2; `test_persistence.py` counts.
 
@@ -447,6 +487,139 @@ the approver is notified on New and on Edit (`opportunity/service.py:441,
     Open the tab again to watch it.
   - Manager tip: Videos tagged **Managers** are for managers only. Your team
     does not see them.
-- **Help Pages' own help:** the answers about sections, order, length,
-  removing and who sees the help are rewritten at step 3, once the screen
-  exists, and shown to Basheer.
+- **Help Pages' own help** (agreed by Basheer, 2027-01-01; replaces the
+  text of 2026-12-29, which describes the old screen). As typed in Help
+  Pages. All ten questions: Admin and General Manager, on Help Pages only.
+  The "Common task" tick box is left out until step 4, when common tasks
+  first show somewhere; its answer is added then.
+
+```
+Title: Help Pages — Help
+
+[What this page is for]
+Write and change the help people see when they press **?** on a screen. Only Admin and General Manager can open this page.
+
+[1. What are the two tabs for?]
+- **By screen** lists every screen. Use it to change one screen's help.
+- **FAQs** lists every question, with a search box. Use it to find a question when you don't know its screen.
+
+[2. How do I change the help for a screen?]
+1. On **By screen**, find the screen and press **Edit**, or **Add** if it has no help yet.
+2. Change the title, what the page is for, or the tip for managers.
+3. Press **Preview** to see how it will look, then **Save**.
+
+Each question below is saved on its own.
+
+[3. How do I add or change a question?]
+1. Press **Add question**, or **Edit** beside a question.
+2. Write the question and the answer.
+3. Choose who sees it and its screens.
+4. Press **Save**.
+
+[4. How do I change the order of the questions?]
+On **By screen**, open the screen and use **Move up** and **Move down**. The new order is saved at once.
+
+[5. How do I remove a question?]
+- To take it off one screen, press **Edit**, remove that screen from **Screens** and save.
+- To take it off everywhere, press **Hide**. Press **Show** to bring it back. Questions can't be deleted.
+
+[6. What if a question is on several screens?]
+A change shows on all of them. The app names the screens and asks you before it saves.
+
+[7. Who sees a question?]
+The people you choose in **Who sees it**, if they can open one of its screens. Admin and General Manager see every question.
+
+[8. How do I make bold words, bullet points or numbered steps?]
+- Bold: type two stars before the words and two stars after them.
+- Bullet point: start the line with a dash and a space.
+- Numbered step: start the line with the number, a full stop and a space.
+
+[9. How long can the help be?]
+A title or question can have 100 characters. An answer, what the page is for, and the tip for managers can have 2,000 each. A screen can have any number of questions.
+
+[10. What if someone else changed the same help?]
+You see a warning. Press **Save** again to replace their version with yours, or **Cancel** to keep theirs.
+```
+
+### 7d. The four people-changes answers (D10)
+
+Approved by Basheer, 2027-01-01. All four are common tasks, entered on the
+Help Pages screen at step 4. Each block is as typed in Help Pages: bold,
+bullets, step numbers (shown as numbered steps, D25) and bold
+lines for sub-headings. Paste each block as it is, with no added
+line breaks.
+
+"The app doesn't check this for you" in the third answer must change when
+BR-OP-18 (the block on changing SBU with open Opportunities) is built.
+
+**1. Someone in the team is leaving. What do I do?**
+Who sees it: Admin and General Manager. Screen: User Directory.
+
+```text
+**Before their last working day**
+1. Ask their manager who takes over the work, and which zones.
+2. In **User Directory**, press the person taking over, add any new zones with **+ Add another zone**, and press **Save**.
+3. Press 📤 **Hand over work…** next to the person leaving. Choose who takes the work, check the list and press **Move**. This can't be undone.
+4. If anyone reports to the person leaving, press each of them and change **Manager**.
+
+**After their last working day**
+5. Press 🚫 next to the person leaving. The pop-up shows any work still with them.
+6. If there is some, press 📤 **Hand over work…** and move it first. Then press 🚫 again.
+7. Press **Deactivate**. They can't sign in after that.
+
+Past visits, Won and Lost Opportunities and targets stay with the person who left. Ask the manager to check the target of the person taking over.
+```
+
+**2. Someone new is joining the team. What do I do?**
+Who sees it: Admin and General Manager. Screen: User Directory.
+
+```text
+1. Ask their manager for the person's role, SBU, zones and start date, and whether they take over anyone's work.
+2. Create their sign-in in Supabase and copy the ID it gives.
+3. In **User Directory**, press **Add User** and paste the ID in **Supabase User UUID**.
+4. Fill in their name, role, SBU, zones and manager, then press **Create**.
+5. If they take over all of a colleague's work, press 📤 **Hand over work…** next to the colleague and move it. If they take only some Opportunities, edit each one and change **Owner**. The previous owner's open next action doesn't move with it. Ask them to close it and, on the **Follow-up** tab, pick the new owner under **Assign To**.
+6. Tell their manager the person is ready, so the manager can set their target.
+```
+
+**3. Someone is changing zone, manager or SBU. What do I do?**
+Who sees it: Admin and General Manager. Screen: User Directory.
+
+```text
+All three are changed in **User Directory**: press the person's name, make the change and press **Save**.
+
+**New zone**
+1. Add the new zone: press **+ Add another zone**, pick it and press **Save**. Keep the old zone for now.
+2. Ask their manager who will look after the customers in the old zone.
+3. Give that person the work for those customers:
+- **If all their work is in the old zone,** press 📤 **Hand over work…** next to the name of the person who is moving. This moves all their open work, not just one zone's.
+- **If they keep some of their work,** open each Opportunity that should go, edit it and change **Owner**. The previous owner's open next action doesn't move with it. Ask them to close it and, on the **Follow-up** tab, pick the new owner under **Assign To**.
+4. Press the person's name again. Put the new zone in **Zone**, their main zone. Remove the old one if it is still listed below, and press **Save**.
+
+**New manager**
+1. Change **Manager**. From then on, the new manager approves their plans and sets their target.
+
+**New SBU**
+1. Before changing anything, press 📤 **Hand over work…** next to their name and move their work to someone in the old SBU. The app doesn't check this for you.
+2. Change **SBU**, zones and **Manager** together. The manager must be from the new SBU, or an Admin or General Manager.
+3. If anyone reports to them, give those people a new manager.
+4. Ask the new manager to set their target.
+```
+
+**4. Someone in my team is leaving, joining or moving. What do I do?**
+Who sees it: Managers. Screens: My Work, Target & Coverage Planning.
+
+```text
+**Tell the Admin or General Manager**
+Only they can add people, move work and change zones or managers. Tell them:
+- who is leaving, joining or moving, and the date
+- who takes over the work, and which zones
+- which customer next actions should move: all, only overdue, only not yet due, or none
+
+**After the change is made**
+1. In **My Work**, under **Showing**, pick the person who took over. Go through their next actions together, and ask them to close what is no longer needed.
+2. In **Target & Coverage Planning**, open **Quarterly**, then **Team Targets**. Press **Set target** or **Change** next to the person.
+3. Ask them to make or revise their plan and send it to you for approval.
+
+The target of someone who left doesn't move to anyone. Add it to the others' targets yourself if it still has to be met.
+```

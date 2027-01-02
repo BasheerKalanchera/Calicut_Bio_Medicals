@@ -19,9 +19,17 @@ For Basheer's personal journal, to see the project's day-by-day progress.
   the last day with work and say so.
 
 ## Gather (all sessions, read-only; say so in one line first)
-1. Commits made that day.
-2. That day's entries in the month's progress archive.
-3. Each session's handover note.
+1. Commits for that day. A docs batch belongs to the day in its title,
+   whenever it was committed: include a later batch titled for this day, and
+   leave out one titled for an earlier day. If its title has no day, go by
+   the dates of the archive entries it adds. Other commits go by their
+   commit date. (Basheer, 1 Jan 2027)
+2. Entries headed with that day in the month's progress archive, committed
+   or not. An entry headed with another day is never that day's work.
+3. Each session's handover note. If it has moved on to a later day, use the
+   version in that day's docs batch (`git show <commit>:<note>`), or the
+   archive if there is none, so "Still open / next" shows how things stood
+   at the end of that day.
 Before writing, check that every archive entry for the day is covered,
 including chores (backup, checks, tidy-up, retros). Commits alone miss them.
 

@@ -7,8 +7,8 @@ this note. Its Progress-Archive headings end "(Plan & Chore 2)"; its docs
 batch stages with `stage_docs.py plan2`. When it ends with lines still open, the next Plan & Chore 2 picks
 them up, or session 1 is offered to merge them._
 
-_1 Jan, refreshed: last docs batch `67e40ea` (30 Dec). 31 Dec batch shown to Basheer for approval 1 Jan (check `git log`): this note, the "How do I…?" plan, its 5 related docs,
-Deployment-Topology, the December archive entry. The 31 Dec retro or addendum isn't written by this session.
+_1 Jan: the 31 Dec docs batch is committed and pushed, `e7324e6` (the "How do I…?" plan, its related docs, the archive entry).
+The 31 Dec retro or addendum isn't written by this session.
 Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's last working day; Supabase active users recheck._
 
 ## In progress
@@ -16,10 +16,9 @@ Waiting on Basheer: Render bandwidth and card on file (Billing page); Ravi's las
   `C:\Backups\CabioUAT\data_consistency_reports\drafts\my-scorecard-30-dec\` (real customer names: don't forward or publish). **Next:** his feedback, then
   a plan (`cabio-planning`). Offered, unanswered: copy with made-up customers, messages per person, a web link for each Opportunity.
 - **NOW — "How do I…?" page (31 Dec; archive 31 Dec):** `docs/How-Do-I-Page-Implementation-Plan.md`, Approved 31 Dec; related
-  docs updated. Repeats are merged as the last E2E step. **NOW, step 1:** all four people-changes answers are drafted in
-  `C:\Backups\CabioUAT\data_consistency_reports\drafts\people-changes-31-dec\people-changes-answers.html`. **Waiting for Basheer's yes** on them and on
-  one more line wherever **Owner** is changed (joining, New zone): "Their open next action on it doesn't move, so ask them to close it."
-  Then add the line and write all four into the plan; then ask before step 2. Help Pages (38 texts, on Dev only) now goes to UAT together with this page (Basheer, 31 Dec).
+  docs updated. Repeats are merged as the last E2E step. **Step 1 done 1 Jan:** all four people-changes answers approved and in the plan, section 7d
+  and numbered steps in help added (D25, build step 3).
+  Step 2 (FAQ table) built by Build & Test 1 Jan, `3b09d0e`, Dev 0081; step 3 built, `0f794c7`, browser check done; Help Pages' own help entered on Dev 1 Jan (plan 7c, 11 saves, read back); step 3 done, widths checked. Build & Test is building step 4. **Next here:** update the plan when it lands; the `?` panel needs another width look in the step 5 test. Help Pages (38 texts, on Dev only) now goes to UAT together with this page (Basheer, 31 Dec).
 - **NOW — plan reviewer trial (Basheer's yes, 20 Dec; archive 20 Dec).** `.claude/agents/architect-reviewer.md`
   saved and pushed (`e51aa00`). Trial 1 done (Duplicate Opportunity plan): 5 findings, all real;
   plan, test plan and BR-OP-23 corrected with Basheer's yes. Trial 2 (Demo Qualification): 5 findings, all real,
