@@ -9,6 +9,13 @@ Session Handoff rule).
 
 ## Adoption first — training held 23 and 24 Dec, new features to UAT only after usage rises (Basheer, 2026-12-01)
 
+**No work on new features (Basheer, 2027-01-02)** until adoption of the
+current features and data quality go up. Before this, only the UAT move
+waited. "Usage has gone up" is defined in the training plan, D13; what
+counts as better data quality is not decided yet. The "How do I…?" page,
+already part-built, is still finished on Dev, because it helps adoption
+(Basheer, 2027-01-02).
+
 The Cabio leadership team felt the sales team was not using the features
 already on UAT. The usage check of 1 Dec (UAT database count since 25 Oct
 plus the 24 Nov–1 Dec server log; archive 2026-12-01) confirmed it: the
@@ -57,6 +64,10 @@ this is the single list to call from. When answered, record the answer in
 its home doc and delete the line. The tidy-up sweep (check 8) asks Basheer
 about any line older than 14 days (Basheer, 2026-10-16).
 
+- **Latheef Bhai** (sent 2027-01-02) — four questions on
+  commission paid on a sale: who receives it, who approves it and any
+  limit, when it is known, and how it affects the rep's incentive. Detail:
+  "Commission paid on a sale" below.
 - **Haroon** (to ask; not sent yet, 2026-12-11) — should the app make
   Lead Source compulsory when a Lead is first added? Today the "+ Lead"
   form lets a rep leave it blank, and the app insists only at the move to
@@ -96,8 +107,9 @@ about any line older than 14 days (Basheer, 2026-10-16).
   not urgent under "Adoption first" (Basheer). Checked 10 Dec: the review
   waits until the adoption training is done; then Payment Terms is one of
   the first features to build once new features are prioritised (Basheer).
-  Checked 26 Dec: training done; parked to next week (from 28 Dec), review
-  with leadership in early January 2027 (Basheer).
+  Parked until basic Opportunity details are captured properly (Basheer,
+  raised 2027-01-01, confirmed 2027-01-02); the early January review waits
+  with it.
 - **Haroon** (sent 2026-12-26): four questions on Jan–Mar 2027 targets:
   Imaging given out above the SBU target, Critical Care not fully given
   out, Shruthi's plan far above target, ten brands with no target. Detail:
@@ -177,6 +189,27 @@ Not now. Comes once the system is mature, with the incentive and
 Quotation modules in Phase 2 (Cabio leadership team's answer, via
 Basheer). The lowest-price levels are already on UAT (29 Nov,
 `docs/Product-Pricing-And-Cost-Implementation-Plan.md` D10; BR-CAT-04).
+
+### Commission paid on a sale — Phase 2 (Latheef Bhai via Basheer, 2027-01-02)
+
+- **Need (Latheef Bhai):** Cabio sometimes pays a commission on a sale
+  from its own profit; the bill is never raised to cover it. It used to be
+  very rare; they recently noticed three or four cases in a row. Accounts
+  records only the invoice and keeps the commission as a separate payment,
+  so it can be missed when incentives are worked out. They want it linked
+  to the sale and deducted from the selling rate.
+- **Agreed (Basheer, 2027-01-02):** tracked separately from Payment Terms,
+  in Phase 2 with the margin and incentive work (entry above). PRD line 423
+  keeps commission calculations outside Phase 1.
+- **Proposed shape (Claude, not yet decided):** one commission amount per
+  Opportunity, normally blank, with who it is paid to, the reason and who
+  approved it. The Opportunity value does not change (it matches the
+  invoice and counts towards targets); the Margin Report and the later
+  Finance incentive file deduct it. Seen by GM and Admin only, like product
+  cost (BR-CAT-04). Until built: Accounts writes the customer and
+  Opportunity name against each commission payment.
+- **Before any plan:** Latheef Bhai's answers (Waiting on people). If the
+  receiver is a doctor or hospital staff, Cabio takes legal advice first.
 
 ### Machine-and-probe sets in Phase 2 — Quotation module packages and Tally (Basheer, 2026-12-02)
 

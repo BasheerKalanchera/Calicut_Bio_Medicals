@@ -2,7 +2,9 @@
 
 **Status:** Approved by Basheer, 2026-12-31. Steps 1 to 3 built, 2027-01-01
 (progress in section 2); step 3 checked in a browser, at all three
-widths. Step 4 being built (not committed yet). Nothing on UAT.
+widths. Step 4's code pushed, 2027-01-02; its help answers are not entered
+yet. Nothing on UAT. Being finished on Dev although new features are paused,
+because it helps adoption (Basheer, 2027-01-02).
 **Plan review:** architect-reviewer, 2026-12-31, 5 findings and 7 small
 ones; all corrected here, three of them decided by Basheer (D21 to D23).
 Changed after the review: D11, D16 and D24 (Basheer, 2026-12-31); D25 to
@@ -186,7 +188,9 @@ Claude checks with Basheer before each step. Steps 1 to 5 are on Dev only.
     questions: 11 saves, each text read back and the same as 7c.
   - Checked at 390, 768 and 1280 by Claude, at Basheer's request,
     2027-01-01: nothing cut off or past the edge. **Step 3 is done.**
-- Step 4: being built since 2027-01-01, not committed yet.
+- Step 4, 2027-01-02: code pushed, `09d1a06`. Code review (with `7a703f2`)
+  done and its 6 points fixed in the same commit. Not yet checked in a
+  browser. Left: enter the 7d answers and the changed 7c answers on Dev.
 - Steps 5 and 6: not started.
 
 1. **Wording (Plan & Chore).** Agree the four people-changes answers one at

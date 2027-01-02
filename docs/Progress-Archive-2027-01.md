@@ -122,3 +122,24 @@
   drafted in chat, with one question: Nandana's target (50 L) equals Naeem's whole team target; is that intended? Not known to be sent.
 - Nandana's target was entered between 06:51 and 15:34 (saved UAT read); who entered it was not checked. Naeem's approved plan is 86.50 L
   against the 50 L target, with nothing under My Team.
+## 2 Jan — No work on new features for now (Plan & Chore 2)
+- Basheer, asked about Demo Qualification point 1: "No work on any new features" until adoption of the current features and data quality go up.
+  Recorded in the Backlog ("Adoption first") and the Demo Qualification plan (N20, now parked; the review's open points are not answered).
+- Also waiting under this: My Scorecard's plan and the Duplicate Opportunity warning.
+- **Payment Terms parked too, and a correction:** the 1 Jan entry (Plan & Chore 1) lists the hold as a suggestion not answered. It was Basheer's own
+  point, 1 Jan 11:16: "what is the point in building this now when the basic details are not being kept upto date at opportunity level". Confirmed by
+  Basheer 2 Jan: parked until basic Opportunity details are captured properly. Plan and Backlog updated.
+- **"How do I…?" page goes on (Basheer, 2 Jan):** Build & Test finishes it on Dev, because it helps adoption. Step 4's code is pushed (`09d1a06`);
+  left are the 7c and 7d answers and the Dev test. Plan updated. When it goes to UAT is not decided.
+
+## 2 Jan — Commission paid on a sale: Latheef Bhai's request (Plan & Chore 2)
+
+Latheef Bhai asked for commission paid on a sale to be recorded in Sales OS
+and deducted, so that it is not missed when incentives are worked out.
+Basheer agreed to keep it separate from Payment Terms, as a Phase 2 item
+(Backlog "Commission paid on a sale"). Basheer sent Latheef Bhai
+four questions the same day: who receives it, who approves it and any limit,
+when it is known, and how it affects the rep's incentive. The note also asks
+whether Accounts can write the customer and Opportunity name against every
+commission payment until this is built. Waiting for the answers.
+
