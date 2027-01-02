@@ -54,8 +54,15 @@ export const POPUP_SCREENS: HelpScreen[] = [
 // "SALES EXECUTION" -> "Sales Execution"
 const titleCase = (text: string) => text.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
+// The two menus share an item, which is listed once.
+const adminIds = new Set(getNavSections(true).flatMap((section) => section.items.map((item) => item.id)));
+const marketingOnly = MARKETING_NAV_SECTIONS.map((section) => ({
+  ...section,
+  items: section.items.filter((item) => !adminIds.has(item.id)),
+}));
+
 export const HELP_SCREEN_GROUPS: HelpScreenGroup[] = [
-  ...[...getNavSections(true), ...MARKETING_NAV_SECTIONS].map((section) => ({
+  ...[...getNavSections(true), ...marketingOnly].map((section) => ({
     title: titleCase(section.title),
     screens: section.items.flatMap((item) => [screen(item.id, item.label), ...(EXTRA_ROWS[item.id] ?? [])]),
   })),

@@ -2,7 +2,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Box, Drawer, IconButton,
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import type { ReactNode } from "react";
 import HelpText from "./HelpText";
-import type { HelpContent } from "../utils/helpContent";
+import { hasHelp, type HelpContent } from "../utils/helpContent";
 
 // The `?` panel. Shows one screen's help from the database; the Help Pages
 // screen also passes it unsaved text for Preview. The first section is always
@@ -19,9 +19,11 @@ interface Props {
 
 const headingSx = { typography: "body3", fontWeight: 800, color: "gray.800" } as const;
 
-function HelpRow({ heading, children }: { heading: ReactNode; children: ReactNode }) {
+/** A heading that opens when pressed. `lazy`: draw the inside only while open. */
+export function HelpRow({ heading, children, lazy = false }: { heading: ReactNode; children: ReactNode; lazy?: boolean }) {
   return (
     <Accordion
+      slotProps={{ transition: { unmountOnExit: lazy } }}
       disableGutters
       elevation={0}
       square
@@ -48,6 +50,7 @@ function HelpBody({ page, firstOpen = false }: { page: HelpContent; firstOpen?: 
   // With only one section there is nothing else to choose between, so the
   // manager part is shown open as well.
   const managerOpen = firstOpen && page.sections.length === 1;
+  const related = page.related ?? [];
   return (
     <Box>
       {first && (
@@ -86,12 +89,28 @@ function HelpBody({ page, firstOpen = false }: { page: HelpContent; firstOpen?: 
             <HelpText text={page.manager_note} />
           </HelpRow>
         ))}
+
+      {related.length > 0 && (
+        <Box sx={{ mt: 2 }}>
+          <Typography component="h3" sx={{ ...headingSx, color: "gray.500", mb: 0.5 }}>Related questions</Typography>
+          {related.map((question, i) => (
+            <HelpRow key={`${question.heading}#${i}`} heading={question.heading}>
+              <HelpText text={question.body} />
+            </HelpRow>
+          ))}
+        </Box>
+      )}
     </Box>
   );
 }
 
 export default function HelpDrawer({ isOpen, onClose, page, adminPage }: Props) {
   if (!page) return null;
+  // A common task tagged to both halves is listed once, in the general one.
+  const admin = adminPage && {
+    ...adminPage,
+    related: adminPage.related?.filter((a) => !page.related?.some((r) => r.heading === a.heading && r.body === a.body)),
+  };
 
   return (
     <Drawer
@@ -112,12 +131,12 @@ export default function HelpDrawer({ isOpen, onClose, page, adminPage }: Props) 
       <Box sx={{ px: 2, py: 2, overflowY: "auto" }}>
         <HelpBody page={page} firstOpen />
 
-        {adminPage && (
+        {admin && hasHelp(admin) && (
           <Box sx={{ mt: 2, pt: 1.5, borderTop: 1, borderColor: "gray.100" }}>
             <Typography sx={{ typography: "caption2", fontWeight: 800, color: "gray.400", textTransform: "uppercase", letterSpacing: "0.05em", mb: 1 }}>
               For Admin and GM
             </Typography>
-            <HelpBody page={adminPage} />
+            <HelpBody page={admin} />
           </Box>
         )}
       </Box>

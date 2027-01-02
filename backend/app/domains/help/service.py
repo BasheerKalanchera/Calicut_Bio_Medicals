@@ -164,8 +164,9 @@ class HelpPageService:
             faq = self.repository.get_faq(faq_id)
             if faq is None:
                 raise NotFoundError("Question not found")
-        # Only for a question the screen's ? will list, or the ? opens empty.
-        if not data.is_hidden and not data.is_common_task:
+        # Only for a question the screen's ? will show (a common task shows as
+        # a related question, How do I page D9), or the ? opens empty.
+        if not data.is_hidden:
             self._create_missing_pages(screens, data.new_page_titles, user_id=user_id)
 
         values = {

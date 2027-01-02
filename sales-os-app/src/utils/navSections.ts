@@ -6,8 +6,9 @@
 // everyone else only browses it (Sales Execution, a day-to-day activity) --
 // see getNavSections below.
 const CATALOG_NAV_ITEM = { id: "catalog", label: "Product Catalog", icon: "📦" };
-// Always the last item under Sales Execution (Training Videos plan D12).
-const TRAINING_VIDEOS_NAV_ITEM = { id: "trainingVideos", label: "Training Videos", icon: "🎬" };
+// Always the last item under Sales Execution (Training Videos plan D12). The
+// id is the page's old name, kept so its saved help keeps its key.
+const HOW_DO_I_NAV_ITEM = { id: "trainingVideos", label: "How do I…?", icon: "💡" };
 
 const SALES_EXECUTION_ITEMS = [
   // Weekly Follow-up plan D19: first on the menu. Marketing Users have
@@ -57,7 +58,7 @@ const ADMIN_REPORTS_SECTION = {
 export function getNavSections(isAdmin: boolean) {
   if (isAdmin) {
     return [
-      { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, TRAINING_VIDEOS_NAV_ITEM] },
+      { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, HOW_DO_I_NAV_ITEM] },
       ADMIN_REPORTS_SECTION,
       {
         title: "ADMINISTRATION",
@@ -74,7 +75,7 @@ export function getNavSections(isAdmin: boolean) {
     ];
   }
   return [
-    { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, CATALOG_NAV_ITEM, TRAINING_VIDEOS_NAV_ITEM] },
+    { title: "SALES EXECUTION", items: [...SALES_EXECUTION_ITEMS, CATALOG_NAV_ITEM, HOW_DO_I_NAV_ITEM] },
     REPORTS_SECTION,
   ];
 }
@@ -88,6 +89,6 @@ export function getNavSections(isAdmin: boolean) {
 export const MARKETING_NAV_SECTIONS = [
   {
     title: "MARKETING",
-    items: [{ id: "marketingLeads", label: "Marketing Leads", icon: "📥" }],
+    items: [{ id: "marketingLeads", label: "Marketing Leads", icon: "📥" }, HOW_DO_I_NAV_ITEM],
   },
 ];

@@ -44,7 +44,7 @@ import MarketingLeadReviewQueueScreen from "./screens/MarketingLeadReviewQueueSc
 import TargetPlanningScreen from "./screens/TargetPlanningScreen";
 import RateCustomersScreen from "./screens/RateCustomersScreen";
 import BrandTargetTrackingScreen from "./screens/BrandTargetTrackingScreen";
-import TrainingVideosScreen from "./screens/TrainingVideosScreen";
+import HowDoIScreen from "./screens/HowDoIScreen";
 import type { PipelineOpportunity } from "./types/api-aliases";
 import type { MyWorkRequest } from "./types/reporting";
 import type { TargetPlanFocus } from "./types/targetPlanning";
@@ -962,15 +962,19 @@ export default function DemoApp() {
             <TargetPlanningScreen key={targetPlanFocus?.nonce ?? 0} initialFocus={targetPlanFocus} isActive={view === "targetPlanning"} />
           </Box>
 
-          {/* Mounted only while open: leaving the page stops the video. */}
+          {/* How do I…? Mounted only while open: leaving the page stops the video. */}
           {view === "trainingVideos" && (
             <Box sx={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <Box sx={{ px: 2, py: 1.5, bgcolor: "background.paper", borderBottom: 1, borderColor: "gray.100", flexShrink: 0 }}>
                 <Typography component="h2" sx={{ typography: "h5", fontWeight: 800, color: "gray.800", letterSpacing: "-0.025em" }}>
-                  Training Videos
+                  How do I…?
                 </Typography>
               </Box>
-              <TrainingVideosScreen />
+              <HowDoIScreen
+                isMarketingUser={isMarketingUser}
+                menuIds={(isMarketingUser ? MARKETING_NAV_SECTIONS : getNavSections(ADMIN_ROLES.has((userProfile as { role_name?: string } | null)?.role_name ?? "")))
+                  .flatMap((section) => section.items.map((item) => item.id))}
+              />
             </Box>
           )}
 

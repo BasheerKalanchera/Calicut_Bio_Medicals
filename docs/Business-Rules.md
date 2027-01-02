@@ -1036,11 +1036,12 @@ Opportunities must satisfy specific "Gate" requirements before progressing to th
   `docs/Business-Rule-Implementation-Matrix.md`.
 
 ### BR-ACT-12: Who Sees Which Training Video (agreed 2026-12-25, built 2026-12-26, on UAT since 2026-12-27)
-* **Rule:** What a person sees on the Training Videos page depends on their
-  role. Sales Staff see the videos for everyone. Area Managers and SBU
-  Managers also see the managers' videos. The General Manager and Admin see
-  every video, including those for the General Manager only. A Marketing
-  User doesn't get the page. An inactive login or an unknown role sees
+* **Rule:** What a person sees on the Videos tab of the "How do I…?" page
+  (called "Training Videos" until 2027-01) depends on their role. Sales Staff
+  see the videos for everyone. Area Managers and SBU Managers also see the
+  managers' videos. The General Manager and Admin see every video, including
+  those for the General Manager only. A Marketing User gets the page but no
+  Videos tab and no videos. An inactive login or an unknown role sees
   nothing.
 * **Enforcement:** the server limits the list, and Supabase checks the
   role again before sending a video; the app makes no shareable link.

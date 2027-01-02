@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, Button, Chip, Paper, Typography } from "@mui/material";
 import ConfirmScreens from "./ConfirmScreens";
@@ -37,12 +37,17 @@ export default function QuestionList({
     onSuccess: () => client.invalidateQueries({ queryKey: HELP_PAGES_KEY }),
   });
   const [asking, setAsking] = useState(false);
+  // How many times the user has walked away, so a slow read started before
+  // then can't open the box after they come back.
+  const departures = useRef(0);
   // Read first, so the screens named are the ones it is on now.
   const toggle = useMutation({
     networkMode: "always",
+    onMutate: () => departures.current,
     mutationFn: async (shown: HelpFaqResponse) => (await readFaqs(client)).find((f) => f.id === shown.id) ?? shown,
-    onSuccess: (fresh, shown) => {
+    onSuccess: (fresh, shown, started) => {
       if (fresh.screens.length > 1) {
+        if (started !== departures.current) return;
         setConfirm({ ...fresh, is_hidden: shown.is_hidden });
         setAsking(true);
       } else hide.mutate(shown);
@@ -56,6 +61,7 @@ export default function QuestionList({
   const { reset: resetHide } = hide;
   useEffect(() => {
     if (!away) return;
+    departures.current += 1;
     resetToggle();
     resetHide();
   }, [away, resetToggle, resetHide]);

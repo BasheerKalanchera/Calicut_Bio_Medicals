@@ -74,7 +74,9 @@ describe("Help Pages screen list", () => {
     expect(within(help).getByText("Customers.")).toBeTruthy();
     const text = help.textContent ?? "";
     expect(text.indexOf("First?")).toBeLessThan(text.indexOf("Second?"));
-    expect(text).not.toMatch(/Hidden\?|Task\?/);
+    expect(text).not.toMatch(/Hidden\?/);
+    // A common task comes last, as a related question (How do I page D9).
+    expect(text.indexOf("Related questions")).toBeLessThan(text.indexOf("Task?"));
   }, 20000);
 
   it("reads the help again each time the page is opened", async () => {
@@ -237,6 +239,7 @@ describe("Help Pages editing", () => {
     );
     await user.click(screen.getByRole("button", { name: "Hide: Task?" }));
     view.rerender(page(false));
+    view.rerender(page(true)); // back again before the slow read finishes
     finish();
     await new Promise((done) => setTimeout(done, 50));
     expect(screen.queryByRole("dialog")).toBeNull();

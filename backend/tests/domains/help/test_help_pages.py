@@ -406,8 +406,13 @@ def test_audit_log_shows_a_question_order_as_titles():
     assert shown == {"question_order": "1. Who sees this?\n2. How do I start?"}
 
 
-@pytest.mark.parametrize("flag", ["is_hidden", "is_common_task"])
-def test_a_question_the_screen_wont_list_creates_no_page(flag):
+def test_a_hidden_question_creates_no_page():
     service, repo = _service()
-    _save_faq(service, _question(new_page_titles={"insights": "Insights — Help"}, **{flag: True}))
+    _save_faq(service, _question(new_page_titles={"insights": "Insights — Help"}, is_hidden=True))
     assert [type(c.args[0]) for c in repo.create.call_args_list] == [HelpFaq]
+
+
+def test_a_common_task_creates_its_screens_page_for_related_questions():
+    service, repo = _service()
+    _save_faq(service, _question(new_page_titles={"insights": "Insights — Help"}, is_common_task=True))
+    assert repo.create.call_args_list[0].args[0].view_id == "insights"
