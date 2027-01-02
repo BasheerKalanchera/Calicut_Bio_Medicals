@@ -171,6 +171,13 @@ this one" would save the visit and its follow-up on the existing
 Opportunity, or mark the lead converted into it. Raise it if reps find the
 Cancel route awkward. Plan: `docs/Duplicate-Opportunity-Warning-Implementation-Plan.md`, decision 7.
 
+### Next planning cycle (Apr–Jun 2027): rate hospitals first — not started (Basheer, 2027-01-02)
+
+First step, before targets and plans: Haroon or the Admin sets Business
+Potential on customers (BR-ACC-04). On UAT, 2 Jan, all 982 were Not
+Classified, so nobody could plan by potential. Counts: Progress-Archive,
+2 Jan 2027.
+
 ### Monthly planning and review cycle — Phase 2 (Basheer, 2026-12-11)
 
 Pranav told Basheer SonoScape is moving to a monthly planning and

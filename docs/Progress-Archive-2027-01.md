@@ -122,6 +122,16 @@
   drafted in chat, with one question: Nandana's target (50 L) equals Naeem's whole team target; is that intended? Not known to be sent.
 - Nandana's target was entered between 06:51 and 15:34 (saved UAT read); who entered it was not checked. Naeem's approved plan is 86.50 L
   against the 50 L target, with nothing under My Team.
+
+## 2 Jan — UAT backup (Plan & Chore 1)
+- `cabio_uat_2027-01-02_0610.dump`, 1,354,595 bytes, 577 entries; Basheer's yes. `cabio_uat_2026-12-18_0513.dump` pruned, 14 kept.
+  Docker was already running, so the script left it open. Copy to Google Drive: Basheer, awaited.
+- Update: copied to Google Drive (Basheer).
+
+## 2 Jan — Sales review report sent to Haroon (Plan & Chore 1)
+- Sent by Basheer as the HTML file, `Sales-Review-2027-01-01.html` (drafts folder, outside the project).
+- **Awaited:** Haroon on whether Nandana's target (50 L) being equal to Naeem's whole team target is intended.
+
 ## 2 Jan — No work on new features for now (Plan & Chore 2)
 - Basheer, asked about Demo Qualification point 1: "No work on any new features" until adoption of the current features and data quality go up.
   Recorded in the Backlog ("Adoption first") and the Demo Qualification plan (N20, now parked; the review's open points are not answered).
@@ -131,6 +141,17 @@
   Basheer 2 Jan: parked until basic Opportunity details are captured properly. Plan and Backlog updated.
 - **"How do I…?" page goes on (Basheer, 2 Jan):** Build & Test finishes it on Dev, because it helps adoption. Step 4's code is pushed (`09d1a06`);
   left are the 7c and 7d answers and the Dev test. Plan updated. When it goes to UAT is not decided.
+
+## 2 Jan — UAT: customers in nobody's Jan–Mar plan (Plan & Chore 1)
+- Read-only check, Basheer's yes, 2 Jan 08:01 (`uat_unplanned_customers.py`, scratchpad; the first run was too slow and was stopped, then run with faster queries). Full list: `C:\Backups\CabioUAT\data_consistency_reports\drafts\Customers-in-No-Plan-2027-01-02.txt`, never into the project.
+- 982 customers: 109 in a Jan–Mar plan, 873 in nobody's. 12 plans, all approved (Om's included); none for Nandana.
+- Of the 873: 114 have open Opportunities (124, ₹1,789.78 L); 759 have none (41 never any activity, 347 no contact person). All 982 are Not Classified for Business Potential, so they can't be sorted by it.
+- The 124: 17 at Order or later (₹304.84 L), 25 at Qualified to Negotiation (₹354.58 L), 67 at Lead (₹1,005.11 L), 15 on hold (₹125.25 L). Of the 25, 11 have a closing date already past and 13 have none.
+- Basheer: customer clean-up comes after the sales review (about 1 week).
+- Readable PDF, same folder: `Customers-in-No-Plan-2027-01-02.pdf` (the .txt is the raw list). Checked against the sent sales review report: all 17 at Order or later are in it, as open Opportunities with a passed or missing closing date.
+- Basheer, 2 Jan: the 17 should go into the plans too; rating hospitals becomes the first step of the next planning cycle (Backlog).
+- Double check on UAT, read-only, 08:42 (`uat_plan_double_check.py`, Basheer's yes): the same 114 customers and 124 Opportunities, none of them in the 12 approved plans (109 customers). Two are probably planned under another copy: Radians Health Care, Thrissur (Arun) and Thiruvalla Medical Mission Hospital (Vivek). The second pair is not yet in the duplicates PDF.
+- List for the teams, by team and person (Basheer's idea): `Customers-to-Add-to-Plans-by-Team-2027-01-02.pdf`, same folder; not sent. Plan for the clean-up drafted for Basheer's comments, not started.
 
 ## 2 Jan — Commission paid on a sale: Latheef Bhai's request (Plan & Chore 2)
 
@@ -143,3 +164,19 @@ when it is known, and how it affects the rep's incentive. The note also asks
 whether Accounts can write the customer and Opportunity name against every
 commission payment until this is built. Waiting for the answers.
 
+## 2 Jan — Area Managers' meeting, Monday 4 Jan (Plan & Chore 1)
+- Basheer and Haroon discussed the sales review and the customers in no plan, and will walk the Area Managers through the reports on Monday 4 Jan.
+  WhatsApp note to the Area Managers' group, asking for a time, sent by Basheer. **Awaited:** their times.
+- Two-page PDF for the group, outside the project: `C:\Backups\CabioUAT\data_consistency_reports\drafts\Area-Managers-Meeting-Page-2027-01-04.pdf`.
+  PDF and its own WhatsApp note sent to the group by Basheer, 2 Jan. Page 1: the 124 in no plan; page 2: the 98 at customers already in a plan. Goal in it (Basheer's words): get ₹540 L of closures to meet the Jan–Mar target.
+- Made from the saved 1 and 2 Jan UAT reads, no new UAT query. The sales review's 203 Opportunities needing a closing date were matched one by one with
+  the no-plan list: 105 are in it, 98 (₹1,434.99 L) belong to customers already in a plan. With the 124 in no plan (₹1,789.78 L): ₹3,224.77 L. Against the sales review's 211: 124 + 98 − 15 on hold + 4 in a plan and dated this quarter = 211.
+- To ask Nishad: PMSA Cooperative Hospital, Edan CX10 Lead at ₹18 L (catalog 0.85 L).
+- Third WhatsApp note sent to the group by Basheer, 2 Jan: how to find the Opportunities to correct (My Work, My Opportunities, list "All";
+  Area Managers pick a name under "Showing"). Text only in the chat; steps read from the UAT code, not tried on screen. **Awaited:** corrections before Monday.
+
+## 2 Jan — Brand targets checked on UAT: no change since 1 Jan (Plan & Chore 1)
+- Basheer saw a different target on screen and asked what changed. Scratchpad `uat_brand_target_changes.py` (his yes; read-only, rolled back, 13:23).
+- No Jan–Mar 2027 brand target was changed on or after 1 Jan. Critical Care's were last saved on 25 Dec; SonoScape's on 29 Dec 11:07, by Haroon.
+- The Company target on Target vs Actuals adds up the brand targets; the sales review's and the PDF's figure adds up the Area Managers' own
+  targets. They are two different figures, 8.25 L apart.
