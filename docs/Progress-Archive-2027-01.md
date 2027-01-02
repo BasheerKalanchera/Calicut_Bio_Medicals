@@ -1,5 +1,25 @@
 # Progress Archive — January 2027
 
+## 1 Jan — Thalassery hospitals on UAT, double check (Plan & Chore 1)
+- Basheer asked to double check the zone of the Thalassery hospital on Gopika's plan. `uat_thalassery_check.py` (scratchpad;
+  Basheer's yes; read-only, rolled back, 05:32). Confirmed: "Indhira Gandhi Coperative Hospital Thalassery" is under Kozhikode
+  (added by Fazal 4 Sep, last changed by Fazal 21 Oct).
+- 11 customers matched, all Thalassery: 8 under Kannur, 2 under Kozhikode (the one above and "Micro health laboratories,
+  thalassery"), 1 under North Kerala with no district ("Josgiri hospital Thalassery", added by Nishad).
+- Possible duplicates: "Coperative Hospital Thalassery" and "Thalassery Co-Operative Hospital" (both Kannur, both added by Fazal),
+  perhaps the Indhira Gandhi one too; "Jose giri hospital, thalasseri" and "Josgiri hospital Thalassery".
+- **Awaited:** Basheer on asking Fazal, Gopika and Nishad which are the same place, then correcting the zones. Nothing changed on UAT.
+
+## 1 Jan — Customer list on UAT: zones and duplicates (Plan & Chore 1)
+- Basheer asked for other inconsistencies like Thalassery. Read-only script in the scratchpad, `uat_customer_zone_check.py` (his yes;
+  rolled back, 06:04; full list in `customer_zone_check.txt` there, not in the project). 981 customers read; hits sorted by hand.
+- **Wrong district: 3** (two Thalassery ones under Kozhikode; CRAFT Kodungallur under Ernakulam, should be Thrissur).
+- **No district: 22** filed at region level: 11 added by Nishad, 4 Shruthi, 3 Arun, 2 Haroon, 1 Fazal, 1 with no name. Of these, two
+  Palakkad customers are under North Kerala (Palakkad is in South Kerala) and one Mangalore hospital is under North Kerala.
+- **Likely duplicates: 13 sets, 27 records**; 2 more pairs to ask about. The other name matches are different places or chain branches.
+- Limits: only towns in the script's own list (general knowledge) are caught; Bangalore's zones are not checked by area.
+- Note to Fazal, Gopika and Nishad on Thalassery drafted in chat; not known to be sent. Nothing changed on UAT.
+
 ## 1 Jan — "How do I…?" page: four people-changes answers approved (Plan & Chore 2)
 - 31 Dec docs batch committed and pushed, `e7324e6`.
 - Basheer approved all four answers; now in `docs/How-Do-I-Page-Implementation-Plan.md`, section 7d, so step 1 is done. Words compared by
@@ -10,6 +30,51 @@
 - Help has no numbered lists or sub-headings (`HelpText.tsx`: bold and bullets only), so 7d types the numbers and uses bold lines.
 - Basheer saw the four answers in the app's own help panel (scratch page `people-changes-app-look.html`, beside the draft page) and chose
   proper numbered steps: D25, in build step 3. No wording loaded so far has a numbered line, so today's help won't change.
+
+## 1 Jan — Keeping customer data right: discussion (Plan & Chore 1)
+- Cause read in the code: **New Customer** fills in the person's own main zone and the app accepts a whole region (`AddCustomerModal.tsx:124`,
+  `account/service.py:77`). That this explains Nishad's 11 is a guess; the main zone was not checked on UAT.
+- After the double-save fix reached UAT (25 Oct), 5 of the 13 likely duplicate sets got a new copy, so the 8 Oct condition for looking at more
+  safeguards is met, if the team confirms they are duplicates.
+- **Basheer:** a big build is too much for about 5% of customers; prefers a one-time clean-up and a periodic check by managers or Admin.
+- **Suggested, not yet agreed:** (1) zone notes, one per person (fixes 25 of 38 problems); (2) clean up only the 6 duplicate sets with
+  Opportunities, Radians and Thalassery Co-operative first; (3) one small app change, no whole region as a customer's zone (needs
+  Haroon); (4) a monthly run of the check, new cases to each manager. Duplicate plan parts B, C, D, the town check, manager
+  notification and Admin approval left out for now.
+- Full list kept outside the project: `C:\Backups\CabioUAT\data_consistency_reports\drafts\Customer-Zone-Check-2027-01-01.txt`.
+
+## 1 Jan — UAT backup (Plan & Chore 1)
+- `cabio_uat_2027-01-01_0644.dump`, 1,347,419 bytes, 577 entries; Basheer's yes. 17 Dec dump pruned, 14 kept. Copied to Google Drive (Basheer).
+  Docker didn't close within 30 seconds after the backup, so the script forced it, as on 31 Dec.
+
+## 1 Jan — Targets and plans, ninth check, morning (Plan & Chore 1)
+- `scripts/uat_q4_planning_progress.py` run on UAT for 2026-Q4 (Basheer's yes; read-only, rolled back, 06:51; amounts kept
+  out of this file). Ravi Kumar left out.
+
+| January–March 2027 | 31 Dec, 16:22 | 1 Jan, 06:51 |
+|---|---|---|
+| Targets set | 11 of 12 (Nandana missing) | 11 of 12 (Nandana missing) |
+| Plans approved | 8 (Fahad, Shruthi, Nishad, Om, Arun, Vivek, Naeem, Gopika) | 10 (the same 8, Abijith and Dhanushma) |
+| Plans waiting for approval | 2 (Fazal, Abijith) | 1 (Fazal) |
+| Plans rejected | 0 | 0 |
+| Plans in draft | 0 | 0 |
+| Not started | 2 (Dhanushma, Nandana) | 1 (Nandana) |
+
+- Abijith's plan was corrected to lakhs on 31 Dec and equals the target; so does Dhanushma's. Naeem's plan still has nothing under
+  My Team. AJ Hospital is still on both Fazal's and Fahad's plans, amounts unchanged. Brands: 9 with a target, 10 without, as before.
+
+## 1 Jan — Payment terms: sales re-checked on UAT (Plan & Chore 1)
+- Basheer asked for new instalment cases since 11 Nov. Scratchpad `uat_payment_terms_check.py` (his yes; read-only, rolled back, UAT at
+  0077): 91 sales at Order or later, or Won (28 open, 63 Won); payment wording found by words, every hit read by hand.
+- **Won with "full payment received" ticked, but the sale's own notes say money is still due: 12 of 24** (full value 116.29 L; the amount due
+  isn't known): AMS Kochi CTG F6; BMH Calicut Oxymag and H100B; Cortex Spine P9 Elite; EMS Cherpulassery; Eranad anaesthesia machine and E2;
+  Gulf Laboratory; IQRAA Padne; Malabar Hospital Manjeri E1; Orchid anaesthesia machine; SABA S50 Elite and E2. Gulf, IQRAA and SABA had been
+  moved back on 13 Nov and were marked Won again on 7, 7 and 4 Dec. Aster MIMS Kotakkal CX10: unclear.
+- **Won without the tick (39): notes show money due on 7** (93.83 L): Mangala S80, EMC Edavanna, NC Mukkam P11 Elite, Hayath, Nanma,
+  Orchid F6, ALMAS Holter (last note 6 Oct). Unclear: 7 more. No payment wording: 19, and 1 more with the tick.
+- **New instalment sales:** open, Mihras F3 CTG (advance + 4 months); Won, Eranad ×2 and Orchid anaesthesia (6-month post-dated cheques),
+  Slide Diagnostic (1-year EMI, later noted as paid). Bank loan, open: Aarvi.
+- Basheer asked if old Won sales can simply be ignored; Claude suggests yes for payment terms, no for money still due. Nothing changed on UAT. **Awaited:** whether to ask the owners about the 19.
 
 ## 1 Jan — Journal entry skill: late docs batches (Plan & Chore 2)
 - Basheer asked how `/progress-update` copes when a day's docs batch is committed the next morning (31 Dec's were, on 1 Jan). With his yes,
@@ -40,3 +105,20 @@
   Only cut text on Help Pages: a long question in its one-line box at 390 (normal for a text box). Seen at 390 in the top bar, not part of this step: the name shows as
   "Har…" and the logo and Sign out are very small. Build & Test's step 4 edits were already in the running app, so the `?` panel was its unfinished version.
 
+## 1 Jan — Sales review report: Oct–Dec results and Jan–Mar gaps (Plan & Chore 1)
+- Three read-only UAT checks (Basheer's yes to each; rolled back): products and prices on sales Won in Oct–Dec 2026, the open pipeline, and
+  each person's target, plan, credit share and expected sales. Scripts and saved results in the scratchpad; nothing changed on UAT.
+- **Oct–Dec 2026:** 37 sales Won, 600.58 L as entered, about 289.72 L with two wrong prices put right. Area Managers with teams about
+  143.90 L against 485.70 L (30%). 16 sales (173.49 L) have notes suggesting payment due. 26 more Won sales (166.81 L) have no Won date.
+- **Jan–Mar 2027:** Area Managers' target 610.50 L; expected sales dated in the quarter 72.75 L, so 537.75 L short; another 591.98 L has a passed
+  closing date. 211 open Opportunities: 152 with no closing date, 51 passed, 8 in the quarter; 52 have no product.
+- 8 wrong unit prices (rupees typed as lakhs, and similar), likely prices checked against the UAT catalog. Karuna's two were corrected during the day.
+- Since the 06:51 check: Fazal's plan approved; Nandana's target (50 L) set, plan still not started.
+- Report, outside the project: `C:\Backups\CabioUAT\data_consistency_reports\drafts\Sales-Review-2027-01-01.html`; reviewed twice from comments
+  Basheer passed on, then "within 1 week" in place of 8 January (Basheer). The two earlier versions in that folder are not to be sent.
+- **Awaited:** Basheer sends it to Haroon; the earlier 19-sales payment question is largely covered by its to-do lists. Suggested, not answered:
+  a too-high price warning and the gap on Target vs Actuals; Payment Terms on hold until basic details are kept up to date; a separate usage report.
+- **Evening:** title changed to name both quarters (Basheer). PDF copy in the same folder, 24 pages, all lists opened. WhatsApp message to Haroon
+  drafted in chat, with one question: Nandana's target (50 L) equals Naeem's whole team target; is that intended? Not known to be sent.
+- Nandana's target was entered between 06:51 and 15:34 (saved UAT read); who entered it was not checked. Naeem's approved plan is 86.50 L
+  against the 50 L target, with nothing under My Team.
