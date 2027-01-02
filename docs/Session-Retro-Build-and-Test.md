@@ -487,3 +487,31 @@ asked whose files they were and brought Plan & Chore 1's answer.
   a second, shorter one did.
 - What worked: "No level" fix tested on Dev, committed and pushed the same day (`7527d67`).
 - No new tool check proposed; no tracker change.
+
+## 1 Jan 2027 — 8 corrections
+- Sessions: 2 (06:49 to 11:10; 11:15 to wind-up), 42 typed messages
+  (`day_messages.py build`); corrections counted by judgement. Written 2 Jan.
+- Did not follow me and had to ask (3): how an open answer could jump to
+  another question; what "a screen already holding 20 questions" meant; why
+  the 20 limit still applies when questions are tagged by screen.
+- Questioned what I had said or built (3): 35 "What this page is for" texts
+  against 38 screens; no search box on the FAQs tab; my reason for leaving it
+  out.
+- My way of working was harder than it needed to be (2): the check steps were
+  not clear enough to follow; the login to use was not given.
+- What worked: "How do I…?" steps 2 and 3 committed and pushed, each with its
+  review fixes.
+- No new tool check proposed; no tracker change.
+
+## 2 Jan 2027 — 3 corrections
+- Sessions: 2, 11 typed messages (`day_messages.py build`); corrections
+  counted by judgement.
+- My way of working was harder than it needed to be (1): I handed my own
+  retro and handover note to Plan & Chore; only plan updates go there.
+- Did not follow me and had to ask (2): what "some older answers still
+  describe the screens as they were before" meant; whether entering the
+  wording meant the Help Pages screen in the browser.
+- What worked: "How do I…?" step 4 committed and pushed (`09d1a06`); the new
+  help wording entered on Dev, the four people-changes answers checked
+  against the plan by fingerprint.
+- No new tool check proposed; no tracker change.
